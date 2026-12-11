@@ -15,7 +15,10 @@
   (_Volcanoes of the World_, v. 5.4.1, doi:10.5479/si.GVP.VOTW5-2026.5.4).
 - **AI-compiled data:** the conflict event layers for the Middle East and Sudan are compiled with AI help from news
   reports. Each event keeps its status label (confirmed, disputed, one side's claim, unverified) and a link to its first
-  source; the free-text captions are left out because they can name victims.
+  source; the free-text captions are left out because they can name victims. The layer of floods and droughts in Brazil is compiled the same way: only the kind of
+  event, the municipality, the date and a link to one news report are shown, not the AI-written titles and summaries.
+- **Government travel advice:** the UK warnings are published under the Open Government Licence v3.0, the Canadian advice
+  under the Open Government Licence – Canada, the Dutch advice under CC0.
 - **Gazetteer:** countries from [mledoze/countries](https://github.com/mledoze/countries) (ODbL 1.0); US counties from the
   US Census Bureau Gazetteer (public domain); airports from [OurAirports](https://ourairports.com/data/) (public domain);
   cities from [GeoNames](https://www.geonames.org/) (CC BY 4.0).
@@ -47,6 +50,7 @@ the maintainer replaces the affected daily files or deletes them. Also reachable
 
 | Data                                                                       | Why                                                                           |
 | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| IFRC emergency appeals (metacog-osint/relief)                              | The data bank may not be redistributed                                        |
 | Seoul places and apartment prices (sojw/seoul-nearby, seoul-apt-dashboard) | LICENSE forbids redistribution without written permission                     |
 | Brazil farm exports, US cotton harvest (BMR-Com)                           | README forbids redistribution without written permission                      |
 | Rhode Island bird hotspots (RyanPocasset/RIAvianFlux)                      | LICENSE forbids redistribution without written permission                     |
