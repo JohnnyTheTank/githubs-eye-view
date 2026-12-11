@@ -1,0 +1,30 @@
+name: Ask to remove data
+description: You publish this data, or it concerns you, and it should not be on the map
+title: "Removal: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. **Do not paste personal data here**; naming the layer and the kind of data is enough.
+  - type: input
+    id: layer
+    attributes:
+      label: Layer or repository
+    validations:
+      required: true
+  - type: dropdown
+    id: reason
+    attributes:
+      label: Reason
+      options:
+        - I publish this data and do not want it shown
+        - The licence or terms do not allow this use
+        - It shows private individuals
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: For licence reasons, please link the terms.

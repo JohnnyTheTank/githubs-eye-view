@@ -1,0 +1,10 @@
+GitHub's Eye View
+
+The MIT licence in LICENSE covers the code of this repository only.
+
+Data: the layer data (data/ and the files on the published site) belongs to the linked source
+repositories and their upstream publishers and is not covered by that licence.
+
+Gazetteer, basemap and fonts have their own licences. See docs/topics/licences-and-attribution.md.
+
+GitHub's Eye View is not affiliated with or endorsed by GitHub, Inc.
