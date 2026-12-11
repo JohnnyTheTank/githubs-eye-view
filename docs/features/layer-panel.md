@@ -45,7 +45,8 @@
   is remembered in `localStorage`; the globe's centre, the time slider and the tour card move with the edge.
 - On phones the panel is a sheet over the lower part of the screen and starts closed.
 - The panel can be closed; the "Layers" button that opens it again shows how many layers are on the map, e.g.
-  "17 / 300 Layers".
+  "17 / 300 Layers". On phones it sits in the bottom left corner, as far from the edges as the map controls on the
+  right; while the map credits are open across the bottom, it (and the time slider) moves up above them.
 
 **Code:** `web/panel.ts`, `web/index.html`, `web/style.css`; buttons and fields follow the
 [UI system](../topics/ui-system.md).
