@@ -25,15 +25,17 @@ this map or its data commercially has to clear the rights themselves.
 
 ## Sources we do not use
 
-| Data                                                                       | Why                                                       |
-| -------------------------------------------------------------------------- | --------------------------------------------------------- |
-| Seoul places and apartment prices (sojw/seoul-nearby, seoul-apt-dashboard) | LICENSE forbids redistribution without written permission |
-| Brazil farm exports, US cotton harvest (BMR-Com)                           | README forbids redistribution without written permission  |
-| Rhode Island bird hotspots (RyanPocasset/RIAvianFlux)                      | LICENSE forbids redistribution without written permission |
-| parkrun events                                                             | parkrun's terms forbid reuse of its data                  |
-| Concerts scraped from ticketing sites                                      | The ticketing sites' terms forbid it                      |
-| ESA ionosphere nowcast, Space-Track reentry messages                       | Terms restrict passing the data on                        |
-| Australian casual jobs (workopia)                                          | Quality: promotional sample of a commercial job board     |
-| Maps of where people are stopped or detained                               | Privacy and safety                                        |
+| Data                                                                       | Why                                                                           |
+| -------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Seoul places and apartment prices (sojw/seoul-nearby, seoul-apt-dashboard) | LICENSE forbids redistribution without written permission                     |
+| Brazil farm exports, US cotton harvest (BMR-Com)                           | README forbids redistribution without written permission                      |
+| Rhode Island bird hotspots (RyanPocasset/RIAvianFlux)                      | LICENSE forbids redistribution without written permission                     |
+| parkrun events                                                             | parkrun's terms forbid reuse of its data                                      |
+| PeeringDB data centres and exchange points                                 | Acceptable use policy: no reproduction without permission                     |
+| TeleGeography submarine cables                                             | "Access to the underlying databases remains restricted to paying subscribers" |
+| Concerts scraped from ticketing sites                                      | The ticketing sites' terms forbid it                                          |
+| ESA ionosphere nowcast, Space-Track reentry messages                       | Terms restrict passing the data on                                            |
+| Australian casual jobs (workopia)                                          | Quality: promotional sample of a commercial job board                         |
+| Maps of where people are stopped or detained                               | Privacy and safety                                                            |
 
 Repositories without a licence file ("unspecified") have not been checked one by one against their original owners' terms.
