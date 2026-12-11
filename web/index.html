@@ -32,6 +32,13 @@
         } catch {}
         document.documentElement.dataset.scheme = scheme;
       })();
+      // The panel's width before the first paint (ADR 0042). Mirrors web/lib/panel-width.ts; the window limit follows there.
+      (() => {
+        try {
+          const width = Number(localStorage.getItem("githubs-eye:panel-width"));
+          if (width > 0) document.documentElement.style.setProperty("--panel-w", `${Math.min(600, Math.max(320, width))}px`);
+        } catch {}
+      })();
     </script>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='44' fill='%230b0f17' stroke='%2339d0ff' stroke-width='6'/><circle cx='50' cy='50' r='16' fill='%2339d0ff'/></svg>" />
   </head>
@@ -79,14 +86,14 @@
         <span data-icon="share"></span>
       </button>
       <a
-        class="btn btn-ghost btn-icon star"
+        class="btn btn-ghost btn-icon"
         href="https://github.com/JohnnyTheTank/githubs-eye-view"
         target="_blank"
         rel="noopener"
         data-tip="Star on GitHub"
         data-i18n-attr="data-tip=star.tip"
       >
-        <span data-icon="star-fill"></span>
+        <span data-icon="github"></span>
         <span class="sr-only" data-i18n="star.label">Open the repository on GitHub and give it a star</span>
       </a>
 
@@ -187,6 +194,22 @@
         </p>
       </footer>
     </aside>
+    <!-- Drag to change the panel's width (ADR 0042); web/panel-resize.ts keeps the values in step. -->
+    <!-- biome-ignore lint/a11y/useSemanticElements: a focusable window splitter (WAI-ARIA pattern); an hr cannot take focus or keys. -->
+    <div
+      id="panel-resize"
+      class="panel-resize"
+      role="separator"
+      aria-orientation="vertical"
+      aria-controls="panel"
+      aria-valuemin="320"
+      aria-valuemax="600"
+      aria-valuenow="360"
+      tabindex="0"
+      aria-label="Panel width"
+      title="Drag to change the width · double-click to reset"
+      data-i18n-attr="aria-label=panel.resize,title=panel.resizeTip"
+    ></div>
 
     <section id="timeline" class="timeline" aria-label="Past days" data-i18n-attr="aria-label=time.label" hidden>
       <button type="button" class="timeline-play btn btn-ghost btn-icon"></button>

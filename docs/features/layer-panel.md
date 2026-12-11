@@ -35,7 +35,13 @@
 - The footer links to the source code and to "Report or remove data" (the issue templates on GitHub).
 - The selection is remembered in `localStorage` and kept in the URL hash ([Share links](sharing.md)).
 - The panel is almost opaque, so that its text stays readable over dense layers.
-- In a window too short for the whole panel, the panel scrolls as a whole; the page itself never scrolls.
+- In a window too short for the whole panel, the panel scrolls as a whole; the page itself never scrolls. Otherwise only
+  the theme list scrolls, however many themes are unfolded: the panel never shows a second scrollbar.
+- **Width** ([ADR 0042](../adr/0042-resizable-panel.md)): drag the panel's right edge (a thin line shows on hover) to
+  make it wider or narrower, from 320 to 600 px; the panel always leaves 500 px of the window to the map and the
+  toolbar, and never gets narrower than the default 360 px because of the window. With the edge focused, the arrow keys
+  change it by 20 px (60 with Shift), Home and End go to the limits, and a double click goes back to 360 px. The width
+  is remembered in `localStorage`; the globe's centre, the time slider and the tour card move with the edge.
 - On phones the panel is a sheet over the lower part of the screen and starts closed.
 - The panel can be closed; the "Layers" button that opens it again shows how many layers are on the map, e.g.
   "17 / 300 Layers".

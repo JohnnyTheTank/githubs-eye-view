@@ -35,6 +35,8 @@ export default {
     "panel.loadFailed": "No se pudo cargar el catálogo de capas. Recarga la página.",
     "panel.updated": "{layers} capas · {datasets} conjuntos de datos · recopilado {ago}",
     "panel.hide": "Ocultar panel",
+    "panel.resize": "Ancho del panel",
+    "panel.resizeTip": "Arrastra para cambiar el ancho · doble clic para restablecerlo",
     "panel.searchLabel": "Buscar capas",
     "panel.searchPlaceholder": "Buscar capas: interferencias, apagón, osos…",
     "panel.highlights": "Destacados",

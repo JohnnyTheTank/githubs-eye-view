@@ -35,6 +35,8 @@ export default {
     "panel.loadFailed": "Não foi possível carregar o catálogo de camadas. Recarregue a página.",
     "panel.updated": "{layers} camadas · {datasets} conjuntos de dados · coletados {ago}",
     "panel.hide": "Ocultar painel",
+    "panel.resize": "Largura do painel",
+    "panel.resizeTip": "Arraste para mudar a largura · clique duplo para restaurar",
     "panel.searchLabel": "Buscar camadas",
     "panel.searchPlaceholder": "Buscar camadas: interferência, apagão, ursos…",
     "panel.highlights": "Destaques",

@@ -34,7 +34,7 @@ every layer with something new, and `area=…` alone every layer with data in th
 **Code:** `web/lib/selection.ts` (reading and writing the selection), `web/main.ts` (`initialLayers`,
 `writeSelection`).
 
-## Star button
+## GitHub button
 
-The yellow star after the share button in the [Toolbar](../GLOSSARY.md#toolbar) opens the repository on GitHub, where visitors can star it. GitHub does not allow other
-sites to set a star for the visitor.
+The GitHub mark after the share button in the [Toolbar](../GLOSSARY.md#toolbar) opens the repository on GitHub, where
+visitors can star it; its tooltip says so. GitHub does not allow other sites to set a star for the visitor.

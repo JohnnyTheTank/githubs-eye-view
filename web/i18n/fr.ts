@@ -35,6 +35,8 @@ export default {
     "panel.loadFailed": "Impossible de charger le catalogue des couches. Veuillez recharger la page.",
     "panel.updated": "{layers} couches · {datasets} jeux de données · dernière collecte {ago}",
     "panel.hide": "Masquer le panneau",
+    "panel.resize": "Largeur du panneau",
+    "panel.resizeTip": "Faites glisser pour changer la largeur · double-clic pour la rétablir",
     "panel.searchLabel": "Rechercher des couches",
     "panel.searchPlaceholder": "Chercher des couches : brouillage, panne, ours…",
     "panel.highlights": "À la une",

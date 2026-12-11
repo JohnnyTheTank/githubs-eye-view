@@ -17,10 +17,10 @@ of `web/style.css`; icons in `web/icons.ts`.
 | `--accent-glow`                            | the pulsing eye in the brand row                   |
 | `--good`                                   | "new since yesterday" and "Link copied"            |
 | `--ring`                                   | focus ring around buttons and fields               |
-| `--star`, `--star-bg`                      | the GitHub star only                               |
 | `--shadow`, `--shadow-strong`              | floating controls; panel, cards and popups         |
 | `--scrollbar`, `--ctrl-icon`               | scrollbars; filter on MapLibre's control icons     |
 | `--h-lg` 36, `--h-md` 32, `--h-sm` 26 px   | map controls, panel controls, controls inside rows |
+| `--panel-w` 360 px                         | the panel's width, dragged by the visitor          |
 
 Every colour is a token, with a dark value in `:root` and a light one under `:root[data-scheme="light"]`
 ([Colour scheme](../features/colour-scheme.md), [ADR 0040](../adr/0040-colour-scheme.md)). A new colour needs both.
