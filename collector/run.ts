@@ -20,7 +20,10 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SOURCES_DIR = join(ROOT, "collector", "sources");
 const DATA_DIR = join(ROOT, "data");
 const CONCURRENCY = 8;
-const SOURCE_TIMEOUT_MS = 180_000;
+/** Above the worst case of one request with its retries (3 × 60 s plus backoff), so a real error is reported. */
+const SOURCE_TIMEOUT_MS = 240_000;
+/** The upstream dates are a nice-to-have: they must never cost the run its manifest. */
+const UPSTREAM_TIMEOUT_MS = 5 * 60_000;
 /** A source that had this many features and now has less than this share is held back (ADR 0023). */
 const COLLAPSE_MIN = 20;
 const COLLAPSE_SHARE = 0.1;
@@ -69,8 +72,16 @@ export function heldSince(prev: ManifestEntry | undefined, count: number, now: s
   return Date.parse(now) - Date.parse(since) < (HELD_DAYS - 0.5) * 86_400_000 ? since : undefined;
 }
 
-/** A context that notes what the source reads, for the upstream date. */
-function makeContext(gaz: Gazetteer, reads: Reads): SourceContext {
+/**
+ * The previous entry, as far as it still holds: when the layer's file is missing, it has no data to keep, so its count
+ * and date go.
+ */
+export function keptOnly(prev: ManifestEntry | undefined, hasFile: boolean): ManifestEntry | undefined {
+  return !prev || hasFile || prev.count === 0 ? prev : { ...prev, count: 0, updatedAt: null };
+}
+
+/** A context that notes what the source reads, for the upstream date, and stops its requests on `signal`. */
+function makeContext(gaz: Gazetteer, reads: Reads, signal: AbortSignal): SourceContext {
   const raws = new Set<string>();
   const seen = (url: string) => {
     if (!raws.has(url)) reads.direct = true;
@@ -83,22 +94,33 @@ function makeContext(gaz: Gazetteer, reads: Reads): SourceContext {
       raws.add(url);
       return url;
     },
-    text: (url, opts) => fetchText(seen(url), opts),
-    json: (url, opts) => fetchJson(seen(url), opts),
-    bytes: (url, opts) => fetchBytes(seen(url), opts),
+    text: (url, opts) => fetchText(seen(url), { ...opts, signal }),
+    json: (url, opts) => fetchJson(seen(url), { ...opts, signal }),
+    bytes: (url, opts) => fetchBytes(seen(url), { ...opts, signal }),
     listDir(repo, branch, dir) {
       reads.files.push({ repo, branch, path: dir.replace(/^\/|\/$/g, "") });
-      return listDir(repo, branch, dir);
+      return listDir(repo, branch, dir, { signal });
     },
     gaz,
   };
 }
 
-function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
-  return Promise.race([
-    p,
-    new Promise<T>((_, reject) => setTimeout(() => reject(new Error(`timed out after ${ms / 1000}s`)), ms).unref()),
-  ]);
+/** Runs `work` for at most `ms`; after that its requests are aborted, so it does not go on in the background. */
+async function withTimeout<T>(work: (signal: AbortSignal) => Promise<T>, ms: number): Promise<T> {
+  const stop = new AbortController();
+  let timer: NodeJS.Timeout | undefined;
+  const expired = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => {
+      const e = new Error(`timed out after ${ms / 1000}s`);
+      stop.abort(e);
+      reject(e);
+    }, ms).unref();
+  });
+  try {
+    return await Promise.race([work(stop.signal), expired]);
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 function clean(features: GeoFeature[]): GeoFeature[] {
@@ -107,6 +129,15 @@ function clean(features: GeoFeature[]): GeoFeature[] {
     geometry: { ...f.geometry, coordinates: roundCoords(f.geometry.coordinates) } as GeoFeature["geometry"],
     properties: f.properties,
   }));
+}
+
+/**
+ * Whether today's result may be compared with the previous one to find new features (ADR 0028). Not when either of
+ * them is capped: a sample at even steps picks other features whenever the list changes, so what is missing from it
+ * was not necessarily missing upstream (ADR 0024).
+ */
+export function canDate(collected: number, previous: unknown[] | undefined): previous is unknown[] {
+  return collected <= MAX_FEATURES && !!previous && previous.length < MAX_FEATURES;
 }
 
 /** What the last run (or the published site) had for a source, if its file is here. */
@@ -169,10 +200,12 @@ async function main() {
       } as const;
       const read: Reads = { files: [], direct: false };
       reads.set(def.id, read);
+      const file = join(DATA_DIR, `${def.id}.geojson`);
+      // Without its file (a restore that failed), an old count would name data that is not there.
+      const prev = keptOnly(prevById.get(def.id), existsSync(file));
       try {
-        const collected = await withTimeout(def.collect(makeContext(gaz, read)), SOURCE_TIMEOUT_MS);
+        const collected = await withTimeout((signal) => def.collect(makeContext(gaz, read, signal)), SOURCE_TIMEOUT_MS);
         const features = clean(collected);
-        const prev = prevById.get(def.id);
         const held = forced.has(def.id) ? undefined : heldSince(prev, features.length, now);
         if (held) {
           results.set(def.id, {
@@ -187,10 +220,8 @@ async function main() {
           continue;
         }
         if (features.length > 0) {
-          const file = join(DATA_DIR, `${def.id}.geojson`);
-          // A capped result is a different sample on every change, so nothing in it can be called new.
-          const previous = collected.length > MAX_FEATURES ? undefined : previousFeatures(file);
-          const dated = markFirstSeen(features, previous, now);
+          const previous = previousFeatures(file);
+          const dated = markFirstSeen(features, canDate(collected.length, previous) ? previous : undefined, now);
           writeFileSync(file, JSON.stringify({ type: "FeatureCollection", features: dated }));
         }
         results.set(def.id, {
@@ -201,7 +232,6 @@ async function main() {
         });
         console.log(`✓ ${def.id.padEnd(40)} ${String(features.length).padStart(6)}  ${Date.now() - started} ms`);
       } catch (e) {
-        const prev = prevById.get(def.id);
         const msg = e instanceof Error ? e.message : String(e);
         results.set(def.id, {
           ...base,
@@ -220,9 +250,13 @@ async function main() {
   const token = process.env.GITHUB_TOKEN ?? process.env.GH_TOKEN;
   if (token && todo.length > 0) {
     const asked = todo.map((s) => ({ id: s.id, repo: s.repo, reads: reads.get(s.id)! }));
-    const dates = await upstreamDates(asked, githubGraphQL(token));
-    for (const [id, date] of dates) results.set(id, { ...results.get(id)!, upstreamAt: date });
-    console.log(`Upstream dates for ${dates.size} of ${todo.length} sources.`);
+    try {
+      const dates = await upstreamDates(asked, githubGraphQL(token, AbortSignal.timeout(UPSTREAM_TIMEOUT_MS)));
+      for (const [id, date] of dates) results.set(id, { ...results.get(id)!, upstreamAt: date });
+      console.log(`Upstream dates for ${dates.size} of ${todo.length} sources.`);
+    } catch (e) {
+      console.warn(`Upstream dates skipped: ${e instanceof Error ? e.message : e}`);
+    }
   }
 
   // Keep entries for sources that still exist but were not part of this run.

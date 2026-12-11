@@ -43,7 +43,7 @@ export interface SourceContext {
   text(url: string, opts?: FetchOpts): Promise<string>;
   json<T = any>(url: string, opts?: FetchOpts): Promise<T>;
   bytes(url: string, opts?: FetchOpts): Promise<Uint8Array>;
-  /** Lists a directory of a repo via the GitHub contents API (names sorted ascending). */
+  /** Lists the files in a directory of a repo via the GitHub git trees API (names sorted ascending). */
   listDir(repo: string, branch: string, dir: string): Promise<{ name: string; path: string; size: number }[]>;
   gaz: Gazetteer;
 }
@@ -53,6 +53,8 @@ export interface FetchOpts {
   maxBytes?: number;
   timeoutMs?: number;
   headers?: Record<string, string>;
+  /** Set by the collector: aborts the requests of a source that ran out of time. */
+  signal?: AbortSignal;
 }
 
 export interface SourceDef {

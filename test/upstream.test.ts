@@ -51,4 +51,29 @@ describe("upstream dates", () => {
     expect([...dates.keys()].sort()).toEqual(["fine", "ok"]);
     vi.restoreAllMocks();
   });
+
+  it("stops asking once its time is up and keeps what it found", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    const stop = new AbortController();
+    let asked = 0;
+    const graphql: GraphQL = Object.assign(
+      async (query: string) => {
+        asked++;
+        stop.abort(new Error("time is up"));
+        const aliases = [...query.matchAll(/(q\d+): repository/g)];
+        return { data: Object.fromEntries(aliases.map(([, a]) => [a, { pushedAt: "2026-03-01T00:00:00Z" }])) };
+      },
+      { signal: stop.signal },
+    );
+    // 200 repositories: ten batches; only those already under way when time runs out are asked.
+    const sources = Array.from({ length: 200 }, (_, i) => ({
+      id: `s${i}`,
+      repo: `o/r${i}`,
+      reads: { files: [], direct: false },
+    }));
+    const dates = await upstreamDates(sources, graphql);
+    expect(asked).toBeLessThanOrEqual(4);
+    expect(dates.size).toBeGreaterThan(0);
+    vi.restoreAllMocks();
+  });
 });
