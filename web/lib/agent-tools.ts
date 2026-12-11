@@ -8,6 +8,7 @@ import { type Area, featureInArea } from "./area.ts";
 import type { LayerEntry } from "./catalogue.ts";
 import { LENSES } from "./lenses.ts";
 import type { Feature } from "./mapdata.ts";
+import { MAX_RESULTS } from "./search.ts";
 import { layerIdsFor, lensLayers } from "./selection.ts";
 
 /** What `registerTool` takes, without `execute`: web/agent.ts adds that. */
@@ -143,9 +144,26 @@ export const TOOLS: ToolSpec[] = [
     annotations: { readOnlyHint: true, untrustedContentHint: true },
   },
   {
+    name: "search_things",
+    title: "Search things by name",
+    description:
+      "Finds features of any layer by the words in their title, switched on or not: a ship, an airport, a station, a " +
+      "town. Every word must begin a word of the title (accents and case do not matter); at least two letters, and " +
+      "words that name a whole layer (such as 'flight') are not searchable. Returns up to 30 matches, best first, " +
+      `each with layer, index and title; pass them to open_feature. ${UNTRUSTED}`,
+    inputSchema: object(
+      {
+        query: { type: "string", minLength: 2, description: "Words of the title, e.g. 'rotterdam' or 'port of rot'." },
+        limit: { type: "integer", minimum: 1, maximum: MAX_RESULTS, default: 10 },
+      },
+      ["query"],
+    ),
+    annotations: { readOnlyHint: true, untrustedContentHint: true },
+  },
+  {
     name: "open_feature",
     title: "Open a feature",
-    description: `Flies to one feature (layer and index from find_features) and opens its popup for the user. Returns its details. ${UNTRUSTED}`,
+    description: `Flies to one feature (layer and index from find_features or search_things) and opens its popup for the user. Returns its details. ${UNTRUSTED}`,
     inputSchema: object({ layer: { type: "string" }, index: { type: "integer", minimum: 0 } }, ["layer", "index"]),
     annotations: { untrustedContentHint: true },
   },

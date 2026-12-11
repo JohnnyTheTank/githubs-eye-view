@@ -9,6 +9,7 @@ import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import "./style.css";
 import { paintBasemap, styleBasemap } from "./basemap.ts";
 import { FEATURED } from "./config.ts";
+import { setupFindThing } from "./find-thing.ts";
 import { type Here, setupHere } from "./here.ts";
 import { setupHotspots } from "./hotspots.ts";
 import { fillIcons } from "./icons.ts";
@@ -215,6 +216,15 @@ async function boot() {
     zoomTo: (id) => void zoomTo(id),
   });
   const popups = setupPopups(map, store);
+  const findThing = setupFindThing({
+    panel: document.getElementById("panel")!,
+    store,
+    map,
+    popups,
+    onFly() {
+      if (mobile.matches) showPanel(false);
+    },
+  });
   const days = await history;
   // Only a site with past days has anything unusual to show; the section stays hidden until the file has arrived.
   const unusual = setupUnusual(document.getElementById("unusual")!, store, sources, {
@@ -303,6 +313,7 @@ async function boot() {
   onLang(() => {
     header();
     panelView.retranslate();
+    findThing.retranslate();
     void unusual.then((u) => u.retranslate());
     timeline.retranslate();
     here?.render();

@@ -5,6 +5,7 @@
 - Header with the number of repositories and the time of the last [Collection run](../GLOSSARY.md#collection-run).
 - **Search** over all layers (name, description, repository, unit, theme; all words must match). "Show all" puts exactly
   the results that have data on the map; without any such result it is not offered.
+- **Find a thing:** the button above the field switches the search to the titles of all features ([Find a thing](feature-search.md)).
 - **Presets**, the first row: "Highlights" ([Featured layers](../GLOSSARY.md#featured-layers)), "OSINT" (the OSINT
   [Lens](../GLOSSARY.md#lens)) and "Everything". A preset is shown pressed while the map holds exactly its layers,
   unfiltered.

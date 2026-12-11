@@ -8,6 +8,7 @@
 | [Layer panel](layer-panel.md)           | Themes, OSINT lens, search, layers on map, zoom to layer |
 | [Layer pages](layer-pages.md)           | One static, crawlable page per layer, with its sources   |
 | [Place search](place-search.md)         | Find a place by name and fly there                       |
+| [Find a thing](feature-search.md)       | Find a ship, airport or town by its name                 |
 | [Only what's here](area-filter.md)      | Only what is in the visible part of the map              |
 | [Hotspots](hotspots.md)                 | Places where several themes light up today               |
 | [Popups](popups.md)                     | Click a dot to see what it is and where it comes from    |
