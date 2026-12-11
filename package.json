@@ -21,6 +21,7 @@
     "test": "vitest run",
     "docs:sources": "tsx collector/docs-sources.ts",
     "restore": "tsx collector/restore.ts",
+    "report": "tsx collector/report.ts",
     "screenshots": "tsx scripts/screenshots.ts"
   },
   "dependencies": {

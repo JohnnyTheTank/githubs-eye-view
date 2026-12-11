@@ -1,0 +1,61 @@
+# A push to main publishes the new code with the data that is already on the site (ADR 0022).
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Shared with collect.yml: one run at a time touches the site. "max" keeps every waiting run.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  check:
+    uses: ./.github/workflows/ci.yml
+
+  build:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Restore the published data
+        run: npm run restore -- --manifest --strict
+      - name: Collect new and changed sources
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          changed=$(git diff --name-only --diff-filter=AMR "$BEFORE" "$GITHUB_SHA" -- collector/sources/ \
+            | sed -n 's|^collector/sources/\([^_/][^/]*\)\.ts$|\1|p' | paste -sd, -) || true
+          npm run collect -- --only "$changed" --new
+      - run: npm run build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

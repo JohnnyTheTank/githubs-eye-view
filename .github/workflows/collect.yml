@@ -4,17 +4,18 @@ on:
   schedule:
     - cron: "0 5 * * *"
   workflow_dispatch:
-  push:
-    branches: [main]
 
 permissions:
   contents: write
   pages: write
   id-token: write
+  issues: write
 
+# Shared with deploy.yml: one run at a time touches the site. "max" keeps every waiting run.
 concurrency:
-  group: collect-and-deploy
+  group: pages
   cancel-in-progress: false
+  queue: max
 
 jobs:
   collect:
@@ -22,19 +23,26 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The newest commit, also when this run had to wait behind a deploy.
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Restore the published layers
-        run: npm run restore
+      - name: Restore the published data
+        run: npm run restore -- --manifest
       - name: Collect all sources
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           npm run collect
           npm run docs:sources
+      - name: Run report
+        run: npm run report
+      - run: npm run typecheck
+      - run: npm test
       - name: Commit manifest and catalogue
         run: |
           git config user.name "github-actions[bot]"
@@ -47,13 +55,17 @@ jobs:
             git pull --rebase --autostash
             git push
           fi
-      - run: npm run typecheck
-      - run: npm test
       - run: npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+      - name: Issues for sources that keep failing
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npm run report -- --issues
 
   deploy:
     needs: collect
