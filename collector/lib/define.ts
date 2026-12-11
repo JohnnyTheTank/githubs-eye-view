@@ -31,6 +31,8 @@ export interface FeatureProps {
   time?: string;
   url?: string;
   extra?: Record<string, string | number | boolean | null>;
+  /** Set by the collector, never by a source: when the feature first appeared (ADR 0028). */
+  firstSeen?: string;
 }
 
 export interface SourceContext {

@@ -10,6 +10,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { type GeoFeature, MAX_FEATURES, type SourceContext, type SourceDef } from "./lib/define.ts";
 import { fetchBytes, fetchJson, fetchText, listDir, rawUrl } from "./lib/fetch.ts";
+import { markFirstSeen } from "./lib/first-seen.ts";
 import { Gazetteer } from "./lib/gazetteer.ts";
 import { roundCoords, sample } from "./lib/geo.ts";
 import type { Manifest, ManifestEntry } from "./lib/manifest.ts";
@@ -108,6 +109,15 @@ function clean(features: GeoFeature[]): GeoFeature[] {
   }));
 }
 
+/** What the last run (or the published site) had for a source, if its file is here. */
+function previousFeatures(file: string): GeoFeature[] | undefined {
+  try {
+    return JSON.parse(readFileSync(file, "utf8")).features;
+  } catch {
+    return undefined;
+  }
+}
+
 async function main() {
   const args = process.argv.slice(2);
 
@@ -176,7 +186,9 @@ async function main() {
           continue;
         }
         if (features.length > 0) {
-          writeFileSync(join(DATA_DIR, `${def.id}.geojson`), JSON.stringify({ type: "FeatureCollection", features }));
+          const file = join(DATA_DIR, `${def.id}.geojson`);
+          const dated = markFirstSeen(features, previousFeatures(file), now);
+          writeFileSync(file, JSON.stringify({ type: "FeatureCollection", features: dated }));
         }
         results.set(def.id, {
           ...base,
