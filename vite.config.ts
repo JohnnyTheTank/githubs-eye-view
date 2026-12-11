@@ -1,4 +1,13 @@
-import { cpSync, createReadStream, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import {
+  cpSync,
+  createReadStream,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
 import { join, normalize, resolve } from "node:path";
 import { defineConfig, type Plugin } from "vite";
 import { GROUPS } from "./collector/lib/groups.ts";
@@ -8,6 +17,8 @@ import { type Catalogue, type LayerEntry, mergeFeatures, planLayers } from "./we
 import { detailChunks, encodeLayer, type Feature } from "./web/lib/mapdata.ts";
 
 const DATA_DIR = resolve(import.meta.dirname, "data");
+/** Past days, one directory each, filled by `npm run history`. */
+const HISTORY_DIR = resolve(import.meta.dirname, "history");
 
 function readFeatures(id: string, dir: string): Feature[] {
   const file = join(dir, `${id}.geojson`);
@@ -62,6 +73,29 @@ function writeCompact(out: string) {
     });
   }
   writeFileSync(join(out, "layers.json"), JSON.stringify(countedCatalogue(counts)));
+}
+
+/**
+ * Writes data/history/<day>/map/<layer>.json for every downloaded day and data/history/index.json: today's layers,
+ * with the features they had then (ADR 0029).
+ */
+function writeHistory(out: string) {
+  if (!existsSync(HISTORY_DIR)) return;
+  const days = readdirSync(HISTORY_DIR)
+    .filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d))
+    .sort();
+  const { layers } = plan();
+  for (const day of days) {
+    const target = join(out, "history", day, "map");
+    mkdirSync(target, { recursive: true });
+    for (const layer of layers) {
+      const { features, size, ranges } = buildLayer(layer, join(HISTORY_DIR, day));
+      if (features.length === 0) continue;
+      writeFileSync(join(target, `${layer.id}.json`), JSON.stringify(encodeLayer(features, size, ranges)));
+    }
+  }
+  mkdirSync(join(out, "history"), { recursive: true });
+  writeFileSync(join(out, "history", "index.json"), JSON.stringify({ days }));
 }
 
 /** Development only: one merged layer at a time, kept until the next collection run. */
@@ -134,6 +168,7 @@ function dataDir(): Plugin {
       const out = resolve(import.meta.dirname, "dist", "data");
       cpSync(DATA_DIR, out, { recursive: true });
       writeCompact(out);
+      writeHistory(out);
     },
   };
 }

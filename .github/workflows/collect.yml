@@ -55,6 +55,22 @@ jobs:
             git pull --rebase --autostash
             git push
           fi
+      # One release per year and one asset per day, so watchers are not notified every day (ADR 0029).
+      - name: Archive today's data
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          day=$(date -u +%F)
+          tag="archive-${day%%-*}"
+          tar -czf "$RUNNER_TEMP/data-$day.tar.gz" -C data .
+          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --latest=false \
+            --title "Data archive ${day%%-*}" \
+            --notes "The map's data, one archive per day. The data belongs to the repositories and publishers named in the catalogue (docs/sources.md); their licences apply."
+          gh release upload "$tag" "$RUNNER_TEMP/data-$day.tar.gz" --clobber
+      - name: Fetch the past days
+        run: npm run history
       - run: npm run build
       # Data grows by itself, so an overrun warns instead of holding back the daily update.
       - run: npm run size -- --warn

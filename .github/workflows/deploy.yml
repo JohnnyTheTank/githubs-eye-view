@@ -44,6 +44,8 @@ jobs:
           changed=$(git diff --name-only --diff-filter=AMR "$BEFORE" "$GITHUB_SHA" -- collector/sources/ \
             | sed -n 's|^collector/sources/\([^_/][^/]*\)\.ts$|\1|p' | paste -sd, -) || true
           npm run collect -- --only "$changed" --new
+      - name: Fetch the past days
+        run: npm run history
       - run: npm run build
       # Data grows by itself, so an overrun warns instead of holding back the daily update.
       - run: npm run size -- --warn
