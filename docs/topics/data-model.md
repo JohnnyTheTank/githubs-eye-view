@@ -21,7 +21,8 @@
       "status": "ok", // ok | empty | error (see Glossary: Status)
       "error": "…", // only when status = error
       "updatedAt": "…", // last run that produced data
-      "checkedAt": "…" // last run that tried
+      "checkedAt": "…", // last run that tried
+      "failingSince": "…" // only when status = error: start of the series of failures
     }
   ]
 }

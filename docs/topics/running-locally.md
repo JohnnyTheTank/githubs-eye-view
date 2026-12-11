@@ -14,6 +14,7 @@ Other commands:
 | Command                          | What it does                                                                  |
 | -------------------------------- | ----------------------------------------------------------------------------- |
 | `npm run collect -- --only <id>` | Runs one source                                                               |
+| `npm run report`                 | Summarises the failed and empty sources of the last run                       |
 | `npm run docs:sources`           | Regenerates [docs/sources.md](../sources.md) and the numbers in the README    |
 | `npm run gazetteer`              | Rebuilds the [Gazetteer](../GLOSSARY.md#gazetteer) tables                     |
 | `npm run screenshots`            | Retakes the README and link-preview pictures (needs `npm run dev` and Chrome) |

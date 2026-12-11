@@ -20,7 +20,7 @@ The fields are described in the [Data model](data-model.md).
 
 ## What to expect
 
-- The files are replaced once a day ([Daily workflow](../features/daily-workflow.md)). There is no history.
+- The files are replaced once a day, and for new or changed sources with a release ([Daily workflow](../features/daily-workflow.md)). There is no history.
 - A source that failed keeps its last good file; its manifest entry says so.
 - Ids and formats can change without notice, and a source can disappear.
 

@@ -17,6 +17,8 @@ writes the [Data directory](../GLOSSARY.md#data-directory).
 
 - `npm run collect`: all sources.
 - `npm run collect -- --only a,b`: selected sources; the other manifest entries are kept.
+- `npm run collect -- --new`: only sources the manifest does not know yet (combines with `--only`).
+- `npm run report`: the [Run report](../GLOSSARY.md#run-report) of the last run.
 - Set `GITHUB_TOKEN` (for example `GITHUB_TOKEN=$(gh auth token)`) so sources that list folders through the GitHub API are
   not rate-limited.
 
