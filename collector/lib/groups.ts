@@ -93,7 +93,7 @@ export const GROUPS: Group[] = [
     "transit",
     "#6ab7ff",
     "Vacancies in car parks.",
-    "singapore-car-parks hong-kong-car-parks germany-parking malaga-car-parks rennes-car-parks macau-car-parks taipei-car-parks",
+    "singapore-car-parks hong-kong-car-parks germany-parking malaga-car-parks rennes-car-parks macau-car-parks taipei-car-parks trento-car-parks",
   ),
   g(
     "city-buses",
@@ -126,7 +126,7 @@ export const GROUPS: Group[] = [
     "hazards",
     "#ff6b3d",
     "Recent earthquakes from national and global agencies.",
-    "chile-earthquakes italy-earthquakes peru-earthquakes indonesia-felt-earthquakes phivolcs-earthquakes yellowstone-earthquakes turkiye-earthquakes spain-earthquakes taiwan-earthquakes usgs-earthquakes sismosfera-earthquakes",
+    "chile-earthquakes italy-earthquakes peru-earthquakes indonesia-felt-earthquakes phivolcs-earthquakes yellowstone-earthquakes turkiye-earthquakes spain-earthquakes taiwan-earthquakes usgs-earthquakes sismosfera-earthquakes myanmar-earthquakes",
     { km: 60, minutes: 3 },
   ),
   g(
@@ -169,7 +169,7 @@ export const GROUPS: Group[] = [
     "weather",
     "#2dd4bf",
     "Water levels at gauges.",
-    "england-river-levels us-river-gauges fukui-river-levels nepal-river-levels kennet-river-levels amazon-river-levels rhine-water-levels dee-mersey-water-levels lake-constance-level great-lakes-water-levels india-river-gauges sri-lanka-river-gauges german-waterway-gauges uruguay-river-levels estonia-river-gauges puerto-rico-lake-levels sarawak-river-levels poland-river-gauges thailand-river-levels",
+    "england-river-levels us-river-gauges fukui-river-levels nepal-river-levels kennet-river-levels amazon-river-levels rhine-water-levels dee-mersey-water-levels lake-constance-level great-lakes-water-levels india-river-gauges sri-lanka-river-gauges german-waterway-gauges uruguay-river-levels estonia-river-gauges puerto-rico-lake-levels sarawak-river-levels poland-river-gauges thailand-river-levels assam-river-gauges",
   ),
   g(
     "rain-gauges",
@@ -177,7 +177,7 @@ export const GROUPS: Group[] = [
     "weather",
     "#818cf8",
     "Measured rain and temperature.",
-    "colombia-rain-stations nepal-rain-gauges sri-lanka-rain-gauges sri-lanka-weather taiwan-rain-gauges taiwan-weather-stations singapore-air-temperature nbri-rain-gauges chile-weather-stations thailand-weather-stations japan-temperatures croatia-weather-stations",
+    "colombia-rain-stations nepal-rain-gauges sri-lanka-rain-gauges sri-lanka-weather taiwan-rain-gauges taiwan-weather-stations singapore-air-temperature nbri-rain-gauges chile-weather-stations thailand-weather-stations japan-temperatures croatia-weather-stations metar-weather-stations",
   ),
   g(
     "tide-gauges",
@@ -269,7 +269,7 @@ export const GROUPS: Group[] = [
     "energy",
     "#ffb020",
     "Current outages and planned cuts.",
-    "germany-power-outages quebec-power-outages pse-power-outages queensland-power-outages western-australia-outages bchydro-outages essential-energy-outages britain-power-cuts arizona-power-outages rocky-mountain-power-outages entergy-outages milwaukee-power-outages nova-scotia-outages xcel-colorado-outages mauritius-power-cuts ukraine-blackout-schedules cordoba-power-cuts florida-power-outages puerto-rico-power-outages california-power-outages poznan-power-outages serbia-power-cuts romania-power-cuts",
+    "germany-power-outages quebec-power-outages pse-power-outages queensland-power-outages western-australia-outages bchydro-outages essential-energy-outages britain-power-cuts arizona-power-outages rocky-mountain-power-outages entergy-outages milwaukee-power-outages nova-scotia-outages xcel-colorado-outages mauritius-power-cuts ukraine-blackout-schedules cordoba-power-cuts florida-power-outages puerto-rico-power-outages california-power-outages poznan-power-outages serbia-power-cuts romania-power-cuts ukpn-power-cuts",
   ),
   g(
     "ev-charging",
@@ -311,7 +311,7 @@ export const GROUPS: Group[] = [
     "economy",
     "#f59e0b",
     "Petrol and diesel at stations, towns and countries.",
-    "spain-fuel-prices portugal-fuel-prices uk-fuel-prices cdmx-fuel-prices iceland-fuel-prices south-tyrol-fuel-prices india-fuel-prices greece-fuel-prices world-fuel-prices france-fuel-prices italy-fuel-prices chile-fuel-prices slovenia-fuel-prices us-state-gas-prices japan-gasoline-prices lithuania-fuel-prices",
+    "spain-fuel-prices portugal-fuel-prices uk-fuel-prices cdmx-fuel-prices iceland-fuel-prices south-tyrol-fuel-prices india-fuel-prices greece-fuel-prices world-fuel-prices france-fuel-prices italy-fuel-prices chile-fuel-prices slovenia-fuel-prices us-state-gas-prices japan-gasoline-prices lithuania-fuel-prices sams-club-gas-prices australia-fuel-prices",
   ),
   g(
     "parallel-exchange-rates",
@@ -395,6 +395,14 @@ export const GROUPS: Group[] = [
     "Occupied territory and reported incidents.",
     "deepstate-occupied-ukraine viina-ukraine-war-events",
   ),
+  g(
+    "conflict-events",
+    "Reported conflict events",
+    "security",
+    "#ff2e2e",
+    "Strikes, attacks and other war events as reported, each labelled confirmed, disputed or unverified.",
+    "middle-east-conflict-events sudan-conflict-events",
+  ),
   // second round
   g(
     "power-plant-output",
@@ -476,6 +484,14 @@ export const GROUPS: Group[] = [
     "#f97316",
     "Disruptions and engineering works on the railways.",
     "netherlands-rail-disruptions db-rail-disruptions",
+  ),
+  g(
+    "station-delays",
+    "Train delays by station",
+    "transit",
+    "#ff2d95",
+    "How late trains run at each railway station.",
+    "germany-station-delays sncf-station-delays",
   ),
   g(
     "elevator-outages",

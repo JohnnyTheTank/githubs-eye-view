@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "lastUpdated": "2026-12-10T07:25:11-05:00"
+  },
+  "events": [
+    {
+      "id": "abyei-drone-strikes-1019",
+      "date": "2026-10-19",
+      "region": "kordofan",
+      "oblast": "Abyei",
+      "front": "Kordofan & Darfur",
+      "type": "drone",
+      "status": "CONFIRMED",
+      "title": "First drone strikes on Abyei kill at least 30",
+      "caption": "The UN peacekeeping chief told the Security Council on Nov 5 that the Oct 19 strikes were the first of their kind in the disputed Abyei area: at least 30 people killed, about 59 injured, major fires set off and dozens of civilians forced from their homes. Peacekeepers were still checking whether the toll was an underestimate. Neither Sudan nor South Sudan has claimed them.",
+      "lat": 9.5953,
+      "lon": 28.4349,
+      "coordPrecision": "city",
+      "place": "Abyei",
+      "sources": [
+        {
+          "id": "unnews_1105_abyei",
+          "title": "UN News, Abyei drone strikes briefing, Nov 5",
+          "url": "https://news.un.org/feed/view/en/story/2026/11/1168749"
+        }
+      ],
+      "read": "full"
+    },
+    {
+      "caption": "The Kordofan Observatory said on Nov 30 that a drone strike hit a civilian vehicle at Al-Sudeirat, in the Fuja area of West Kordofan, killing six children, including two brothers. All six were under 18 and came from Hamari Indarab in Al-Lait locality, North Darfur; they were travelling to artisanal gold-mining sites. The Observatory, which said it had verified their identities, attributed the strike to the SAF and warned that three weeks of drone activity have increasingly restricted civilian movement in the state. No SAF response to this incident was reported. The report, carried by Radio Dabanga, follows the Observatory's Nov 29 reports of 14 civilians killed in two strikes in the same state.",
+      "claims": [
+        {
+          "says": "The SAF carried out the strike on the civilian vehicle at Al-Sudeirat; the six child victims' identities were verified.",
+          "source": "sudantimes_1201_kordofan",
+          "who": "Kordofan Observatory"
+        },
+        {
+          "says": "Army drones conducted intensive strikes across El Nahud, El Fula and Ghubaish over more than a week, destroying more than 25 RSF combat vehicles and forcing RSF withdrawals from parts of El Nahud; the account did not address the reported killing of the children.",
+          "source": "sudantimes_1201_kordofan",
+          "who": "SAF military source (to Ultra Sudan)"
+        }
+      ],
+      "coordPrecision": "oblast",
+      "date": "2026-11-30",
+      "dateNote": "Reported Nov 30",
+      "front": "Kordofan & Darfur",
+      "id": "west-kordofan-drones-1130",
+      "lat": 12.2167,
+      "lon": 27.75,
+      "oblast": "West Kordofan",
+      "place": "Ghabish",
+      "read": "full",
+      "region": "kordofan",
+      "sources": [
+        {
+          "id": "sudantimes_1201_kordofan",
+          "title": "The Sudan Times, SAF accused of killing six children in latest West Kordofan drone strike, Dec 1",
+          "url": "https://thesudantimes.com/sudan/saf-accused-of-killing-six-children-in-latest-west-kordofan-drone-strike/"
+        }
+      ],
+      "status": "UNVERIFIED",
+      "title": "Drone strike kills six children in West Kordofan, monitor says",
+      "type": "drone"
+    }
+  ]
+}
