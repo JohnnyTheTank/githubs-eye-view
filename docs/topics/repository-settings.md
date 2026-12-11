@@ -23,7 +23,8 @@ Applies to the default branch, with no exceptions:
 - Linear history: no merge commits.
 
 Pull requests and passing checks are not required: the daily workflow commits to `main` with `GITHUB_TOKEN`, and
-GitHub does not accept GitHub Actions as a bypass actor in a personal repository.
+GitHub accepts GitHub Actions as an exception neither in a ruleset nor in classic branch protection of a personal
+repository. There is no classic branch protection rule; the ruleset is the protection.
 
 ## Security
 

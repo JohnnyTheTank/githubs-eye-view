@@ -12,7 +12,9 @@ force-pushed or deleted, and workflows used actions by moving tags.
 
 A ruleset that requires pull requests would also stop the daily commit. The workflow pushes with its own
 `GITHUB_TOKEN`, which acts as the GitHub Actions app. GitHub refuses that app as a bypass actor of a ruleset in a
-personal repository ("must be part of the ruleset source or owner organization", tried on 11 December 2026).
+personal repository ("must be part of the ruleset source or owner organization", tried on 11 December 2026). Classic
+branch protection refuses the same exception: "allow specified actors to bypass required pull requests" is only for
+repositories of an organization.
 
 ## Decision
 
