@@ -15,6 +15,15 @@ import { GROUPS } from "./collector/lib/groups.ts";
 import { roundDown } from "./collector/lib/stats.ts";
 import type { Manifest } from "./web/config.ts";
 import { type Catalogue, type LayerEntry, mergeFeatures, planLayers } from "./web/lib/catalogue.ts";
+import {
+  colourTokens,
+  layerPath,
+  layerStyles,
+  layerView,
+  renderLayerPage,
+  renderSitemap,
+  SAFE_ID,
+} from "./web/lib/layer-page.ts";
 import { LENSES } from "./web/lib/lenses.ts";
 import { brief, detailChunks, encodeLayer, type Feature } from "./web/lib/mapdata.ts";
 
@@ -63,16 +72,20 @@ function countedCatalogue(built: Map<string, { count: number; fresh: number }>):
 }
 
 /**
- * Writes data/layers.json, data/map/<layer>.json and data/details/<layer>/<chunk>.json (ADR 0015, 0017), and returns
- * the new features of every layer for the feeds.
+ * Writes data/layers.json, data/map/<layer>.json and data/details/<layer>/<chunk>.json (ADR 0015, 0017). Returns the
+ * new features of every layer for the feeds, the catalogue as written and the camera that frames each layer, for the
+ * layer pages (ADR 0047).
  */
-function writeCompact(out: string): FeedInput[] {
+function writeCompact(out: string) {
   mkdirSync(join(out, "map"), { recursive: true });
   const counts = new Map<string, { count: number; fresh: number }>();
+  const views = new Map<string, string>();
   const news: FeedInput[] = [];
   for (const layer of plan().layers) {
     const { features, size, ranges, fresh } = buildLayer(layer);
     counts.set(layer.id, { count: features.length, fresh: fresh.length });
+    const view = layerView(features);
+    if (view) views.set(layer.id, view);
     // Only the new features are kept, so 600 layers do not sit in memory at once.
     news.push({
       layer,
@@ -87,8 +100,9 @@ function writeCompact(out: string): FeedInput[] {
       writeFileSync(join(out, "details", layer.id, `${k}.json`), JSON.stringify(chunk));
     });
   }
-  writeFileSync(join(out, "layers.json"), JSON.stringify(countedCatalogue(counts)));
-  return news;
+  const catalogue = countedCatalogue(counts);
+  writeFileSync(join(out, "layers.json"), JSON.stringify(catalogue));
+  return { catalogue, views, news };
 }
 
 /** Writes feed/new.xml and feed/<layer>.xml next to the data directory (ADR 0048). */
@@ -97,6 +111,29 @@ function writeFeeds(out: string, news: FeedInput[]) {
   const generatedAt = plan().generatedAt;
   for (const [path, xml] of buildFeeds(news, LENSES.osint.layers, { site: SITE, generatedAt })) {
     writeFileSync(join(out, path), xml);
+  }
+}
+
+/**
+ * Writes dist/layer/<id>/index.html for every layer with data, dist/layer/layer.css and dist/sitemap.xml (ADR 0047).
+ * Without collected data (pull request builds) the sitemap names the map alone.
+ */
+function writeLayerPages(dist: string, fonts: string[], built?: { catalogue: Catalogue; views: Map<string, string> }) {
+  // closeBundle also runs when the development server stops, when there is no build to add to.
+  if (!existsSync(dist)) return;
+  const layers = (built?.catalogue.layers ?? []).filter((l) => l.count > 0 && SAFE_ID.test(l.id));
+  const generatedAt = built?.catalogue.generatedAt ?? new Date().toISOString();
+  const site = `${SITE}/`;
+  writeFileSync(join(dist, "sitemap.xml"), renderSitemap(layers, generatedAt, site));
+  if (layers.length === 0) return;
+  const tokens = colourTokens(readFileSync(resolve(import.meta.dirname, "web", "style.css"), "utf8"));
+  mkdirSync(join(dist, "layer"), { recursive: true });
+  writeFileSync(join(dist, "layer", "layer.css"), layerStyles(tokens, fonts));
+  const now = Date.now();
+  for (const layer of layers) {
+    mkdirSync(join(dist, layerPath(layer.id)), { recursive: true });
+    const html = renderLayerPage(layer, { generatedAt, view: built?.views.get(layer.id), layers, now, site });
+    writeFileSync(join(dist, layerPath(layer.id), "index.html"), html);
   }
 }
 
@@ -179,8 +216,13 @@ function originTrial(): string {
  * uses are derived from the GeoJSON here: on request in development, as files on build.
  */
 function dataDir(): Plugin {
+  /** The built font files (assets/….woff2), which the layer pages load too. */
+  let fonts: string[] = [];
   return {
     name: "githubs-eye-data",
+    generateBundle(_options, bundle) {
+      fonts = Object.keys(bundle).filter((f) => f.endsWith(".woff2"));
+    },
     transformIndexHtml: (html) =>
       html.replaceAll("{{repos}}", repoCount()).replace("</head>", `${originTrial()}</head>`),
     configureServer(server) {
@@ -216,12 +258,14 @@ function dataDir(): Plugin {
       });
     },
     closeBundle() {
-      if (!existsSync(DATA_DIR)) return;
       const dist = resolve(import.meta.dirname, "dist");
+      if (!existsSync(DATA_DIR)) return writeLayerPages(dist, fonts);
       const out = join(dist, "data");
       cpSync(DATA_DIR, out, { recursive: true });
-      writeFeeds(dist, writeCompact(out));
+      const built = writeCompact(out);
+      writeFeeds(dist, built.news);
       writeHistory(out);
+      writeLayerPages(dist, fonts, built);
     },
   };
 }

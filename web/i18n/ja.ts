@@ -73,6 +73,7 @@ export default {
     "panel.zoomTip": "このレイヤーにズーム",
     "panel.zoomTo": "{name}にズーム",
     "panel.aboutTip": "このレイヤーについて",
+    "panel.layerPage": "このレイヤーのページ",
     "panel.about": "{name}について",
     "panel.remove": "{name}を外す",
     "panel.merged": "{count}件のデータセットを統合",

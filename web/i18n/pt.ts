@@ -73,6 +73,7 @@ export default {
     "panel.zoomTip": "Dar zoom nesta camada",
     "panel.zoomTo": "Dar zoom em {name}",
     "panel.aboutTip": "Sobre esta camada",
+    "panel.layerPage": "Página desta camada",
     "panel.about": "Sobre {name}",
     "panel.remove": "Remover {name}",
     "panel.merged": "Reúne {count} conjuntos de dados",

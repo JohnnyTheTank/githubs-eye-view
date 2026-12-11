@@ -75,6 +75,7 @@ export const en = {
   "panel.zoomTip": "Zoom to this layer",
   "panel.zoomTo": "Zoom to {name}",
   "panel.aboutTip": "About this layer",
+  "panel.layerPage": "Page for this layer",
   "panel.about": "About {name}",
   "panel.remove": "Remove {name}",
   "panel.merged": "Merged from {count} datasets",
