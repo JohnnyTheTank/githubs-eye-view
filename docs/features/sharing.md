@@ -13,6 +13,7 @@ so copying the URL shares the view. "Share" copies the same link and offers the 
 | `layers=all`        | everything                       |
 | `layers=none`       | an empty map                     |
 | `new=1`             | [only what is new](whats-new.md) |
+| `day=2026-12-01`    | [a past day](time-slider.md)     |
 
 Example: `#view=5/38/139&layers=bear-sightings`. The shortest form is written: `layers=all` when everything with data
 is on, `theme=…` when exactly one theme is, otherwise the list. In [What's new](whats-new.md), `new=1` alone stands for

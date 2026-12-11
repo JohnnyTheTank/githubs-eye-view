@@ -17,7 +17,7 @@ publishes their map files under `data/history/`.
 ## Consequences
 
 - Anyone can download the past; the repository stays small.
-- About 8 MB per day in the archive and 6 MB per day on the site (December 2026), well within the limits of GitHub
+- About 8 MB per day in the archive and 25 MB per day on the site (December 2026), well within the limits of GitHub
   releases and Pages.
 - Data that must be removed has to be removed from the archives too
   ([Requesting removal](../topics/licences-and-attribution.md#requesting-removal)).

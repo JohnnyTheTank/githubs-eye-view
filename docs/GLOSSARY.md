@@ -442,6 +442,11 @@ Temporary Flight Restriction: US airspace that is closed or restricted for a lim
 
 The subject group a [Source](#source) belongs to in the [Layer panel](#layer-panel), such as flights, wildlife or prices. Listed in `collector/lib/themes.ts`. Not to be confused with the documentation topics in `docs/topics/`.
 
+### Time slider
+
+The slider under the [Globe](#globe) that shows the layers of a past day from the [Data archive](#data-archive). See
+[Time slider](features/time-slider.md).
+
 ### Toll-equivalent vehicle
 
 A toll-road traffic unit that weights trucks by what they pay.

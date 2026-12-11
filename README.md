@@ -27,8 +27,8 @@ one dark globe.
 - 🚢 [Everything at sea](https://johnnythetank.github.io/githubs-eye-view/#theme=ships)
 
 On the map, "What's new" shows only what appeared since yesterday, "Take the tour" shows eight stops by itself and
-"Surprise me" flies to something random. "Share" copies a link to the current view, or the code to
-[embed it](docs/features/embed.md) in your own page.
+"Surprise me" flies to something random. A slider plays through the last two weeks. "Share" copies a link to the current
+view, or the code to [embed it](docs/features/embed.md) in your own page.
 
 Click a dot to see what it is and which repository it came from. The address bar always holds a link to what you see.
 

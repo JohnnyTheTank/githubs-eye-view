@@ -58,5 +58,7 @@ Derived from the GeoJSON at build time ([ADR 0015](../adr/0015-compact-map-files
   sizes 0..100), `ln` and `pg` (delta-encoded, simplified lines and polygon rings), and `r`: per source of the layer the
   values behind size 0 and 100 (`lo`, `hi`, with `below`/`above` when outliers are cut off), for the size key; `new`:
   indexes of the [New](../GLOSSARY.md#new-feature) features. The catalogue counts them per layer in `fresh`.
-- `data/history/index.json` and `data/history/<day>/map/<id>.json`: past days ([Data archive](../features/archive.md)).
+- `data/history/index.json` (`days`, oldest first), `data/history/<day>/map/<id>.json` and
+  `data/history/<day>/details/<id>/<n>.json` (`title`, `label`, `value`, `_s` only): past days
+  ([Time slider](../features/time-slider.md)).
 - `data/details/<id>/<n>.json` ([Detail chunk](../GLOSSARY.md#detail-chunk)): the properties of features `250·n` and up.
