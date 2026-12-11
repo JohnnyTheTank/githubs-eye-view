@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
+  brief,
   DETAIL_CHUNK,
+  dataRoot,
   decodeLayer,
   detailChunks,
   encodeLayer,
@@ -137,5 +139,19 @@ describe("random spot", () => {
     expect(randomSpot(file, () => 0.5)).toEqual({ at: [10, 20], index: 0 });
     expect(randomSpot(file, () => 0.99)).toEqual({ at: [30, 40], index: 2 });
     expect(randomSpot({ n: 0 })).toBeNull();
+  });
+});
+
+describe("past days", () => {
+  it("keeps only name and value for the popups", () => {
+    const full = feature("Point", [1, 2]);
+    full.properties = { title: "a", label: "3 m", value: 3, _s: 1, url: "https://example.org", extra: { x: 1 } };
+    expect(brief([full])[0].properties).toEqual({ title: "a", label: "3 m", value: 3, _s: 1 });
+    expect(full.properties.url).toBeDefined();
+  });
+
+  it("have their files in a directory of their own", () => {
+    expect(dataRoot()).toBe("data");
+    expect(dataRoot("2026-12-01")).toBe("data/history/2026-12-01");
   });
 });

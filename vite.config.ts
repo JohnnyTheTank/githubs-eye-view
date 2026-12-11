@@ -14,7 +14,7 @@ import { GROUPS } from "./collector/lib/groups.ts";
 import { roundDown } from "./collector/lib/stats.ts";
 import type { Manifest } from "./web/config.ts";
 import { type Catalogue, type LayerEntry, mergeFeatures, planLayers } from "./web/lib/catalogue.ts";
-import { detailChunks, encodeLayer, type Feature } from "./web/lib/mapdata.ts";
+import { brief, detailChunks, encodeLayer, type Feature } from "./web/lib/mapdata.ts";
 
 const DATA_DIR = resolve(import.meta.dirname, "data");
 /** Past days, one directory each, filled by `npm run history`. */
@@ -75,15 +75,21 @@ function writeCompact(out: string) {
   writeFileSync(join(out, "layers.json"), JSON.stringify(countedCatalogue(counts)));
 }
 
-/**
- * Writes data/history/<day>/map/<layer>.json for every downloaded day and data/history/index.json: today's layers,
- * with the features they had then (ADR 0029).
- */
-function writeHistory(out: string) {
-  if (!existsSync(HISTORY_DIR)) return;
-  const days = readdirSync(HISTORY_DIR)
+/** The downloaded past days, oldest first. */
+function historyDays(): string[] {
+  if (!existsSync(HISTORY_DIR)) return [];
+  return readdirSync(HISTORY_DIR)
     .filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d))
     .sort();
+}
+
+/**
+ * Writes data/history/<day>/map and details for every downloaded day and data/history/index.json: today's layers,
+ * with the features they had then (ADR 0029). Popups of past days get name and value only (ADR 0030).
+ */
+function writeHistory(out: string) {
+  const days = historyDays();
+  if (days.length === 0) return;
   const { layers } = plan();
   for (const day of days) {
     const target = join(out, "history", day, "map");
@@ -92,26 +98,31 @@ function writeHistory(out: string) {
       const { features, size, ranges } = buildLayer(layer, join(HISTORY_DIR, day));
       if (features.length === 0) continue;
       writeFileSync(join(target, `${layer.id}.json`), JSON.stringify(encodeLayer(features, size, ranges)));
+      const details = join(out, "history", day, "details", layer.id);
+      mkdirSync(details, { recursive: true });
+      detailChunks(brief(features)).forEach((chunk, k) => {
+        writeFileSync(join(details, `${k}.json`), JSON.stringify(chunk));
+      });
     }
   }
-  mkdirSync(join(out, "history"), { recursive: true });
   writeFileSync(join(out, "history", "index.json"), JSON.stringify({ days }));
 }
 
 /** Development only: one merged layer at a time, kept until the next collection run. */
 const cache = new Map<string, ReturnType<typeof buildLayer>>();
 let cachedFor = 0;
-function devLayer(id: string, catalogue = plan()) {
+function devLayer(id: string, catalogue = plan(), day?: string) {
   // The file's time, not generatedAt: a partial collection run keeps generatedAt.
   const written = statSync(join(DATA_DIR, "manifest.json")).mtimeMs;
   if (written !== cachedFor) cache.clear();
   cachedFor = written;
   const layer = catalogue.layers.find((l) => l.id === id);
   if (!layer) return undefined;
-  let built = cache.get(id);
+  const key = day ? `${day}/${id}` : id;
+  let built = cache.get(key);
   if (!built) {
-    built = buildLayer(layer);
-    cache.set(id, built);
+    built = buildLayer(layer, day ? join(HISTORY_DIR, day) : DATA_DIR);
+    cache.set(key, built);
   }
   return built;
 }
@@ -145,15 +156,19 @@ function dataDir(): Plugin {
           res.end(JSON.stringify(body));
         };
         if (/^[/\\]?layers\.json$/.test(rel)) return send(devCatalogue());
-        const compact = /^[/\\]?(map|details)[/\\]([a-z0-9-]+)(?:[/\\](\d+))?\.json$/.exec(rel);
-        if (compact) {
-          const built = devLayer(compact[2]);
-          if (!built) return next();
-          return send(
-            compact[1] === "map"
-              ? encodeLayer(built.features, built.size, built.ranges, built.fresh)
-              : (detailChunks(built.features)[Number(compact[3])] ?? []),
+        if (/^[/\\]?history[/\\]index\.json$/.test(rel)) return send({ days: historyDays() });
+        const compact =
+          /^[/\\]?(?:history[/\\](\d{4}-\d{2}-\d{2})[/\\])?(map|details)[/\\]([a-z0-9-]+)(?:[/\\](\d+))?\.json$/.exec(
+            rel,
           );
+        if (compact) {
+          const [, day, kind, id, chunk] = compact;
+          const built = devLayer(id, plan(), day);
+          if (!built) return next();
+          if (kind === "details") {
+            return send(detailChunks(day ? brief(built.features) : built.features)[Number(chunk)] ?? []);
+          }
+          return send(encodeLayer(built.features, built.size, built.ranges, day ? [] : built.fresh));
         }
 
         const file = join(DATA_DIR, rel);
