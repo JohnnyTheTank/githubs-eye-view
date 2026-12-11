@@ -50,8 +50,8 @@ export const GROUPS: Group[] = [
     "Airport delays",
     "flights",
     "#ff9d5c",
-    "Delayed or closed US airports and monthly delay rates in the UK.",
-    "faa-airport-delays uk-airport-delays",
+    "Delayed or closed airports in the US and India and monthly delay rates in the UK.",
+    "faa-airport-delays uk-airport-delays india-airport-delays",
   ),
   g(
     "airspace-notices",
@@ -93,7 +93,7 @@ export const GROUPS: Group[] = [
     "transit",
     "#6ab7ff",
     "Vacancies in car parks.",
-    "singapore-car-parks hong-kong-car-parks germany-parking",
+    "singapore-car-parks hong-kong-car-parks germany-parking malaga-car-parks rennes-car-parks",
   ),
   g(
     "city-buses",
@@ -109,7 +109,7 @@ export const GROUPS: Group[] = [
     "transit",
     "#ff8c42",
     "Accidents, road works, blockades and closures.",
-    "queensland-traffic france-road-events bolivia-road-conditions",
+    "queensland-traffic france-road-events bolivia-road-conditions california-chp-incidents",
   ),
   g(
     "border-waits",
@@ -126,7 +126,7 @@ export const GROUPS: Group[] = [
     "hazards",
     "#ff6b3d",
     "Recent earthquakes from national and global agencies.",
-    "chile-earthquakes italy-earthquakes peru-earthquakes indonesia-felt-earthquakes phivolcs-earthquakes yellowstone-earthquakes usgs-earthquakes sismosfera-earthquakes",
+    "chile-earthquakes italy-earthquakes peru-earthquakes indonesia-felt-earthquakes phivolcs-earthquakes yellowstone-earthquakes turkiye-earthquakes spain-earthquakes taiwan-earthquakes usgs-earthquakes sismosfera-earthquakes",
     { km: 60, minutes: 3 },
   ),
   g(
@@ -135,7 +135,8 @@ export const GROUPS: Group[] = [
     "hazards",
     "#ff3b1f",
     "Heat sources seen from space.",
-    "mekong-fire-hotspots colombia-fire-hotspots myanmar-fire-activity riau-fire-hotspots",
+    "mekong-fire-hotspots colombia-fire-hotspots myanmar-fire-activity riau-fire-hotspots spain-france-satellite-fires global-fire-hotspots",
+    { km: 3, minutes: 90 },
   ),
   g(
     "wildfires",
@@ -160,7 +161,7 @@ export const GROUPS: Group[] = [
     "weather",
     "#38bdf8",
     "How full reservoirs are.",
-    "spain-reservoirs japan-dams kerala-dams taiwan-reservoirs philippines-dams colombia-reservoirs brazil-city-reservoirs united-utilities-reservoirs sbc-reservoirs",
+    "spain-reservoirs japan-dams kerala-dams taiwan-reservoirs philippines-dams colombia-reservoirs brazil-city-reservoirs united-utilities-reservoirs sbc-reservoirs brazil-reservoirs thailand-reservoirs andhra-reservoirs selangor-reservoirs izmir-reservoirs us-lake-levels",
   ),
   g(
     "river-levels",
@@ -168,7 +169,7 @@ export const GROUPS: Group[] = [
     "weather",
     "#2dd4bf",
     "Water levels at gauges.",
-    "england-river-levels us-river-gauges fukui-river-levels nepal-river-levels kennet-river-levels amazon-river-levels rhine-water-levels dee-mersey-water-levels lake-constance-level",
+    "england-river-levels us-river-gauges fukui-river-levels nepal-river-levels kennet-river-levels amazon-river-levels rhine-water-levels dee-mersey-water-levels lake-constance-level great-lakes-water-levels sarawak-river-levels india-river-gauges sri-lanka-river-gauges",
   ),
   g(
     "rain-gauges",
@@ -250,7 +251,7 @@ export const GROUPS: Group[] = [
     "environment",
     "#a7f3d0",
     "Pollution measured or modelled at stations and cities.",
-    "china-air-quality california-air-quality india-pm25-stations kashmir-air-quality sarajevo-air-quality egypt-air-quality fremont-air-quality",
+    "china-air-quality california-air-quality india-pm25-stations kashmir-air-quality sarajevo-air-quality egypt-air-quality fremont-air-quality kazakhstan-air-quality malaysia-air-quality",
   ),
   g("pollen", "Pollen", "environment", "#fde047", "Pollen forecasts.", "france-pollen us-pollen-index"),
   g(
@@ -276,7 +277,7 @@ export const GROUPS: Group[] = [
     "energy",
     "#ffb020",
     "Current outages and planned cuts.",
-    "germany-power-outages quebec-power-outages pse-power-outages queensland-power-outages western-australia-outages bchydro-outages essential-energy-outages britain-power-cuts arizona-power-outages rocky-mountain-power-outages entergy-outages milwaukee-power-outages nova-scotia-outages xcel-colorado-outages mauritius-power-cuts ukraine-blackout-schedules",
+    "germany-power-outages quebec-power-outages pse-power-outages queensland-power-outages western-australia-outages bchydro-outages essential-energy-outages britain-power-cuts arizona-power-outages rocky-mountain-power-outages entergy-outages milwaukee-power-outages nova-scotia-outages xcel-colorado-outages mauritius-power-cuts ukraine-blackout-schedules cordoba-power-cuts florida-power-outages puerto-rico-power-outages",
   ),
   g(
     "ev-charging",
@@ -284,7 +285,7 @@ export const GROUPS: Group[] = [
     "energy",
     "#4ade80",
     "Charging stations, their power, prices and free plugs.",
-    "turkiye-ev-chargers us-dc-fast-charger-prices singapore-ev-chargers tesla-supercharger-prices chile-ev-chargers",
+    "turkiye-ev-chargers us-dc-fast-charger-prices singapore-ev-chargers tesla-supercharger-prices chile-ev-chargers czech-ev-chargers india-ev-chargers",
   ),
   g(
     "electricity-prices",
@@ -309,7 +310,7 @@ export const GROUPS: Group[] = [
     "internet",
     "#60a5fa",
     "Commercial and volunteer VPN servers.",
-    "mullvad-vpn-relays vpngate-relays",
+    "mullvad-vpn-relays vpngate-relays vpn-server-cities",
   ),
   // economy
   g(
@@ -318,7 +319,7 @@ export const GROUPS: Group[] = [
     "economy",
     "#f59e0b",
     "Petrol and diesel at stations, towns and countries.",
-    "spain-fuel-prices portugal-fuel-prices uk-fuel-prices cdmx-fuel-prices iceland-fuel-prices south-tyrol-fuel-prices india-fuel-prices greece-fuel-prices world-fuel-prices",
+    "spain-fuel-prices portugal-fuel-prices uk-fuel-prices cdmx-fuel-prices iceland-fuel-prices south-tyrol-fuel-prices india-fuel-prices greece-fuel-prices world-fuel-prices france-fuel-prices italy-fuel-prices chile-fuel-prices slovenia-fuel-prices us-state-gas-prices japan-gasoline-prices",
   ),
   g(
     "parallel-exchange-rates",
@@ -334,7 +335,7 @@ export const GROUPS: Group[] = [
     "economy",
     "#38d9a9",
     "Open internships and new-graduate positions.",
-    "new-grad-jobs tech-internships",
+    "new-grad-jobs tech-internships dach-student-tech-jobs",
   ),
   // health
   g(
@@ -353,14 +354,21 @@ export const GROUPS: Group[] = [
     "Reported measles cases in North America.",
     "measles-us-counties measles-north-america measles-pennsylvania",
   ),
-  g("dengue", "Dengue cases", "health", "#f97316", "Dengue in Peru and Sri Lanka.", "peru-dengue sri-lanka-dengue"),
+  g(
+    "dengue",
+    "Dengue cases",
+    "health",
+    "#f97316",
+    "Dengue in Peru, Sri Lanka and Taiwan.",
+    "peru-dengue sri-lanka-dengue",
+  ),
   g(
     "emergency-rooms",
     "Emergency room crowding",
     "health",
     "#f43f5e",
     "Waiting times and occupancy.",
-    "quebec-er-occupancy alberta-er-wait-times",
+    "quebec-er-occupancy alberta-er-wait-times taiwan-er-crowding taiwan-dengue",
   ),
   g(
     "us-hospital-admissions",
@@ -394,5 +402,78 @@ export const GROUPS: Group[] = [
     "#ef4444",
     "Occupied territory and reported incidents.",
     "deepstate-occupied-ukraine viina-ukraine-war-events",
+  ),
+  // second round
+  g(
+    "power-plant-output",
+    "Power plant output",
+    "energy",
+    "#fde68a",
+    "What single power plants are producing.",
+    "taiwan-power-plants karnataka-power-stations puerto-rico-power-plants",
+  ),
+  g(
+    "job-ads",
+    "Job openings",
+    "economy",
+    "#5eead4",
+    "Open positions from job boards.",
+    "philippines-job-openings sweden-it-job-ads",
+  ),
+  g(
+    "road-crashes",
+    "Serious road crashes",
+    "transit",
+    "#f87171",
+    "Collisions with deaths or serious injuries.",
+    "taiwan-fatal-crashes toronto-serious-collisions",
+  ),
+  g(
+    "speed-cameras",
+    "Speed cameras",
+    "transit",
+    "#fca5a5",
+    "Fixed speed cameras.",
+    "nordic-speed-cameras singapore-speed-cameras brazil-speed-cameras",
+  ),
+  g(
+    "germany-respiratory-cases",
+    "Flu and RSV cases in Germany",
+    "health",
+    "#c4b5fd",
+    "Notified cases per state.",
+    "germany-influenza-cases germany-rsv-cases",
+  ),
+  g(
+    "duty-pharmacies",
+    "Pharmacies on night duty",
+    "health",
+    "#86efac",
+    "Which pharmacies are on call today.",
+    "turkiye-duty-pharmacies morocco-duty-pharmacies ouagadougou-duty-pharmacies",
+  ),
+  g(
+    "defibrillators",
+    "Public defibrillators",
+    "health",
+    "#fb7185",
+    "Defibrillators (AEDs), counted per small grid square.",
+    "seoul-defibrillators hong-kong-defibrillators switzerland-defibrillators slovenia-defibrillators",
+  ),
+  g(
+    "cinema-screenings",
+    "Cinema screenings",
+    "culture",
+    "#d8b4fe",
+    "Films showing in the coming days.",
+    "london-cinema-screenings tokyo-cinema-screenings taipei-cinema-screenings",
+  ),
+  g(
+    "groundwater",
+    "Groundwater levels",
+    "weather",
+    "#67e8f9",
+    "Water levels in wells.",
+    "germany-groundwater north-carolina-groundwater",
   ),
 ];
