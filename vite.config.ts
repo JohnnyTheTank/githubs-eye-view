@@ -32,9 +32,15 @@ import { buildIndex, type LayerTitles, type SearchIndexFile, type ShardFile } fr
 import { lensLayers } from "./web/lib/selection.ts";
 import { type SeriesChunk, type SeriesIndex, seriesChunks } from "./web/lib/series.ts";
 
-const DATA_DIR = resolve(import.meta.dirname, "data");
+/**
+ * Where the collector's files are read from, where past days are, and where the build goes. The end-to-end tests point
+ * all three at a tiny fixture and a directory of their own (docs/topics/end-to-end-tests.md); otherwise `data/`,
+ * `history/` and `dist/`.
+ */
+const DATA_DIR = resolve(import.meta.dirname, process.env.EYE_DATA_DIR ?? "data");
 /** Past days, one directory each, filled by `npm run history`. */
-const HISTORY_DIR = resolve(import.meta.dirname, "history");
+const HISTORY_DIR = resolve(import.meta.dirname, process.env.EYE_HISTORY_DIR ?? "history");
+const OUT_DIR = resolve(import.meta.dirname, process.env.EYE_OUT_DIR ?? "dist");
 /** The published site, for the links in the Atom feeds (ADR 0048); the same variable as `npm run restore`. */
 const SITE = (process.env.SITE_URL ?? "https://johnnythetank.github.io/githubs-eye-view").replace(/\/$/, "");
 
@@ -434,7 +440,7 @@ function dataDir(): Plugin {
       });
     },
     closeBundle() {
-      const dist = resolve(import.meta.dirname, "dist");
+      const dist = OUT_DIR;
       if (!existsSync(DATA_DIR)) return writeLayerPages(dist, fonts);
       const out = join(dist, "data");
       cpSync(DATA_DIR, out, { recursive: true });
@@ -451,7 +457,7 @@ export default defineConfig({
   root: "web",
   base: "./",
   build: {
-    outDir: "../dist",
+    outDir: OUT_DIR,
     emptyOutDir: true,
     chunkSizeWarningLimit: 1500,
   },

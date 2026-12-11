@@ -140,6 +140,11 @@ Degree heating weeks: NOAA Coral Reef Watch's measure of accumulated ocean heat 
 
 The bare map (`?embed=1`) for use in an iframe on another page. See [Embed mode](features/embed.md).
 
+### End-to-end test
+
+A smoke test that drives the built site in a real browser (`npm run e2e`), against a small fixture instead of the
+collected data. See [End-to-end tests](topics/end-to-end-tests.md).
+
 ### Enterococci
 
 Gut bacteria counted (MPN per 100 mL) to judge whether beach water is safe.

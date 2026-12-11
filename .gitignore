@@ -1,5 +1,9 @@
 node_modules
 dist
+# End-to-end tests: their build of the site and Playwright's reports (docs/topics/end-to-end-tests.md)
+dist-e2e
+test-results
+playwright-report
 .env
 .DS_Store
 *.log

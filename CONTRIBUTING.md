@@ -15,10 +15,11 @@ Thanks for helping the map see more of the world.
 [Running locally](docs/topics/running-locally.md) gets you a globe on your machine. Before opening a pull request:
 
 ```bash
-npm run typecheck && npm run lint && npm test && npm run build && npm run size
+npm run typecheck && npm run lint && npm test && npm run e2e && npm run build && npm run size
 ```
 
-The last two are what CI adds: the build must succeed and the program code must stay within the
+The last three are what CI adds: the [end-to-end tests](docs/topics/end-to-end-tests.md) must pass in a browser (run
+`npx playwright install chromium` once), the build must succeed and the program code must stay within the
 [Size budget](docs/GLOSSARY.md#size-budget).
 
 ## Rules

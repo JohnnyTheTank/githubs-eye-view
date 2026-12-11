@@ -71,7 +71,8 @@ const map = new maplibregl.Map({
 });
 // Registered here, before anything is awaited, so the event cannot be missed.
 const styleReady = new Promise<void>((resolve) => map.once("style.load", () => resolve()));
-if (import.meta.env.DEV) (window as unknown as { map: maplibregl.Map }).map = map;
+// The end-to-end tests read the map's state; their build sets VITE_E2E, the site's build does not.
+if (import.meta.env.DEV || import.meta.env.VITE_E2E) (window as unknown as { map: maplibregl.Map }).map = map;
 map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "bottom-right");
 map.addControl(new maplibregl.GlobeControl(), "bottom-right");
 const mapLabels = setupMapLabels(map);

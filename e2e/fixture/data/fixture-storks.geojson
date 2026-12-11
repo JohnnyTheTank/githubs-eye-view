@@ -1,0 +1,65 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.4,
+     52.5
+    ]
+   },
+   "properties": {
+    "title": "Fixture stork Anna",
+    "value": 1,
+    "time": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.5,
+     48.1
+    ]
+   },
+   "properties": {
+    "title": "Fixture stork Bert",
+    "value": 1,
+    "time": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2,
+     48.8
+    ]
+   },
+   "properties": {
+    "title": "Fixture stork Clara",
+    "value": 1,
+    "time": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.7,
+     50.1
+    ]
+   },
+   "properties": {
+    "title": "Fixture stork Dora",
+    "value": 1,
+    "time": "2026-12-01T06:00:00Z"
+   }
+  }
+ ]
+}

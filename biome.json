@@ -5,6 +5,9 @@
       "**",
       "!data",
       "!dist",
+      "!dist-e2e",
+      "!test-results",
+      "!playwright-report",
       "!collector/gazetteer/data",
       "!docs/sources.md",
       "!README.md",
@@ -18,11 +21,15 @@
     "lineWidth": 120
   },
   "linter": {
+    "domains": { "playwright": "none" },
     "rules": {
       "preset": "recommended",
       "suspicious": { "noExplicitAny": "off" },
       "style": { "noNonNullAssertion": "off", "noDescendingSpecificity": "off" },
       "complexity": { "noImportantStyles": "off" }
     }
-  }
+  },
+  "overrides": [
+    { "includes": ["e2e/**", "playwright.config.ts"], "linter": { "domains": { "playwright": "recommended" } } }
+  ]
 }

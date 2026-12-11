@@ -19,6 +19,7 @@ Other commands:
 | `npm run gazetteer`              | Rebuilds the [Gazetteer](../GLOSSARY.md#gazetteer) tables                     |
 | `npm run screenshots`            | Retakes the README and link-preview pictures (needs `npm run dev` and Chrome) |
 | `npm test`                       | Unit tests (Vitest)                                                           |
+| `npm run e2e`                    | [End-to-end tests](end-to-end-tests.md) in Chromium                           |
 | `npm run typecheck`              | TypeScript check                                                              |
 | `npm run lint`                   | Biome                                                                         |
 | `npm run build`                  | Production build into `dist/`, including the data files                       |

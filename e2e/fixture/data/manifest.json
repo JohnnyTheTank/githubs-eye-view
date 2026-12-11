@@ -1,0 +1,53 @@
+{
+  "generatedAt": "2026-12-11T09:00:00.000Z",
+  "sources": [
+    {
+      "id": "fixture-quakes",
+      "name": "Fixture quakes",
+      "repo": "fixture-org/quakes-data",
+      "category": "nature",
+      "theme": "hazards",
+      "description": "Fixture quakes: made-up points for the end-to-end tests.",
+      "style": "point",
+      "color": "#ff5a36",
+      "unit": "magnitude",
+      "license": "MIT",
+      "checkedAt": "2026-12-11T09:00:00.000Z",
+      "count": 6,
+      "status": "ok",
+      "updatedAt": "2026-12-11T09:00:00.000Z"
+    },
+    {
+      "id": "fixture-ferries",
+      "name": "Fixture ferries",
+      "repo": "fixture-org/ferries-data",
+      "category": "transport",
+      "theme": "ships",
+      "description": "Fixture ferries: made-up points for the end-to-end tests.",
+      "style": "point",
+      "color": "#5cb8ff",
+      "unit": "knots",
+      "license": "MIT",
+      "checkedAt": "2026-12-11T09:00:00.000Z",
+      "count": 4,
+      "status": "ok",
+      "updatedAt": "2026-12-11T09:00:00.000Z"
+    },
+    {
+      "id": "fixture-storks",
+      "name": "Fixture storks",
+      "repo": "fixture-org/storks-data",
+      "category": "nature",
+      "theme": "wildlife",
+      "description": "Fixture storks: made-up points for the end-to-end tests.",
+      "style": "point",
+      "color": "#3ee6a6",
+      "unit": "birds",
+      "license": "MIT",
+      "checkedAt": "2026-12-11T09:00:00.000Z",
+      "count": 4,
+      "status": "ok",
+      "updatedAt": "2026-12-11T09:00:00.000Z"
+    }
+  ]
+}
