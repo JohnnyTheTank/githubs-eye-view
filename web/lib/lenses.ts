@@ -1,6 +1,6 @@
 /**
  * Lenses: curated layer selections that cut across themes (a source has exactly one theme).
- * Ids name merged layers or sources. See docs/GLOSSARY.md and ADR 0036.
+ * Ids name merged layers or sources. See docs/GLOSSARY.md and ADR 0037.
  */
 export const LENSES: Record<string, { label: string; layers: string[] }> = {
   osint: {

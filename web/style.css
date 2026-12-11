@@ -180,7 +180,8 @@ a:hover {
   border-color: var(--accent);
 }
 #spin[aria-pressed="true"],
-#whats-new[aria-pressed="true"] {
+#whats-new[aria-pressed="true"],
+#here[aria-pressed="true"] {
   border-color: var(--accent);
   color: var(--accent);
 }
@@ -809,6 +810,27 @@ a:hover {
   line-height: 1;
 }
 
+/* "Only what's here", under the place search. */
+.here {
+  padding: 7px 14px;
+  background: var(--panel);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.here:hover:not(:disabled),
+.here:focus-visible {
+  border-color: var(--accent);
+}
+.here:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+
 .place-search {
   position: relative;
   width: 240px;
@@ -974,11 +996,20 @@ a:hover {
     padding: 8px 12px;
   }
 
-  /* One row: the search on the left, the star on the right. */
+  /* One row: the search on the left, the star on the right; "Only what's here" below the search. */
   .corner {
     left: calc(14px + env(safe-area-inset-left));
     flex-direction: row-reverse;
     align-items: flex-start;
+  }
+  .here {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+  }
+  /* The list of places goes over the button. */
+  .place-search {
+    z-index: 1;
   }
   .star {
     flex: none;
