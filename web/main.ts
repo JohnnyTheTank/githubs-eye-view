@@ -11,9 +11,11 @@ import { styleBasemap } from "./basemap.ts";
 import { FEATURED } from "./config.ts";
 import { LayerStore } from "./layers.ts";
 import type { Catalogue, LayerEntry } from "./lib/catalogue.ts";
+import { fullViewUrl, isEmbed } from "./lib/embed.ts";
 import { hashWithSelection, layerIdsFor, readSelection, selectionParam } from "./lib/selection.ts";
 import { setupPanel } from "./panel.ts";
 import { setupPopups } from "./popup.ts";
+import { setupShare } from "./share.ts";
 import { setupSurprise } from "./surprise.ts";
 import { setupTour } from "./tour.ts";
 import { ago } from "./util.ts";
@@ -21,6 +23,9 @@ import { ago } from "./util.ts";
 const STORAGE_KEY = "githubs-eye:layers:v2";
 const BASEMAP = "https://tiles.openfreemap.org/styles/dark";
 const mobile = window.matchMedia("(max-width: 700px)");
+/** Inside an iframe on another page: the bare map. */
+const embed = isEmbed(location.search);
+document.body.classList.toggle("embed", embed);
 
 maplibregl.setWorkerUrl(workerUrl);
 
@@ -33,6 +38,8 @@ const map = new maplibregl.Map({
   hash: "view",
   attributionControl: { compact: true },
   maxPitch: 70,
+  // Inside another page, plain scrolling must scroll that page.
+  cooperativeGestures: embed,
 });
 // Registered here, before anything is awaited, so the event cannot be missed.
 const styleReady = new Promise<void>((resolve) => map.once("style.load", () => resolve()));
@@ -67,7 +74,8 @@ map.on("style.load", () => {
 
 // ---------- slow rotation until the visitor does something ----------
 const spinBtn = document.getElementById("spin") as HTMLButtonElement;
-let spinning = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+// An embedded view stays where its author put it.
+let spinning = !embed && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 let spinQueued = false;
 /**
@@ -115,10 +123,18 @@ function showPanel(show: boolean) {
 }
 document.getElementById("collapse")!.addEventListener("click", () => showPanel(false));
 document.getElementById("expand")!.addEventListener("click", () => showPanel(true));
-if (mobile.matches) panel.classList.add("hidden");
+if (mobile.matches || embed) panel.classList.add("hidden");
 window.addEventListener("resize", fitPadding);
 // The page itself never scrolls; this undoes a scroll the browser makes on its own, e.g. to show a focused element.
 window.addEventListener("scroll", () => window.scrollTo(0, 0));
+
+// The link out of an embed leads to what is on screen right now.
+const openFull = document.getElementById("open-full") as HTMLAnchorElement;
+for (const ev of ["pointerdown", "focus", "click"] as const) {
+  openFull.addEventListener(ev, () => {
+    openFull.href = fullViewUrl(location.href);
+  });
+}
 
 // ---------- boot ----------
 /** The selection the URL names (hash first, then the query of older links), else the remembered one, else highlights. */
@@ -127,6 +143,8 @@ function initialLayers(layers: LayerEntry[]): { ids: string[]; fromUrl: boolean 
     readSelection(new URLSearchParams(location.hash.slice(1)), layers) ??
     readSelection(new URLSearchParams(location.search), layers);
   if (fromUrl) return { ids: fromUrl, fromUrl: true };
+  // An embedded map shows what its address says, not what this visitor chose elsewhere.
+  if (embed) return { ids: FEATURED, fromUrl: false };
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "null");
     if (Array.isArray(saved)) return { ids: layerIdsFor(saved, layers), fromUrl: false };
@@ -139,7 +157,7 @@ function initialLayers(layers: LayerEntry[]): { ids: string[]; fromUrl: boolean 
 /** Writes the selection into the hash, next to the camera, and drops the query of older links. */
 function writeSelection(store: LayerStore, layers: LayerEntry[]) {
   const hash = hashWithSelection(location.hash, selectionParam(store.enabled, layers));
-  history.replaceState(history.state, "", `${location.pathname}${hash}`);
+  history.replaceState(history.state, "", `${location.pathname}${embed ? "?embed=1" : ""}${hash}`);
 }
 
 async function boot() {
@@ -197,19 +215,9 @@ async function boot() {
       store.only(preset === "all" ? withData.map((s) => s.id) : preset === "none" ? [] : FEATURED);
     });
   }
-  const share = document.getElementById("share") as HTMLButtonElement;
-  share.addEventListener("click", async () => {
+  setupShare(() => {
     writeSelection(store, sources);
-    const url = location.href;
-    try {
-      await navigator.clipboard.writeText(url);
-      share.textContent = "Copied";
-    } catch {
-      window.prompt("Copy this link", url);
-    }
-    setTimeout(() => {
-      share.textContent = "Share";
-    }, 2000);
+    return location.href;
   });
 
   const initial = initialLayers(sources);
@@ -223,8 +231,8 @@ async function boot() {
     if (now === last) return;
     last = now;
     writeSelection(store, sources);
-    // The tour's layers are not the visitor's choice.
-    if (!tour.active) localStorage.setItem(STORAGE_KEY, JSON.stringify([...store.enabled]));
+    // The tour's layers are not the visitor's choice, and neither is anything inside an embed.
+    if (!tour.active && !embed) localStorage.setItem(STORAGE_KEY, JSON.stringify([...store.enabled]));
   });
   // A hash typed into the address bar, or Back and Forward, switches the layers too.
   window.addEventListener("hashchange", () => {

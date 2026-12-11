@@ -103,6 +103,10 @@ A file with the popup properties of 250 [Features](#feature) of a [Layer](#layer
 
 Degree heating weeks: NOAA Coral Reef Watch's measure of accumulated ocean heat stress (°C-weeks) that predicts coral bleaching.
 
+### Embed mode
+
+The bare map (`?embed=1`) for use in an iframe on another page. See [Embed mode](features/embed.md).
+
 ### Enterococci
 
 Gut bacteria counted (MPN per 100 mL) to judge whether beach water is safe.

@@ -564,6 +564,38 @@ a:hover {
   color: var(--accent);
 }
 
+/* ---------- sharing and embed mode ---------- */
+.share-extra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.open-full {
+  display: none;
+}
+.embed .open-full {
+  display: block;
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 3;
+  padding: 6px 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 12px;
+}
+.embed .panel,
+.embed .panel ~ .expand,
+.embed .star {
+  display: none;
+}
+
 /* ---------- popup ---------- */
 .eye-popup .maplibregl-popup-content {
   background: rgba(10, 15, 25, 0.94);
