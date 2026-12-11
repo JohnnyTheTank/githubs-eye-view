@@ -21,7 +21,9 @@ The browser storage key stays `githubs-eye:layers:v2`. Old and new address share
 
 ## Consequences
 
-- GitHub redirects the old repository address (web, `git clone`, API) to the new one.
-- GitHub does **not** redirect the old Pages address: links to `johnnythetank.github.io/githubs-eye/`, including
-  [Share links](../GLOSSARY.md#share-link) made before the rename, now end in a 404.
+- The old Pages address is forwarded by a small repository, `JohnnyTheTank/githubs-eye`, whose pages send visitors to
+  the same path, query and hash under `/githubs-eye-view/`. [Share links](../GLOSSARY.md#share-link) made before the
+  rename keep working.
+- Because that repository takes the old name, GitHub no longer redirects the old repository address (web, `git clone`,
+  API) to the new one: it now shows the forwarding repository.
 - The internal Vite plugin name `githubs-eye-data` is not visible anywhere and stays.
