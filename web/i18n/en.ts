@@ -92,6 +92,18 @@ export const en = {
   "panel.updateHeld": "last update looked incomplete, showing older data",
   "panel.lower": "lower",
   "panel.higher": "higher, per dataset",
+  "panel.hotspots": "Hotspots",
+  "panel.hotspotsTip": "Places where several themes light up today",
+  "hotspots.title": "Hotspots",
+  "hotspots.intro":
+    "Places where several themes light up at once today. Pick one: the map flies there, switches on its layers and shows only what is around it.",
+  "hotspots.close": "Close",
+  "hotspots.loading": "Loading hotspots…",
+  "hotspots.none": "No hotspots today: nowhere do three themes light up together.",
+  "hotspots.failed": "The hotspots could not be loaded.",
+  "hotspots.summary": "{themes} themes · {layers} layers",
+  "hotspots.more": "+{count} more",
+  "hotspots.open": "{place}, {summary}. Show it on the map",
   // popup and hover label
   "popup.previous": "Previous",
   "popup.next": "Next",

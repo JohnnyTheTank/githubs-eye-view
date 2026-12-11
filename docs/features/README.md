@@ -9,6 +9,7 @@
 | [Layer pages](layer-pages.md)           | One static, crawlable page per layer, with its sources   |
 | [Place search](place-search.md)         | Find a place by name and fly there                       |
 | [Only what's here](area-filter.md)      | Only what is in the visible part of the map              |
+| [Hotspots](hotspots.md)                 | Places where several themes light up today               |
 | [Popups](popups.md)                     | Click a dot to see what it is and where it comes from    |
 | [Share links](sharing.md)               | Links that open a theme or a set of layers               |
 | [Embed mode](embed.md)                  | The bare map in an iframe on other pages                 |

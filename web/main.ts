@@ -10,6 +10,7 @@ import "./style.css";
 import { paintBasemap, styleBasemap } from "./basemap.ts";
 import { FEATURED } from "./config.ts";
 import { type Here, setupHere } from "./here.ts";
+import { setupHotspots } from "./hotspots.ts";
 import { fillIcons } from "./icons.ts";
 import { chosenLang, onLang, setupLanguage, startLanguage } from "./language.ts";
 import { LayerStore } from "./layers.ts";
@@ -222,6 +223,17 @@ async function boot() {
     },
   });
   here = setupHere(document.getElementById("here") as HTMLButtonElement, { map, store, layers: sources });
+  const hotspots = setupHotspots(
+    document.getElementById("hotspots-toggle") as HTMLButtonElement,
+    document.getElementById("hotspots")!,
+    {
+      map,
+      store,
+      onFly() {
+        if (mobile.matches) showPanel(false);
+      },
+    },
+  );
   setupSurprise(document.getElementById("surprise") as HTMLButtonElement, {
     map,
     store,
@@ -287,6 +299,7 @@ async function boot() {
     panelView.retranslate();
     timeline.retranslate();
     here?.render();
+    hotspots.render();
     tour.retranslate();
     scheme.render();
     // An open popup was written in the language before.
