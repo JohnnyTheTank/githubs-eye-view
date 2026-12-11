@@ -40,6 +40,7 @@ export function setupPanel(sources: LayerEntry[], store: LayerStore, actions: { 
           <span class="name">${esc(s.name)}</span>
           ${s.sources.length > 1 ? `<span class="parts" title="Merged from ${s.sources.length} datasets">${s.sources.length}×</span>` : ""}
           <span class="badge" hidden></span>
+          ${s.fresh ? `<span class="fresh" title="New since yesterday">+${s.fresh.toLocaleString()}</span>` : ""}
           <span class="count">${s.count.toLocaleString()}</span>
         </label>
         <button type="button" class="mini" data-zoom="${s.id}" title="Zoom to this layer" aria-label="Zoom to ${esc(s.name)}" ${empty ? "disabled" : ""}>⌖</button>
@@ -153,7 +154,10 @@ export function setupPanel(sources: LayerEntry[], store: LayerStore, actions: { 
     const head = on.length
       ? `<strong>${on.length}</strong> of ${sources.length} layers · <strong>${things.toLocaleString()}</strong> things`
       : "Nothing on the map yet. Pick a theme below.";
-    activeEl.innerHTML = `<p class="active-head">${head}</p>${chips ? `<div class="active-chips">${chips}</div>` : ""}`;
+    const note = store.onlyNew
+      ? `<p class="new-note">Only what is new since yesterday. <button type="button" data-everything>Show all</button></p>`
+      : "";
+    activeEl.innerHTML = `<p class="active-head">${head}</p>${note}${chips ? `<div class="active-chips">${chips}</div>` : ""}`;
     // the "Layers" button of the closed panel shows the same count
     expandCount.textContent = `${on.length} / ${sources.length}`;
 
@@ -204,6 +208,8 @@ export function setupPanel(sources: LayerEntry[], store: LayerStore, actions: { 
       store.only(inTheme.get(d.only as Theme)!.map((s) => s.id));
     } else if (d.onlyFound !== undefined) {
       store.only(d.onlyFound.split(","));
+    } else if (d.everything !== undefined) {
+      store.setOnlyNew(false);
     } else if (d.off) {
       store.set([d.off], false);
     } else if (d.zoom) {

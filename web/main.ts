@@ -12,7 +12,7 @@ import { FEATURED } from "./config.ts";
 import { LayerStore } from "./layers.ts";
 import type { Catalogue, LayerEntry } from "./lib/catalogue.ts";
 import { fullViewUrl, isEmbed } from "./lib/embed.ts";
-import { hashWithSelection, layerIdsFor, readSelection, selectionParam } from "./lib/selection.ts";
+import { hashWithSelection, layerIdsFor, onlyNewIn, readSelection, selectionParam } from "./lib/selection.ts";
 import { setupPanel } from "./panel.ts";
 import { setupPopups } from "./popup.ts";
 import { setupShare } from "./share.ts";
@@ -137,11 +137,15 @@ for (const ev of ["pointerdown", "focus", "click"] as const) {
 }
 
 // ---------- boot ----------
+/** The parameters of the hash, or of the query of older links, whichever names a selection. */
+function urlParams(layers: LayerEntry[]): URLSearchParams {
+  const hash = new URLSearchParams(location.hash.slice(1));
+  return readSelection(hash, layers) ? hash : new URLSearchParams(location.search);
+}
+
 /** The selection the URL names (hash first, then the query of older links), else the remembered one, else highlights. */
 function initialLayers(layers: LayerEntry[]): { ids: string[]; fromUrl: boolean } {
-  const fromUrl =
-    readSelection(new URLSearchParams(location.hash.slice(1)), layers) ??
-    readSelection(new URLSearchParams(location.search), layers);
+  const fromUrl = readSelection(urlParams(layers), layers);
   if (fromUrl) return { ids: fromUrl, fromUrl: true };
   // An embedded map shows what its address says, not what this visitor chose elsewhere.
   if (embed) return { ids: FEATURED, fromUrl: false };
@@ -156,7 +160,7 @@ function initialLayers(layers: LayerEntry[]): { ids: string[]; fromUrl: boolean 
 
 /** Writes the selection into the hash, next to the camera, and drops the query of older links. */
 function writeSelection(store: LayerStore, layers: LayerEntry[]) {
-  const hash = hashWithSelection(location.hash, selectionParam(store.enabled, layers));
+  const hash = hashWithSelection(location.hash, selectionParam(store.enabled, layers, store.onlyNew));
   history.replaceState(history.state, "", `${location.pathname}${embed ? "?embed=1" : ""}${hash}`);
 }
 
@@ -215,29 +219,45 @@ async function boot() {
       store.only(preset === "all" ? withData.map((s) => s.id) : preset === "none" ? [] : FEATURED);
     });
   }
+  const whatsNew = document.getElementById("whats-new") as HTMLButtonElement;
+  const withNew = withData.filter((s) => s.fresh).map((s) => s.id);
+  whatsNew.hidden = withNew.length === 0;
+  whatsNew.addEventListener("click", () => {
+    if (store.onlyNew) return store.setOnlyNew(false);
+    store.only(withNew);
+    store.setOnlyNew(true);
+  });
   setupShare(() => {
     writeSelection(store, sources);
     return location.href;
   });
 
   const initial = initialLayers(sources);
+  store.setOnlyNew(initial.fromUrl && onlyNewIn(urlParams(sources)));
   store.set(initial.ids, true);
   writeSelection(store, sources);
   // From now on the URL follows every change, and so does the remembered selection; a shared link is only
   // remembered once the visitor changes it.
-  let last = [...store.enabled].sort().join(",");
+  const state = () => `${[...store.enabled].sort().join(",")}${store.onlyNew ? " new" : ""}`;
+  let last = state();
   store.onChange(() => {
-    const now = [...store.enabled].sort().join(",");
+    whatsNew.setAttribute("aria-pressed", String(store.onlyNew));
+    const now = state();
     if (now === last) return;
     last = now;
     writeSelection(store, sources);
-    // The tour's layers are not the visitor's choice, and neither is anything inside an embed.
-    if (!tour.active && !embed) localStorage.setItem(STORAGE_KEY, JSON.stringify([...store.enabled]));
+    // The tour's layers are not the visitor's choice, nor is the view of what is new, nor anything inside an embed.
+    if (!tour.active && !embed && !store.onlyNew) localStorage.setItem(STORAGE_KEY, JSON.stringify([...store.enabled]));
   });
   // A hash typed into the address bar, or Back and Forward, switches the layers too.
   window.addEventListener("hashchange", () => {
-    const ids = readSelection(new URLSearchParams(location.hash.slice(1)), sources);
-    if (ids && ids.slice().sort().join(",") !== last) store.only(ids);
+    const params = new URLSearchParams(location.hash.slice(1));
+    const ids = readSelection(params, sources);
+    if (!ids) return;
+    const onlyNew = onlyNewIn(params);
+    if (`${ids.slice().sort().join(",")}${onlyNew ? " new" : ""}` === state()) return;
+    store.only(ids);
+    store.setOnlyNew(onlyNew);
   });
   queueSpin();
 }

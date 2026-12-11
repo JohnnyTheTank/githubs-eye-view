@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { LayerEntry } from "../web/lib/catalogue.ts";
-import { hashWithSelection, readSelection, selectionParam } from "../web/lib/selection.ts";
+import { hashWithSelection, onlyNewIn, readSelection, selectionParam } from "../web/lib/selection.ts";
 
 const layer = (id: string, theme: string, count = 1, sources = [id]): LayerEntry =>
   ({ id, theme, count, sources: sources.map((x) => ({ id: x })) }) as unknown as LayerEntry;
@@ -38,5 +38,25 @@ describe("selection in the URL", () => {
     expect(hashWithSelection("#view=1/2/3&layers=a,b", "theme=ships")).toBe("#view=1/2/3&theme=ships");
     expect(hashWithSelection("#theme=ships&view=1/2/3", "layers=a")).toBe("#view=1/2/3&layers=a");
     expect(hashWithSelection("", "layers=none")).toBe("#layers=none");
+  });
+});
+
+describe("only what is new", () => {
+  const withNew = [{ ...layer("a", "flights"), fresh: 2 }, layer("b", "flights"), { ...layer("c", "ships"), fresh: 1 }];
+
+  it("is just `new=1` when every layer with something new is on", () => {
+    expect(selectionParam(new Set(["a", "c"]), withNew, true)).toBe("new=1");
+    expect(selectionParam(new Set(["a"]), withNew, true)).toBe("layers=a&new=1");
+  });
+
+  it("is read back from the link", () => {
+    expect(readSelection(new URLSearchParams("new=1"), withNew)).toEqual(["a", "c"]);
+    expect(readSelection(new URLSearchParams("theme=flights&new=1"), withNew)).toEqual(["a", "b"]);
+    expect(onlyNewIn(new URLSearchParams("theme=flights&new=1"))).toBe(true);
+    expect(onlyNewIn(new URLSearchParams("theme=flights"))).toBe(false);
+  });
+
+  it("is dropped from the hash with the rest of the selection", () => {
+    expect(hashWithSelection("#view=1/2/3&layers=a&new=1", "theme=ships")).toBe("#view=1/2/3&theme=ships");
   });
 });

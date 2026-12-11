@@ -1,5 +1,5 @@
 /** Owns the data layers on the map: which are on, loading them, drawing them, removing them. */
-import type { ExpressionSpecification, Map as MapLibre } from "maplibre-gl";
+import type { ExpressionSpecification, GeoJSONSource, Map as MapLibre } from "maplibre-gl";
 import { CATEGORY_COLORS } from "./config.ts";
 import type { LayerEntry } from "./lib/catalogue.ts";
 import { decodeLayer, type MapFile, type Range, randomSpot } from "./lib/mapdata.ts";
@@ -29,6 +29,8 @@ export class LayerStore {
   /** id → feature count, bounding box and size key of what is on the map. */
   readonly loaded = new Map<string, Drawn>();
   readonly loading = new Set<string>();
+  /** Show only what is new since yesterday. */
+  onlyNew = false;
   private queue: string[] = [];
   private active = 0;
   /** Downloads of the current batch, for the progress bar. */
@@ -70,8 +72,29 @@ export class LayerStore {
     this.notify();
   }
 
-  /** Makes exactly these layers visible. */
+  /** Filters every layer down to what is new, or back to everything. */
+  setOnlyNew(on: boolean) {
+    if (this.onlyNew === on) return;
+    this.onlyNew = on;
+    for (const [id, drawn] of this.loaded) {
+      this.map.getSource<GeoJSONSource>(id)?.setData(this.dataFor(drawn.file) as any);
+      drawn.count = this.countOf(drawn.file);
+    }
+    this.notify();
+  }
+
+  private dataFor(file: MapFile) {
+    const all = decodeLayer(file);
+    return this.onlyNew ? { ...all, features: all.features.filter((f) => f.properties?.n) } : all;
+  }
+
+  private countOf(file: MapFile): number {
+    return this.onlyNew ? (file.new?.length ?? 0) : file.n;
+  }
+
+  /** Makes exactly these layers visible, with everything in them. */
   only(ids: string[]) {
+    this.setOnlyNew(false);
     const wanted = new Set(ids);
     this.set(
       [...this.enabled].filter((id) => !wanted.has(id)),
@@ -151,10 +174,9 @@ export class LayerStore {
 
   private draw(s: LayerEntry, file: MapFile) {
     const map = this.map;
-    const fc = decodeLayer(file);
-    map.addSource(s.id, { type: "geojson", data: fc as any });
+    map.addSource(s.id, { type: "geojson", data: this.dataFor(file) as any });
     const shape = s.style === "heat" ? undefined : file.pt ? "dots" : file.pg ? "areas" : undefined;
-    this.loaded.set(s.id, { count: file.n, bounds: boundsOf(file), shape, ranges: file.r, file });
+    this.loaded.set(s.id, { count: this.countOf(file), bounds: boundsOf(file), shape, ranges: file.r, file });
     const color = colorOf(s);
     const dense = file.n > 1500;
     const manyLines = (file.ln?.length ?? 0) > 300;
