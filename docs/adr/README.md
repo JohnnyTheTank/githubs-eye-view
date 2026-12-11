@@ -30,3 +30,5 @@ Each ADR records one decision: the context, what we decided and what follows fro
 | [0023](0023-hold-back-collapsed-results.md)          | Hold back a result that has collapsed                    | Accepted |
 | [0024](0024-sample-instead-of-truncate.md)           | Sample evenly at the feature cap                         | Accepted |
 | [0025](0025-upstream-date.md)                        | Show when the upstream data last changed                 | Accepted |
+| [0026](0026-recolour-the-basemap.md)                 | Recolour the OpenFreeMap basemap in the app              | Accepted |
+| [0027](0027-embed-mode.md)                           | Embed mode is a query parameter of the same page         | Accepted |

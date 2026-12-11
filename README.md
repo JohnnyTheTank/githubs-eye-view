@@ -26,6 +26,9 @@ one dark globe.
 - 🧊 [Antarctic icebergs](https://johnnythetank.github.io/githubs-eye-view/#view=2/-70/0&layers=antarctic-icebergs)
 - 🚢 [Everything at sea](https://johnnythetank.github.io/githubs-eye-view/#theme=ships)
 
+On the map, "Take the tour" shows eight stops by itself and "Surprise me" flies to something random. "Share" copies a
+link to the current view, or the code to [embed it](docs/features/embed.md) in your own page.
+
 Click a dot to see what it is and which repository it came from. The address bar always holds a link to what you see.
 
 ## What is on the map

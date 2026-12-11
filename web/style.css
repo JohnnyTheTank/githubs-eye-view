@@ -524,7 +524,8 @@ a:hover {
   right: 56px;
   bottom: 40px;
   z-index: 3;
-  width: 340px;
+  /* Never over the panel, which reaches 374px from the left. */
+  width: min(340px, calc(100vw - 440px));
   padding: 12px 16px 14px;
   background: rgba(10, 15, 25, 0.94);
   border: 1px solid var(--line);
@@ -762,8 +763,18 @@ a:hover {
   }
   .tagline,
   .meta,
-  .foot {
+  .foot p:first-child {
     display: none;
+  }
+  /* Big enough for a finger. */
+  .chip,
+  .active-chips button,
+  .theme-show {
+    min-height: 34px;
+  }
+  /* The links, among them the way to report or remove data, stay reachable. */
+  .foot {
+    padding: 4px 14px calc(6px + env(safe-area-inset-bottom));
   }
   .controls {
     padding: 8px 12px;
