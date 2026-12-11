@@ -10,13 +10,18 @@ scrape it every day.**
 ![538 repositories](https://img.shields.io/badge/repositories-538-39d0ff)
 <!-- stats:end -->
 
-[![A dark 3D globe covered in flight paths and glowing data points, with the layer panel on the left and the toolbar top right](docs/assets/globe.png)](https://johnnythetank.github.io/githubs-eye-view/)
+<a href="https://johnnythetank.github.io/githubs-eye-view/">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/globe-light.png">
+    <img src="docs/assets/globe.png" alt="A 3D globe covered in flight paths and glowing data points, with the layer panel on the left and the toolbar top right">
+  </picture>
+</a>
 
 **[Open the live map →](https://johnnythetank.github.io/githubs-eye-view/)**
 
 Airspace closures and GPS jamming, the shadow fleet and ship positions, conflict events, air-raid alerts, sanctions,
-internet shutdowns and power outages, all on one dark globe. And the things nobody maps: bear sightings in Japan, broken
-McDonald's ice-cream machines, Antarctic icebergs, UFO reports and rat sightings in New York.
+internet shutdowns and power outages, all on one globe, dark or light. And the things nobody maps: bear sightings in
+Japan, broken McDonald's ice-cream machines, Antarctic icebergs, UFO reports and rat sightings in New York.
 
 ## Try these
 
@@ -32,7 +37,9 @@ A first visit starts with a short tour.
 
 - **Toolbar, top right:** "Find a place…" flies to any town, street or sight. "Only what's here" shows every layer
   that has something in the part of the map on screen, cut down to it. "Share" copies a link to the current view, or
-  the code to [embed it](docs/features/embed.md) in your own page.
+  the code to [embed it](docs/features/embed.md) in your own page. The last two buttons switch the
+  [language](docs/features/languages.md) (English, Deutsch, Français, Español, Italiano, Português, 日本語, 中文) and
+  the [colour scheme](docs/features/colour-scheme.md) (automatic, light, dark).
 - **Panel, on the left:** "Highlights", "OSINT" and "Everything" pick the layers; "What's new" shows only what
   appeared since yesterday, "Surprise me" flies to something random and "Tour" starts the tour again. Search finds a
   layer by name, repository or theme.
