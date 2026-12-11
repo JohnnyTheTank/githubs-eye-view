@@ -24,9 +24,20 @@
 - Switching redraws every text in place. An open popup closes.
 - Japanese and Chinese use the system's fonts.
 
+**Translating:** write what a native speaker would write for this screen, not a word-for-word copy of the English.
+
+- Keep the meaning, not the wording: reorder, shorten, and use the terms the language's own apps use for the same
+  feature ("In diesem Gebiet suchen", "Cerca in questa zona").
+- Buttons, chips and badges stay short.
+- One form of address per language: German _du_, French _vous_, Spanish _tú_, Italian _tu_, Portuguese _você_;
+  Japanese and Chinese use the neutral register of their apps.
+- `{ago}` is a relative time ("vor 3 Tagen") or, after 60 days, a date. Write it as a label ("Datenstand: {ago}"),
+  which reads well with both.
+- Keep every `{placeholder}`, and names and acronyms such as OSINT, AIS, NOTAM, GitHub.
+
 **Adding a language:**
 
-1. Copy `web/i18n/de.ts` to `web/i18n/<code>.ts` and translate it.
+1. Copy `web/i18n/de.ts` to `web/i18n/<code>.ts` and translate it as above.
 2. Add the code with its own name to `LANGUAGES` and its locale to `LOCALES` in `web/lib/i18n.ts`.
 3. Add the loader to `web/language.ts`.
 
