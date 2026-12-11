@@ -22,7 +22,8 @@ Applies to the default branch, with no exceptions:
 - No force pushes.
 - Linear history: no merge commits.
 
-Pull requests and passing checks are not required, because the daily workflow commits to `main` directly.
+Pull requests and passing checks are not required: the daily workflow commits to `main` with `GITHUB_TOKEN`, and
+GitHub does not accept GitHub Actions as a bypass actor in a personal repository.
 
 ## Security
 

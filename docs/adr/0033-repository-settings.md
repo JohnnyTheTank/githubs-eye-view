@@ -10,8 +10,9 @@ manifest and the catalogue straight to `main` as `github-actions[bot]` ([ADR 002
 The repository still had GitHub's defaults: merged branches stayed, merge commits were allowed, `main` could be
 force-pushed or deleted, and workflows used actions by moving tags.
 
-Whether a ruleset can let the workflow's own `GITHUB_TOKEN` bypass a "require a pull request" rule is not documented.
-If it cannot, such a rule would stop the daily commit, and with it the daily update of the map.
+A ruleset that requires pull requests would also stop the daily commit. The workflow pushes with its own
+`GITHUB_TOKEN`, which acts as the GitHub Actions app. GitHub refuses that app as a bypass actor of a ruleset in a
+personal repository ("must be part of the ruleset source or owner organization", tried on 11 December 2026).
 
 ## Decision
 
@@ -31,5 +32,6 @@ The current values are listed in [Repository settings](../topics/repository-sett
 ## Consequences
 
 - A direct push to `main` without a pull request is still possible for the maintainer. Requiring pull requests and CI
-  needs the daily commit to go through a pull request or a GitHub App token first.
+  needs the daily commit to push with a credential that can be a bypass actor first: a deploy key or a GitHub App
+  of our own. A pull request opened with `GITHUB_TOKEN` would not help, because it starts no CI run.
 - A new action, or a new major version, has to be added with its SHA.
