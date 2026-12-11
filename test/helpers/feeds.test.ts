@@ -12,6 +12,7 @@ import { OURAIRPORTS_REPO, ourAirportsCsv } from "../../collector/sources/_ourai
 import { airlinePairs, OVERHEAD_REPO, pairFeature } from "../../collector/sources/_overhead.ts";
 import { punSites } from "../../collector/sources/_pun-chargers.ts";
 import { weeklyStateCases } from "../../collector/sources/_rki-cases.ts";
+import { venueWeek } from "../../collector/sources/_venue-shows.ts";
 import { WASTEWATER_REPO, wastewaterLevels } from "../../collector/sources/_wastewaterscan.ts";
 import { fakeContext, fixture } from "../fake-context.ts";
 
@@ -186,5 +187,28 @@ describe("_conflict-events", () => {
     expect(out[1].properties.extra?.status).toBe("unverified");
     expect(JSON.stringify(out)).not.toContain("peacekeeping chief");
     await expect(conflictEvents(ctx, "gaza.json")).rejects.toThrow();
+  });
+});
+
+describe("_venue-shows", () => {
+  it("counts the coming week's screenings per cinema and leaves out cinemas without any", () => {
+    const venues = [
+      { id: "a", name: "A", lon: -93.6, lat: 41.6 },
+      { id: "b", name: "B", lon: -86.1, lat: 39.8 },
+    ];
+    const show = (start: string, film: string) => ({ venue: "a", film, start });
+    const out = venueWeek(
+      venues,
+      [
+        show("2026-12-11T15:45:00-05:00", "Behemoth!"),
+        show("2026-12-17T20:00:00", "Behemoth!"),
+        show("2026-12-18T20:00:00", "Next week"),
+        show("2026-12-01T20:00:00", "Last week"),
+      ],
+      Date.parse("2026-12-11T12:00:00Z"),
+    );
+    expect(out).toHaveLength(1);
+    expect(out[0].properties).toMatchObject({ title: "A", value: 2, extra: { films: 1 } });
+    expect(() => venueWeek(venues, [], Date.now())).toThrow(/nothing on/);
   });
 });

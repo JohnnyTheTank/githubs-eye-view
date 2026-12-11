@@ -58,12 +58,12 @@ export default defineSource({
 
 Tools on `ctx` (see `collector/lib/define.ts`):
 
-| Tool                                               | Use                                                                                                               |
-| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `ctx.raw(repo, branch, path)`                      | Builds the `raw.githubusercontent.com` URL.                                                                       |
-| `ctx.json(url)`, `ctx.text(url)`, `ctx.bytes(url)` | Downloads with retries and a size limit.                                                                          |
-| `ctx.listDir(repo, branch, dir)`                   | Lists a folder through the GitHub API, for files whose names contain a date.                                      |
-| `ctx.gaz`                                          | The [Gazetteer](../GLOSSARY.md#gazetteer): countries, US states and counties, airports, cities, free-text places. |
+| Tool                                               | Use                                                                                                                               |
+| -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `ctx.raw(repo, branch, path)`                      | Builds the `raw.githubusercontent.com` URL.                                                                                       |
+| `ctx.json(url)`, `ctx.text(url)`, `ctx.bytes(url)` | Downloads with retries and a size limit.                                                                                          |
+| `ctx.listDir(repo, branch, dir)`                   | Lists a folder through the GitHub API, for files whose names contain a date. Folders with 1,000 or more files are listed in full. |
+| `ctx.gaz`                                          | The [Gazetteer](../GLOSSARY.md#gazetteer): countries, US states and counties, airports, cities, free-text places.                 |
 
 Helpers: `point()`, `num()`, `pick()`, `compact()` in `collector/lib/define.ts`; `parseCsv()`, `tailCsv()`, `parseNdjson()` in
 `collector/lib/csv.ts`; `mercatorToLonLat()`, `decodePolyline()`, `geohashCenter()`, `packedDegMin()`, `ringCentroid()`, `sampleByKey()` in
