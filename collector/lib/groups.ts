@@ -109,7 +109,7 @@ export const GROUPS: Group[] = [
     "transit",
     "#ff8c42",
     "Accidents, road works, blockades and closures.",
-    "queensland-traffic france-road-events bolivia-road-conditions california-chp-incidents louisville-traffic-incidents latvia-road-conditions serbia-road-works seoul-road-incidents romania-road-events colorado-road-alerts utah-idaho-road-events stlouis-road-works tainan-traffic-accidents",
+    "queensland-traffic france-road-events bolivia-road-conditions california-chp-incidents louisville-traffic-incidents latvia-road-conditions serbia-road-works seoul-road-incidents romania-road-events colorado-road-alerts utah-idaho-road-events stlouis-road-works tainan-traffic-accidents socal-lane-closures",
   ),
   g(
     "border-waits",
@@ -269,7 +269,7 @@ export const GROUPS: Group[] = [
     "energy",
     "#ffb020",
     "Current outages and planned cuts.",
-    "germany-power-outages quebec-power-outages pse-power-outages queensland-power-outages western-australia-outages bchydro-outages essential-energy-outages britain-power-cuts arizona-power-outages rocky-mountain-power-outages entergy-outages milwaukee-power-outages nova-scotia-outages xcel-colorado-outages mauritius-power-cuts ukraine-blackout-schedules cordoba-power-cuts florida-power-outages puerto-rico-power-outages california-power-outages poznan-power-outages serbia-power-cuts romania-power-cuts ukpn-power-cuts dte-power-outages chattanooga-power-outages austin-power-outages us-county-power-outages",
+    "germany-power-outages quebec-power-outages pse-power-outages queensland-power-outages western-australia-outages bchydro-outages essential-energy-outages britain-power-cuts arizona-power-outages rocky-mountain-power-outages entergy-outages milwaukee-power-outages nova-scotia-outages xcel-colorado-outages mauritius-power-cuts ukraine-blackout-schedules cordoba-power-cuts florida-power-outages puerto-rico-power-outages california-power-outages poznan-power-outages serbia-power-cuts romania-power-cuts ukpn-power-cuts dte-power-outages chattanooga-power-outages austin-power-outages us-county-power-outages sse-power-cuts seattle-city-light-outages new-york-power-outages georgia-power-outages northeast-power-outages belize-power-cuts",
   ),
   g(
     "ev-charging",

@@ -83,6 +83,7 @@ export function setupPopups(map: MapLibre, store: LayerStore, onOpen: () => void
         // A merged layer: each feature remembers which of the layer's sources it came from.
         const from = s.sources[Number(p._s ?? 0)];
         const rows = Object.entries((p.extra ?? {}) as Record<string, unknown>)
+          .filter(([, v]) => v != null && v !== "")
           .slice(0, 10)
           .map(([k, v]) => `<tr><th>${esc(k.replace(/_/g, " "))}</th><td>${esc(v)}</td></tr>`)
           .join("");

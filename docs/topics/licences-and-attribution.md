@@ -19,6 +19,9 @@
   event, the municipality, the date and a link to one news report are shown, not the AI-written titles and summaries.
 - **Government travel advice:** the UK warnings are published under the Open Government Licence v3.0, the Canadian advice
   under the Open Government Licence – Canada, the Dutch advice under CC0.
+- **German bathing waters:** the ratings and samples come from the state authorities. Hamburg and Saxony ask to be named
+  as the source (dl-de/by-2-0); each dot links to the authority's page where there is one. Photos and profile texts, which
+  Lower Saxony reserves, are not used.
 - **Gazetteer:** countries from [mledoze/countries](https://github.com/mledoze/countries) (ODbL 1.0); US counties from the
   US Census Bureau Gazetteer (public domain); airports from [OurAirports](https://ourairports.com/data/) (public domain);
   cities from [GeoNames](https://www.geonames.org/) (CC BY 4.0).
