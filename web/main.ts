@@ -3,8 +3,9 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import "./style.css";
 import { THEMES } from "../collector/lib/themes.ts";
-import { FEATURED, type Manifest, type ManifestEntry } from "./config.ts";
+import { FEATURED } from "./config.ts";
 import { LayerStore } from "./layers.ts";
+import type { Catalogue, LayerEntry } from "./lib/catalogue.ts";
 import { setupPanel } from "./panel.ts";
 import { setupPopups } from "./popup.ts";
 import { ago } from "./util.ts";
@@ -115,16 +116,22 @@ if (mobile.matches) panel.classList.add("hidden");
 window.addEventListener("resize", fitPadding);
 
 // ---------- boot ----------
-function initialLayers(sources: ManifestEntry[]): string[] {
+/** Links and remembered selections may name a source that is now part of a merged layer. */
+function layerIdsFor(ids: string[], layers: LayerEntry[]): string[] {
+  const alias = new Map(layers.flatMap((l) => l.sources.map((x) => [x.id, l.id] as const)));
+  return [...new Set(ids.map((id) => alias.get(id) ?? id))];
+}
+
+function initialLayers(layers: LayerEntry[]): string[] {
   const params = new URLSearchParams(location.search);
   const theme = params.get("theme");
-  if (theme && theme in THEMES) return sources.filter((s) => s.theme === theme).map((s) => s.id);
+  if (theme && theme in THEMES) return layers.filter((s) => s.theme === theme).map((s) => s.id);
   const list = params.get("layers");
-  if (list === "all") return sources.map((s) => s.id);
-  if (list) return list.split(",");
+  if (list === "all") return layers.map((s) => s.id);
+  if (list) return layerIdsFor(list.split(","), layers);
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "null");
-    if (Array.isArray(saved)) return saved;
+    if (Array.isArray(saved)) return layerIdsFor(saved, layers);
   } catch {
     // a broken entry just means: start with the highlights
   }
@@ -132,25 +139,26 @@ function initialLayers(sources: ManifestEntry[]): string[] {
 }
 
 /** A link that opens the map with the same layers and view. */
-function shareUrl(store: LayerStore, sources: ManifestEntry[]): string {
+function shareUrl(store: LayerStore, sources: LayerEntry[]): string {
   const ids = [...store.enabled].sort();
   const same = (other: string[]) => other.length === ids.length && other.every((id) => store.enabled.has(id));
-  const withData = (list: ManifestEntry[]) => list.filter((s) => s.count > 0).map((s) => s.id);
+  const withData = (list: LayerEntry[]) => list.filter((s) => s.count > 0).map((s) => s.id);
   const theme = Object.keys(THEMES).find((t) => same(withData(sources.filter((s) => s.theme === t))));
   const query = same(withData(sources)) ? "?layers=all" : theme ? `?theme=${theme}` : `?layers=${ids.join(",")}`;
   return `${location.origin}${location.pathname}${query}${location.hash}`;
 }
 
 async function boot() {
-  const res = await fetch("data/manifest.json", { cache: "no-cache" });
-  const manifest: Manifest = await res.json();
-  const sources = manifest.sources;
+  const res = await fetch("data/layers.json", { cache: "no-cache" });
+  const catalogue: Catalogue = await res.json();
+  const sources = catalogue.layers;
   const store = new LayerStore(map, new Map(sources.map((s) => [s.id, s])), styleReady);
   const withData = sources.filter((s) => s.count > 0);
 
-  document.getElementById("repo-count")!.textContent = String(new Set(withData.map((s) => s.repo)).size);
+  const datasets = withData.flatMap((s) => s.sources);
+  document.getElementById("repo-count")!.textContent = String(new Set(datasets.map((x) => x.repo)).size);
   document.getElementById("updated")!.textContent =
-    `${withData.length} layers · last collected ${ago(manifest.generatedAt)}`;
+    `${withData.length} layers · ${datasets.length} datasets · collected ${ago(catalogue.generatedAt)}`;
 
   setupPanel(sources, store, {
     zoomTo(id) {

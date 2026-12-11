@@ -27,6 +27,10 @@ A website that measurements show to be blocked in a country.
 
 Vehicles of one line arriving together, followed by a long gap.
 
+### Catalogue
+
+`data/layers.json`: the [Layers](#layer) the [Globe](#globe) offers with their [Sources](#source), derived from the [Manifest](#manifest) at build time.
+
 ### Category
 
 One of four broad groups a [Source](#source) belongs to: `nature`, `transport`, `infrastructure` and `society`. It sets
@@ -205,7 +209,7 @@ A block of IP addresses announced in the internet's routing system (BGP).
 ### Layer
 
 What a [Source](#source) becomes on the [Globe](#globe): one GeoJSON file, drawn with one [Style](#style), switchable in the
-[Layer panel](#layer-panel). One source produces exactly one layer.
+[Layer panel](#layer-panel). Usually one source produces one layer; a [Merged layer](#merged-layer) combines several.
 
 ### Layer panel
 
@@ -223,6 +227,10 @@ The compact form of a [Layer](#layer) that the browser draws: positions and size
 ### MAX pass
 
 A flat-rate pass of the French railway for young people and seniors with a limited number of seats per train.
+
+### Merged layer
+
+One [Layer](#layer) built from several [Sources](#source) that show the same kind of thing, such as bear sightings or power outages. Defined in `collector/lib/groups.ts` ([ADR 0017](adr/0017-merged-layers.md)).
 
 ### MMSI
 

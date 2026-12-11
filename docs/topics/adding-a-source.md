@@ -21,7 +21,9 @@ file in that folder automatically, so there is no registry to edit.
    - `license`: the repo's SPDX id, or `unspecified` when the repo has no licence file.
    - `collect(ctx)`: downloads and returns an array of [Features](../GLOSSARY.md#feature).
 4. Run it on its own: `npm run collect -- --only <id>` and check `data/<id>.geojson`: the points must land in the right place.
-5. Run `npm run docs:sources` to refresh [the source catalogue](../sources.md).
+5. If a layer for the same kind of thing exists, add the id to its group in `collector/lib/groups.ts`; if a second source
+   of a kind appears, create the group ([Merged layer](../GLOSSARY.md#merged-layer)).
+6. Run `npm run docs:sources` to refresh [the source catalogue](../sources.md).
 
 ## Writing `collect`
 

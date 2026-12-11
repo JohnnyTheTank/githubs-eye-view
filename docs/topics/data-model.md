@@ -47,6 +47,8 @@ The types are defined in `collector/lib/define.ts` (collector) and `web/config.t
 
 Derived from the GeoJSON at build time ([ADR 0015](../adr/0015-compact-map-files.md)), types in `web/lib/mapdata.ts`:
 
+- `data/layers.json` ([Catalogue](../GLOSSARY.md#catalogue)): the layers shown in the browser, each with its member sources
+  (types in `web/lib/catalogue.ts`). Feature property `_s` is the index of the source within a merged layer.
 - `data/map/<id>.json` ([Map file](../GLOSSARY.md#map-file)): `n`, then `pt` (flat `[lon, lat, …]` in 1/10000 degree and
   sizes 0..100), `ln` and `pg` (delta-encoded, simplified lines and polygon rings).
 - `data/details/<id>/<n>.json` ([Detail chunk](../GLOSSARY.md#detail-chunk)): the properties of features `250·n` and up.

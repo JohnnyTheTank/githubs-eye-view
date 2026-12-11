@@ -1,37 +1,71 @@
-import {
-  cpSync,
-  createReadStream,
-  existsSync,
-  mkdirSync,
-  readdirSync,
-  readFileSync,
-  statSync,
-  writeFileSync,
-} from "node:fs";
+import { cpSync, createReadStream, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join, normalize, resolve } from "node:path";
 import { defineConfig, type Plugin } from "vite";
+import { GROUPS } from "./collector/lib/groups.ts";
+import type { Manifest } from "./web/config.ts";
+import { type Catalogue, type LayerEntry, mergeFeatures, planLayers } from "./web/lib/catalogue.ts";
 import { detailChunks, encodeLayer, type Feature } from "./web/lib/mapdata.ts";
 
 const DATA_DIR = resolve(import.meta.dirname, "data");
 
-function readFeatures(id: string): Feature[] | undefined {
+function readFeatures(id: string): Feature[] {
   const file = join(DATA_DIR, `${id}.geojson`);
-  return existsSync(file) ? JSON.parse(readFileSync(file, "utf8")).features : undefined;
+  return existsSync(file) ? JSON.parse(readFileSync(file, "utf8")).features : [];
 }
 
-/** Writes data/map/<id>.json and data/details/<id>/<chunk>.json for every layer (ADR 0015). */
+function plan(): Catalogue {
+  const manifest: Manifest = JSON.parse(readFileSync(join(DATA_DIR, "manifest.json"), "utf8"));
+  return { generatedAt: manifest.generatedAt, layers: planLayers(manifest, GROUPS) };
+}
+
+/** The merged features of one layer, ready to be encoded. */
+function buildLayer(layer: LayerEntry) {
+  const dedupe = GROUPS.find((g) => g.id === layer.id)?.dedupe;
+  return mergeFeatures(
+    layer.sources.map((s) => readFeatures(s.id)),
+    dedupe,
+  );
+}
+
+/** The catalogue with the feature counts that remain after merging. */
+function countedCatalogue(counts: Map<string, number>): Catalogue {
+  const catalogue = plan();
+  for (const layer of catalogue.layers) layer.count = counts.get(layer.id) ?? layer.count;
+  return catalogue;
+}
+
+/** Writes data/layers.json, data/map/<layer>.json and data/details/<layer>/<chunk>.json (ADR 0015, 0017). */
 function writeCompact(out: string) {
   mkdirSync(join(out, "map"), { recursive: true });
-  for (const file of readdirSync(DATA_DIR)) {
-    if (!file.endsWith(".geojson")) continue;
-    const id = file.slice(0, -".geojson".length);
-    const features = readFeatures(id)!;
-    writeFileSync(join(out, "map", `${id}.json`), JSON.stringify(encodeLayer(features)));
-    mkdirSync(join(out, "details", id), { recursive: true });
+  const counts = new Map<string, number>();
+  for (const layer of plan().layers) {
+    const { features, size } = buildLayer(layer);
+    counts.set(layer.id, features.length);
+    if (features.length === 0) continue;
+    writeFileSync(join(out, "map", `${layer.id}.json`), JSON.stringify(encodeLayer(features, size)));
+    mkdirSync(join(out, "details", layer.id), { recursive: true });
     detailChunks(features).forEach((chunk, k) => {
-      writeFileSync(join(out, "details", id, `${k}.json`), JSON.stringify(chunk));
+      writeFileSync(join(out, "details", layer.id, `${k}.json`), JSON.stringify(chunk));
     });
   }
+  writeFileSync(join(out, "layers.json"), JSON.stringify(countedCatalogue(counts)));
+}
+
+/** Development only: one merged layer at a time, kept until the next collection run. */
+const cache = new Map<string, ReturnType<typeof buildLayer>>();
+let cachedFor = "";
+function devLayer(id: string) {
+  const catalogue = plan();
+  if (catalogue.generatedAt !== cachedFor) cache.clear();
+  cachedFor = catalogue.generatedAt;
+  const layer = catalogue.layers.find((l) => l.id === id);
+  if (!layer) return undefined;
+  let built = cache.get(id);
+  if (!built) {
+    built = buildLayer(layer);
+    cache.set(id, built);
+  }
+  return built;
 }
 
 /**
@@ -46,15 +80,21 @@ function dataDir(): Plugin {
       server.middlewares.use("/data", (req, res, next) => {
         const rel = normalize(decodeURIComponent((req.url ?? "/").split("?")[0])).replace(/^(\.\.[/\\])+/, "");
 
-        const compact = /^[/\\]?(map|details)[/\\]([a-z0-9-]+)(?:[/\\](\d+))?\.json$/.exec(rel);
-        if (compact) {
-          const features = readFeatures(compact[2]);
-          if (!features) return next();
-          const body = compact[1] === "map" ? encodeLayer(features) : detailChunks(features)[Number(compact[3])];
+        const send = (body: unknown) => {
           res.setHeader("content-type", "application/json");
           res.setHeader("cache-control", "no-cache");
-          res.end(JSON.stringify(body ?? []));
-          return;
+          res.end(JSON.stringify(body));
+        };
+        if (/^[/\\]?layers\.json$/.test(rel)) return send(plan());
+        const compact = /^[/\\]?(map|details)[/\\]([a-z0-9-]+)(?:[/\\](\d+))?\.json$/.exec(rel);
+        if (compact) {
+          const built = devLayer(compact[2]);
+          if (!built) return next();
+          return send(
+            compact[1] === "map"
+              ? encodeLayer(built.features, built.size)
+              : (detailChunks(built.features)[Number(compact[3])] ?? []),
+          );
         }
 
         const file = join(DATA_DIR, rel);

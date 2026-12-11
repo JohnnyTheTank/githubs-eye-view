@@ -13,7 +13,7 @@ Live map: https://johnnythetank.github.io/githubs-eye/
    repositories that scrape the world every day: flights and ships, but also bears and broken ice-cream machines."
 2. **Themes:** in the [Layer panel](../GLOSSARY.md#layer-panel) press "Show" next to _Flights & airspace_, then
    _Ships & seaways_, then _Wildlife_.
-3. **Bears in Japan:** https://johnnythetank.github.io/githubs-eye/?layers=japan-bear-sightings#view=5/38/139 and click a
+3. **Bears in Japan:** https://johnnythetank.github.io/githubs-eye/?layers=bear-sightings#view=5/38/139 and click a
    dot. Show the link to the repository in the popup.
 4. **GPS jamming** (the red squares): https://johnnythetank.github.io/githubs-eye/?layers=gps-jamming#view=4.2/32/45, from
    Eastern Europe to the Gulf.

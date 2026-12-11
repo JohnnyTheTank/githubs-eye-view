@@ -3,32 +3,32 @@
  * Rows are created once and then updated in place, so open descriptions and scroll position survive.
  */
 import { THEMES, type Theme } from "../collector/lib/themes.ts";
-import type { ManifestEntry } from "./config.ts";
 import { colorOf, type LayerStore } from "./layers.ts";
+import type { LayerEntry } from "./lib/catalogue.ts";
 import { ago, esc } from "./util.ts";
 
 /** With more layers on than this, the "on the map" list shows a summary instead of one chip per layer. */
 const CHIP_LIMIT = 40;
 
-export function matches(s: ManifestEntry, q: string): boolean {
-  const theme = THEMES[s.theme]?.label ?? "";
-  const hay = `${s.name} ${s.description} ${s.repo} ${s.unit ?? ""} ${theme}`.toLowerCase();
+export function matches(s: LayerEntry, q: string): boolean {
+  const sources = s.sources.map((x) => `${x.name} ${x.repo} ${x.unit ?? ""}`).join(" ");
+  const hay = `${s.name} ${s.description} ${THEMES[s.theme]?.label ?? ""} ${sources}`.toLowerCase();
   return q
     .toLowerCase()
     .split(/\s+/)
     .every((w) => hay.includes(w));
 }
 
-export function setupPanel(sources: ManifestEntry[], store: LayerStore, actions: { zoomTo(id: string): void }) {
+export function setupPanel(sources: LayerEntry[], store: LayerStore, actions: { zoomTo(id: string): void }) {
   const browse = document.getElementById("browse")!;
   const activeEl = document.getElementById("active")!;
   const searchEl = document.getElementById("search") as HTMLInputElement;
   const resultsEl = document.getElementById("results")!;
   const byName = [...sources].sort((a, b) => a.name.localeCompare(b.name));
-  const inTheme = new Map<Theme, ManifestEntry[]>();
+  const inTheme = new Map<Theme, LayerEntry[]>();
   for (const s of byName) inTheme.set(s.theme, [...(inTheme.get(s.theme) ?? []), s]);
 
-  function row(s: ManifestEntry): string {
+  function row(s: LayerEntry): string {
     const empty = s.count === 0;
     return `
       <li class="item ${empty ? "disabled" : ""}" data-row="${s.id}" style="--c:${colorOf(s)}">
@@ -36,6 +36,7 @@ export function setupPanel(sources: ManifestEntry[], store: LayerStore, actions:
           <input type="checkbox" data-id="${s.id}" ${empty ? "disabled" : ""} />
           <span class="dot"></span>
           <span class="name">${esc(s.name)}</span>
+          ${s.sources.length > 1 ? `<span class="parts" title="Merged from ${s.sources.length} datasets">${s.sources.length}×</span>` : ""}
           <span class="badge" hidden></span>
           <span class="count">${s.count.toLocaleString()}</span>
         </label>
@@ -44,16 +45,20 @@ export function setupPanel(sources: ManifestEntry[], store: LayerStore, actions:
       </li>`;
   }
 
-  function about(s: ManifestEntry): string {
-    return `<div class="about">
-      <p>${esc(s.description)}</p>
-      <p class="small">
-        <a href="https://github.com/${esc(s.repo)}" target="_blank" rel="noopener">${esc(s.repo)} ↗</a>
-        ${s.unit ? ` · value: ${esc(s.unit)}` : ""}
-        ${s.license ? ` · licence: ${esc(s.license)}` : ""}
-        ${s.updatedAt ? ` · data from ${esc(ago(s.updatedAt))}` : ""}
-        ${s.status === "error" ? " · last update failed, showing older data" : ""}
-      </p></div>`;
+  function about(s: LayerEntry): string {
+    const items = s.sources
+      .map(
+        (x) => `<p class="small">
+          ${s.sources.length > 1 ? `${esc(x.name)}: ` : ""}
+          <a href="https://github.com/${esc(x.repo)}" target="_blank" rel="noopener">${esc(x.repo)} ↗</a>
+          ${x.unit ? ` · value: ${esc(x.unit)}` : ""}
+          ${x.license ? ` · licence: ${esc(x.license)}` : ""}
+          ${x.updatedAt ? ` · data from ${esc(ago(x.updatedAt))}` : ""}
+          ${x.status === "error" ? " · last update failed, showing older data" : ""}
+        </p>`,
+      )
+      .join("");
+    return `<div class="about"><p>${esc(s.description)}</p>${items}</div>`;
   }
 
   browse.innerHTML = (Object.keys(THEMES) as Theme[])
@@ -82,7 +87,8 @@ export function setupPanel(sources: ManifestEntry[], store: LayerStore, actions:
       li.querySelector("input")!.checked = on;
       const badge = li.querySelector<HTMLElement>(".badge")!;
       const s = store.byId.get(id)!;
-      const text = store.loading.has(id) ? "loading" : s.count === 0 ? "no data" : s.status === "error" ? "stale" : "";
+      const stale = s.sources.every((x) => x.status === "error");
+      const text = store.loading.has(id) ? "loading" : s.count === 0 ? "no data" : stale ? "stale" : "";
       badge.textContent = text;
       badge.hidden = text === "";
     }

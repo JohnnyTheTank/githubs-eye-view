@@ -10,12 +10,12 @@ How the map stays fast with hundreds of layers, and what to watch when changing 
 | "Everything" | 3.5 MB / 1.2 MB            | all [Map files](../GLOSSARY.md#map-file)             |
 | Click        | a few KB                   | one [Detail chunk](../GLOSSARY.md#detail-chunk)      |
 
-Measured on 2026-12-11 with 293 layers and 139 000 features. Program code adds about 0.45 MB compressed (mostly MapLibre),
+Measured on 2026-12-11 with 293 datasets in 173 layers and 139 000 features. Program code adds about 0.45 MB compressed (mostly MapLibre),
 plus the basemap tiles.
 
 ## Rendering
 
-Measured with Chrome on an Apple M1 Pro with everything on: loaded in 2 s, 60 frames per second. With the processor slowed
+Measured with Chrome on an Apple M1 Pro with everything on: loaded in 1.3 s, 60 frames per second. With the processor slowed
 four times: 10 s, 48 frames per second.
 
 ## Rules

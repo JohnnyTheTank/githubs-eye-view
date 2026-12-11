@@ -633,3 +633,12 @@ a:hover {
     padding: 11px 18px;
   }
 }
+
+.parts {
+  flex: none;
+  padding: 0 4px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 4px;
+  font-size: 10px;
+  opacity: 0.6;
+}

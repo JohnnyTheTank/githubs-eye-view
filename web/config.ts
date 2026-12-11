@@ -40,12 +40,12 @@ export const CATEGORY_COLORS: Record<Category, string> = {
  */
 export const FEATURED: string[] = [
   "flown-flight-tracks",
-  "world-cargo-ships",
-  "japan-bear-sightings",
+  "ship-positions",
+  "bear-sightings",
   "antarctic-icebergs",
   "whale-sightings",
   "lightning-strikes",
-  "usgs-earthquakes",
+  "earthquakes",
   "gps-jamming",
   "ufo-sightings",
   "mcbroken",

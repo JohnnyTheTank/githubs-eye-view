@@ -11,7 +11,7 @@
   layers only the totals are shown.
 - **Themes** ([ADR 0016](../adr/0016-themes-in-the-layer-panel.md)): "Show" replaces the map's layers with the theme;
   clicking the name unfolds its layers.
-- Each layer: checkbox (the coloured dot), name, feature count, badges `loading`, `stale` and `no data`, ⌖ to zoom to it,
+- Each layer: checkbox (the coloured dot), name, "n×" for a [Merged layer](../GLOSSARY.md#merged-layer), feature count, badges `loading`, `stale` and `no data`, ⌖ to zoom to it,
   and `i` for description, repository, unit, licence and data age.
 - The selection is remembered in `localStorage`.
 - On phones the panel is a sheet over the lower part of the screen and starts closed.

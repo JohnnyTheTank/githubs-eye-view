@@ -56,6 +56,7 @@ export function setupPopups(map: MapLibre, store: LayerStore, onOpen: () => void
     const s = store.byId.get(hit.layer)!;
     const node = document.createElement("div");
     const head = `<div class="pop-src" style="--c:${colorOf(s)}">${esc(s.name)}</div>`;
+    const merged = s.sources.length > 1;
     const pager =
       hits.length > 1
         ? `<div class="pop-pager"><button type="button" data-step="-1" aria-label="Previous">‹</button>
@@ -70,6 +71,8 @@ export function setupPopups(map: MapLibre, store: LayerStore, onOpen: () => void
     popup.setDOMContent(node);
     details(hit)
       .then((p) => {
+        // A merged layer: each feature remembers which of the layer's sources it came from.
+        const from = s.sources[Number(p._s ?? 0)];
         const rows = Object.entries((p.extra ?? {}) as Record<string, unknown>)
           .slice(0, 10)
           .map(([k, v]) => `<tr><th>${esc(k.replace(/_/g, " "))}</th><td>${esc(v)}</td></tr>`)
@@ -78,17 +81,18 @@ export function setupPopups(map: MapLibre, store: LayerStore, onOpen: () => void
           p.label != null
             ? esc(p.label)
             : p.value != null
-              ? `${esc(p.value)}${s.unit ? ` <small>${esc(s.unit)}</small>` : ""}`
+              ? `${esc(p.value)}${from.unit ? ` <small>${esc(from.unit)}</small>` : ""}`
               : "";
         const link = safeUrl(p.url);
         node.innerHTML = `${head}
           <h3>${esc(p.title ?? "")}</h3>
           ${value ? `<div class="pop-val">${value}</div>` : ""}
+          ${merged ? `<div class="pop-time">${esc(from.name)}</div>` : ""}
           ${p.time ? `<div class="pop-time">${esc(ago(String(p.time)))}</div>` : ""}
           ${rows ? `<table>${rows}</table>` : ""}
           <div class="pop-links">
             ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">Details ↗</a>` : ""}
-            <a href="https://github.com/${esc(s.repo)}" target="_blank" rel="noopener">${esc(s.repo)} ↗</a>
+            <a href="https://github.com/${esc(from.repo)}" target="_blank" rel="noopener">${esc(from.repo)} ↗</a>
           </div>${pager}`;
       })
       .catch(() => {

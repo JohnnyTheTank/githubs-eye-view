@@ -1,6 +1,7 @@
 /** Owns the data layers on the map: which are on, loading them, drawing them, removing them. */
 import type { ExpressionSpecification, Map as MapLibre } from "maplibre-gl";
-import { CATEGORY_COLORS, type ManifestEntry } from "./config.ts";
+import { CATEGORY_COLORS } from "./config.ts";
+import type { LayerEntry } from "./lib/catalogue.ts";
 import { decodeLayer, type MapFile } from "./lib/mapdata.ts";
 
 const PARALLEL_DOWNLOADS = 6;
@@ -10,7 +11,7 @@ const SUFFIXES = ["halo", "core", "heat", "line", "fill", "outline"] as const;
 
 export type Bounds = [[number, number], [number, number]];
 
-export function colorOf(s: ManifestEntry): string {
+export function colorOf(s: LayerEntry): string {
   return s.color ?? CATEGORY_COLORS[s.category];
 }
 
@@ -29,7 +30,7 @@ export class LayerStore {
 
   constructor(
     private map: MapLibre,
-    readonly byId: Map<string, ManifestEntry>,
+    readonly byId: Map<string, LayerEntry>,
     private styleReady: Promise<void>,
   ) {}
 
@@ -139,7 +140,7 @@ export class LayerStore {
     }
   }
 
-  private draw(s: ManifestEntry, file: MapFile) {
+  private draw(s: LayerEntry, file: MapFile) {
     const map = this.map;
     const fc = decodeLayer(file);
     map.addSource(s.id, { type: "geojson", data: fc as any });

@@ -105,8 +105,7 @@ function ring(r: Pos[]): number[] {
   return packLine(s.length >= 4 ? s : r);
 }
 
-export function encodeLayer(features: Feature[]): MapFile {
-  const size = sizes(features);
+export function encodeLayer(features: Feature[], size: number[] = sizes(features)): MapFile {
   const c: number[] = [];
   const v: number[] = [];
   const index: number[] = [];
