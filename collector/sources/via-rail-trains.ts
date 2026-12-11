@@ -13,7 +13,7 @@ export default defineSource({
   id: "via-rail-trains",
   name: "VIA Rail trains",
   repo: "lchski/train-status-data",
-  category: "infrastructure",
+  category: "transport",
   description:
     "Position of every VIA Rail Canada train on the move in the latest snapshot, sized by its current delay.",
   unit: "minutes late",

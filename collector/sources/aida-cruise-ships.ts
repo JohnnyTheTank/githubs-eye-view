@@ -5,7 +5,7 @@ export default defineSource({
   id: "aida-cruise-ships",
   name: "AIDA cruise ships",
   repo: "jtepe/aida-ship-locations",
-  category: "infrastructure",
+  category: "transport",
   description: "Latest reported position of every AIDA Cruises ship, with speed and weather on board.",
   unit: "knots",
   color: "#ff4f8b",

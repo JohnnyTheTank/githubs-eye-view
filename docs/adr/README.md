@@ -18,3 +18,4 @@ Each ADR records one decision: the context, what we decided and what follows fro
 | [0011](0011-regions-as-points.md)                    | Show region-level data as region points                  | Accepted |
 | [0012](0012-lazy-layer-loading.md)                   | Load layers lazily in the browser                        | Accepted |
 | [0013](0013-leave-out-implausible-data.md)           | Leave out data that looks implausible                    | Accepted |
+| [0014](0014-layer-data-on-the-site.md)               | Keep layer data on the published site, not in git        | Accepted |

@@ -17,6 +17,7 @@ const stats = new Map(manifest?.sources.map((s) => [s.id, s]));
 
 const LABELS: Record<Category, string> = {
   nature: "Nature & environment",
+  transport: "Planes, ships & transport",
   infrastructure: "Infrastructure & economy",
   society: "Society, health & oddities",
 };

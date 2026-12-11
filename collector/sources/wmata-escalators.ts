@@ -115,7 +115,7 @@ export default defineSource({
   id: "wmata-escalators",
   name: "Washington Metro escalator outages",
   repo: "CetiAlphaFive/wmata-escalators",
-  category: "infrastructure",
+  category: "transport",
   description: "A Washington DC Metro station with escalators out of service in the latest hourly snapshot.",
   unit: "escalators out",
   color: "#ff4d6d",

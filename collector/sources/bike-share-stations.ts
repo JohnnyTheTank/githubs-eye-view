@@ -70,7 +70,7 @@ export default defineSource({
   id: "bike-share-stations",
   name: "Bike-share stations",
   repo: "MaxHalford/bike-sharing-history",
-  category: "infrastructure",
+  category: "transport",
   description: `Bikes available right now at bike-share docks in ${CITIES.length} cities around the world (up to ${PER_CITY} stations per city).`,
   unit: "bikes available",
   color: "#7cff6b",

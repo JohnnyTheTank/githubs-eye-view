@@ -1,4 +1,4 @@
-export type Category = "nature" | "infrastructure" | "society";
+export type Category = "nature" | "transport" | "infrastructure" | "society";
 
 export interface ManifestEntry {
   id: string;
@@ -24,6 +24,7 @@ export interface Manifest {
 
 export const CATEGORIES: Record<Category, { label: string; color: string; icon: string }> = {
   nature: { label: "Nature & environment", color: "#3ee6a6", icon: "◐" },
+  transport: { label: "Planes, ships & transport", color: "#5cb8ff", icon: "✈" },
   infrastructure: { label: "Infrastructure & economy", color: "#ffb347", icon: "◈" },
   society: { label: "Society, health & oddities", color: "#ff5fa2", icon: "◉" },
 };

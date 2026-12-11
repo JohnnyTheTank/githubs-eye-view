@@ -1,6 +1,6 @@
 # 0002: Collect daily in GitHub Actions and commit the result
 
-- Status: Accepted
+- Status: Accepted; committing the layer files was replaced by [ADR 0014](0014-layer-data-on-the-site.md)
 - Date: 2026-12-11
 
 ## Context

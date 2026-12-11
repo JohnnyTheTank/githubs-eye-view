@@ -16,7 +16,7 @@ export default defineSource({
   id: "bolivia-road-conditions",
   name: "Bolivia road blockades and closures",
   repo: "mauforonda/transitabilidad-bolivia",
-  category: "infrastructure",
+  category: "transport",
   description:
     "A road section in Bolivia that the national road agency (ABC) currently reports as blocked, closed, restricted or only passable with caution.",
   unit: "severity (1 caution … 3 impassable)",

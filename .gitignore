@@ -4,3 +4,6 @@ dist
 .DS_Store
 *.log
 .cache
+
+# Layer data lives on the published site, not in git (ADR 0014)
+data/*.geojson

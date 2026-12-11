@@ -1,6 +1,6 @@
 import type { Gazetteer } from "./gazetteer.ts";
 
-export type Category = "nature" | "infrastructure" | "society";
+export type Category = "nature" | "transport" | "infrastructure" | "society";
 
 /** How the web app draws a layer. */
 export type LayerStyle = "point" | "heat" | "line" | "fill";

@@ -181,19 +181,21 @@ async function addLayer(s: ManifestEntry) {
         paint: { "line-color": color, "line-width": 0.8, "line-opacity": 0.8 },
       });
     }
-    // Lines are drawn for every style so mixed sources still show their LineStrings.
-    map.addLayer({
-      id: `${s.id}::line`,
-      type: "line",
-      source: s.id,
-      filter: ["==", ["geometry-type"], "LineString"],
-      layout: { "line-cap": "round", "line-join": "round" },
-      paint: {
-        "line-color": color,
-        "line-width": ["interpolate", ["linear"], ["zoom"], 1, 1.2, 8, 3],
-        "line-opacity": 0.85,
-      },
-    });
+    // Only add a line layer when there are lines: with hundreds of layers every one counts.
+    const hasLines = fc.features.some((f) => (f.geometry as { type: string }).type.endsWith("LineString"));
+    if (hasLines)
+      map.addLayer({
+        id: `${s.id}::line`,
+        type: "line",
+        source: s.id,
+        filter: ["==", ["geometry-type"], "LineString"],
+        layout: { "line-cap": "round", "line-join": "round" },
+        paint: {
+          "line-color": color,
+          "line-width": ["interpolate", ["linear"], ["zoom"], 1, 1.2, 8, 3],
+          "line-opacity": 0.85,
+        },
+      });
     if (s.style !== "heat") {
       // "zoom" must be the input of the top-level interpolate, so the per-feature factor goes into each stop.
       const stops = dense ? [1, 1.2, 6, 3, 12, 6] : [1, 2.2, 6, 5, 12, 9];
@@ -387,7 +389,18 @@ function matches(s: ManifestEntry, q: string): boolean {
     .every((w) => hay.includes(w));
 }
 
+let renderQueued = false;
+/** Coalesces redraws: switching on hundreds of layers must not rebuild the list hundreds of times. */
 function renderList() {
+  if (renderQueued) return;
+  renderQueued = true;
+  requestAnimationFrame(() => {
+    renderQueued = false;
+    drawList();
+  });
+}
+
+function drawList() {
   if (!manifest) return;
   const q = searchEl.value.trim();
   const html: string[] = [];

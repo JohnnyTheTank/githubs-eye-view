@@ -12,7 +12,7 @@ file in that folder automatically, so there is no registry to edit.
 3. Export `defineSource({...})` as default. Fill in:
    - `name`: short English title shown in the layer panel.
    - `repo`: `owner/repo`.
-   - `category`: `nature`, `infrastructure` or `society` (see [Category](../GLOSSARY.md#category)).
+   - `category`: `nature`, `transport`, `infrastructure` or `society` (see [Category](../GLOSSARY.md#category)).
    - `description`: one English sentence saying what a dot means.
    - `unit`: what `value` measures (optional).
    - `color`: a hex colour that stands out on a dark globe.

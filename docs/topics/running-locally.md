@@ -4,6 +4,7 @@ Requirements: Node 22+, npm, optionally the GitHub CLI (`gh`) for a token.
 
 ```bash
 npm install
+npm run restore                                   # current data from the live site, or:
 GITHUB_TOKEN=$(gh auth token) npm run collect   # fills data/ (takes a few minutes)
 npm run dev                                       # http://localhost:5173
 ```

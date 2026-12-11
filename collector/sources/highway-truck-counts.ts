@@ -5,7 +5,7 @@ export default defineSource({
   id: "highway-truck-counts",
   name: "Trucks on US highway cameras",
   repo: "Bfucil/freight-data",
-  category: "infrastructure",
+  category: "transport",
   description: "Trucks counted by object detection in the latest daylight frame of each US state DOT highway camera.",
   unit: "trucks in frame",
   color: "#f4d35e",

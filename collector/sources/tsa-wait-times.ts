@@ -4,7 +4,7 @@ export default defineSource({
   id: "tsa-wait-times",
   name: "US airport security wait times",
   repo: "BorisHaz/tsa-wait-times",
-  category: "infrastructure",
+  category: "transport",
   description: "Current TSA security checkpoint wait at a major US airport; bigger dots mean longer queues.",
   unit: "minutes",
   color: "#ffb02e",

@@ -96,7 +96,7 @@ export default defineSource({
   id: "db-rail-disruptions",
   name: "Deutsche Bahn disruptions",
   repo: "jfowl/bahn-de-disruptions-tracker",
-  category: "infrastructure",
+  category: "transport",
   description:
     "A current Deutsche Bahn disruption or construction notice, placed at the affected route or its main city.",
   color: "#ff3b4e",
