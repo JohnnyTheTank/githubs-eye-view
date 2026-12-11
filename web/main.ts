@@ -75,12 +75,17 @@ const panel = document.getElementById("panel")!;
 /** Keeps the globe centred in the part of the screen the panel leaves free. */
 function fitPadding() {
   const open = !panel.classList.contains("hidden");
-  map.setPadding({
+  const next = {
     top: 0,
     right: 0,
     left: open && !mobile.matches ? panel.offsetWidth + 20 : 0,
     bottom: open && mobile.matches ? panel.offsetHeight : 0,
-  });
+  };
+  // setPadding is a jump and stops any flight. A phone's keyboard closing after a place search fires resize, which
+  // must not cut that flight short: only a real change of the padding is applied.
+  const now = map.getPadding();
+  if (next.top === now.top && next.right === now.right && next.bottom === now.bottom && next.left === now.left) return;
+  map.setPadding(next);
 }
 
 map.on("style.load", () => {

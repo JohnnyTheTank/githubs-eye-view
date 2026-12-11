@@ -9,6 +9,8 @@ Type a place, a street or a sight and pick it from the list; the [Globe](../GLOS
   closes the list.
 - The camera fits the place's extent, or goes as close as the kind of place suggests (country, town, street, building).
 - On phones the panel closes after picking, so the map is visible.
+- Picking takes the whole tap, so it never opens a popup on the map underneath; the keyboard closing afterwards does not
+  stop the flight.
 - The view ends up in the link like any other camera move ([Share links](sharing.md)); the search text does not.
 - The crosshair button next to the field ("Only what's here") then shows everything the site has there ([Only what's here](area-filter.md)).
 - Not shown in [Embed mode](embed.md).

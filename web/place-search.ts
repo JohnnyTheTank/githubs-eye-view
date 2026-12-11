@@ -112,11 +112,13 @@ export function setupPlaceSearch(form: HTMLFormElement, { map, onFly }: { map: M
     if (places.length > 0 && q === asked) go(places[Math.max(active, 0)]);
     else if (q.length >= MIN_CHARS && q !== asked) void search(q);
   });
-  // mousedown, not click: it comes before the field loses focus and the list closes.
-  list.addEventListener("mousedown", (e) => {
+  // Pressing on the list keeps the focus in the field, so the list stays open until the click picks a place.
+  list.addEventListener("mousedown", (e) => e.preventDefault());
+  // click, not mousedown: picking closes the list, and on a touch screen the rest of the tap would land on the map
+  // underneath and open a popup there.
+  list.addEventListener("click", (e) => {
     const option = (e.target as HTMLElement).closest("[role=option]");
     if (!option) return;
-    e.preventDefault();
     go(places[Number(option.id.slice("place-".length))]);
   });
   input.addEventListener("blur", () => setTimeout(() => form.classList.remove("open"), 150));
