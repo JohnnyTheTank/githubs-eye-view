@@ -2,7 +2,7 @@
 import type { ExpressionSpecification, GeoJSONSource, Map as MapLibre } from "maplibre-gl";
 import { CATEGORY_COLORS } from "./config.ts";
 import type { LayerEntry } from "./lib/catalogue.ts";
-import { decodeLayer, type MapFile, type Range, randomSpot } from "./lib/mapdata.ts";
+import { dataRoot, decodeLayer, type MapFile, type Range, randomSpot } from "./lib/mapdata.ts";
 
 const PARALLEL_DOWNLOADS = 6;
 /** Above this many layers the glow halos are hidden: they double the drawing work and blur into noise. */
@@ -31,6 +31,9 @@ export class LayerStore {
   readonly loading = new Set<string>();
   /** Show only what is new since yesterday. */
   onlyNew = false;
+  /** The past day on the map (docs/features/time-slider.md); undefined means the latest data. */
+  day: string | undefined;
+  private idlers: (() => void)[] = [];
   private queue: string[] = [];
   private active = 0;
   /** Downloads of the current batch, for the progress bar. */
@@ -76,11 +79,26 @@ export class LayerStore {
   setOnlyNew(on: boolean) {
     if (this.onlyNew === on) return;
     this.onlyNew = on;
+    // Only the latest data knows what is new.
+    if (on) void this.setDay(undefined);
     for (const [id, drawn] of this.loaded) {
       this.map.getSource<GeoJSONSource>(id)?.setData(this.dataFor(drawn.file) as any);
       drawn.count = this.countOf(drawn.file);
     }
     this.notify();
+  }
+
+  /** Shows another day, and resolves once every layer on the map has changed. */
+  setDay(day: string | undefined): Promise<void> {
+    if (day !== this.day) {
+      this.day = day;
+      if (day) this.setOnlyNew(false);
+      for (const id of this.loaded.keys()) this.enqueue(id);
+      this.pump();
+      this.notify();
+    }
+    if (this.active === 0 && this.queue.length === 0) return Promise.resolve();
+    return new Promise((resolve) => this.idlers.push(resolve));
   }
 
   private dataFor(file: MapFile) {
@@ -113,11 +131,16 @@ export class LayerStore {
   private add(id: string) {
     if (this.enabled.has(id) || !this.byId.get(id)?.count) return;
     this.enabled.add(id);
-    if (this.loading.has(id) || this.loaded.has(id)) return;
+    if (this.loaded.has(id)) return;
+    this.enqueue(id);
+    this.pump();
+  }
+
+  private enqueue(id: string) {
+    if (this.loading.has(id)) return;
     this.loading.add(id);
     this.queue.push(id);
     this.batch.total++;
-    this.pump();
   }
 
   private remove(id: string) {
@@ -128,9 +151,13 @@ export class LayerStore {
       this.loading.delete(id);
       this.batch.total--;
     }
+    this.undraw(id);
+    this.loaded.delete(id);
+  }
+
+  private undraw(id: string) {
     for (const s of SUFFIXES) if (this.map.getLayer(`${id}::${s}`)) this.map.removeLayer(`${id}::${s}`);
     if (this.map.getSource(id)) this.map.removeSource(id);
-    this.loaded.delete(id);
   }
 
   private pump() {
@@ -141,7 +168,10 @@ export class LayerStore {
         this.active--;
         this.loading.delete(id);
         this.batch.done++;
-        if (this.active === 0 && this.queue.length === 0) this.batch = { total: 0, done: 0 };
+        if (this.active === 0 && this.queue.length === 0) {
+          this.batch = { total: 0, done: 0 };
+          for (const resolve of this.idlers.splice(0)) resolve();
+        }
         for (const resolve of this.waiting.get(id) ?? []) resolve();
         this.waiting.delete(id);
         this.notify();
@@ -150,18 +180,40 @@ export class LayerStore {
     }
   }
 
-  private async load(id: string) {
+  private async load(id: string): Promise<void> {
     const s = this.byId.get(id)!;
+    const day = this.day;
     try {
-      const [res] = await Promise.all([fetch(`data/map/${id}.json`), this.styleReady]);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const file: MapFile = await res.json();
-      if (!this.enabled.has(id) || this.map.getSource(id)) return;
-      this.draw(s, file);
+      const [res] = await Promise.all([fetch(`${dataRoot(day)}/map/${id}.json`), this.styleReady]);
+      // A past day lacks the layers that had no data then.
+      if (!res.ok && !(day && res.status === 404)) throw new Error(`HTTP ${res.status}`);
+      const file: MapFile = res.ok ? await res.json() : { n: 0 };
+      if (!this.enabled.has(id)) return;
+      // Another day was picked while this one was loading.
+      if (day !== this.day) return await this.load(id);
+      if (this.map.getSource(id)) this.update(s, file);
+      else this.draw(s, file);
     } catch (e) {
       console.warn(`could not load ${id}`, e);
-      this.enabled.delete(id);
+      this.remove(id);
     }
+  }
+
+  /** Swaps the data of a layer on the map; redraws it when the other day has other kinds of geometry. */
+  private update(s: LayerEntry, file: MapFile) {
+    const kinds = (f: MapFile) => `${!!f.pt} ${!!f.ln} ${!!f.pg}`;
+    if (kinds(file) !== kinds(this.loaded.get(s.id)!.file)) {
+      this.undraw(s.id);
+      this.draw(s, file);
+      return;
+    }
+    this.map.getSource<GeoJSONSource>(s.id)!.setData(this.dataFor(file) as any);
+    this.loaded.set(s.id, this.describe(s, file));
+  }
+
+  private describe(s: LayerEntry, file: MapFile): Drawn {
+    const shape = s.style === "heat" ? undefined : file.pt ? "dots" : file.pg ? "areas" : undefined;
+    return { count: this.countOf(file), bounds: boundsOf(file), shape, ranges: file.r, file };
   }
 
   private updateHalos() {
@@ -175,8 +227,7 @@ export class LayerStore {
   private draw(s: LayerEntry, file: MapFile) {
     const map = this.map;
     map.addSource(s.id, { type: "geojson", data: this.dataFor(file) as any });
-    const shape = s.style === "heat" ? undefined : file.pt ? "dots" : file.pg ? "areas" : undefined;
-    this.loaded.set(s.id, { count: this.countOf(file), bounds: boundsOf(file), shape, ranges: file.r, file });
+    this.loaded.set(s.id, this.describe(s, file));
     const color = colorOf(s);
     const dense = file.n > 1500;
     const manyLines = (file.ln?.length ?? 0) > 300;

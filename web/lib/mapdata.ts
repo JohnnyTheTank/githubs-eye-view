@@ -213,6 +213,18 @@ export function decodeLayer(m: MapFile): { type: "FeatureCollection"; features: 
   return { type: "FeatureCollection", features };
 }
 
+/** Where a day's files are; without a day, the latest ones. */
+export const dataRoot = (day?: string) => (day ? `data/history/${day}` : "data");
+
+/** What popups of past days show: name and value. Everything else would not fit on the site (ADR 0030). */
+export function brief(features: Feature[]): Feature[] {
+  const keep = ["title", "label", "value", "_s"];
+  return features.map((f) => ({
+    ...f,
+    properties: Object.fromEntries(Object.entries(f.properties ?? {}).filter(([k]) => keep.includes(k))),
+  }));
+}
+
 /** Properties in feature order, cut into chunks of DETAIL_CHUNK. */
 export function detailChunks(features: Feature[]): unknown[][] {
   const out: unknown[][] = [];
