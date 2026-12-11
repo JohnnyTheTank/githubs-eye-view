@@ -31,6 +31,8 @@ import {
   sameIds,
   selectionParam,
 } from "./lib/selection.ts";
+import { setupListView } from "./list-view.ts";
+import { setupMapLabels } from "./map-labels.ts";
 import { setupPanel } from "./panel.ts";
 import { setupPanelResize } from "./panel-resize.ts";
 import { setupPlaceSearch } from "./place-search.ts";
@@ -72,6 +74,7 @@ const styleReady = new Promise<void>((resolve) => map.once("style.load", () => r
 if (import.meta.env.DEV) (window as unknown as { map: maplibregl.Map }).map = map;
 map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "bottom-right");
 map.addControl(new maplibregl.GlobeControl(), "bottom-right");
+const mapLabels = setupMapLabels(map);
 
 const panel = document.getElementById("panel")!;
 
@@ -259,6 +262,21 @@ async function boot() {
     },
   });
 
+  const list = setupListView({
+    map,
+    store,
+    popups,
+    button: document.getElementById("list") as HTMLButtonElement,
+    narrow: () => mobile.matches,
+  });
+  // On a phone the list and the panel are sheets over the same part of the screen: one at a time.
+  document.getElementById("list")!.addEventListener("click", () => {
+    if (mobile.matches && list.isOpen) showPanel(false);
+  });
+  document.getElementById("expand")!.addEventListener("click", () => {
+    if (mobile.matches) list.close();
+  });
+
   const tour = setupTour(document.getElementById("tour") as HTMLButtonElement, {
     map,
     store,
@@ -266,6 +284,7 @@ async function boot() {
     layers: sources,
     narrow: () => mobile.matches,
     onStart() {
+      list.close();
       timeline.stop();
       if (mobile.matches) showPanel(false);
     },
@@ -317,6 +336,8 @@ async function boot() {
     void unusual.then((u) => u.retranslate());
     timeline.retranslate();
     here?.render();
+    list.retranslate();
+    mapLabels.render();
     hotspots.render();
     tour.retranslate();
     scheme.render();
@@ -406,6 +427,7 @@ async function boot() {
 startLanguage()
   .then(() => {
     scheme.render();
+    mapLabels.render();
     setupLanguage(document.getElementById("lang") as HTMLButtonElement, document.getElementById("lang-list")!);
     return boot();
   })

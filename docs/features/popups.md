@@ -21,4 +21,8 @@ comes from third-party data.
 The line comes from `data/series/` and appears after the details: the popup does not wait for it. It needs past days on
 the site ([Data archive](archive.md)); until the first one is there, no popup shows a line.
 
+**Keyboard and screen readers:** the popup is a dialog named by its layer. It takes focus when it opens, whether from
+a click or from the [List view](list-view.md); the pager keeps focus; Escape closes it and focus goes back to what
+opened it.
+
 **Code:** `web/popup.ts` (`seriesOf`, `trendHtml`), `web/lib/series.ts`, `vite.config.ts` (`writeSeries`).

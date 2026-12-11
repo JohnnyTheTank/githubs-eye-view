@@ -29,15 +29,20 @@ Keep it that way: never fetch it at start, and keep a file below about 100 kB co
 ## Size budget
 
 `npm run size` (after `npm run build`) compares gzip sizes with fixed [budgets](../GLOSSARY.md#size-budget) in
-`scripts/size-budget.ts`, about 15 % above what was measured on 2026-12-11:
+`scripts/size-budget.ts`. The first view is about 15 % above what was measured on 2026-12-11; the code budget has some
+room above its measurement (see below):
 
 | What                                                                                                     | Measured | Budget | Over budget                            |
 | -------------------------------------------------------------------------------------------------------- | -------- | ------ | -------------------------------------- |
-| Program code: all JavaScript and CSS (fonts are fetched only as needed)                                  | 485 kB   | 560 kB | the pull request check fails           |
-| First view data: the layer catalogue and the [Map files](../GLOSSARY.md#map-file) of the featured layers | 221 kB   | 255 kB | a warning on the daily and deploy runs |
+| Program code: all JavaScript and CSS (fonts are fetched only as needed)                                  | 562 kB   | 580 kB | the pull request check fails           |
+| First view data: the layer catalogue and the [Map files](../GLOSSARY.md#map-file) of the featured layers | 231 kB   | 255 kB | a warning on the daily and deploy runs |
 
 Data grows by itself, so it warns instead of holding back the daily update. Raise a budget only together with the reason
 in the commit message.
+
+The code budget was raised from 560 to 580 kB on 2026-12-11. Nine features (feeds, layer pages, hotspots, unusual today,
+series per feature, feature search, the list view and others) were merged together; each fitted under 560 kB alone, but
+all of them together measured 562 kB. The first view budget stays at 255 kB.
 
 ## Rendering
 

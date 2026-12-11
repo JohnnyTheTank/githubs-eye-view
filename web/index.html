@@ -49,11 +49,11 @@
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='44' fill='%230b0f17' stroke='%2339d0ff' stroke-width='6'/><circle cx='50' cy='50' r='16' fill='%2339d0ff'/></svg>" />
   </head>
   <body>
-    <div id="map"></div>
+    <main id="map" aria-label="Map" data-i18n-attr="aria-label=map.label"></main>
     <div id="progress" class="progress" hidden></div>
     <div id="tip" class="tip" hidden></div>
 
-    <div class="toolbar" role="toolbar" aria-label="Map tools" data-i18n-attr="aria-label=toolbar.label">
+    <nav class="toolbar" aria-label="Map tools" data-i18n-attr="aria-label=toolbar.label">
       <form id="place-search" class="place-search" aria-label="Place search" data-i18n-attr="aria-label=place.label" autocomplete="off">
         <div class="field">
           <span data-icon="search"></span>
@@ -87,6 +87,18 @@
         <span class="here-icon-here" data-icon="crosshair"></span>
         <span class="here-icon-again" data-icon="refresh"></span>
         <span class="here-label">Only what's here</span>
+      </button>
+      <button
+        type="button"
+        id="list"
+        class="btn btn-ghost btn-icon"
+        aria-expanded="false"
+        aria-controls="list-view"
+        aria-label="What's in view"
+        data-tip="What's in view"
+        data-i18n-attr="aria-label=list.tip,data-tip=list.tip"
+      >
+        <span data-icon="list"></span>
       </button>
       <button type="button" id="share" class="btn btn-ghost btn-icon" aria-label="Share this view" data-tip="Share this view" data-i18n-attr="aria-label=share.tip,data-tip=share.tip">
         <span data-icon="share"></span>
@@ -129,7 +141,19 @@
         <span data-icon="check"></span> <span data-i18n="share.copied">Link copied</span>
         <button type="button" id="embed-code" class="btn btn-sm" data-i18n="share.embed">Copy embed code</button>
       </p>
-    </div>
+    </nav>
+
+    <!-- The list of what is in view (docs/features/list-view.md, ADR 0051): the map's dots for keyboards and screen readers. -->
+    <section id="list-view" class="list-view" aria-labelledby="list-title" hidden>
+      <header class="list-head">
+        <h2 id="list-title" data-i18n="list.title">In view</h2>
+        <button type="button" id="list-close" class="btn btn-ghost btn-icon btn-sm" title="Close the list" aria-label="Close the list" data-i18n-attr="title=list.close,aria-label=list.close"><span data-icon="x"></span></button>
+      </header>
+      <p id="list-summary" class="list-summary"></p>
+      <div id="list-body" class="list-body"></div>
+    </section>
+    <!-- Results and changes are read out here, without moving the focus. -->
+    <div id="announce" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 
     <a id="open-full" class="open-full" href="./" target="_blank" rel="noopener" data-i18n="embed.open">GitHub's Eye View ↗</a>
 

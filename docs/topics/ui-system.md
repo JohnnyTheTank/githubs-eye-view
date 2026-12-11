@@ -42,6 +42,24 @@ Every button is a pill with `.btn` plus at most one kind and one size:
 States are shared: hover strengthens the border; `aria-pressed="true"` and `aria-expanded="true"` tint it with the accent;
 `:focus-visible` shows the ring; `:disabled` fades it.
 
+## Keyboard and screen readers
+
+[ADR 0051](../adr/0051-list-view-and-keyboard-access.md), [List view](../features/list-view.md).
+
+- **Focus:** every focusable thing shows `:focus-visible` as a 2 px `--accent` outline (a global rule at the top of
+  `web/style.css`); a control with a look of its own adds to it, none removes it. The accent has at least 3:1 against
+  the panel, the tint and the map in both schemes. A container focused by code (the popup) shows none.
+- **Contrast:** text is at least 4.5:1 in both schemes: `--text` 15:1 or better, `--muted` 5.6:1 (light) and 6.1:1
+  (dark), `--accent` 5.7:1 (light) and 10:1 (dark) on the panel. A new colour is checked in both. Do not lower
+  `opacity` on text; use `--muted`.
+- **Targets:** at least 24 x 24 px (36 on phones where the control is in the toolbar or panel).
+- **Names:** an icon button has `aria-label`; when it shows text too, the name contains that text.
+- **Focus management:** what opens something moves focus into it and what closes it gives focus back. Escape closes the
+  innermost thing; a handler that uses Escape calls `stopPropagation` (see the language list and the place search).
+- **Announcements:** `#announce` is a polite live region for results; write to its `textContent`.
+- **Motion:** a global rule switches CSS animation and transitions off under `prefers-reduced-motion`. Camera moves
+  go through MapLibre's `flyTo`/`easeTo`/`fitBounds` without `essential`, which jump for those visitors; keep it so.
+
 ## Fields
 
 `.field` wraps an `input` with a leading icon placeholder; the field is a pill of `--h-md`, with an accent border and

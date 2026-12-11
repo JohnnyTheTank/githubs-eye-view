@@ -33,6 +33,7 @@ const PATHS = {
   moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
   /** The automatic colour scheme: half light, half dark. */
   contrast: '<circle cx="12" cy="12" r="9"/><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 1 0 18z"/>',
+  list: '<path d="M9 6h12M9 12h12M9 18h12"/><g fill="currentColor" stroke="none"><circle cx="4.5" cy="6" r="1.4"/><circle cx="4.5" cy="12" r="1.4"/><circle cx="4.5" cy="18" r="1.4"/></g>',
   languages:
     '<path d="M4 5h9M8.5 3v2M11 5c-1 4.5-3.5 7.5-7 9.5"/><path d="M6 9c1 2 3 3.8 5 5"/><path d="m12 21 4.5-10 4.5 10M13.6 17.5h5.8"/>',
 } as const;
