@@ -116,7 +116,8 @@ curl -s https://johnnythetank.github.io/githubs-eye-view/data/usgs-earthquakes.g
 ```
 
 Every day is also kept as an archive in the
-[releases](https://github.com/JohnnyTheTank/githubs-eye-view/releases). The data keeps the licence of its source.
+[releases](https://github.com/JohnnyTheTank/githubs-eye-view/releases), as GeoJSON files and as one Parquet table you can
+query with DuckDB or pandas. The data keeps the licence of its source.
 Details: [Using the data](docs/topics/using-the-data.md).
 
 ## Add a source

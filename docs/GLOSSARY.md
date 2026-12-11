@@ -102,8 +102,8 @@ published by the [Deploy workflow](#deploy-workflow) instead.
 
 ### Data archive
 
-One compressed copy of the [Data directory](#data-directory) per day, as an asset of a yearly GitHub release. See
-[Data archive](features/archive.md).
+One compressed copy of the [Data directory](#data-directory) per day, as an asset of a yearly GitHub release, and
+from December 2026 also as a [Parquet archive](#parquet-archive). See [Data archive](features/archive.md).
 
 ### Data center moratorium
 
@@ -372,6 +372,12 @@ NOAA's short-term model of where the aurora is likely to be visible.
 ### Ovitrap
 
 A cup of water that collects mosquito eggs so that they can be counted.
+
+### Parquet archive
+
+The [Data archive](#data-archive) of one day as one flat table, `data-YYYY-MM-DD.parquet`, next to the tarball in the
+same release, for DuckDB, pandas and the like. See [Data archive](features/archive.md) and
+[ADR 0052](adr/0052-parquet-archive.md).
 
 ### Parallel exchange rate
 
