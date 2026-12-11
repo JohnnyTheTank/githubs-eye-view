@@ -155,6 +155,7 @@ GitHub, Inc.**
 - [Features](docs/features/README.md)
 - [Topics](docs/topics/README.md), including [performance](docs/topics/performance.md)
 - [Contributing](CONTRIBUTING.md)
+- [Security policy](SECURITY.md)
 
 ## Credits and licence
 
