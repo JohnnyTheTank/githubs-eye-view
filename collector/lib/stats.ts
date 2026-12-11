@@ -64,7 +64,10 @@ export function fillBlock(text: string, name: string, content: string): string {
 export function renderReadme(readme: string, stats: Stats): string {
   const badge = (label: string, value: number) =>
     `![${value} ${label}](https://img.shields.io/badge/${label}-${value}-39d0ff)`;
+  // The workflow badge is in the same block as the numbers: a marker between them would break the row on GitHub.
+  const workflow = "https://github.com/JohnnyTheTank/githubs-eye-view/actions/workflows/collect.yml";
   const numbers = [
+    `[![Collect and deploy](${workflow}/badge.svg)](${workflow})`,
     `${badge("layers", stats.layers)}`,
     `${badge("datasets", stats.datasets)}`,
     `${badge("repositories", stats.repos)}`,
