@@ -472,8 +472,8 @@ A warning to pilots of dangerous weather in an area.
 
 ### Size budget
 
-The largest compressed size the program code and the data of the first view may have, checked by `npm run size`. See
-[Performance](topics/performance.md#size-budget).
+The largest compressed size the program code (580 kB) and the data of the first view (255 kB) may have, checked by
+`npm run size`. See [Performance](topics/performance.md#size-budget).
 
 ### SNOTEL
 
