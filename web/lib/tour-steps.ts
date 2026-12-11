@@ -2,7 +2,7 @@
 export interface Step {
   title: string;
   text: string;
-  /** "featured", or `theme=…` / `layers=…` as in the URL hash. */
+  /** "featured", or `lens=…` / `theme=…` / `layers=…` as in the URL hash. */
   show: string;
   center: [lon: number, lat: number];
   zoom: number;
@@ -11,7 +11,7 @@ export interface Step {
 export const STEPS: Step[] = [
   {
     title: "The world, as scraped",
-    text: "Everything on this globe comes from public GitHub repositories that collect it again and again. Eight short stops.",
+    text: "Everything on this globe comes from public GitHub repositories that collect it again and again: open-source intelligence, and plenty of oddities. Nine short stops.",
     show: "featured",
     center: [15, 25],
     zoom: 1.6,
@@ -57,6 +57,13 @@ export const STEPS: Step[] = [
     show: "theme=economy",
     center: [10, 48],
     zoom: 2.6,
+  },
+  {
+    title: "Open-source intelligence",
+    text: "The OSINT button gathers airspace, shipping, conflict, sanctions, internet and outage layers from all themes.",
+    show: "lens=osint",
+    center: [35, 35],
+    zoom: 1.8,
   },
   {
     title: "Everything at once",

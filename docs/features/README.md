@@ -1,18 +1,18 @@
 # Features
 
-| Feature                                 | Summary                                                 |
-| --------------------------------------- | ------------------------------------------------------- |
-| [Collector](collector.md)               | Downloads every source and writes uniform GeoJSON       |
-| [Source catalogue](source-catalogue.md) | Hundreds of daily-updated repositories, four categories |
-| [Globe](globe.md)                       | Dark 3D globe with glowing data layers                  |
-| [Layer panel](layer-panel.md)           | Themes, search, layers on the map, zoom to layer        |
-| [Place search](place-search.md)         | Find a place by name and fly there                      |
-| [Popups](popups.md)                     | Click a dot to see what it is and where it comes from   |
-| [Share links](sharing.md)               | Links that open a theme or a set of layers              |
-| [Embed mode](embed.md)                  | The bare map in an iframe on other pages                |
-| [What's new](whats-new.md)              | Only what appeared since yesterday                      |
-| [Time slider](time-slider.md)           | Step or play through the last two weeks                 |
-| [Data archive](archive.md)              | Every day's data, and two weeks of it on the site       |
-| [Guided tour](tour.md)                  | Eight stops, on the first visit or by button            |
-| [Idle spin](idle-spin.md)               | Slow rotation for demos and kiosks                      |
-| [Daily workflow](daily-workflow.md)     | Scheduled collection, deploy on push, checks            |
+| Feature                                 | Summary                                                  |
+| --------------------------------------- | -------------------------------------------------------- |
+| [Collector](collector.md)               | Downloads every source and writes uniform GeoJSON        |
+| [Source catalogue](source-catalogue.md) | Hundreds of daily-updated repositories, four categories  |
+| [Globe](globe.md)                       | Dark 3D globe with glowing data layers                   |
+| [Layer panel](layer-panel.md)           | Themes, OSINT lens, search, layers on map, zoom to layer |
+| [Place search](place-search.md)         | Find a place by name and fly there                       |
+| [Popups](popups.md)                     | Click a dot to see what it is and where it comes from    |
+| [Share links](sharing.md)               | Links that open a theme or a set of layers               |
+| [Embed mode](embed.md)                  | The bare map in an iframe on other pages                 |
+| [What's new](whats-new.md)              | Only what appeared since yesterday                       |
+| [Time slider](time-slider.md)           | Step or play through the last two weeks                  |
+| [Data archive](archive.md)              | Every day's data, and two weeks of it on the site        |
+| [Guided tour](tour.md)                  | Nine stops, on the first visit or by button              |
+| [Idle spin](idle-spin.md)               | Slow rotation for demos and kiosks                       |
+| [Daily workflow](daily-workflow.md)     | Scheduled collection, deploy on push, checks             |

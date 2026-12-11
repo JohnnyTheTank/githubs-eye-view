@@ -75,3 +75,29 @@ describe("a past day", () => {
     expect(hashWithSelection("#view=1/2/3&layers=a&day=2026-12-01", "layers=b")).toBe("#view=1/2/3&layers=b");
   });
 });
+
+describe("a lens", () => {
+  // A catalogue with two layers of the OSINT lens that have data, one without, and one layer outside it.
+  const lensed = [
+    layer("gps-jamming", "flights"),
+    layer("ukraine-war", "security"),
+    layer("tor-network", "internet", 0),
+    layer("bear-sightings", "wildlife"),
+  ];
+  const read = (q: string) => readSelection(new URLSearchParams(q), lensed);
+
+  it("names the layers of the lens that exist", () => {
+    expect(read("lens=osint")).toEqual(["gps-jamming", "ukraine-war", "tor-network"]);
+    expect(read("lens=osnit")).toBeNull();
+    expect(read("lens=constructor")).toBeNull();
+  });
+
+  it("is written when exactly its layers with data are on", () => {
+    expect(selectionParam(new Set(["gps-jamming", "ukraine-war"]), lensed)).toBe("lens=osint");
+    expect(selectionParam(new Set(["gps-jamming"]), lensed)).toBe("theme=flights");
+  });
+
+  it("is dropped from the hash with the rest of the selection", () => {
+    expect(hashWithSelection("#view=1/2/3&lens=osint", "layers=a")).toBe("#view=1/2/3&layers=a");
+  });
+});

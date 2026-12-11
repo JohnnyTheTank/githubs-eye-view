@@ -14,7 +14,15 @@ import type { Catalogue, LayerEntry } from "./lib/catalogue.ts";
 import { fullViewUrl, isEmbed } from "./lib/embed.ts";
 import { greetsWithTour, TOUR_SEEN_KEY } from "./lib/first-visit.ts";
 import { daysIn } from "./lib/mapdata.ts";
-import { dayIn, hashWithSelection, layerIdsFor, onlyNewIn, readSelection, selectionParam } from "./lib/selection.ts";
+import {
+  dayIn,
+  hashWithSelection,
+  layerIdsFor,
+  lensLayers,
+  onlyNewIn,
+  readSelection,
+  selectionParam,
+} from "./lib/selection.ts";
 import { setupPanel } from "./panel.ts";
 import { setupPlaceSearch } from "./place-search.ts";
 import { setupPopups } from "./popup.ts";
@@ -250,6 +258,8 @@ async function boot() {
   for (const b of document.querySelectorAll<HTMLButtonElement>("[data-preset]")) {
     b.addEventListener("click", () => {
       const preset = b.dataset.preset;
+      const lens = lensLayers(preset ?? "", sources);
+      if (lens.length > 0) return store.only(lens);
       store.only(preset === "all" ? withData.map((s) => s.id) : preset === "none" ? [] : FEATURED);
     });
   }

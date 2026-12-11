@@ -147,7 +147,7 @@ size), `label` (short text version of the value), `time` (ISO timestamp of the o
 
 ### Featured layers
 
-The [Layers](#layer) switched on for first-time visitors and by the "Highlights" button. Listed in `web/config.ts`.
+The [Layers](#layer) switched on for first-time visitors and by the "Highlights" button. Listed in `web/config.ts`. The "OSINT" button shows a [Lens](#lens) instead.
 
 ### Felt earthquake
 
@@ -248,6 +248,11 @@ What a [Source](#source) becomes on the [Globe](#globe): one GeoJSON file, drawn
 
 The sidebar of the [Globe](#globe): search, actions, the [Layers](#layer) on the map, the [Themes](#theme) and attribution.
 
+### Lens
+
+A curated selection of [Layers](#layer) that cuts across [Themes](#theme), with its own button and [Share link](#share-link).
+The first one is the [OSINT](#osint) lens. Listed in `web/lib/lenses.ts` ([ADR 0036](adr/0036-osint-positioning.md)).
+
 ### Manifest
 
 `data/manifest.json`: the list of all [Layers](#layer) with name, repository, category, style, colour, unit, licence,
@@ -310,6 +315,12 @@ The action, minor, moderate or major flood stage of a US river gauge.
 ### Open proxy
 
 A server that forwards internet traffic for anyone. The map shows counts per place only, never addresses.
+
+### OSINT
+
+Open-source intelligence: drawing conclusions from information that is publicly available. Here it means public data about
+airspace, shipping, conflicts, sanctions, the internet and crises, never about private individuals
+([ADR 0008](adr/0008-privacy.md), [ADR 0036](adr/0036-osint-positioning.md)).
 
 ### OVATION
 
@@ -450,7 +461,7 @@ Temporary Flight Restriction: US airspace that is closed or restricted for a lim
 
 ### Theme
 
-The subject group a [Source](#source) belongs to in the [Layer panel](#layer-panel), such as flights, wildlife or prices. Listed in `collector/lib/themes.ts`. Not to be confused with the documentation topics in `docs/topics/`.
+The subject group a [Source](#source) belongs to in the [Layer panel](#layer-panel), such as flights, wildlife or prices. Listed in `collector/lib/themes.ts`. Not to be confused with the documentation topics in `docs/topics/`, or with a [Lens](#lens), which cuts across themes.
 
 ### Time slider
 

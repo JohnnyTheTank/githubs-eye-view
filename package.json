@@ -2,7 +2,15 @@
   "name": "githubs-eye-view",
   "version": "0.1.0",
   "private": true,
-  "description": "GitHub's Eye View: a world map of hundreds of daily-updated open-data repositories on GitHub. Not affiliated with GitHub.",
+  "description": "GitHub's Eye View: an open-source intelligence (OSINT) globe of hundreds of daily-updated open-data repositories on GitHub. Not affiliated with GitHub.",
+  "keywords": [
+    "osint",
+    "open-source-intelligence",
+    "git-scraping",
+    "open-data",
+    "globe",
+    "maplibre"
+  ],
   "type": "module",
   "license": "MIT",
   "author": "Jonathan Hornung",
