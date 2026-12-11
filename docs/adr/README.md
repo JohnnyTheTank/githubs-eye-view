@@ -34,3 +34,4 @@ Each ADR records one decision: the context, what we decided and what follows fro
 | [0027](0027-embed-mode.md)                           | Embed mode is a query parameter of the same page         | Accepted |
 | [0028](0028-first-seen.md)                           | Mark features as new by when they were first seen        | Accepted |
 | [0029](0029-daily-archive.md)                        | Keep every day's data as a release asset                 | Accepted |
+| [0030](0030-popups-of-past-days.md)                  | Popups of past days show name and value only             | Accepted |

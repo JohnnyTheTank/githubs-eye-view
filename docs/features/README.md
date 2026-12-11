@@ -10,6 +10,7 @@
 | [Share links](sharing.md)               | Links that open a theme or a set of layers              |
 | [Embed mode](embed.md)                  | The bare map in an iframe on other pages                |
 | [What's new](whats-new.md)              | Only what appeared since yesterday                      |
+| [Time slider](time-slider.md)           | Step or play through the last two weeks                 |
 | [Data archive](archive.md)              | Every day's data, and two weeks of it on the site       |
 | [Guided tour](tour.md)                  | Eight stops over the globe, started by a button         |
 | [Idle spin](idle-spin.md)               | Slow rotation for demos and kiosks                      |
