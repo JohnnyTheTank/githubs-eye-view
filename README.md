@@ -2,8 +2,8 @@
 
 **A "god's eye view" of the world, built from hundreds of GitHub repositories that scrape it every day.**
 
-[![Collect and deploy](https://github.com/JohnnyTheTank/githubs-eye-view/actions/workflows/collect.yml/badge.svg)](https://github.com/JohnnyTheTank/githubs-eye-view/actions/workflows/collect.yml)
 <!-- stats:start -->
+[![Collect and deploy](https://github.com/JohnnyTheTank/githubs-eye-view/actions/workflows/collect.yml/badge.svg)](https://github.com/JohnnyTheTank/githubs-eye-view/actions/workflows/collect.yml)
 ![300 layers](https://img.shields.io/badge/layers-300-39d0ff)
 ![543 datasets](https://img.shields.io/badge/datasets-543-39d0ff)
 ![484 repositories](https://img.shields.io/badge/repositories-484-39d0ff)
