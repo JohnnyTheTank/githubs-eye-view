@@ -53,6 +53,22 @@
    "updatedAt": "2026-12-11T09:17:33.426Z"
   },
   {
+   "id": "air-defence-interceptions",
+   "name": "Reported air-defence interceptions (14 days)",
+   "repo": "DarthPotato/missile-tracker",
+   "category": "society",
+   "theme": "security",
+   "description": "A country whose air defences were reported to have engaged drones or missiles in the past 14 days, at the country's centre; official claims and news reports, not verified.",
+   "style": "point",
+   "color": "#ffb03a",
+   "unit": "days with reports",
+   "license": "unspecified",
+   "checkedAt": "2026-12-11T12:11:35.976Z",
+   "count": 6,
+   "status": "ok",
+   "updatedAt": "2026-12-11T12:11:35.976Z"
+  },
+  {
    "id": "airport-departures",
    "name": "Airport departures (yesterday)",
    "repo": "aviationmasters/aviationmasters-gnss-data",
@@ -1297,6 +1313,22 @@
    "updatedAt": "2026-12-11T09:17:33.426Z"
   },
   {
+   "id": "dark-vessel-detections",
+   "name": "Ships seen by radar without AIS",
+   "repo": "xavierndavis-creator/shadow-fleet-tracker",
+   "category": "transport",
+   "theme": "ships",
+   "description": "A spot off Iranian oil terminals and transfer areas where satellite radar saw a ship at least twice in about five weeks that matched no AIS broadcast; a lead, not an identification.",
+   "style": "point",
+   "color": "#b388ff",
+   "unit": "detections",
+   "license": "MIT (repository); radar detections from Global Fishing Watch (non-commercial use, attribution)",
+   "checkedAt": "2026-12-11T12:11:40.495Z",
+   "count": 980,
+   "status": "ok",
+   "updatedAt": "2026-12-11T12:11:40.495Z"
+  },
+  {
    "id": "db-rail-disruptions",
    "name": "Deutsche Bahn disruptions",
    "repo": "jfowl/bahn-de-disruptions-tracker",
@@ -2038,6 +2070,21 @@
    "updatedAt": "2026-12-11T09:17:33.426Z"
   },
   {
+   "id": "frontline-news-events",
+   "name": "Conflict events in the news (6 theatres)",
+   "repo": "WajeehK/frontline",
+   "category": "society",
+   "theme": "security",
+   "description": "A strike, drone, missile, naval or ground event of the past 3 days as one news report headlines it, in six conflict theatres, placed automatically.",
+   "style": "point",
+   "color": "#ff7847",
+   "license": "MIT (repository); headlines belong to the linked outlets",
+   "checkedAt": "2026-12-11T12:11:32.870Z",
+   "count": 71,
+   "status": "ok",
+   "updatedAt": "2026-12-11T12:11:32.870Z"
+  },
+  {
    "id": "fuji-bear-sightings",
    "name": "Bear sightings near Mt Fuji",
    "repo": "spyral81/yamanakako-bear-data",
@@ -2120,6 +2167,22 @@
    "count": 38,
    "status": "ok",
    "updatedAt": "2026-12-11T09:17:33.426Z"
+  },
+  {
+   "id": "gdelt-protest-hotspots",
+   "name": "Protest hotspots in world news (GDELT, 7 days)",
+   "repo": "diego101sl-ai/observatorio-protestas-sociales",
+   "category": "society",
+   "theme": "security",
+   "description": "A place where GDELT coded at least five protest events from world news in the past 7 days; coded by machine, so some are mere mentions.",
+   "style": "point",
+   "color": "#e879f9",
+   "unit": "events in 7 days",
+   "license": "unspecified (repository); events from the GDELT Project",
+   "checkedAt": "2026-12-11T12:11:45.717Z",
+   "count": 274,
+   "status": "ok",
+   "updatedAt": "2026-12-11T12:11:45.717Z"
   },
   {
    "id": "georgia-restaurant-scores",
@@ -2901,6 +2964,22 @@
    "updatedAt": "2026-12-11T09:17:33.426Z"
   },
   {
+   "id": "influence-operations",
+   "name": "Disclosed influence operations by target",
+   "repo": "metacog-osint/undertow",
+   "category": "society",
+   "theme": "security",
+   "description": "A country that publicly reported online influence operations name as a target (reports of the past year, read by machine), at the country's centre.",
+   "style": "point",
+   "color": "#c084fc",
+   "unit": "operations",
+   "license": "AGPL-3.0",
+   "checkedAt": "2026-12-11T12:11:54.852Z",
+   "count": 39,
+   "status": "ok",
+   "updatedAt": "2026-12-11T12:11:54.852Z"
+  },
+  {
    "id": "internet-disruptions",
    "name": "Internet outages & censorship",
    "repo": "metacog-osint/blackout",
@@ -2950,6 +3029,22 @@
    "count": 238,
    "status": "ok",
    "updatedAt": "2026-12-11T09:17:33.426Z"
+  },
+  {
+   "id": "iran-protests",
+   "name": "Protests by Iranians (30 days)",
+   "repo": "jaspertrp/iran-protests",
+   "category": "society",
+   "theme": "security",
+   "description": "A place in Iran or abroad where Iranians protested in the past 30 days according to public reports, counted as one protest per day and kind.",
+   "style": "point",
+   "color": "#ff8fab",
+   "unit": "protests in 30 days",
+   "license": "unspecified",
+   "checkedAt": "2026-12-11T12:11:42.094Z",
+   "count": 244,
+   "status": "ok",
+   "updatedAt": "2026-12-11T12:11:42.094Z"
   },
   {
    "id": "iraq-dollar-rate",
@@ -3034,6 +3129,22 @@
    "count": 1145,
    "status": "ok",
    "updatedAt": "2026-12-11T09:17:33.426Z"
+  },
+  {
+   "id": "italy-protests",
+   "name": "Protests and strikes in Italy (14 days)",
+   "repo": "marcofonico/proteste-italia",
+   "category": "society",
+   "theme": "security",
+   "description": "An Italian city where news reported protests, marches, occupations, blockades or strikes in the past 14 days.",
+   "style": "point",
+   "color": "#fb7ac0",
+   "unit": "reports in 14 days",
+   "license": "unspecified",
+   "checkedAt": "2026-12-11T12:11:48.817Z",
+   "count": 34,
+   "status": "ok",
+   "updatedAt": "2026-12-11T12:11:48.817Z"
   },
   {
    "id": "italy-strong-motion-stations",
@@ -3688,6 +3799,22 @@
    "updatedAt": "2026-12-11T09:17:33.426Z"
   },
   {
+   "id": "liveuamap-strike-places",
+   "name": "Strike and combat reports by place (3 days)",
+   "repo": "simonkoszu/liveuamap-osint-monitor",
+   "category": "society",
+   "theme": "security",
+   "description": "A place named in strike, drone, missile or combat reports of the past 3 days, collected automatically from public news and official channels and not verified.",
+   "style": "point",
+   "color": "#ff5a36",
+   "unit": "reports in 3 days",
+   "license": "unspecified",
+   "checkedAt": "2026-12-11T12:11:30.334Z",
+   "count": 31,
+   "status": "ok",
+   "updatedAt": "2026-12-11T12:11:30.334Z"
+  },
+  {
    "id": "london-bird-hotspots",
    "name": "Bird hotspots (West London)",
    "repo": "ModulaMedia/hammersmith-fulham-bird-board",
@@ -4125,6 +4252,36 @@
    "updatedAt": "2026-12-11T09:17:33.426Z"
   },
   {
+   "id": "middle-east-conflict-events",
+   "name": "Reported conflict events in the Middle East",
+   "repo": "romanturtle3126/world-conflicts-map",
+   "category": "society",
+   "theme": "security",
+   "description": "A strike, attack, naval incident or other event in the Middle East conflicts as reported by news agencies and the parties, compiled with AI help and labelled confirmed, disputed or unverified.",
+   "style": "point",
+   "color": "#ff2e2e",
+   "license": "unspecified",
+   "checkedAt": "2026-12-11T12:13:06.347Z",
+   "count": 273,
+   "status": "ok",
+   "updatedAt": "2026-12-11T12:13:06.347Z"
+  },
+  {
+   "id": "military-aircraft-live",
+   "name": "Military aircraft in the air (ADS-B)",
+   "repo": "StefanIsMe/worldsitrep-flight-data",
+   "category": "transport",
+   "theme": "flights",
+   "description": "A military or state aircraft where community ADS-B receivers last heard it, from the latest snapshot; aircraft that do not broadcast are missing.",
+   "style": "point",
+   "color": "#9fe870",
+   "license": "ODbL 1.0 (data from adsb.lol)",
+   "checkedAt": "2026-12-11T12:11:37.505Z",
+   "count": 131,
+   "status": "ok",
+   "updatedAt": "2026-12-11T12:11:37.505Z"
+  },
+  {
    "id": "military-transport-flights",
    "name": "Military transport flights",
    "repo": "aviationmasters/aviationmasters-gnss-data",
@@ -4135,11 +4292,11 @@
    "color": "#b6e35a",
    "unit": "flights that day",
    "license": "ODbL-1.0",
-   "checkedAt": "2026-12-11T09:17:33.426Z",
+   "checkedAt": "2026-12-11T12:13:02.516Z",
    "upstreamAt": "2026-12-11T07:56:47Z",
    "count": 82,
    "status": "ok",
-   "updatedAt": "2026-12-11T09:17:33.426Z"
+   "updatedAt": "2026-12-11T12:13:02.516Z"
   },
   {
    "id": "milwaukee-power-outages",
@@ -4671,11 +4828,11 @@
    "style": "point",
    "color": "#ff1f5a",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T09:17:33.426Z",
+   "checkedAt": "2026-12-11T12:13:00.348Z",
    "upstreamAt": "2026-12-11T07:51:52Z",
-   "count": 140,
+   "count": 141,
    "status": "ok",
-   "updatedAt": "2026-12-11T09:17:33.426Z"
+   "updatedAt": "2026-12-11T12:13:00.348Z"
   },
   {
    "id": "nostr-relays",
@@ -5216,6 +5373,22 @@
    "updatedAt": "2026-12-11T09:17:33.426Z"
   },
   {
+   "id": "poland-rcb-alerts",
+   "name": "Poland government safety alerts (30 days)",
+   "repo": "casper-assistant-ai/alerty-pl",
+   "category": "society",
+   "theme": "security",
+   "description": "A Polish voivodeship covered by RCB text-message alerts of the Government Centre for Security in the past 30 days (drills not counted), at the voivodeship's centre.",
+   "style": "point",
+   "color": "#f43f5e",
+   "unit": "alerts in 30 days",
+   "license": "MIT (repository); alerts from the Polish Government Centre for Security (gov.pl)",
+   "checkedAt": "2026-12-11T12:11:52.246Z",
+   "count": 4,
+   "status": "ok",
+   "updatedAt": "2026-12-11T12:11:52.246Z"
+  },
+  {
    "id": "poland-river-gauges",
    "name": "River levels in Poland",
    "repo": "AdamCofala/polish-hydro-data",
@@ -5315,6 +5488,22 @@
    "count": 11,
    "status": "ok",
    "updatedAt": "2026-12-11T09:17:33.426Z"
+  },
+  {
+   "id": "protest-reporting-surges",
+   "name": "Unusual protest reporting",
+   "repo": "metacog-osint/temper",
+   "category": "society",
+   "theme": "security",
+   "description": "A country where the share of news about protests in the past week is at least 1.5 times what is usual for it (GDELT counts), at the position the publisher gives.",
+   "style": "point",
+   "color": "#ff5ecb",
+   "unit": "articles in 7 days",
+   "license": "AGPL-3.0",
+   "checkedAt": "2026-12-11T12:12:58.955Z",
+   "count": 6,
+   "status": "ok",
+   "updatedAt": "2026-12-11T12:12:58.955Z"
   },
   {
    "id": "pse-power-outages",
@@ -5952,6 +6141,21 @@
    "count": 34,
    "status": "ok",
    "updatedAt": "2026-12-11T09:17:33.426Z"
+  },
+  {
+   "id": "sanctioned-tankers-ais",
+   "name": "Sanctioned tankers heard on AIS (7 days)",
+   "repo": "xavierndavis-creator/shadow-fleet-tracker",
+   "category": "transport",
+   "theme": "ships",
+   "description": "Where a tanker on an official sanctions list was last heard on AIS in the past 7 days; a position is what the ship broadcast and can be falsified.",
+   "style": "point",
+   "color": "#ff2f92",
+   "license": "MIT (repository); AIS from aisstream.io and Fintraffic Digitraffic (CC BY 4.0), sanctions lists from OpenSanctions (CC BY-NC 4.0)",
+   "checkedAt": "2026-12-11T12:11:39.017Z",
+   "count": 234,
+   "status": "ok",
+   "updatedAt": "2026-12-11T12:11:39.017Z"
   },
   {
    "id": "sarajevo-air-quality",
@@ -6783,11 +6987,11 @@
    "color": "#ffd23f",
    "unit": "news reports",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T09:17:33.426Z",
+   "checkedAt": "2026-12-11T12:13:04.693Z",
    "upstreamAt": "2026-12-11T02:53:51Z",
    "count": 36,
    "status": "ok",
-   "updatedAt": "2026-12-11T09:17:33.426Z"
+   "updatedAt": "2026-12-11T12:13:04.693Z"
   },
   {
    "id": "stuttgart-gelbe-karten",
@@ -6804,6 +7008,22 @@
    "count": 509,
    "status": "ok",
    "updatedAt": "2026-12-11T09:17:33.426Z"
+  },
+  {
+   "id": "submarine-cable-faults",
+   "name": "Submarine cable faults in the news (180 days)",
+   "repo": "li-yang23/submarine-cable-monitor",
+   "category": "infrastructure",
+   "theme": "internet",
+   "description": "A country that news reports of the past 180 days name as affected by a submarine cable fault or repair, at the country's centre; matched automatically.",
+   "style": "point",
+   "color": "#38bdf8",
+   "unit": "news reports",
+   "license": "MIT",
+   "checkedAt": "2026-12-11T12:11:57.622Z",
+   "count": 10,
+   "status": "ok",
+   "updatedAt": "2026-12-11T12:11:57.622Z"
   },
   {
    "id": "submarine-volcano-discolouration",

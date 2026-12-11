@@ -6,9 +6,13 @@
   licence as reported by GitHub. "unspecified" means the repository has no licence file: we show its data with attribution
   and remove it on request.
 - **Non-commercial data:** the wastewater layers use WastewaterSCAN data, published under CC BY-NC 4.0. Do not use them
-  commercially. The "blocked websites" dataset is published under CC BY-NC-SA 4.0 (non-commercial as well).
+  commercially. The "blocked websites" dataset is published under CC BY-NC-SA 4.0 (non-commercial as well). The radar
+  detections of ships without AIS come from [Global Fishing Watch](https://globalfishingwatch.org) (non-commercial use,
+  attribution), and the sanctions lists behind the sanctioned-tanker positions from
+  [OpenSanctions](https://www.opensanctions.org) (CC BY-NC 4.0).
 - **Share-alike and copyleft data:** some repositories publish under ODbL, AGPL or GPL (see the
-  [Source catalogue](../sources.md)). Flight tracks derive from adsb.lol history (ODbL).
+  [Source catalogue](../sources.md)). Flight tracks and the military aircraft snapshot derive from
+  [adsb.lol](https://adsb.lol) data (ODbL).
 - **Data under its publishers' own terms:** Australian fuel prices come from the state fuel price schemes, whose terms
   govern reuse. The Spanish station readings are from AEMET, which asks to be named as the source; the layer's
   description does so. Volcano positions in the raised-alert layer come from the Smithsonian Global Volcanism Program
@@ -17,6 +21,10 @@
   reports. Each event keeps its status label (confirmed, disputed, one side's claim, unverified) and a link to its first
   source; the free-text captions are left out because they can name victims. The layer of floods and droughts in Brazil is compiled the same way: only the kind of
   event, the municipality, the date and a link to one news report are shown, not the AI-written titles and summaries.
+- **OSINT reports:** the strike, protest, alert and influence-operation layers are collected by their publishers from
+  news and official channels, partly by machine, and are not verified here. Report texts that can name people are left
+  out; what remains are places, counts, kinds, headlines of news outlets and links
+  ([ADR 0008](../adr/0008-privacy.md)).
 - **Government travel advice:** the UK warnings are published under the Open Government Licence v3.0, the Canadian advice
   under the Open Government Licence – Canada, the Dutch advice under CC0.
 - **Gazetteer:** countries from [mledoze/countries](https://github.com/mledoze/countries) (ODbL 1.0); US counties from the
@@ -48,23 +56,24 @@ the maintainer replaces the affected daily files or deletes them. Also reachable
 
 ## Sources we do not use
 
-| Data                                                                       | Why                                                                           |
-| -------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| IFRC emergency appeals (metacog-osint/relief)                              | The data bank may not be redistributed                                        |
-| Seoul places and apartment prices (sojw/seoul-nearby, seoul-apt-dashboard) | LICENSE forbids redistribution without written permission                     |
-| Brazil farm exports, US cotton harvest (BMR-Com)                           | README forbids redistribution without written permission                      |
-| Rhode Island bird hotspots (RyanPocasset/RIAvianFlux)                      | LICENSE forbids redistribution without written permission                     |
-| parkrun events                                                             | parkrun's terms forbid reuse of its data                                      |
-| PeeringDB data centres and exchange points                                 | Acceptable use policy: no reproduction without permission                     |
-| TeleGeography submarine cables                                             | "Access to the underlying databases remains restricted to paying subscribers" |
-| Middle East strike maps (ISW)                                              | "You may not use this geodata without the written consent of ISW"             |
-| UK canal notices (Canal & River Trust)                                     | Website terms bar copying and distributing site content                       |
-| Spanish duty pharmacies (CGCOF)                                            | Reproduction and distribution need prior written permission                   |
-| Turkish fuel prices (Petrol Ofisi)                                         | Copying beyond personal use is forbidden                                      |
-| Greek duty pharmacies (vrisko.gr)                                          | Terms forbid copying and redistribution                                       |
-| Concerts scraped from ticketing sites                                      | The ticketing sites' terms forbid it                                          |
-| ESA ionosphere nowcast, Space-Track reentry messages                       | Terms restrict passing the data on                                            |
-| Australian casual jobs (workopia)                                          | Quality: promotional sample of a commercial job board                         |
-| Maps of where people are stopped or detained                               | Privacy and safety                                                            |
+| Data                                                                        | Why                                                                           |
+| --------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| IFRC emergency appeals (metacog-osint/relief)                               | The data bank may not be redistributed                                        |
+| Seoul places and apartment prices (sojw/seoul-nearby, seoul-apt-dashboard)  | LICENSE forbids redistribution without written permission                     |
+| Brazil farm exports, US cotton harvest (BMR-Com)                            | README forbids redistribution without written permission                      |
+| Rhode Island bird hotspots (RyanPocasset/RIAvianFlux)                       | LICENSE forbids redistribution without written permission                     |
+| parkrun events                                                              | parkrun's terms forbid reuse of its data                                      |
+| PeeringDB data centres and exchange points                                  | Acceptable use policy: no reproduction without permission                     |
+| TeleGeography submarine cables                                              | "Access to the underlying databases remains restricted to paying subscribers" |
+| Middle East strike maps and claimed areas (ISW)                             | "You may not use this geodata without the written consent of ISW"             |
+| UK canal notices (Canal & River Trust)                                      | Website terms bar copying and distributing site content                       |
+| Spanish duty pharmacies (CGCOF)                                             | Reproduction and distribution need prior written permission                   |
+| Turkish fuel prices (Petrol Ofisi)                                          | Copying beyond personal use is forbidden                                      |
+| Greek duty pharmacies (vrisko.gr)                                           | Terms forbid copying and redistribution                                       |
+| Concerts scraped from ticketing sites                                       | The ticketing sites' terms forbid it                                          |
+| ESA ionosphere nowcast, Space-Track reentry messages                        | Terms restrict passing the data on                                            |
+| Australian casual jobs (workopia)                                           | Quality: promotional sample of a commercial job board                         |
+| Vessel positions scraped from MarineTraffic (simplylu/shadow-fleet-tracker) | MarineTraffic's terms forbid scraping and passing the data on                 |
+| Maps of where people are stopped or detained                                | Privacy and safety                                                            |
 
 Repositories without a licence file ("unspecified") have not been checked one by one against their original owners' terms.

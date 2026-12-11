@@ -11,20 +11,25 @@ export const LENSES: Record<string, { label: string; layers: string[] }> = {
       "airspace-warnings",
       "airspace-notices",
       "russia-airport-closures",
-      "military-transport-flights",
+      "military-flights",
       "drone-incidents",
       // sea
       "ship-positions",
-      "norway-shadow-fleet",
+      "shadow-fleet",
       "chokepoint-transits",
       "merchant-ship-attacks",
       "navarea-military-warnings",
       "navigation-warnings",
+      "submarine-cable-faults",
       // conflict
       "ukraine-war",
       "conflict-events",
       "ukraine-air-raid-alerts",
       "russian-equipment-losses",
+      // protests, alerts, influence
+      "protests",
+      "poland-rcb-alerts",
+      "influence-operations",
       // sanctions and travel
       "ofac-sanctions-programs",
       "travel-warnings",
