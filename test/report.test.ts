@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { type Issue, issueTitle, planIssues, summarise } from "../collector/report.ts";
-import { failingSince, type Manifest, type ManifestEntry, selection } from "../collector/run.ts";
+import { summarise } from "../collector/report.ts";
+import { emptySince, failingSince, type Manifest, type ManifestEntry, selection } from "../collector/run.ts";
 
 const NOW = Date.parse("2026-12-11T05:00:00Z");
 
@@ -23,13 +23,6 @@ const broken = (id: string, since: string) => entry(id, { status: "error", error
 
 const manifest = (...sources: ManifestEntry[]): Manifest => ({ generatedAt: "2026-12-11T05:00:00Z", sources });
 
-const issue = (id: string, state: Issue["state"], createdAt = "2026-12-08T05:00:00Z"): Issue => ({
-  number: 7,
-  title: issueTitle(id),
-  state,
-  createdAt,
-});
-
 describe("run summary", () => {
   it("lists failed and empty sources with the length of the failure", () => {
     const text = summarise(
@@ -47,23 +40,22 @@ describe("run summary", () => {
   });
 });
 
-describe("issues for failing sources", () => {
-  it("opens one after three days", () => {
-    const m = manifest(broken("old", "2026-12-07T05:00:00Z"), broken("new", "2026-12-10T05:00:00Z"));
-    expect(planIssues(m, [], NOW).open.map((s) => s.id)).toEqual(["old"]);
-  });
-
-  it("does not repeat an open issue, or one closed by hand during the same failure", () => {
-    const m = manifest(broken("a", "2026-12-07T05:00:00Z"));
-    expect(planIssues(m, [issue("a", "OPEN")], NOW).open).toEqual([]);
-    expect(planIssues(m, [issue("a", "CLOSED")], NOW).open).toEqual([]);
-    expect(planIssues(m, [issue("a", "CLOSED", "2026-11-01T05:00:00Z")], NOW).open).toHaveLength(1);
-  });
-
-  it("closes issues of sources that work again or are gone", () => {
-    const m = manifest(entry("works"), broken("still", "2026-12-07T05:00:00Z"));
-    const issues = [issue("works", "OPEN"), issue("still", "OPEN"), issue("removed", "OPEN")];
-    expect(planIssues(m, issues, NOW).close.map((i) => i.title)).toEqual([issueTitle("works"), issueTitle("removed")]);
+describe("health section", () => {
+  it("lists what needs attention, worst first, with the kind of problem", () => {
+    const text = summarise(
+      manifest(
+        entry("fine"),
+        entry("quiet", { upstreamAt: "2026-10-01T05:00:00Z" }),
+        broken("b", "2026-12-07T05:00:00Z"),
+        broken("fresh", "2026-12-10T05:00:00Z"),
+      ),
+      NOW,
+    );
+    expect(text).toContain("2 need attention");
+    expect(text).toContain("| b | failing | owner/repo | 2026-12-07 | 4 | HTTP 404 |");
+    expect(text).toContain("| quiet | stale | owner/repo | 2026-10-01 | 71 |");
+    expect(text.indexOf("| b | failing")).toBeLessThan(text.indexOf("| quiet | stale"));
+    expect(text).not.toContain("| fresh | failing");
   });
 });
 
@@ -72,6 +64,14 @@ describe("collection runs", () => {
     expect(failingSince(undefined, "now")).toBe("now");
     expect(failingSince(entry("a"), "now")).toBe("now");
     expect(failingSince(broken("a", "then"), "now")).toBe("then");
+  });
+
+  it("remembers when a series of empty runs began", () => {
+    const empty = (rest: Partial<ManifestEntry> = {}) => entry("a", { status: "empty", ...rest });
+    expect(emptySince(undefined, "now")).toBe("now");
+    expect(emptySince(entry("a"), "now")).toBe("now");
+    expect(emptySince(empty({ emptySince: "then" }), "now")).toBe("then");
+    expect(emptySince(empty({ checkedAt: "yesterday" }), "now")).toBe("yesterday");
   });
 
   it("selects the sources of a partial run", () => {

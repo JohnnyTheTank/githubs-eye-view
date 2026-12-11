@@ -9,6 +9,12 @@
       content="Open-source intelligence on a live globe: {{repos}} GitHub repositories that scrape the world every day. Airspace closures, GPS jamming, shadow fleets, internet shutdowns, conflict events and bears in Japan."
     />
     <link rel="canonical" href="https://johnnythetank.github.io/githubs-eye-view/" />
+    <link
+      rel="alternate"
+      type="application/atom+xml"
+      title="What is new on the OSINT layers (Atom)"
+      href="https://johnnythetank.github.io/githubs-eye-view/feed/new.xml"
+    />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="GitHub's Eye View" />
     <meta property="og:title" content="GitHub's Eye View: open-source intelligence on a globe" />
@@ -160,12 +166,25 @@
         </div>
         <div class="btn-row">
           <button type="button" id="whats-new" class="btn" aria-pressed="false" hidden><span data-icon="sparkles"></span><span data-i18n="panel.whatsNew">What's new</span></button>
+          <button type="button" id="hotspots-toggle" class="btn" aria-expanded="false" aria-controls="hotspots" title="Places where several themes light up today" data-i18n-attr="title=panel.hotspotsTip"><span data-icon="flame"></span><span data-i18n="panel.hotspots">Hotspots</span></button>
           <button type="button" id="surprise" class="btn"><span data-icon="dice"></span><span data-i18n="panel.surprise">Surprise me</span></button>
           <button type="button" id="tour" class="btn" title="Take the guided tour" data-i18n-attr="title=panel.tourTip"><span data-icon="route"></span><span data-i18n="panel.tour">Tour</span></button>
         </div>
       </div>
 
       <div class="scroll">
+        <section id="hotspots" class="hotspots" aria-labelledby="hotspots-title" hidden>
+          <div class="hotspots-head">
+            <h2 id="hotspots-title" data-i18n="hotspots.title">Hotspots</h2>
+            <button type="button" class="btn btn-ghost btn-icon btn-sm" data-hotspot-close aria-label="Close" data-i18n-attr="aria-label=hotspots.close"><span data-icon="x"></span></button>
+          </div>
+          <p class="hotspots-intro" data-i18n="hotspots.intro">
+            Places where several themes light up at once today. Pick one: the map flies there, switches on its layers and
+            shows only what is around it.
+          </p>
+          <p class="hotspots-status" data-hotspot-status role="status" hidden></p>
+          <ol class="hotspot-list" data-hotspot-list></ol>
+        </section>
         <div id="active" class="active"></div>
         <section id="unusual" class="unusual" aria-labelledby="unusual-title" hidden>
           <h2 id="unusual-title" data-i18n="unusual.title">Unusual today</h2>
@@ -194,6 +213,8 @@
             data-i18n="panel.footReport"
             >Report or remove data</a
           >
+          ·
+          <a href="feed/new.xml" data-i18n="panel.footFeed">Atom feed</a>
           · <span data-i18n="panel.footGithub">Not affiliated with GitHub, Inc.</span>
         </p>
       </footer>

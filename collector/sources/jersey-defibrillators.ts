@@ -12,6 +12,7 @@ export default defineSource({
   unit: "defibrillators",
   color: "#9ef01a",
   license: "unspecified",
+  cadence: "static",
   async collect(ctx) {
     const rows = parseCsv(await ctx.text(ctx.raw(this.repo, "master", "data/defibrillators/defibrillators.csv")));
     if (rows.length < 20 || !("latitude" in rows[0]) || !("location" in rows[0]))

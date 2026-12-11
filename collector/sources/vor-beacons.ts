@@ -10,6 +10,7 @@ export default defineSource({
   description: "A VHF radio beacon (VOR, VOR-DME or VORTAC) that aircraft use to find their way.",
   color: "#ff7ad9",
   license: "Unlicense",
+  cadence: "yearly",
   async collect(ctx) {
     const navaids = await ourAirportsCsv(ctx, "navaids.csv");
     return compact(

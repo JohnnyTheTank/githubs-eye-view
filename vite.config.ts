@@ -10,16 +10,31 @@ import {
 } from "node:fs";
 import { join, normalize, resolve } from "node:path";
 import { defineConfig, type Plugin } from "vite";
+import { buildFeeds, type FeedInput } from "./collector/lib/feed.ts";
 import { GROUPS } from "./collector/lib/groups.ts";
 import { roundDown } from "./collector/lib/stats.ts";
 import { type Summary, summarise, unusualFile } from "./collector/lib/unusual.ts";
 import type { Manifest } from "./web/config.ts";
 import { type Catalogue, type LayerEntry, mergeFeatures, planLayers } from "./web/lib/catalogue.ts";
+import { findHotspots, type HotspotFile, placeName, pointsOf, withoutCentres } from "./web/lib/hotspots.ts";
+import {
+  colourTokens,
+  layerPath,
+  layerStyles,
+  layerView,
+  renderLayerPage,
+  renderSitemap,
+  SAFE_ID,
+} from "./web/lib/layer-page.ts";
+import { LENSES } from "./web/lib/lenses.ts";
 import { brief, detailChunks, encodeLayer, type Feature } from "./web/lib/mapdata.ts";
+import { lensLayers } from "./web/lib/selection.ts";
 
 const DATA_DIR = resolve(import.meta.dirname, "data");
 /** Past days, one directory each, filled by `npm run history`. */
 const HISTORY_DIR = resolve(import.meta.dirname, "history");
+/** The published site, for the links in the Atom feeds (ADR 0048); the same variable as `npm run restore`. */
+const SITE = (process.env.SITE_URL ?? "https://johnnythetank.github.io/githubs-eye-view").replace(/\/$/, "");
 
 function readFeatures(id: string, dir: string): Feature[] {
   const file = join(dir, `${id}.geojson`);
@@ -59,18 +74,58 @@ function countedCatalogue(built: Map<string, { count: number; fresh: number }>):
   return catalogue;
 }
 
+const GAZETTEER_DIR = resolve(import.meta.dirname, "collector", "gazetteer", "data");
+/** Cities this big name a hotspot (docs/features/hotspots.md). */
+const PLACE_MIN_POPULATION = 50_000;
+
 /**
- * Writes data/layers.json, data/map/<layer>.json and data/details/<layer>/<chunk>.json (ADR 0015, 0017). Returns what
- * each layer comes to today, for "Unusual today" (ADR 0044).
+ * The hotspots of the day (ADR 0045): places where several themes of the OSINT lens light up at once. `read` gives
+ * the features of a layer, so the build and the development server each use what they have at hand.
+ */
+function hotspotsOf(catalogue: Catalogue, read: (layer: LayerEntry) => Feature[]): HotspotFile {
+  const gazetteer = <T>(name: string): T => JSON.parse(readFileSync(join(GAZETTEER_DIR, name), "utf8"));
+  const countries = gazetteer<{ iso2: string; name: string; lon: number; lat: number }[]>("countries.json");
+  const centres = countries.map((c): [number, number] => [c.lon, c.lat]);
+  const inLens = new Set(lensLayers("osint", catalogue.layers));
+  const layers = catalogue.layers
+    .filter((l) => l.count > 0 && inLens.has(l.id))
+    .map((l) => ({ id: l.id, theme: l.theme, points: withoutCentres(pointsOf(read(l)), centres) }));
+  const hotspots = findHotspots(layers);
+  if (hotspots.length === 0) return { generatedAt: catalogue.generatedAt, hotspots };
+  const countryName = new Map(countries.map((c) => [c.iso2, c.name]));
+  const cities = gazetteer<[string, string, string, string, number, number, number][]>("cities.json")
+    .filter((c) => c[6] >= PLACE_MIN_POPULATION)
+    .map(([name, , cc, , lat, lon, pop]) => ({ name, country: countryName.get(cc) ?? cc, lat, lon, pop }));
+  return {
+    generatedAt: catalogue.generatedAt,
+    hotspots: hotspots.map((h) => ({ ...h, place: placeName(h.lon, h.lat, cities) })),
+  };
+}
+
+/**
+ * Writes data/layers.json, data/map/<layer>.json and data/details/<layer>/<chunk>.json (ADR 0015, 0017). Returns the
+ * new features of every layer for the feeds, the catalogue as written and the camera that frames each layer, for the
+ * layer pages (ADR 0047), and what each layer comes to today for "Unusual today" (ADR 0044).
  */
 function writeCompact(out: string) {
   mkdirSync(join(out, "map"), { recursive: true });
   const counts = new Map<string, { count: number; fresh: number }>();
+  const views = new Map<string, string>();
+  const news: FeedInput[] = [];
   const summaries = new Map<string, Summary>();
   for (const layer of plan().layers) {
     const { features, size, ranges, fresh } = buildLayer(layer);
     counts.set(layer.id, { count: features.length, fresh: fresh.length });
     if (features.length > 0) summaries.set(layer.id, summarise(features));
+    const view = layerView(features);
+    if (view) views.set(layer.id, view);
+    // Only the new features are kept, so 600 layers do not sit in memory at once.
+    news.push({
+      layer,
+      features: fresh.map((i) => features[i]),
+      fresh: fresh.map((_, k) => k),
+      count: features.length,
+    });
     if (features.length === 0) continue;
     writeFileSync(join(out, "map", `${layer.id}.json`), JSON.stringify(encodeLayer(features, size, ranges, fresh)));
     mkdirSync(join(out, "details", layer.id), { recursive: true });
@@ -78,8 +133,42 @@ function writeCompact(out: string) {
       writeFileSync(join(out, "details", layer.id, `${k}.json`), JSON.stringify(chunk));
     });
   }
-  writeFileSync(join(out, "layers.json"), JSON.stringify(countedCatalogue(counts)));
-  return summaries;
+  const catalogue = countedCatalogue(counts);
+  writeFileSync(join(out, "layers.json"), JSON.stringify(catalogue));
+  writeFileSync(join(out, "hotspots.json"), JSON.stringify(hotspotsOf(catalogue, (l) => buildLayer(l).features)));
+  return { catalogue, views, news, summaries };
+}
+
+/** Writes feed/new.xml and feed/<layer>.xml next to the data directory (ADR 0048). */
+function writeFeeds(out: string, news: FeedInput[]) {
+  mkdirSync(join(out, "feed"), { recursive: true });
+  const generatedAt = plan().generatedAt;
+  for (const [path, xml] of buildFeeds(news, LENSES.osint.layers, { site: SITE, generatedAt })) {
+    writeFileSync(join(out, path), xml);
+  }
+}
+
+/**
+ * Writes dist/layer/<id>/index.html for every layer with data, dist/layer/layer.css and dist/sitemap.xml (ADR 0047).
+ * Without collected data (pull request builds) the sitemap names the map alone.
+ */
+function writeLayerPages(dist: string, fonts: string[], built?: { catalogue: Catalogue; views: Map<string, string> }) {
+  // closeBundle also runs when the development server stops, when there is no build to add to.
+  if (!existsSync(dist)) return;
+  const layers = (built?.catalogue.layers ?? []).filter((l) => l.count > 0 && SAFE_ID.test(l.id));
+  const generatedAt = built?.catalogue.generatedAt ?? new Date().toISOString();
+  const site = `${SITE}/`;
+  writeFileSync(join(dist, "sitemap.xml"), renderSitemap(layers, generatedAt, site));
+  if (layers.length === 0) return;
+  const tokens = colourTokens(readFileSync(resolve(import.meta.dirname, "web", "style.css"), "utf8"));
+  mkdirSync(join(dist, "layer"), { recursive: true });
+  writeFileSync(join(dist, "layer", "layer.css"), layerStyles(tokens, fonts));
+  const now = Date.now();
+  for (const layer of layers) {
+    mkdirSync(join(dist, layerPath(layer.id)), { recursive: true });
+    const html = renderLayerPage(layer, { generatedAt, view: built?.views.get(layer.id), layers, now, site });
+    writeFileSync(join(dist, layerPath(layer.id), "index.html"), html);
+  }
 }
 
 /** The downloaded past days, oldest first. */
@@ -199,8 +288,13 @@ function originTrial(): string {
  * uses are derived from the GeoJSON here: on request in development, as files on build.
  */
 function dataDir(): Plugin {
+  /** The built font files (assets/….woff2), which the layer pages load too. */
+  let fonts: string[] = [];
   return {
     name: "githubs-eye-data",
+    generateBundle(_options, bundle) {
+      fonts = Object.keys(bundle).filter((f) => f.endsWith(".woff2"));
+    },
     transformIndexHtml: (html) =>
       html.replaceAll("{{repos}}", repoCount()).replace("</head>", `${originTrial()}</head>`),
     configureServer(server) {
@@ -213,6 +307,8 @@ function dataDir(): Plugin {
           res.end(JSON.stringify(body));
         };
         if (/^[/\\]?layers\.json$/.test(rel)) return send(devCatalogue());
+        if (/^[/\\]?hotspots\.json$/.test(rel))
+          return send(hotspotsOf(devCatalogue(), (l) => devLayer(l.id)!.features));
         if (/^[/\\]?history[/\\]index\.json$/.test(rel)) return send({ days: historyDays() });
         if (/^[/\\]?unusual\.json$/.test(rel)) return send(devUnusual());
         const compact =
@@ -237,11 +333,14 @@ function dataDir(): Plugin {
       });
     },
     closeBundle() {
-      if (!existsSync(DATA_DIR)) return;
-      const out = resolve(import.meta.dirname, "dist", "data");
+      const dist = resolve(import.meta.dirname, "dist");
+      if (!existsSync(DATA_DIR)) return writeLayerPages(dist, fonts);
+      const out = join(dist, "data");
       cpSync(DATA_DIR, out, { recursive: true });
-      const now = writeCompact(out);
-      writeUnusual(out, now, writeHistory(out));
+      const built = writeCompact(out);
+      writeFeeds(dist, built.news);
+      writeUnusual(out, built.summaries, writeHistory(out));
+      writeLayerPages(dist, fonts, built);
     },
   };
 }
