@@ -7,6 +7,7 @@ import "@fontsource/space-grotesk/700.css";
 import "maplibre-gl/dist/maplibre-gl.css";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import "./style.css";
+import { styleBasemap } from "./basemap.ts";
 import { FEATURED } from "./config.ts";
 import { LayerStore } from "./layers.ts";
 import type { Catalogue, LayerEntry } from "./lib/catalogue.ts";
@@ -59,12 +60,7 @@ map.on("style.load", () => {
     "fog-color": "#06101f",
     "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 1, 5, 1, 7, 0],
   });
-  // Push the basemap into the background so the data glows.
-  for (const layer of map.getStyle().layers ?? []) {
-    if (layer.type !== "symbol") continue;
-    if (/place|country|state|capital|city/.test(layer.id)) map.setPaintProperty(layer.id, "text-opacity", 0.55);
-    else map.setLayoutProperty(layer.id, "visibility", "none");
-  }
+  styleBasemap(map);
 });
 
 // ---------- slow rotation until the visitor does something ----------
