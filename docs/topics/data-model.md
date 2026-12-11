@@ -23,7 +23,9 @@
       "updatedAt": "…", // last run that produced data
       "checkedAt": "…", // last run that tried
       "upstreamAt": "…", // see Glossary: Upstream date; missing when unknown
+      "cadence": "static", // only when the source sets one (Glossary: Cadence)
       "failingSince": "…", // only when status = error: start of the series of failures
+      "emptySince": "…", // only when status = empty: start of the series of empty runs
       "heldSince": "…", // only when status = held
       "heldCount": 3 // only when status = held: features of the result that was not taken
     }

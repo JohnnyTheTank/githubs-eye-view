@@ -42,6 +42,12 @@ A website that measurements show to be blocked in a country.
 
 Vehicles of one line arriving together, followed by a long gap.
 
+### Cadence
+
+Optional `cadence` of a [Source](#source) in `defineSource()`: how often its upstream data is expected to change
+(`daily`, `weekly`, `monthly`, `yearly`, or `static` for a reference list). It sets the limit after which the source is
+[Stale](#stale) in the [Run report](#run-report); without it, 30 days. See [ADR 0050](adr/0050-source-health-issue.md).
+
 ### Catalogue
 
 `data/layers.json`: the [Layers](#layer) the [Globe](#globe) offers with their [Sources](#source), derived from the [Manifest](#manifest) at build time.
@@ -254,6 +260,13 @@ A caution, warning or danger notice at a water body because of toxic cyanobacter
 
 A file in `collector/sources/` whose name starts with `_`. It holds code shared by several [Sources](#source) and is not loaded as a source itself.
 
+### Hotspot
+
+A place (a 1° cell of the world) where at least three [themes](#theme) of the [OSINT](#osint) [lens](#lens) have
+[features](#feature) on the same day, such as air-raid alerts, a power outage and GPS jamming. The build ranks them and
+keeps the best 20; the [Layer panel](#layer-panel) lists them. Not to be confused with a [Fire hotspot](#fire-hotspot).
+See [Hotspots](features/hotspots.md) and [ADR 0045](adr/0045-hotspots.md).
+
 ### IODA
 
 Internet Outage Detection and Analysis, which detects internet outages. OONI, a related project, measures internet censorship.
@@ -404,7 +417,8 @@ Water height above a gauge's own zero point, not above sea level.
 ### Run report
 
 The summary of a [Collection run](#collection-run): failed, held back, empty and long unchanged [Sources](#source), shown
-on the run's page in Actions. Sources failing for 3 days also get a GitHub issue.
+on the run's page in Actions, with the sources that need attention ([Source health](#source-health)) first. They are also
+kept in one GitHub issue, "Sources needing attention".
 
 ### Sanctions programme
 
@@ -449,6 +463,13 @@ One GitHub repository (or one dataset inside it) that the [Collector](#collector
 `collector/sources/<id>.ts` with `defineSource()`. The `id` is kebab-case and equals the file name. See
 [Adding a source](topics/adding-a-source.md).
 
+### Source health
+
+Which [Sources](#source) need a person to look at them, decided by `collector/lib/health.ts` from the [Manifest](#manifest):
+**failing** (`error` for 3 days or more), **empty** (`empty` for 7 days or more) or **stale** (upstream unchanged for
+longer than the limit of its [Cadence](#cadence)). One finding per source. They are listed in the [Run report](#run-report)
+and in the issue "Sources needing attention" (label `source-health`). See [ADR 0050](adr/0050-source-health-issue.md).
+
 ### Source catalogue
 
 `docs/sources.md`: generated list of every [Source](#source) with repository, category and licence (`npm run docs:sources`).
@@ -456,7 +477,8 @@ One GitHub repository (or one dataset inside it) that the [Collector](#collector
 ### Stale
 
 A [Layer](#layer) that shows old data: its last [Collection run](#collection-run) failed or was held back, or its
-[Upstream date](#upstream-date) is more than 30 days old. After a failure the previous GeoJSON file stays in place and the
+[Upstream date](#upstream-date) is more than 30 days old. The [Run report](#run-report) judges the age by the source's
+[Cadence](#cadence) instead. After a failure the previous GeoJSON file stays in place and the
 [Manifest](#manifest) keeps the old count and `updatedAt`, so the map still shows the last good data. See
 [ADR 0007](adr/0007-failure-isolation.md) and [ADR 0025](adr/0025-upstream-date.md).
 
@@ -465,7 +487,7 @@ A [Layer](#layer) that shows old data: its last [Collection run](#collection-run
 Per [Layer](#layer) in the [Manifest](#manifest): `ok` (fresh data this run), `empty` (the source returned nothing, e.g. no
 active shelters), `held` (the result collapsed to under a tenth, so the older data is kept, see
 [ADR 0023](adr/0023-hold-back-collapsed-results.md)) or `error` (the run failed; the layer is [Stale](#stale) if older data exists). For `error` the
-manifest also holds `failingSince`, the start of the current series of failures.
+manifest also holds `failingSince`, the start of the current series of failures; for `empty` it holds `emptySince`.
 
 ### Stocking
 
@@ -525,6 +547,12 @@ The language of the [Globe](#globe)'s own texts: buttons, the [Layer panel](#lay
 [Guided tour](#guided-tour), and the names of [Themes](#theme) and [Merged layers](#merged-layer). The names and
 descriptions of single [Sources](#source) stay as their collectors write them, in English. Each language has a
 _message catalogue_ in `web/i18n/`. See [Languages](features/languages.md).
+
+### Unusual today
+
+The section of the [Layer panel](#layer-panel) that lists the [Layers](#layer) whose feature count, or mean `value`, is a
+clear outlier against the median of the past days of the [Data archive](#data-archive). Found at build time into
+`data/unusual.json`. See [Unusual today](features/unusual-today.md) and [ADR 0044](adr/0044-unusual-today.md).
 
 ### Upstream date
 
