@@ -1,7 +1,11 @@
 # Guided tour
 
 **What:** the "Take the tour" button starts the [Guided tour](../GLOSSARY.md#guided-tour): eight stops, each with a short
-text, its own layers and a camera position. It never starts by itself.
+text, its own layers and a camera position.
+
+It also starts by itself on the first visit ([ADR 0031](../adr/0031-tour-on-the-first-visit.md)): only when the map is
+opened without a [Share link](../GLOSSARY.md#share-link), not in an embed, and when the browser has neither a remembered
+selection nor an earlier tour. To see it again like a newcomer, clear the site's data.
 
 - **Next** and **Back** move between the stops; **×**, Escape or **Done** end it.
 - Ending the tour puts the visitor's own layers back. The tour's layers are not remembered in `localStorage`.
