@@ -15,6 +15,7 @@ import { fullViewUrl, isEmbed } from "./lib/embed.ts";
 import { greetsWithTour, TOUR_SEEN_KEY } from "./lib/first-visit.ts";
 import { dayIn, hashWithSelection, layerIdsFor, onlyNewIn, readSelection, selectionParam } from "./lib/selection.ts";
 import { setupPanel } from "./panel.ts";
+import { setupPlaceSearch } from "./place-search.ts";
 import { setupPopups } from "./popup.ts";
 import { setupShare } from "./share.ts";
 import { setupSurprise } from "./surprise.ts";
@@ -208,6 +209,13 @@ async function boot() {
   const popups = setupPopups(map, store, () => setSpin(false));
   const days = await history;
   const timeline = setupTimeline(document.getElementById("timeline")!, store, days, () => setSpin(false));
+  setupPlaceSearch(document.getElementById("place-search") as HTMLFormElement, {
+    map,
+    onFly() {
+      setSpin(false);
+      if (mobile.matches) showPanel(false);
+    },
+  });
   setupSurprise(document.getElementById("surprise") as HTMLButtonElement, {
     map,
     store,

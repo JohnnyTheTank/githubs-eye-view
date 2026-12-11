@@ -323,6 +323,11 @@ A cup of water that collects mosquito eggs so that they can be counted.
 
 The black-market or peer-to-peer price of a currency. The gap is its premium in percent over the official central-bank rate.
 
+### Place search
+
+The "Find a place…" field under the star button: asks Photon for places by name and flies the [Globe](#globe) there. See
+[Place search](features/place-search.md).
+
 ### Pollen index
 
 France: 1 (very low) to 6 (extremely high) per commune, published by the regional air-quality agencies.

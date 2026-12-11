@@ -14,6 +14,8 @@
   cities from [GeoNames](https://www.geonames.org/) (CC BY 4.0).
 - **Basemap:** [OpenFreeMap](https://openfreemap.org), © [OpenMapTiles](https://www.openmaptiles.org/),
   © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors. Shown in the map's attribution control.
+- **Place search:** [Photon](https://photon.komoot.io) by Komoot over © OpenStreetMap contributors (ODbL), credited in
+  the search list ([ADR 0034](../adr/0034-place-search-through-photon.md)).
 - **Fonts:** [Space Grotesk](https://github.com/floriankarsten/space-grotesk) and
   [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono), both SIL Open Font License 1.1, served with the site
   ([ADR 0021](../adr/0021-self-hosted-fonts.md)).

@@ -38,3 +38,4 @@ Each ADR records one decision: the context, what we decided and what follows fro
 | [0031](0031-tour-on-the-first-visit.md)              | The tour starts by itself on the first visit             | Accepted |
 | [0032](0032-feature-keys.md)                         | Sources name their features, and daily samples stay put  | Accepted |
 | [0033](0033-repository-settings.md)                  | Pull requests, linear history and pinned actions         | Accepted |
+| [0034](0034-place-search-through-photon.md)          | Place search through Photon                              | Accepted |
