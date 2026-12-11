@@ -1,6 +1,6 @@
 # Running locally
 
-Requirements: Node 22+, npm, optionally the GitHub CLI (`gh`) for a token.
+Requirements: Node 22.12+, npm, optionally the GitHub CLI (`gh`) for a token.
 
 ```bash
 npm install

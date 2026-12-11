@@ -1,7 +1,16 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
   "files": {
-    "includes": ["**", "!data", "!dist", "!collector/gazetteer/data", "!docs/sources.md", "!README.md", "!node_modules"]
+    "includes": [
+      "**",
+      "!data",
+      "!dist",
+      "!collector/gazetteer/data",
+      "!docs/sources.md",
+      "!README.md",
+      "!node_modules",
+      "!history"
+    ]
   },
   "formatter": {
     "indentStyle": "space",

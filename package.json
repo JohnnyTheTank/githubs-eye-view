@@ -7,7 +7,7 @@
   "license": "MIT",
   "author": "Jonathan Hornung",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.12"
   },
   "scripts": {
     "collect": "tsx collector/run.ts",
@@ -33,7 +33,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",
-    "@types/node": "^26.6.12",
+    "@types/node": "^22.20.8",
     "@types/papaparse": "^5.5.2",
     "fast-xml-parser": "^5.12.1",
     "fflate": "^0.8.2",
