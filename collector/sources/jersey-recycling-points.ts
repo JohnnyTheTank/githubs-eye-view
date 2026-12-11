@@ -11,6 +11,7 @@ export default defineSource({
   unit: "kinds of material",
   color: "#06d6a0",
   license: "unspecified",
+  cadence: "static",
   async collect(ctx) {
     const rows = parseCsv(await ctx.text(ctx.raw(this.repo, "master", "data/recycling/recycling.csv")));
     if (rows.length < 20 || !("latitude" in rows[0]) || !("services" in rows[0]))

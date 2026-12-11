@@ -4,8 +4,9 @@ import type { LngLatLike, MapGeoJSONFeature, Map as MapLibre, MapMouseEvent } fr
 import * as maplibregl from "maplibre-gl";
 import { icon } from "./icons.ts";
 import { colorOf, type LayerStore } from "./layers.ts";
-import { fmtAgo, fmtDay, layerText, t } from "./lib/i18n.ts";
+import { fmtAgo, fmtDay, fmtNumber, layerText, t } from "./lib/i18n.ts";
 import { DETAIL_CHUNK, dataRoot } from "./lib/mapdata.ts";
+import { type SeriesChunk, type SeriesIndex, sparkline } from "./lib/series.ts";
 import { esc, safeUrl } from "./util.ts";
 
 export interface Hit {
@@ -30,6 +31,55 @@ export function details(hit: Hit): Promise<Record<string, any>> {
     chunks.set(key, chunk);
   }
   return chunk.then((c) => c[hit.index % DETAIL_CHUNK] ?? {});
+}
+
+let seriesIndex: Promise<SeriesIndex> | undefined;
+const seriesChunk = new Map<string, Promise<SeriesChunk>>();
+
+/**
+ * The values of one feature over the last days (ADR 0043), or nothing: it has no series, the past days are not
+ * on the site yet or the download failed. A past day shows no series: they are made for the latest data.
+ */
+export async function seriesOf(hit: Hit): Promise<{ days: string[]; values: (number | null)[] } | undefined> {
+  if (hit.day) return undefined;
+  try {
+    seriesIndex ??= fetch("data/series/index.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {}));
+    const chunk = Math.floor(hit.index / DETAIL_CHUNK);
+    if (!(await seriesIndex)[hit.layer]?.includes(chunk)) return undefined;
+    const url = `data/series/${hit.layer}/${chunk}.json`;
+    let file = seriesChunk.get(url);
+    if (!file) {
+      file = fetch(url, { cache: "no-cache" }).then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json();
+      });
+      file.catch(() => seriesChunk.delete(url));
+      seriesChunk.set(url, file);
+    }
+    const found = await file;
+    const values = found.s[hit.index];
+    return values ? { days: found.d, values } : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+const TREND = { width: 220, height: 44 };
+
+/** The line of a feature's values over the last days with its lowest and highest value, as a figure. */
+export function trendHtml(days: string[], values: (number | null)[]): string {
+  const line = sparkline(days, values, TREND.width, TREND.height);
+  if (!line) return "";
+  // No unit: the value above has it.
+  const num = (v: number) => fmtNumber(v, { maximumSignificantDigits: 4 });
+  const caption = `${t("popup.trend", { days: line.span })} · ${t("popup.trendRange", { min: num(line.min), max: num(line.max) })}`;
+  const last = line.dots[line.dots.length - 1];
+  return `<figure class="pop-trend">
+    <svg viewBox="0 0 ${TREND.width} ${TREND.height}" role="img" aria-label="${esc(caption)}">
+      <path d="${line.path}" /><circle cx="${last.x}" cy="${last.y}" r="2.5" />
+    </svg>
+    <figcaption>${esc(caption)}</figcaption>
+  </figure>`;
 }
 
 function hitsAt(map: MapLibre, store: LayerStore, e: MapMouseEvent, pad: number): Hit[] {
@@ -123,6 +173,7 @@ export function setupPopups(map: MapLibre, store: LayerStore): Popups {
         node.innerHTML = `${head}
           <h3>${esc(p.title ?? "")}</h3>
           ${value ? `<div class="pop-val">${value}</div>` : ""}
+          <div class="pop-trend-slot" style="--c:${colorOf(s)}"></div>
           ${merged ? `<div class="pop-time">${esc(from.name)}</div>` : ""}
           ${p.time ? `<div class="pop-time">${esc(fmtAgo(String(p.time)))}</div>` : ""}
           ${hit.day ? `<div class="pop-time">${esc(t("popup.asOf", { day: fmtDay(hit.day) }))}</div>` : ""}
@@ -135,6 +186,11 @@ export function setupPopups(map: MapLibre, store: LayerStore): Popups {
         if (step && document.activeElement === document.body) {
           node.querySelector<HTMLElement>(`[data-step="${step}"]`)?.focus({ preventScroll: true });
         }
+        // The line follows when it arrives: the popup does not wait for it.
+        void seriesOf(hit).then((found) => {
+          const slot = node.querySelector(".pop-trend-slot");
+          if (found && slot) slot.innerHTML = trendHtml(found.days, found.values);
+        });
       })
       .catch(() => {
         node.innerHTML = `${head}<p class="pop-time">${esc(t("popup.failed"))}</p>${pager}`;

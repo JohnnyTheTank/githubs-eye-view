@@ -11,6 +11,7 @@ export default defineSource({
   style: "line",
   color: "#00c2ff",
   license: "unspecified",
+  cadence: "static",
   async collect(ctx) {
     const fc = await ctx.json(ctx.raw(this.repo, "main", "data/salish-osm-ferry-routes.geojson"));
     if (!Array.isArray(fc.features)) throw new Error("ferry routes: no features");

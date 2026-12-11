@@ -13,6 +13,7 @@ the previous run ([ADR 0032](../adr/0032-feature-keys.md)). A source without key
 - The link says `new=1` ([Share links](sharing.md)); `#new=1` alone always opens today's news.
 - The view is not remembered as the visitor's selection.
 - The button only appears when something is new.
+- The same news is available as [Atom feeds](feeds.md).
 
 **What is not marked:** datasets where more than 60% of the features are new (ships, flights, today's earthquake feed),
 everything in a dataset on the day it is added, and datasets cut

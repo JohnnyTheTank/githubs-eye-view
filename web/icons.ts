@@ -16,6 +16,8 @@ const PATHS = {
   dice: '<rect x="4" y="4" width="16" height="16" rx="3"/><g fill="currentColor" stroke="none"><circle cx="8.5" cy="8.5" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="15.5" cy="15.5" r="1.3"/></g>',
   route:
     '<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8.5a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H16"/>',
+  flame:
+    '<path d="M12 3c.6 3.4 5 5.3 5 10a5 5 0 0 1-10 0c0-2 .9-3.5 2.1-4.6.2 1.6.9 2.4 1.9 2.8C10.3 8.3 10.7 5.6 12 3z"/>',
   eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
   globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z"/>',
   x: '<path d="M6 6l12 12M18 6 6 18"/>',

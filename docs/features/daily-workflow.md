@@ -18,14 +18,27 @@ How the site is kept up to date. Three GitHub Actions workflows share the work
    data. On schedule with `--strict`: if the published data cannot be downloaded, the day's run stops and the site keeps
    yesterday's data ([ADR 0035](../adr/0035-collector-safeguards.md)).
 2. `npm run collect` with `GITHUB_TOKEN`, then `npm run docs:sources`.
-3. `npm run report`: the [Run report](../GLOSSARY.md#run-report) on the run's page in Actions.
+3. `npm run report`: the [Run report](../GLOSSARY.md#run-report) on the run's page in Actions, with the sources that need
+   attention ([Source health](../GLOSSARY.md#source-health)) first.
 4. Type-check and test, then commit `data/manifest.json`, `docs/sources.md` and the numbers in `README.md` as
    "data: daily collection" if they changed.
 5. Upload the day's [Data archive](archive.md) to the release of the year (only on `main`; a failure here does not stop
-   the deploy), then `npm run history` downloads the past days.
+   the deploy): the tarball, then the same day as a Parquet file (`npm run parquet`, [ADR 0052](../adr/0052-parquet-archive.md)),
+   whose failure or size over 150 MB is only a warning. The size of both goes to the run's summary. Then `npm run history`
+   downloads the past days.
 6. `npm run build`, `npm run size -- --warn` ([Size budget](../GLOSSARY.md#size-budget)) and deploy to GitHub Pages.
-7. `npm run report -- --issues`: open an issue "Source failing: `<id>`" (label `source-failing`) for a source that has
-   failed for 3 days, at most 10 new ones per run; close it when the source delivers again or is removed.
+
+Then the job `health` (only on `main`, after `collect`, in parallel with `deploy`) runs `npm run report -- --issues` and
+keeps **one** issue, "Sources needing attention" (label `source-health`)
+([ADR 0050](../adr/0050-source-health-issue.md)):
+
+- It lists the [failing, empty and stale](../GLOSSARY.md#source-health) sources in a table with the start date, the days and
+  the error, 100 rows at most. The workflow rewrites it every day, which does not notify anyone.
+- A source that works again is ticked off under "Recovered" for 14 days. When no source needs attention, the issue is
+  closed.
+- Closing it by hand means "I know": it stays closed until a source is on the list that was not before, then it is
+  reopened. There is never more than one.
+- A failure of this job does not fail the run or hold up the deploy.
 
 ## Deploy (`deploy.yml`)
 
@@ -41,9 +54,9 @@ A push publishes new code with the data that is already on the site; nothing is 
 
 If the published site itself is broken or gone, run "Collect and deploy" by hand: it rebuilds everything.
 
-**Permissions:** `collect.yml` has `contents: write` (commit, archive release), `issues: write` (failure issues) and
-`pages: read` (`configure-pages`). Only its `deploy` job gets `pages: write` and `id-token: write`, so the job that runs
-the sources cannot publish anything. `deploy.yml` reads the repository and the Pages settings; again only its `deploy`
+**Permissions:** `collect.yml` has `contents: write` (commit, archive release) and `pages: read` (`configure-pages`). Its `deploy` job alone gets
+`pages: write` and `id-token: write`, and its `health` job alone `issues: write` (with `contents: read`), so the job that
+runs the sources can neither publish nor write issues. `deploy.yml` reads the repository and the Pages settings; again only its `deploy`
 job may write. Both `deploy` jobs stop after 15 minutes, so a hung deploy does not hold up the next run. `ci.yml` cancels
 its run for a pull request when a newer push arrives.
 

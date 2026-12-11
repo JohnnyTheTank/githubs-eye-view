@@ -32,7 +32,8 @@
     "history": "tsx collector/history.ts",
     "report": "tsx collector/report.ts",
     "screenshots": "tsx scripts/screenshots.ts",
-    "size": "tsx scripts/size-budget.ts"
+    "size": "tsx scripts/size-budget.ts",
+    "parquet": "tsx collector/parquet.ts"
   },
   "dependencies": {
     "@fontsource/jetbrains-mono": "^5.3.1",
@@ -45,6 +46,8 @@
     "@types/papaparse": "^5.5.2",
     "fast-xml-parser": "^5.12.1",
     "fflate": "^0.8.2",
+    "hyparquet": "^1.35.1",
+    "hyparquet-writer": "^0.18.4",
     "papaparse": "^5.7.1",
     "satellite.js": "^7.2.0",
     "tsx": "^4.23.15",

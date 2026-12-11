@@ -12,6 +12,7 @@ import {
   simplify,
   sizeRange,
   sizes,
+  spotOf,
 } from "../web/lib/mapdata.ts";
 
 const feature = (type: string, coordinates: unknown, properties: Record<string, unknown> = {}): Feature => ({
@@ -140,6 +141,20 @@ describe("random spot", () => {
     expect(randomSpot(file, () => 0.5)).toEqual({ at: [10, 20], index: 0 });
     expect(randomSpot(file, () => 0.99)).toEqual({ at: [30, 40], index: 2 });
     expect(randomSpot({ n: 0 })).toBeNull();
+  });
+
+  it("tells where a feature is by its index, whatever its shape", () => {
+    expect(spotOf(file, 1)).toEqual([1, 2]);
+    expect(spotOf(file, 0)).toEqual([10, 20]);
+    expect(spotOf(file, 2)).toEqual([30, 40]);
+    expect(spotOf(file, 3)).toBeNull();
+  });
+
+  it("finds a point by its place in the list when the points are not numbered", () => {
+    const points = encodeLayer([feature("Point", [5, 6]), feature("Point", [7, 8])]);
+    expect(points.pt?.i).toBeUndefined();
+    expect(spotOf(points, 1)).toEqual([7, 8]);
+    expect(spotOf(points, 2)).toBeNull();
   });
 });
 
