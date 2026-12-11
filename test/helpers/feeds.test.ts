@@ -2,6 +2,7 @@ import { gzipSync } from "node:zlib";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { ADSB_DAY_REPO, latestDay } from "../../collector/sources/_adsb-day.ts";
 import { weekOfScreenings } from "../../collector/sources/_cinema-showtimes.ts";
+import { CONFLICT_REPO, conflictEvents } from "../../collector/sources/_conflict-events.ts";
 import { latestState } from "../../collector/sources/_daily-ndjson.ts";
 import { FLYWAY_REPO, flywayDetections } from "../../collector/sources/_flyway-risk.ts";
 import { latestDaily, RESERVOIR_REPO, reservoirPoints, table } from "../../collector/sources/_global-reservoirs.ts";
@@ -168,5 +169,22 @@ describe("_cinema-showtimes", () => {
     const out = await weekOfScreenings(ctx, "u", { シネマヴェーラ渋谷: ["Cinemavera", 139.69, 35.66] }, 9);
     expect(out).toHaveLength(1);
     expect(out[0].properties).toMatchObject({ title: "Cinemavera", label: "4 screenings this week" });
+  });
+});
+
+describe("_conflict-events", () => {
+  it("keeps the headline and the report's status, but not the caption", async () => {
+    const ctx = fakeContext({ [`${CONFLICT_REPO}/data/sudan.json`]: fixture("conflict-events.json") });
+    const out = await conflictEvents(ctx, "sudan.json");
+    expect(out).toHaveLength(2);
+    expect(out[0].properties).toMatchObject({
+      key: "abyei-drone-strikes-1019",
+      label: "drone",
+      time: "2026-10-19T12:00:00Z",
+      extra: { status: "confirmed", place: "Abyei" },
+    });
+    expect(out[1].properties.extra?.status).toBe("unverified");
+    expect(JSON.stringify(out)).not.toContain("peacekeeping chief");
+    await expect(conflictEvents(ctx, "gaza.json")).rejects.toThrow();
   });
 });
