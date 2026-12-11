@@ -12,6 +12,6 @@
 | [What's new](whats-new.md)              | Only what appeared since yesterday                      |
 | [Time slider](time-slider.md)           | Step or play through the last two weeks                 |
 | [Data archive](archive.md)              | Every day's data, and two weeks of it on the site       |
-| [Guided tour](tour.md)                  | Eight stops over the globe, started by a button         |
+| [Guided tour](tour.md)                  | Eight stops, on the first visit or by button            |
 | [Idle spin](idle-spin.md)               | Slow rotation for demos and kiosks                      |
 | [Daily workflow](daily-workflow.md)     | Scheduled collection, deploy on push, checks            |

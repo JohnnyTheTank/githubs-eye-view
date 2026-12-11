@@ -12,6 +12,7 @@ import { FEATURED } from "./config.ts";
 import { LayerStore } from "./layers.ts";
 import type { Catalogue, LayerEntry } from "./lib/catalogue.ts";
 import { fullViewUrl, isEmbed } from "./lib/embed.ts";
+import { greetsWithTour, TOUR_SEEN_KEY } from "./lib/first-visit.ts";
 import { dayIn, hashWithSelection, layerIdsFor, onlyNewIn, readSelection, selectionParam } from "./lib/selection.ts";
 import { setupPanel } from "./panel.ts";
 import { setupPopups } from "./popup.ts";
@@ -27,6 +28,8 @@ const mobile = window.matchMedia("(max-width: 700px)");
 /** Inside an iframe on another page: the bare map. */
 const embed = isEmbed(location.search);
 document.body.classList.toggle("embed", embed);
+/** Read before the map writes its camera into the address. */
+const arrivedWithHash = location.hash !== "";
 
 maplibregl.setWorkerUrl(workerUrl);
 
@@ -287,6 +290,8 @@ async function boot() {
     store.setOnlyNew(onlyNew);
     void store.setDay(day);
   });
+  const visit = { link: arrivedWithHash || initial.fromUrl, embed };
+  if (greetsWithTour(visit, (key) => localStorage.getItem(key), [STORAGE_KEY, TOUR_SEEN_KEY])) tour.start();
   queueSpin();
 }
 

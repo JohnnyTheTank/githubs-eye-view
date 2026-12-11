@@ -4,6 +4,7 @@ Live map: https://johnnythetank.github.io/githubs-eye-view/
 
 ## Before you start
 
+- In a browser that has never opened the map the [Guided tour](../features/tour.md) starts by itself; end it with ×.
 - Click **Highlights**: the browser remembers the last layer selection.
 - Reload the page to get the current data.
 

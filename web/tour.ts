@@ -1,8 +1,9 @@
-/** A short guided tour over the globe, started only by its button (docs/features/tour.md). */
+/** A short guided tour over the globe, started by its button and on the first visit (docs/features/tour.md). */
 import type { Map as MapLibre } from "maplibre-gl";
 import { FEATURED } from "./config.ts";
 import type { LayerStore } from "./layers.ts";
 import type { LayerEntry } from "./lib/catalogue.ts";
+import { TOUR_SEEN_KEY } from "./lib/first-visit.ts";
 import { readSelection } from "./lib/selection.ts";
 import { STEPS } from "./lib/tour-steps.ts";
 import type { Popups } from "./popup.ts";
@@ -59,13 +60,22 @@ export function setupTour(
     store.setOnlyNew(own.onlyNew);
   }
 
-  button.addEventListener("click", () => {
+  function start() {
     before ??= { layers: [...store.enabled], onlyNew: store.onlyNew, day: store.day };
     void store.setDay(undefined);
     card.hidden = false;
     document.body.classList.add("touring");
     onStart();
     go(0);
+    try {
+      localStorage.setItem(TOUR_SEEN_KEY, "1");
+    } catch {
+      // blocked storage: the tour then never starts by itself anyway
+    }
+  }
+
+  button.addEventListener("click", () => {
+    start();
     next.focus();
   });
   back.addEventListener("click", () => go(at - 1));
@@ -76,6 +86,7 @@ export function setupTour(
   });
 
   return {
+    start,
     get active() {
       return before !== undefined;
     },
