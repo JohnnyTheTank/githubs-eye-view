@@ -186,6 +186,23 @@ export function randomSpot(
   return { at: [first[0] / SCALE, first[1] / SCALE], index };
 }
 
+/** Where feature `index` of the file is: its point, or the first vertex of its line or area. Null when it is not in it. */
+export function spotOf(m: MapFile, index: number): [number, number] | null {
+  if (m.pt) {
+    const { c, i } = m.pt;
+    const k = i ? i.indexOf(index) : index;
+    if (k >= 0 && k * 2 < c.length) return [c[k * 2] / SCALE, c[k * 2 + 1] / SCALE];
+  }
+  const shape = m.ln?.find((x) => x[0] === index) ?? m.pg?.find((x) => x[0] === index);
+  if (!shape) return null;
+  const parts = shape[2] as number[] | number[][] | number[][][];
+  // Lines hold parts of deltas, areas polygons of rings of deltas: the first vertex is the first two numbers.
+  let first: unknown = parts;
+  while (Array.isArray(first) && Array.isArray(first[0])) first = first[0];
+  const [x, y] = first as number[];
+  return x === undefined ? null : [x / SCALE, y / SCALE];
+}
+
 /** Back to GeoJSON. Each feature carries `_v` (size 0..1), `i` (index into the detail chunks) and `n` when new. */
 export function decodeLayer(m: MapFile): { type: "FeatureCollection"; features: Feature[] } {
   const features: Feature[] = [];

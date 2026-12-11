@@ -142,7 +142,12 @@
       </header>
 
       <div class="controls">
-        <label class="field">
+        <!-- biome-ignore lint/a11y/useSemanticElements: a row of toggle buttons; a fieldset would bring its own frame and legend. -->
+        <div class="modes" role="group" aria-label="Search for" data-i18n-attr="aria-label=find.modes">
+          <button type="button" class="btn btn-sm" data-find-mode="layers" aria-pressed="true" data-i18n="find.layers">Layers</button>
+          <button type="button" class="btn btn-sm" data-find-mode="things" aria-pressed="false" data-i18n="find.things">Find a thing</button>
+        </div>
+        <label class="field" id="layer-field">
           <span data-icon="search"></span>
           <input
             id="search"
@@ -151,6 +156,22 @@
             placeholder="Search layers: jamming, outage, bears…"
             data-i18n-attr="aria-label=panel.searchLabel,placeholder=panel.searchPlaceholder"
             autocomplete="off"
+          />
+        </label>
+        <label class="field" id="find-field" hidden>
+          <span data-icon="search"></span>
+          <input
+            id="find-input"
+            type="search"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded="false"
+            aria-controls="find-list"
+            aria-label="Find a thing by its name"
+            placeholder="A ship, an airport, a town…"
+            data-i18n-attr="aria-label=find.label,placeholder=find.placeholder"
+            autocomplete="off"
+            spellcheck="false"
           />
         </label>
         <div class="btn-row">
@@ -168,6 +189,10 @@
       <div class="scroll">
         <div id="active" class="active"></div>
         <div id="results" hidden></div>
+        <div id="find" class="find">
+          <p id="find-status" class="find-status" role="status" aria-live="polite"></p>
+          <div id="find-list" role="listbox" aria-label="Things found" data-i18n-attr="aria-label=find.list"></div>
+        </div>
         <nav id="browse" aria-label="Themes" data-i18n-attr="aria-label=panel.themes"></nav>
       </div>
 

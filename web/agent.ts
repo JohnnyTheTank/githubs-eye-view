@@ -6,6 +6,7 @@
 import type { Map as MapLibre } from "maplibre-gl";
 import { THEMES } from "../collector/lib/themes.ts";
 import { FEATURED } from "./config.ts";
+import { searchThings } from "./find-thing.ts";
 import { type Here, MIN_ZOOM, visibleArea } from "./here.ts";
 import type { LayerStore } from "./layers.ts";
 import {
@@ -237,6 +238,21 @@ export function setupAgentTools(deps: AgentDeps) {
         { near: args.near, area, newOnly: args.new_only ?? store.onlyNew, sort: args.sort, limit: args.limit },
       );
       return { features: await Promise.all(picks.map(featureDetails)), day: store.day ?? "latest" };
+    },
+
+    async search_things(args: { query: string; limit?: number }) {
+      const found = await searchThings(args.query, args.limit ?? 10);
+      if ("tooShort" in found) throw new Error("Give at least two letters; a start such as 'ca' needs a third.");
+      return {
+        things: found.things.map((x) => ({
+          layer: x.layer,
+          layer_name: byId.get(x.layer)?.name,
+          index: x.index,
+          title: x.title,
+        })),
+        total: found.total,
+        note: "The index covers the latest data. Pass layer and index to open_feature.",
+      };
     },
 
     async open_feature(args: { layer: string; index: number }) {

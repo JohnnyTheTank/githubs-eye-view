@@ -15,6 +15,7 @@ import { roundDown } from "./collector/lib/stats.ts";
 import type { Manifest } from "./web/config.ts";
 import { type Catalogue, type LayerEntry, mergeFeatures, planLayers } from "./web/lib/catalogue.ts";
 import { brief, detailChunks, encodeLayer, type Feature } from "./web/lib/mapdata.ts";
+import { buildIndex, type LayerTitles, type SearchIndexFile, type ShardFile } from "./web/lib/search.ts";
 
 const DATA_DIR = resolve(import.meta.dirname, "data");
 /** Past days, one directory each, filled by `npm run history`. */
@@ -58,14 +59,30 @@ function countedCatalogue(built: Map<string, { count: number; fresh: number }>):
   return catalogue;
 }
 
-/** Writes data/layers.json, data/map/<layer>.json and data/details/<layer>/<chunk>.json (ADR 0015, 0017). */
+/** The titles of a layer's features in feature order, for the search index (ADR 0046). */
+const titlesOf = (id: string, features: Feature[]): LayerTitles => ({
+  id,
+  titles: features.map((f) => f.properties?.title),
+});
+
+/** Writes data/search/index.json and data/search/<bucket>.json: the titles of the latest data, for "Find a thing". */
+function writeSearch(out: string, layers: LayerTitles[]) {
+  const { files, index } = buildIndex(layers);
+  mkdirSync(join(out, "search"), { recursive: true });
+  writeFileSync(join(out, "search", "index.json"), JSON.stringify(index));
+  for (const [bucket, file] of files) writeFileSync(join(out, "search", `${bucket}.json`), JSON.stringify(file));
+}
+
+/** Writes data/layers.json, data/map/<layer>.json and data/details/<layer>/<chunk>.json (ADR 0015, 0017), and the search index. */
 function writeCompact(out: string) {
   mkdirSync(join(out, "map"), { recursive: true });
   const counts = new Map<string, { count: number; fresh: number }>();
+  const titles: LayerTitles[] = [];
   for (const layer of plan().layers) {
     const { features, size, ranges, fresh } = buildLayer(layer);
     counts.set(layer.id, { count: features.length, fresh: fresh.length });
     if (features.length === 0) continue;
+    titles.push(titlesOf(layer.id, features));
     writeFileSync(join(out, "map", `${layer.id}.json`), JSON.stringify(encodeLayer(features, size, ranges, fresh)));
     mkdirSync(join(out, "details", layer.id), { recursive: true });
     detailChunks(features).forEach((chunk, k) => {
@@ -73,6 +90,7 @@ function writeCompact(out: string) {
     });
   }
   writeFileSync(join(out, "layers.json"), JSON.stringify(countedCatalogue(counts)));
+  writeSearch(out, titles);
 }
 
 /** The downloaded past days, oldest first. */
@@ -139,6 +157,19 @@ function devCatalogue(): Catalogue {
   return countedCatalogue(new Map(counts));
 }
 
+/** Development only: the search index of the latest data, built once per collection run. */
+let devSearch: { files: Map<number, ShardFile>; index: SearchIndexFile } | undefined;
+let devSearchFor = 0;
+function devSearchIndex() {
+  const catalogue = plan();
+  const written = statSync(join(DATA_DIR, "manifest.json")).mtimeMs;
+  if (!devSearch || devSearchFor !== written) {
+    devSearch = buildIndex(catalogue.layers.map((l) => titlesOf(l.id, devLayer(l.id, catalogue)!.features)));
+    devSearchFor = written;
+  }
+  return devSearch;
+}
+
 /**
  * Chrome's origin trial for WebMCP (ADR 0039): its token, registered for the site's origin, comes from the build's
  * environment. Without one the agent tools still work where WebMCP is switched on by flag or extension.
@@ -169,6 +200,9 @@ function dataDir(): Plugin {
         };
         if (/^[/\\]?layers\.json$/.test(rel)) return send(devCatalogue());
         if (/^[/\\]?history[/\\]index\.json$/.test(rel)) return send({ days: historyDays() });
+        if (/^[/\\]?search[/\\]index\.json$/.test(rel)) return send(devSearchIndex().index);
+        const bucket = /^[/\\]?search[/\\](\d+)\.json$/.exec(rel);
+        if (bucket) return send(devSearchIndex().files.get(Number(bucket[1])) ?? {});
         const compact =
           /^[/\\]?(?:history[/\\](\d{4}-\d{2}-\d{2})[/\\])?(map|details)[/\\]([a-z0-9-]+)(?:[/\\](\d+))?\.json$/.exec(
             rel,

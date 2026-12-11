@@ -7,6 +7,7 @@
 | [Globe](globe.md)                       | 3D globe with glowing data layers, dark or light         |
 | [Layer panel](layer-panel.md)           | Themes, OSINT lens, search, layers on map, zoom to layer |
 | [Place search](place-search.md)         | Find a place by name and fly there                       |
+| [Find a thing](feature-search.md)       | Find a ship, airport or town by its name                 |
 | [Only what's here](area-filter.md)      | Only what is in the visible part of the map              |
 | [Popups](popups.md)                     | Click a dot to see what it is and where it comes from    |
 | [Share links](sharing.md)               | Links that open a theme or a set of layers               |

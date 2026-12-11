@@ -574,6 +574,73 @@ a:hover {
   font-size: 10.5px;
   color: var(--muted);
 }
+/* Find a thing (docs/features/feature-search.md): the panel's second search mode takes the place of the layer list. */
+.modes {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.modes .btn {
+  flex: 1 1 0;
+}
+.find {
+  display: none;
+}
+.panel.finding .find {
+  display: block;
+}
+.panel.finding #browse,
+.panel.finding #results,
+.panel.finding #active,
+.panel.finding .btn-row {
+  display: none;
+}
+.find-status {
+  margin: 0;
+  padding: 4px 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+.find-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 8px;
+  align-items: center;
+  padding: 6px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.find-item:hover,
+.find-item.active {
+  background: var(--tint);
+}
+.find-item.active {
+  outline: 1px solid var(--accent-line);
+}
+.find-item .dot {
+  grid-row: span 2;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 10px var(--c);
+}
+.find-title,
+.find-layer {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.find-title {
+  font-size: 12.5px;
+  color: var(--text);
+}
+.find-layer {
+  font-size: 11px;
+  color: var(--muted);
+}
 .item.disabled {
   opacity: 0.45;
 }

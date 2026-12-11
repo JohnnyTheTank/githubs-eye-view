@@ -9,6 +9,7 @@ import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import "./style.css";
 import { paintBasemap, styleBasemap } from "./basemap.ts";
 import { FEATURED } from "./config.ts";
+import { setupFindThing } from "./find-thing.ts";
 import { type Here, setupHere } from "./here.ts";
 import { fillIcons } from "./icons.ts";
 import { chosenLang, onLang, setupLanguage, startLanguage } from "./language.ts";
@@ -213,6 +214,15 @@ async function boot() {
     zoomTo: (id) => void zoomTo(id),
   });
   const popups = setupPopups(map, store);
+  const findThing = setupFindThing({
+    panel: document.getElementById("panel")!,
+    store,
+    map,
+    popups,
+    onFly() {
+      if (mobile.matches) showPanel(false);
+    },
+  });
   const days = await history;
   const timeline = setupTimeline(document.getElementById("timeline")!, store, days);
   setupPlaceSearch(document.getElementById("place-search") as HTMLFormElement, {
@@ -285,6 +295,7 @@ async function boot() {
   onLang(() => {
     header();
     panelView.retranslate();
+    findThing.retranslate();
     timeline.retranslate();
     here?.render();
     tour.retranslate();

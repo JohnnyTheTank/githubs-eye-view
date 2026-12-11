@@ -170,6 +170,11 @@ The [Layers](#layer) switched on for first-time visitors and by the "Highlights"
 
 An earthquake that people reported feeling (BMKG: "gempa dirasakan"), as opposed to every recorded event.
 
+### Find a thing
+
+The panel's second search mode: finds [Features](#feature) of any [Layer](#layer) by the words in their title and flies
+there. Uses the [Search index](#search-index). See [Find a thing](features/feature-search.md).
+
 ### FIR
 
 Flight Information Region: a block of airspace managed by one air traffic authority.
@@ -401,6 +406,11 @@ The legal list under which the US Treasury places an entry, usually aimed at one
 ### Sargassum
 
 Floating brown seaweed that washes onto beaches.
+
+### Search index
+
+The titles of all [Features](#feature), written at build time to `data/search/` in 512 [bucket](features/feature-search.md)
+files and an `index.json`, and fetched one file per query ([ADR 0046](adr/0046-feature-search.md)).
 
 ### Shadow fleet
 
