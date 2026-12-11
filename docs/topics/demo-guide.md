@@ -9,6 +9,9 @@ Live map: https://johnnythetank.github.io/githubs-eye-view/
 
 ## A five-minute tour
 
+The "Take the tour" button on the map does a shorter version of this by itself ([Guided tour](../features/tour.md)). The
+steps below are for presenting it yourself.
+
 1. **Open the map** and let the [Globe](../GLOSSARY.md#globe) spin. One sentence: "Everything here comes from GitHub
    repositories that scrape the world every day: flights and ships, but also bears and broken ice-cream machines."
 2. **Themes:** in the [Layer panel](../GLOSSARY.md#layer-panel) press "Show" next to _Flights & airspace_, then

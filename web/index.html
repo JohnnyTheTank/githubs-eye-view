@@ -67,6 +67,7 @@
         </div>
         <div class="btn-row">
           <button type="button" id="surprise" class="chip">🎲 Surprise me</button>
+          <button type="button" id="tour" class="chip">Take the tour</button>
         </div>
       </div>
 
@@ -91,6 +92,21 @@
         </p>
       </footer>
     </aside>
+
+    <section id="tour-card" class="tour" aria-label="Guided tour" hidden>
+      <div class="tour-head">
+        <span class="tour-count"></span>
+        <button type="button" data-tour="close" class="icon-btn" title="End the tour" aria-label="End the tour">×</button>
+      </div>
+      <div aria-live="polite">
+        <h2>Guided tour</h2>
+        <p class="tour-text"></p>
+      </div>
+      <div class="tour-nav">
+        <button type="button" data-tour="back" class="chip">Back</button>
+        <button type="button" data-tour="next" class="chip primary">Next</button>
+      </div>
+    </section>
 
     <button type="button" id="expand" class="expand" title="Show layers">
       ☰ <span id="expand-count" class="expand-count"></span> Layers

@@ -8,5 +8,6 @@
 | [Layer panel](layer-panel.md)           | Themes, search, layers on the map, zoom to layer        |
 | [Popups](popups.md)                     | Click a dot to see what it is and where it comes from   |
 | [Share links](sharing.md)               | Links that open a theme or a set of layers              |
+| [Guided tour](tour.md)                  | Eight stops over the globe, started by a button         |
 | [Idle spin](idle-spin.md)               | Slow rotation for demos and kiosks                      |
 | [Daily workflow](daily-workflow.md)     | Scheduled collection, deploy on push, checks            |

@@ -15,6 +15,7 @@ import { hashWithSelection, layerIdsFor, readSelection, selectionParam } from ".
 import { setupPanel } from "./panel.ts";
 import { setupPopups } from "./popup.ts";
 import { setupSurprise } from "./surprise.ts";
+import { setupTour } from "./tour.ts";
 import { ago } from "./util.ts";
 
 const STORAGE_KEY = "githubs-eye:layers:v2";
@@ -178,6 +179,18 @@ async function boot() {
     },
   });
 
+  const tour = setupTour(document.getElementById("tour") as HTMLButtonElement, {
+    map,
+    store,
+    popups,
+    layers: sources,
+    narrow: () => mobile.matches,
+    onStart() {
+      setSpin(false);
+      if (mobile.matches) showPanel(false);
+    },
+  });
+
   for (const b of document.querySelectorAll<HTMLButtonElement>("[data-preset]")) {
     b.addEventListener("click", () => {
       const preset = b.dataset.preset;
@@ -210,7 +223,8 @@ async function boot() {
     if (now === last) return;
     last = now;
     writeSelection(store, sources);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify([...store.enabled]));
+    // The tour's layers are not the visitor's choice.
+    if (!tour.active) localStorage.setItem(STORAGE_KEY, JSON.stringify([...store.enabled]));
   });
   // A hash typed into the address bar, or Back and Forward, switches the layers too.
   window.addEventListener("hashchange", () => {
