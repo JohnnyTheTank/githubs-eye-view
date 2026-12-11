@@ -3,6 +3,7 @@
  *
  *   npm run collect                 # all sources
  *   npm run collect -- --only a,b   # just these ids (merged into the existing manifest)
+ *   npm run collect -- --new        # just the sources the manifest does not know yet (combines with --only)
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -37,9 +38,12 @@ export interface ManifestEntry {
   updatedAt: string | null;
   /** When the collector last tried. */
   checkedAt: string;
+  /** Start of the current series of failed runs; only when status = error. */
+  failingSince?: string;
 }
 
 export interface Manifest {
+  /** Time of the last run over all sources; a partial run keeps it. */
   generatedAt: string;
   sources: ManifestEntry[];
 }
@@ -57,6 +61,21 @@ export async function loadSources(): Promise<SourceDef[]> {
     defs.push(def);
   }
   return defs;
+}
+
+/** The ids a partial run asks for, or undefined for a run over all sources. */
+export function selection(args: string[], all: string[], known: Set<string>): Set<string> | undefined {
+  const onlyAt = args.indexOf("--only");
+  const onlyNew = args.includes("--new");
+  if (onlyAt < 0 && !onlyNew) return undefined;
+  const wanted = new Set(onlyAt < 0 ? [] : (args[onlyAt + 1] ?? "").split(",").filter(Boolean));
+  if (onlyNew) for (const id of all) if (!known.has(id)) wanted.add(id);
+  return wanted;
+}
+
+/** When the series of failures that includes this one began. */
+export function failingSince(prev: ManifestEntry | undefined, now: string): string {
+  return prev?.status === "error" ? (prev.failingSince ?? prev.checkedAt) : now;
 }
 
 function makeContext(gaz: Gazetteer): SourceContext {
@@ -80,8 +99,6 @@ function clean(features: GeoFeature[]): GeoFeature[] {
 
 async function main() {
   const args = process.argv.slice(2);
-  const onlyIdx = args.indexOf("--only");
-  const only = onlyIdx >= 0 ? new Set(args[onlyIdx + 1]?.split(",")) : undefined;
 
   mkdirSync(DATA_DIR, { recursive: true });
   const manifestPath = join(DATA_DIR, "manifest.json");
@@ -96,6 +113,7 @@ async function main() {
     if (ids.has(s.id)) throw new Error(`duplicate source id ${s.id}`);
     ids.add(s.id);
   }
+  const only = selection(args, [...ids], new Set(prevById.keys()));
   const todo = only ? all.filter((s) => only.has(s.id)) : all;
   if (only && todo.length !== only.size) {
     console.warn(`unknown ids: ${[...only].filter((id) => !ids.has(id)).join(", ")}`);
@@ -144,6 +162,7 @@ async function main() {
           count: prev?.count ?? 0,
           status: "error",
           error: msg.slice(0, 300),
+          failingSince: failingSince(prev, now),
           updatedAt: prev?.updatedAt ?? null,
         });
         console.log(`✗ ${def.id.padEnd(40)} ${msg.slice(0, 160)}`);
@@ -154,7 +173,7 @@ async function main() {
 
   // Keep entries for sources that still exist but were not part of this run.
   const sources = all.map((s) => results.get(s.id) ?? prevById.get(s.id)).filter((s): s is ManifestEntry => !!s);
-  const manifest: Manifest = { generatedAt: now, sources };
+  const manifest: Manifest = { generatedAt: (only && previous?.generatedAt) || now, sources };
   writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 1)}\n`);
 
   const ok = [...results.values()].filter((r) => r.status === "ok").length;

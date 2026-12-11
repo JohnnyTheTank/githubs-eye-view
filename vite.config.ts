@@ -61,11 +61,13 @@ function writeCompact(out: string) {
 
 /** Development only: one merged layer at a time, kept until the next collection run. */
 const cache = new Map<string, ReturnType<typeof buildLayer>>();
-let cachedFor = "";
+let cachedFor = 0;
 function devLayer(id: string) {
   const catalogue = plan();
-  if (catalogue.generatedAt !== cachedFor) cache.clear();
-  cachedFor = catalogue.generatedAt;
+  // The file's time, not generatedAt: a partial collection run keeps generatedAt.
+  const written = statSync(join(DATA_DIR, "manifest.json")).mtimeMs;
+  if (written !== cachedFor) cache.clear();
+  cachedFor = written;
   const layer = catalogue.layers.find((l) => l.id === id);
   if (!layer) return undefined;
   let built = cache.get(id);
