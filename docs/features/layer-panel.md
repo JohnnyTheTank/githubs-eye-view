@@ -12,7 +12,7 @@
 - **Surprise me:** switches on a random layer, flies to one of its things and opens the popup. The layer goes again with
   the next surprise, so the visitor's own selection stays as it was.
 - **On the map:** one chip per layer that is on, in its colour. Click the name to zoom to it, × to remove it. Above 40
-  layers only the totals are shown.
+  layers only the totals are shown. Removing a chip with the keyboard leaves the focus on the next chip.
 - **Themes** ([ADR 0016](../adr/0016-themes-in-the-layer-panel.md)): "Show" replaces the map's layers with the theme;
   clicking the name unfolds its layers.
 - Each layer: checkbox (the coloured dot), name, "n×" for a [Merged layer](../GLOSSARY.md#merged-layer), feature count, badges `loading`, `stale` and `no data`, ⌖ to zoom to it,
@@ -22,6 +22,7 @@
   faintest and strongest). Sizes cover the [Normalised value](../GLOSSARY.md#normalised-value) range, so `≤` and `≥`
   mark outliers beyond it. A [Merged layer](../GLOSSARY.md#merged-layer) lists one span per dataset. Heat layers have no
   key.
+- A hidden panel (on phones, at the start) cannot be reached with Tab and is not read out by screen readers.
 - The footer links to the source code and to "Report or remove data" (the issue templates on GitHub).
 - The selection is remembered in `localStorage` and kept in the URL hash ([Share links](sharing.md)).
 - The panel is almost opaque, so that its text stays readable over dense layers.

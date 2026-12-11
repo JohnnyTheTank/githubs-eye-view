@@ -43,6 +43,8 @@ export class LayerStore {
   private waiting = new Map<string, (() => void)[]>();
   private listeners: (() => void)[] = [];
   private notifyQueued = false;
+  /** The style layers that react to the pointer, kept between draws: the hover test asks every frame. */
+  private pointerLayers: string[] | undefined;
 
   constructor(
     private map: MapLibre,
@@ -161,6 +163,7 @@ export class LayerStore {
   }
 
   private undraw(id: string) {
+    this.pointerLayers = undefined;
     for (const s of SUFFIXES) if (this.map.getLayer(`${id}::${s}`)) this.map.removeLayer(`${id}::${s}`);
     if (this.map.getSource(id)) this.map.removeSource(id);
   }
@@ -236,6 +239,7 @@ export class LayerStore {
   }
 
   private draw(s: LayerEntry, file: MapFile, day: string | undefined) {
+    this.pointerLayers = undefined;
     const map = this.map;
     map.addSource(s.id, { type: "geojson", data: this.dataFor(file) as any });
     this.loaded.set(s.id, this.describe(s, file, day));
@@ -357,9 +361,10 @@ export class LayerStore {
 
   /** Layer ids that react to the pointer. */
   interactive(): string[] {
-    return [...this.loaded.keys()].flatMap((id) =>
+    this.pointerLayers ??= [...this.loaded.keys()].flatMap((id) =>
       [`${id}::core`, `${id}::line`, `${id}::fill`].filter((l) => this.map.getLayer(l)),
     );
+    return this.pointerLayers;
   }
 }
 

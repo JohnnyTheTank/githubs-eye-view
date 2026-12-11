@@ -20,6 +20,26 @@ export function matches(s: LayerEntry, q: string): boolean {
     .every((w) => hay.includes(w));
 }
 
+/**
+ * Replaces the content of `el`, and keeps the keyboard focus on the button that does the same thing afterwards. When
+ * that button is gone (its chip was removed), focus goes to the next chip's button of the same kind, else to `el`.
+ */
+function replaceKeepingFocus(el: HTMLElement, html: string) {
+  const focused = el.contains(document.activeElement) ? (document.activeElement as HTMLElement) : undefined;
+  const kind = focused?.dataset.off !== undefined ? "off" : focused?.dataset.zoom !== undefined ? "zoom" : undefined;
+  const all = kind ? [...el.querySelectorAll<HTMLElement>(`[data-${kind}]`)] : [];
+  const at = focused ? all.indexOf(focused) : -1;
+  el.innerHTML = html;
+  if (!focused) return;
+  const same = kind ? [...el.querySelectorAll<HTMLElement>(`[data-${kind}]`)] : [];
+  const target = same.find((b) => b.dataset[kind!] === focused.dataset[kind!]) ?? same[Math.min(at, same.length - 1)];
+  if (target) target.focus({ preventScroll: true });
+  else {
+    el.tabIndex = -1;
+    el.focus({ preventScroll: true });
+  }
+}
+
 export function setupPanel(sources: LayerEntry[], store: LayerStore, actions: { zoomTo(id: string): void }) {
   const browse = document.getElementById("browse")!;
   const activeEl = document.getElementById("active")!;
@@ -104,12 +124,14 @@ export function setupPanel(sources: LayerEntry[], store: LayerStore, actions: { 
             <span class="theme-name">${THEMES[t].label}</span>
             <span class="theme-count"></span>
           </button>
-          <button type="button" class="theme-show" data-only="${t}" title="Show only this theme">Show</button>
+          <button type="button" class="theme-show" data-only="${t}" title="Show only this theme" aria-label="Show only ${THEMES[t].label}">Show</button>
         </div>
         <ul hidden></ul>
       </section>`,
     )
     .join("");
+
+  let activeHtml = "";
 
   function update() {
     for (const li of document.querySelectorAll<HTMLElement>("[data-row]")) {
@@ -162,7 +184,10 @@ export function setupPanel(sources: LayerEntry[], store: LayerStore, actions: { 
     const note = store.onlyNew
       ? `<p class="new-note">Only what is new since yesterday. <button type="button" data-everything>Show all</button></p>`
       : "";
-    activeEl.innerHTML = `<p class="active-head">${head}</p>${note}${chips ? `<div class="active-chips">${chips}</div>` : ""}`;
+    const html = `<p class="active-head">${head}</p>${note}${chips ? `<div class="active-chips">${chips}</div>` : ""}`;
+    // Rebuilt only when it changed: this runs every frame while layers load or the days play.
+    if (html !== activeHtml) replaceKeepingFocus(activeEl, html);
+    activeHtml = html;
     // the "Layers" button of the closed panel shows the same count
     expandCount.textContent = `${on.length} / ${sources.length}`;
 

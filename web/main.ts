@@ -118,18 +118,24 @@ spinBtn.addEventListener("click", () => {
   if (!spinning) map.stop();
 });
 map.on("moveend", queueSpin);
-for (const ev of ["mousedown", "touchstart", "wheel"] as const) {
+// Arrow keys and +/- on the focused map move it too: the spin must not take over again afterwards.
+for (const ev of ["mousedown", "touchstart", "wheel", "keydown"] as const) {
   map.getCanvasContainer().addEventListener(ev, () => setSpin(false), { passive: true });
 }
 
 // ---------- panel visibility ----------
 function showPanel(show: boolean) {
   panel.classList.toggle("hidden", !show);
+  // A panel slid out of view must not be reachable with Tab or read out by a screen reader.
+  panel.inert = !show;
   fitPadding();
 }
 document.getElementById("collapse")!.addEventListener("click", () => showPanel(false));
 document.getElementById("expand")!.addEventListener("click", () => showPanel(true));
-if (mobile.matches || embed) panel.classList.add("hidden");
+if (mobile.matches || embed) {
+  panel.classList.add("hidden");
+  panel.inert = true;
+}
 window.addEventListener("resize", fitPadding);
 // The page itself never scrolls; this undoes a scroll the browser makes on its own, e.g. to show a focused element.
 window.addEventListener("scroll", () => window.scrollTo(0, 0));
