@@ -70,7 +70,7 @@ let userBusy = false;
 function spinStep() {
   if (!spinning || userBusy || map.getZoom() > 4) return;
   const c = map.getCenter();
-  c.lng -= 6;
+  c.lng -= 3;
   map.easeTo({ center: c, duration: 1000, easing: (t: number) => t });
 }
 map.on("moveend", spinStep);

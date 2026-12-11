@@ -366,6 +366,11 @@ a:hover {
   cursor: pointer;
 }
 
+/* the "Layers" button is only needed while the panel is hidden */
+.panel:not(.hidden) ~ .expand {
+  display: none;
+}
+
 /* ---------- popup ---------- */
 .eye-popup .maplibregl-popup-content {
   background: rgba(10, 15, 25, 0.94);

@@ -8,3 +8,4 @@
 | [Licences and attribution](licences-and-attribution.md) | Anyone publishing or reusing the map       |
 | [Running locally](running-locally.md)                   | Developers                                 |
 | [Troubleshooting sources](troubleshooting-sources.md)   | When a layer is stale or empty             |
+| [Demo guide](demo-guide.md)                             | Anyone presenting the map                  |
