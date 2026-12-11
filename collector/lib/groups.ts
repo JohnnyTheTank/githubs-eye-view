@@ -85,7 +85,7 @@ export const GROUPS: Group[] = [
     "transit",
     "#9be15d",
     "Public bikes available right now.",
-    "bike-share-stations dublin-bike-share luxembourg-bike-share",
+    "bike-share-stations dublin-bike-share luxembourg-bike-share new-taipei-youbike",
   ),
   g(
     "car-parks",
@@ -93,7 +93,7 @@ export const GROUPS: Group[] = [
     "transit",
     "#6ab7ff",
     "Vacancies in car parks.",
-    "singapore-car-parks hong-kong-car-parks germany-parking malaga-car-parks rennes-car-parks",
+    "singapore-car-parks hong-kong-car-parks germany-parking malaga-car-parks rennes-car-parks macau-car-parks",
   ),
   g(
     "city-buses",
@@ -144,7 +144,7 @@ export const GROUPS: Group[] = [
     "hazards",
     "#ff7a00",
     "Reported fires and fire brigade call-outs.",
-    "us-wildfires queensland-bushfires alagoas-fire-calls",
+    "us-wildfires queensland-bushfires alagoas-fire-calls texas-wildfires",
   ),
   g(
     "flood-warnings",
@@ -177,7 +177,7 @@ export const GROUPS: Group[] = [
     "weather",
     "#818cf8",
     "Measured rain and temperature.",
-    "colombia-rain-stations nepal-rain-gauges sri-lanka-rain-gauges sri-lanka-weather taiwan-rain-gauges taiwan-weather-stations singapore-air-temperature nbri-rain-gauges chile-weather-stations",
+    "colombia-rain-stations nepal-rain-gauges sri-lanka-rain-gauges sri-lanka-weather taiwan-rain-gauges taiwan-weather-stations singapore-air-temperature nbri-rain-gauges chile-weather-stations thailand-weather-stations japan-temperatures",
   ),
   g(
     "tide-gauges",
@@ -193,7 +193,7 @@ export const GROUPS: Group[] = [
     "weather",
     "#e0f2fe",
     "Snow at ski resorts and mountain stations.",
-    "japan-ski-snow snotel-swe-percentile rainier-snowpack",
+    "japan-ski-snow snotel-swe-percentile rainier-snowpack global-snow-depth quebec-snow-depth",
   ),
   // wildlife
   g(
@@ -251,7 +251,7 @@ export const GROUPS: Group[] = [
     "environment",
     "#a7f3d0",
     "Pollution measured or modelled at stations and cities.",
-    "china-air-quality california-air-quality india-pm25-stations kashmir-air-quality sarajevo-air-quality egypt-air-quality fremont-air-quality kazakhstan-air-quality malaysia-air-quality taiwan-air-quality",
+    "china-air-quality california-air-quality india-pm25-stations kashmir-air-quality sarajevo-air-quality egypt-air-quality fremont-air-quality kazakhstan-air-quality malaysia-air-quality taiwan-air-quality thailand-air-quality vietnam-air-quality",
   ),
   g("pollen", "Pollen", "environment", "#fde047", "Pollen forecasts.", "france-pollen us-pollen-index"),
   g(
@@ -277,7 +277,7 @@ export const GROUPS: Group[] = [
     "energy",
     "#ffb020",
     "Current outages and planned cuts.",
-    "germany-power-outages quebec-power-outages pse-power-outages queensland-power-outages western-australia-outages bchydro-outages essential-energy-outages britain-power-cuts arizona-power-outages rocky-mountain-power-outages entergy-outages milwaukee-power-outages nova-scotia-outages xcel-colorado-outages mauritius-power-cuts ukraine-blackout-schedules cordoba-power-cuts florida-power-outages puerto-rico-power-outages california-power-outages",
+    "germany-power-outages quebec-power-outages pse-power-outages queensland-power-outages western-australia-outages bchydro-outages essential-energy-outages britain-power-cuts arizona-power-outages rocky-mountain-power-outages entergy-outages milwaukee-power-outages nova-scotia-outages xcel-colorado-outages mauritius-power-cuts ukraine-blackout-schedules cordoba-power-cuts florida-power-outages puerto-rico-power-outages california-power-outages poznan-power-outages",
   ),
   g(
     "ev-charging",
@@ -410,7 +410,7 @@ export const GROUPS: Group[] = [
     "energy",
     "#fde68a",
     "What single power plants are producing.",
-    "taiwan-power-plants karnataka-power-stations puerto-rico-power-plants",
+    "taiwan-power-plants karnataka-power-stations puerto-rico-power-plants french-nuclear-reactors",
   ),
   g(
     "job-ads",
