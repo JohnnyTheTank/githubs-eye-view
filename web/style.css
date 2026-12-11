@@ -518,6 +518,52 @@ a:hover {
   display: none;
 }
 
+/* ---------- guided tour ---------- */
+.tour {
+  position: absolute;
+  right: 56px;
+  bottom: 40px;
+  z-index: 3;
+  width: 340px;
+  padding: 12px 16px 14px;
+  background: rgba(10, 15, 25, 0.94);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+}
+.tour-head,
+.tour-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.tour-count {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+.tour h2 {
+  margin: 4px 0 6px;
+  font-size: 17px;
+}
+.tour-text {
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.tour .chip {
+  padding: 6px 16px;
+}
+.tour .chip:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.chip.primary {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 /* ---------- popup ---------- */
 .eye-popup .maplibregl-popup-content {
   background: rgba(10, 15, 25, 0.94);
@@ -727,6 +773,17 @@ a:hover {
 }
 
 @media (max-width: 700px) {
+  .tour {
+    left: 10px;
+    right: 10px;
+    bottom: calc(40px + env(safe-area-inset-bottom));
+    width: auto;
+  }
+  /* The card sits where this button is. */
+  .touring .expand {
+    display: none;
+  }
+
   .star {
     padding: 8px 12px;
   }

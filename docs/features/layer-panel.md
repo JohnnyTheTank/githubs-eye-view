@@ -7,6 +7,7 @@
   the results on the map.
 - **Actions:** "Highlights" ([Featured layers](../GLOSSARY.md#featured-layers)), "Everything", "Clear", "Spin"
   ([Idle spin](idle-spin.md)), "Share" ([Share links](sharing.md)).
+- **Take the tour:** starts the [Guided tour](tour.md).
 - **Surprise me:** switches on a random layer, flies to one of its things and opens the popup. The layer goes again with
   the next surprise, so the visitor's own selection stays as it was.
 - **On the map:** one chip per layer that is on, in its colour. Click the name to zoom to it, × to remove it. Above 40

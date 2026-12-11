@@ -195,6 +195,11 @@ The shortest path between two points on the globe. Used to draw flights as curve
 
 Where a well's current level ranks against its own history (0 = lowest ever, 100 = highest).
 
+### Guided tour
+
+A fixed series of stops over the [Globe](#globe), started by the "Take the tour" button. See
+[Guided tour](features/tour.md).
+
 ### H5N1
 
 The bird flu strain tracked in wild birds and poultry.

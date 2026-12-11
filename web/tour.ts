@@ -1,0 +1,80 @@
+/** A short guided tour over the globe, started only by its button (docs/features/tour.md). */
+import type { Map as MapLibre } from "maplibre-gl";
+import { FEATURED } from "./config.ts";
+import type { LayerStore } from "./layers.ts";
+import type { LayerEntry } from "./lib/catalogue.ts";
+import { readSelection } from "./lib/selection.ts";
+import { STEPS } from "./lib/tour-steps.ts";
+import type { Popups } from "./popup.ts";
+
+export function setupTour(
+  button: HTMLButtonElement,
+  {
+    map,
+    store,
+    popups,
+    layers,
+    narrow,
+    onStart,
+  }: {
+    map: MapLibre;
+    store: LayerStore;
+    popups: Popups;
+    layers: LayerEntry[];
+    /** True on a phone: the camera then stays further out. */
+    narrow: () => boolean;
+    onStart: () => void;
+  },
+) {
+  const card = document.getElementById("tour-card")!;
+  const find = <T extends HTMLElement>(selector: string) => card.querySelector<T>(selector)!;
+  const back = find<HTMLButtonElement>("[data-tour=back]");
+  const next = find<HTMLButtonElement>("[data-tour=next]");
+  /** The visitor's own layers, to be put back at the end; undefined while no tour runs. */
+  let before: string[] | undefined;
+  let at = 0;
+
+  function go(step: number) {
+    at = step;
+    const s = STEPS[at];
+    find(".tour-count").textContent = `${at + 1} / ${STEPS.length}`;
+    find("h2").textContent = s.title;
+    find(".tour-text").textContent = s.text;
+    back.disabled = at === 0;
+    next.textContent = at === STEPS.length - 1 ? "Done" : "Next";
+    popups.close();
+    store.only(s.show === "featured" ? FEATURED : (readSelection(new URLSearchParams(s.show), layers) ?? []));
+    map.flyTo({ center: s.center, zoom: s.zoom - (narrow() ? 0.9 : 0), pitch: 0, bearing: 0, speed: 0.8 });
+  }
+
+  function end() {
+    if (!before) return;
+    const own = before;
+    before = undefined;
+    card.hidden = true;
+    document.body.classList.remove("touring");
+    popups.close();
+    store.only(own);
+  }
+
+  button.addEventListener("click", () => {
+    before ??= [...store.enabled];
+    card.hidden = false;
+    document.body.classList.add("touring");
+    onStart();
+    go(0);
+    next.focus();
+  });
+  back.addEventListener("click", () => go(at - 1));
+  next.addEventListener("click", () => (at === STEPS.length - 1 ? end() : go(at + 1)));
+  find("[data-tour=close]").addEventListener("click", end);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") end();
+  });
+
+  return {
+    get active() {
+      return before !== undefined;
+    },
+  };
+}
