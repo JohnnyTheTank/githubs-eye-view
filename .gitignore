@@ -7,3 +7,5 @@ dist
 
 # Layer data lives on the published site, not in git (ADR 0014)
 data/*.geojson
+# Past days, downloaded from the daily archives before a build (ADR 0029)
+history/
