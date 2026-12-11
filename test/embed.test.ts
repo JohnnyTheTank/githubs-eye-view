@@ -14,6 +14,13 @@ describe("embed mode", () => {
     expect(embedCode(view)).toContain('src="https://example.org/eye/?embed=1#view=5/38/139&amp;layers=bear-sightings"');
   });
 
+  it("keeps the colour scheme and language the visitor chose", () => {
+    expect(embedCode(view, { scheme: "light", lang: "de" })).toContain(
+      'src="https://example.org/eye/?embed=1&amp;scheme=light&amp;lang=de#view=5/38/139&amp;layers=bear-sightings"',
+    );
+    expect(embedCode(view, { scheme: undefined, lang: undefined })).toContain('src="https://example.org/eye/?embed=1#');
+  });
+
   it("links back to the full view", () => {
     expect(fullViewUrl("https://example.org/eye/?embed=1#theme=ships")).toBe("https://example.org/eye/#theme=ships");
   });

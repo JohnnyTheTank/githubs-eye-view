@@ -4,8 +4,9 @@ import type { LngLatLike, MapGeoJSONFeature, Map as MapLibre, MapMouseEvent } fr
 import * as maplibregl from "maplibre-gl";
 import { icon } from "./icons.ts";
 import { colorOf, type LayerStore } from "./layers.ts";
+import { fmtAgo, fmtDay, layerText, t } from "./lib/i18n.ts";
 import { DETAIL_CHUNK, dataRoot } from "./lib/mapdata.ts";
-import { ago, dayLabel, esc, safeUrl } from "./util.ts";
+import { esc, safeUrl } from "./util.ts";
 
 export interface Hit {
   layer: string;
@@ -66,15 +67,15 @@ export function setupPopups(map: MapLibre, store: LayerStore): Popups {
     const hit = hits[at];
     const s = store.byId.get(hit.layer)!;
     const node = document.createElement("div");
-    const head = `<div class="pop-src" style="--c:${colorOf(s)}">${esc(s.name)}</div>`;
+    const head = `<div class="pop-src" style="--c:${colorOf(s)}">${esc(layerText(s).name)}</div>`;
     const merged = s.sources.length > 1;
     const pager =
       hits.length > 1
-        ? `<div class="pop-pager"><button type="button" class="btn btn-ghost btn-icon btn-sm" data-step="-1" aria-label="Previous">${icon("chevron-left")}</button>
-           <span>${at + 1} of ${hits.length} here</span>
-           <button type="button" class="btn btn-ghost btn-icon btn-sm" data-step="1" aria-label="Next">${icon("chevron-right")}</button></div>`
+        ? `<div class="pop-pager"><button type="button" class="btn btn-ghost btn-icon btn-sm" data-step="-1" aria-label="${esc(t("popup.previous"))}">${icon("chevron-left")}</button>
+           <span>${esc(t("popup.pager", { at: at + 1, count: hits.length }))}</span>
+           <button type="button" class="btn btn-ghost btn-icon btn-sm" data-step="1" aria-label="${esc(t("popup.next"))}">${icon("chevron-right")}</button></div>`
         : "";
-    node.innerHTML = `${head}<p class="pop-time">Loading details…</p>${pager}`;
+    node.innerHTML = `${head}<p class="pop-time">${esc(t("popup.loading"))}</p>${pager}`;
     node.addEventListener("click", (e) => {
       const step = (e.target as HTMLElement).closest<HTMLElement>("[data-step]")?.dataset.step;
       if (step) render(hits, (at + Number(step) + hits.length) % hits.length);
@@ -100,16 +101,16 @@ export function setupPopups(map: MapLibre, store: LayerStore): Popups {
           <h3>${esc(p.title ?? "")}</h3>
           ${value ? `<div class="pop-val">${value}</div>` : ""}
           ${merged ? `<div class="pop-time">${esc(from.name)}</div>` : ""}
-          ${p.time ? `<div class="pop-time">${esc(ago(String(p.time)))}</div>` : ""}
-          ${hit.day ? `<div class="pop-time">as of ${esc(dayLabel(hit.day))}</div>` : ""}
+          ${p.time ? `<div class="pop-time">${esc(fmtAgo(String(p.time)))}</div>` : ""}
+          ${hit.day ? `<div class="pop-time">${esc(t("popup.asOf", { day: fmtDay(hit.day) }))}</div>` : ""}
           ${rows ? `<table>${rows}</table>` : ""}
           <div class="pop-links">
-            ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">Details ↗</a>` : ""}
+            ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">${esc(t("popup.details"))} ↗</a>` : ""}
             <a href="https://github.com/${esc(from.repo)}" target="_blank" rel="noopener">${esc(from.repo)} ↗</a>
           </div>${pager}`;
       })
       .catch(() => {
-        node.innerHTML = `${head}<p class="pop-time">The details could not be loaded.</p>${pager}`;
+        node.innerHTML = `${head}<p class="pop-time">${esc(t("popup.failed"))}</p>${pager}`;
       });
   }
 
@@ -147,7 +148,8 @@ export function setupPopups(map: MapLibre, store: LayerStore): Popups {
       tip.hidden = hits.length === 0;
       if (hits.length === 0) return;
       const s = store.byId.get(hits[0].layer)!;
-      tip.textContent = hits.length > 1 ? `${s.name} +${hits.length - 1}` : s.name;
+      const name = layerText(s).name;
+      tip.textContent = hits.length > 1 ? `${name} +${hits.length - 1}` : name;
       tip.style.setProperty("--c", colorOf(s));
       tip.style.transform = `translate(${last.originalEvent.clientX + 14}px, ${last.originalEvent.clientY + 12}px)`;
     });
