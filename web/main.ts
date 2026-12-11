@@ -7,15 +7,17 @@ import "@fontsource/space-grotesk/700.css";
 import "maplibre-gl/dist/maplibre-gl.css";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import "./style.css";
-import { styleBasemap } from "./basemap.ts";
+import { paintBasemap, styleBasemap } from "./basemap.ts";
 import { FEATURED } from "./config.ts";
 import { type Here, setupHere } from "./here.ts";
 import { fillIcons } from "./icons.ts";
+import { chosenLang, onLang, setupLanguage, startLanguage } from "./language.ts";
 import { LayerStore } from "./layers.ts";
 import { type Area, areaIn, areaParam } from "./lib/area.ts";
 import type { Catalogue, LayerEntry } from "./lib/catalogue.ts";
 import { fullViewUrl, isEmbed } from "./lib/embed.ts";
 import { greetsWithTour, TOUR_SEEN_KEY } from "./lib/first-visit.ts";
+import { fmtAgo, fmtNumber, t } from "./lib/i18n.ts";
 import { daysIn } from "./lib/mapdata.ts";
 import {
   dayIn,
@@ -30,11 +32,11 @@ import {
 import { setupPanel } from "./panel.ts";
 import { setupPlaceSearch } from "./place-search.ts";
 import { setupPopups } from "./popup.ts";
+import { chosenScheme, currentScheme, onScheme, setupScheme } from "./scheme.ts";
 import { setupShare } from "./share.ts";
 import { setupSurprise } from "./surprise.ts";
 import { setupTimeline } from "./timeline.ts";
 import { setupTour } from "./tour.ts";
-import { ago } from "./util.ts";
 
 const STORAGE_KEY = "githubs-eye:layers:v2";
 const BASEMAP = "https://tiles.openfreemap.org/styles/dark";
@@ -45,6 +47,7 @@ document.body.classList.toggle("embed", embed);
 /** Read before the map writes its camera into the address. */
 const arrivedWithHash = location.hash !== "";
 fillIcons();
+const scheme = setupScheme(document.getElementById("scheme") as HTMLButtonElement);
 
 maplibregl.setWorkerUrl(workerUrl);
 
@@ -82,13 +85,8 @@ function fitPadding() {
 map.on("style.load", () => {
   fitPadding();
   map.setProjection({ type: "globe" });
-  map.setSky({
-    "sky-color": "#06101f",
-    "horizon-color": "#0d2a45",
-    "fog-color": "#06101f",
-    "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 1, 5, 1, 7, 0],
-  });
   styleBasemap(map);
+  paintBasemap(map, currentScheme());
 });
 
 // ---------- panel visibility ----------
@@ -138,12 +136,25 @@ function initialLayers(layers: LayerEntry[]): { ids: string[]; fromUrl: boolean 
   return { ids: FEATURED, fromUrl: false };
 }
 
+/** The part of the query that outlives older links' selection: embed mode, colour scheme and language. */
+function keptQuery(): string {
+  const now = new URLSearchParams(location.search);
+  const kept = new URLSearchParams();
+  if (embed) kept.set("embed", "1");
+  for (const key of ["scheme", "lang"]) {
+    const value = now.get(key);
+    if (value) kept.set(key, value);
+  }
+  const query = kept.toString();
+  return query ? `?${query}` : "";
+}
+
 /** Writes the selection into the hash, next to the camera, and drops the query of older links. */
 function writeSelection(store: LayerStore, layers: LayerEntry[]) {
   const day = store.day ? `&day=${store.day}` : "";
   const area = store.area ? `&${areaParam(store.area)}` : "";
   const hash = hashWithSelection(location.hash, `${selectionParam(store.enabled, layers, store.onlyNew)}${day}${area}`);
-  history.replaceState(history.state, "", `${location.pathname}${embed ? "?embed=1" : ""}${hash}`);
+  history.replaceState(history.state, "", `${location.pathname}${keptQuery()}${hash}`);
 }
 
 /** The past days the site has; none on a site without an archive yet. */
@@ -165,12 +176,21 @@ async function boot() {
   const withData = sources.filter((s) => s.count > 0);
 
   const datasets = withData.flatMap((s) => s.sources);
-  document.getElementById("repo-count")!.textContent = String(new Set(datasets.map((x) => x.repo)).size);
-  document.getElementById("updated")!.textContent =
-    `${withData.length} layers · ${datasets.length} datasets · collected ${ago(catalogue.generatedAt)}`;
+  const repos = new Set(datasets.map((x) => x.repo)).size;
+  const updated = document.getElementById("updated")!;
+  const header = () => {
+    document.getElementById("repo-count")!.textContent = fmtNumber(repos);
+    updated.removeAttribute("data-i18n");
+    updated.textContent = t("panel.updated", {
+      layers: fmtNumber(withData.length),
+      datasets: fmtNumber(datasets.length),
+      ago: fmtAgo(catalogue.generatedAt),
+    });
+  };
+  header();
 
   let here: Here | undefined;
-  setupPanel(sources, store, {
+  const panelView = setupPanel(sources, store, {
     showEverywhere: () => here?.off(),
     zoomTo(id) {
       if (mobile.matches) showPanel(false);
@@ -239,9 +259,29 @@ async function boot() {
     store.only(withNew);
     store.setOnlyNew(true);
   });
-  setupShare(() => {
-    writeSelection(store, sources);
-    return location.href;
+  setupShare(
+    () => {
+      writeSelection(store, sources);
+      return location.href;
+    },
+    () => ({ scheme: chosenScheme(), lang: chosenLang() }),
+  );
+
+  // A new colour scheme repaints the globe and the layers; a new language every text drawn by code.
+  onScheme((next) => {
+    // isStyleLoaded() is false while tiles load; the style itself is there once it has loaded once.
+    void styleReady.then(() => paintBasemap(map, next));
+    store.recolour();
+  });
+  onLang(() => {
+    header();
+    panelView.retranslate();
+    timeline.retranslate();
+    here?.render();
+    tour.retranslate();
+    scheme.render();
+    // An open popup was written in the language before.
+    popups.close();
   });
 
   const initial = initialLayers(sources);
@@ -300,7 +340,16 @@ async function boot() {
   if (greetsWithTour(visit, (key) => localStorage.getItem(key), [STORAGE_KEY, TOUR_SEEN_KEY])) tour.start();
 }
 
-boot().catch((e) => {
-  console.error(e);
-  document.getElementById("updated")!.textContent = "The layer catalogue could not be loaded. Please reload.";
-});
+// The language comes first: everything after it writes text.
+startLanguage()
+  .then(() => {
+    scheme.render();
+    setupLanguage(document.getElementById("lang") as HTMLButtonElement, document.getElementById("lang-list")!);
+    return boot();
+  })
+  .catch((e) => {
+    console.error(e);
+    const updated = document.getElementById("updated")!;
+    updated.removeAttribute("data-i18n");
+    updated.textContent = t("panel.loadFailed");
+  });

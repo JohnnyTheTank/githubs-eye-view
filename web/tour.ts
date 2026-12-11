@@ -4,6 +4,7 @@ import { FEATURED } from "./config.ts";
 import type { LayerStore } from "./layers.ts";
 import type { LayerEntry } from "./lib/catalogue.ts";
 import { TOUR_SEEN_KEY } from "./lib/first-visit.ts";
+import { fmtNumber, t } from "./lib/i18n.ts";
 import { readSelection } from "./lib/selection.ts";
 import { STEPS } from "./lib/tour-steps.ts";
 import type { Popups } from "./popup.ts";
@@ -37,14 +38,20 @@ export function setupTour(
   let focusBefore: HTMLElement | undefined;
   let at = 0;
 
+  /** The card's texts for the current stop. */
+  function label() {
+    const s = STEPS[at];
+    find(".tour-count").textContent = `${fmtNumber(at + 1)} / ${fmtNumber(STEPS.length)}`;
+    find("h2").textContent = t(s.title);
+    find(".tour-text").textContent = t(s.text);
+    next.textContent = t(at === STEPS.length - 1 ? "tour.done" : "tour.next");
+  }
+
   function go(step: number) {
     at = step;
     const s = STEPS[at];
-    find(".tour-count").textContent = `${at + 1} / ${STEPS.length}`;
-    find("h2").textContent = s.title;
-    find(".tour-text").textContent = s.text;
+    label();
     back.disabled = at === 0;
-    next.textContent = at === STEPS.length - 1 ? "Done" : "Next";
     popups.close();
     store.only(s.show === "featured" ? FEATURED : (readSelection(new URLSearchParams(s.show), layers) ?? []));
     map.flyTo({ center: s.center, zoom: s.zoom - (narrow() ? 0.9 : 0), pitch: 0, bearing: 0, speed: 0.8 });
@@ -95,6 +102,7 @@ export function setupTour(
 
   return {
     start,
+    retranslate: () => before && label(),
     get active() {
       return before !== undefined;
     },

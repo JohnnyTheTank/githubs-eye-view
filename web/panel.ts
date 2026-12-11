@@ -7,14 +7,20 @@ import { isOutdated, STALE_DAYS } from "./config.ts";
 import { icon } from "./icons.ts";
 import { colorOf, type LayerStore } from "./layers.ts";
 import type { LayerEntry } from "./lib/catalogue.ts";
-import { ago, esc } from "./util.ts";
+import { fmtAgo, fmtNumber, layerText, t, themeName } from "./lib/i18n.ts";
+import { esc } from "./util.ts";
 
 /** With more layers on than this, the "on the map" list shows a summary instead of one chip per layer. */
 const CHIP_LIMIT = 40;
 
-export function matches(s: LayerEntry, q: string): boolean {
+/** A layer's theme name in the current language. */
+const themeOf = (theme: Theme) => themeName(theme, THEMES[theme]?.label ?? "");
+
+/** Whether every word of `q` is in the layer's texts: in English, and in the current language where it has them. */
+export function matches(s: LayerEntry, q: string, local = layerText(s), theme = themeOf(s.theme)): boolean {
   const sources = s.sources.map((x) => `${x.name} ${x.repo} ${x.unit ?? ""}`).join(" ");
-  const hay = `${s.name} ${s.description} ${THEMES[s.theme]?.label ?? ""} ${sources}`.toLowerCase();
+  const english = `${s.name} ${s.description} ${THEMES[s.theme]?.label ?? ""}`;
+  const hay = `${english} ${local.name} ${local.description} ${theme} ${sources}`.toLowerCase();
   return q
     .toLowerCase()
     .split(/\s+/)
@@ -51,56 +57,62 @@ export function setupPanel(
   const searchEl = document.getElementById("search") as HTMLInputElement;
   const resultsEl = document.getElementById("results")!;
   const expandCount = document.getElementById("expand-count")!;
-  const byName = [...sources].sort((a, b) => a.name.localeCompare(b.name));
+  /** The layers in alphabetical order of their names in the current language, and per theme. */
+  let byName: LayerEntry[] = [];
   const inTheme = new Map<Theme, LayerEntry[]>();
-  for (const s of byName) inTheme.set(s.theme, [...(inTheme.get(s.theme) ?? []), s]);
+  function sortLayers() {
+    byName = [...sources].sort((a, b) => layerText(a).name.localeCompare(layerText(b).name));
+    inTheme.clear();
+    for (const s of byName) inTheme.set(s.theme, [...(inTheme.get(s.theme) ?? []), s]);
+  }
+  sortLayers();
 
   function row(s: LayerEntry): string {
     const empty = s.count === 0;
+    const name = esc(layerText(s).name);
     return `
       <li class="item ${empty ? "disabled" : ""}" data-row="${s.id}" style="--c:${colorOf(s)}">
         <label>
           <input type="checkbox" data-id="${s.id}" ${empty ? "disabled" : ""} />
           <span class="dot"></span>
-          <span class="name">${esc(s.name)}</span>
-          ${s.sources.length > 1 ? `<span class="parts" title="Merged from ${s.sources.length} datasets">${s.sources.length}×</span>` : ""}
+          <span class="name">${name}</span>
+          ${s.sources.length > 1 ? `<span class="parts" title="${esc(t("panel.merged", { count: s.sources.length }))}">${s.sources.length}×</span>` : ""}
           <span class="badge" hidden></span>
-          ${s.fresh ? `<span class="fresh" title="New since yesterday">+${s.fresh.toLocaleString()}</span>` : ""}
-          <span class="count" data-count>${s.count.toLocaleString()}</span>
+          ${s.fresh ? `<span class="fresh" title="${esc(t("panel.freshTip"))}">+${fmtNumber(s.fresh)}</span>` : ""}
+          <span class="count" data-count>${fmtNumber(s.count)}</span>
         </label>
-        <button type="button" class="btn btn-ghost btn-icon btn-sm" data-zoom="${s.id}" title="Zoom to this layer" aria-label="Zoom to ${esc(s.name)}" ${empty ? "disabled" : ""}>${icon("frame")}</button>
-        <button type="button" class="btn btn-ghost btn-icon btn-sm" data-about="${s.id}" title="About this layer" aria-label="About ${esc(s.name)}" aria-expanded="false">${icon("info")}</button>
+        <button type="button" class="btn btn-ghost btn-icon btn-sm" data-zoom="${s.id}" title="${esc(t("panel.zoomTip"))}" aria-label="${esc(t("panel.zoomTo", { name: layerText(s).name }))}" ${empty ? "disabled" : ""}>${icon("frame")}</button>
+        <button type="button" class="btn btn-ghost btn-icon btn-sm" data-about="${s.id}" title="${esc(t("panel.aboutTip"))}" aria-label="${esc(t("panel.about", { name: layerText(s).name }))}" aria-expanded="false">${icon("info")}</button>
       </li>`;
   }
 
   function about(s: LayerEntry): string {
     const items = s.sources
-      .map(
-        (x) => `<p class="small">
+      .map((x) => {
+        const facts = [
+          x.unit && t("panel.value", { unit: x.unit }),
+          x.license && t("panel.licence", { licence: x.license }),
+          x.upstreamAt
+            ? t("panel.upstreamChanged", { ago: fmtAgo(x.upstreamAt) })
+            : x.updatedAt && t("panel.dataFrom", { ago: fmtAgo(x.updatedAt) }),
+          x.status === "error" && t("panel.updateFailed"),
+          x.status === "held" && t("panel.updateHeld"),
+        ].filter((f): f is string => !!f);
+        return `<p class="small">
           ${s.sources.length > 1 ? `${esc(x.name)}: ` : ""}
           <a href="https://github.com/${esc(x.repo)}" target="_blank" rel="noopener">${esc(x.repo)} ↗</a>
-          ${x.unit ? ` · value: ${esc(x.unit)}` : ""}
-          ${x.license ? ` · licence: ${esc(x.license)}` : ""}
-          ${
-            x.upstreamAt
-              ? ` · upstream changed ${esc(ago(x.upstreamAt))}`
-              : x.updatedAt
-                ? ` · data from ${esc(ago(x.updatedAt))}`
-                : ""
-          }
-          ${x.status === "error" ? " · last update failed, showing older data" : ""}
-          ${x.status === "held" ? " · last update looked incomplete, showing older data" : ""}
-        </p>`,
-      )
+          ${facts.map((f) => ` · ${esc(f)}`).join("")}
+        </p>`;
+      })
       .join("");
-    return `<div class="about"><p>${esc(s.description)}</p><div class="legend" data-legend="${s.id}"></div>${items}</div>`;
+    return `<div class="about"><p>${esc(layerText(s).description)}</p><div class="legend" data-legend="${s.id}"></div>${items}</div>`;
   }
 
   /** What small and large stand for; only for a layer that is on the map and varies in size. */
   function legend(s: LayerEntry): string {
     const drawn = store.loaded.get(s.id);
     if (!drawn?.shape) return "";
-    const fmt = (n: number) => esc(n.toLocaleString(undefined, { maximumFractionDigits: 2 }));
+    const fmt = (n: number) => esc(fmtNumber(n, { maximumFractionDigits: 2 }));
     const spans = s.sources.flatMap((x, i) => {
       const r = drawn.ranges?.[i];
       if (!r) return [];
@@ -113,28 +125,35 @@ export function setupPanel(
       `<p class="small key ${drawn.shape}"><i class="lo"></i><span>${lo}</span><i class="hi"></i><span>${hi}</span></p>`;
     if (s.sources.length === 1) return key(spans[0].lo, spans[0].hi);
     // Every dataset of a merged layer is scaled on its own, so each has its own span.
-    return `${key("lower", "higher, per dataset")}<ul class="spans">${spans
+    return `${key(esc(t("panel.lower")), esc(t("panel.higher")))}<ul class="spans">${spans
       .map((x) => `<li>${esc(x.name)}: ${x.lo} – ${x.hi}</li>`)
       .join("")}</ul>`;
   }
 
-  browse.innerHTML = (Object.keys(THEMES) as Theme[])
-    .filter((t) => inTheme.has(t))
-    .map(
-      (t) => `
-      <section class="theme" data-theme="${t}">
+  /** The theme list; open themes stay open and are filled again with rows in the current language. */
+  function renderThemes() {
+    const open = new Set(
+      [...browse.querySelectorAll<HTMLElement>("[data-open][aria-expanded=true]")].map((b) => b.dataset.open),
+    );
+    browse.innerHTML = (Object.keys(THEMES) as Theme[])
+      .filter((theme) => inTheme.has(theme))
+      .map(
+        (theme) => `
+      <section class="theme" data-theme="${theme}">
         <div class="theme-head">
-          <button type="button" class="theme-open" data-open="${t}" aria-expanded="false">
-            <span class="theme-icon">${THEMES[t].icon}</span>
-            <span class="theme-name">${THEMES[t].label}</span>
+          <button type="button" class="theme-open" data-open="${theme}" aria-expanded="${open.has(theme)}">
+            <span class="theme-icon">${THEMES[theme].icon}</span>
+            <span class="theme-name">${esc(themeOf(theme))}</span>
             <span class="theme-count"></span>
           </button>
-          <button type="button" class="btn btn-sm theme-show" data-only="${t}" title="Show only this theme" aria-label="Show only ${THEMES[t].label}">Show</button>
+          <button type="button" class="btn btn-sm theme-show" data-only="${theme}" title="${esc(t("panel.showOnlyTip"))}" aria-label="${esc(t("panel.showOnly", { name: themeOf(theme) }))}">${esc(t("panel.show"))}</button>
         </div>
-        <ul hidden></ul>
+        <ul ${open.has(theme) ? "" : "hidden"}>${open.has(theme) ? inTheme.get(theme)!.map(row).join("") : ""}</ul>
       </section>`,
-    )
-    .join("");
+      )
+      .join("");
+  }
+  renderThemes();
 
   let activeHtml = "";
 
@@ -142,6 +161,8 @@ export function setupPanel(
     for (const li of document.querySelectorAll<HTMLElement>("[data-row]")) {
       const id = li.dataset.row!;
       const on = store.enabled.has(id);
+      // The colour follows the colour scheme.
+      li.style.setProperty("--c", colorOf(store.byId.get(id)!));
       li.classList.toggle("on", on);
       li.querySelector("input")!.checked = on;
       const badge = li.querySelector<HTMLElement>(".badge")!;
@@ -149,20 +170,29 @@ export function setupPanel(
       const stale = s.sources.every(
         (x) => x.status === "error" || x.status === "held" || isOutdated(x.upstreamAt, Date.now()),
       );
-      const text = store.loading.has(id) ? "loading" : s.count === 0 ? "no data" : stale ? "stale" : "";
-      badge.textContent = text;
-      badge.title = text === "stale" ? `No upstream change for ${STALE_DAYS} days, or the last update failed` : "";
-      badge.hidden = text === "";
+      const kind = store.loading.has(id) ? "loading" : s.count === 0 ? "empty" : stale ? "stale" : "";
+      badge.textContent =
+        kind === "loading"
+          ? t("panel.badgeLoading")
+          : kind === "empty"
+            ? t("panel.badgeEmpty")
+            : kind === "stale"
+              ? t("panel.badgeStale")
+              : "";
+      badge.title = kind === "stale" ? t("panel.staleTip", { days: STALE_DAYS }) : "";
+      badge.hidden = kind === "";
       // On a past day, and while filtered, the count is what the map shows, once the layer has loaded it.
       const drawn = store.day || store.onlyNew || store.area ? store.loaded.get(id) : undefined;
-      li.querySelector("[data-count]")!.textContent = (
-        drawn?.day === store.day && drawn ? drawn.count : s.count
-      ).toLocaleString();
+      li.querySelector("[data-count]")!.textContent = fmtNumber(
+        drawn?.day === store.day && drawn ? drawn.count : s.count,
+      );
     }
     for (const section of browse.querySelectorAll<HTMLElement>(".theme")) {
       const list = inTheme.get(section.dataset.theme as Theme)!;
       const on = list.filter((s) => store.enabled.has(s.id)).length;
-      section.querySelector(".theme-count")!.textContent = on ? `${on}/${list.length}` : String(list.length);
+      section.querySelector(".theme-count")!.textContent = on
+        ? `${fmtNumber(on)}/${fmtNumber(list.length)}`
+        : fmtNumber(list.length);
       section.classList.toggle("on", on > 0);
     }
 
@@ -176,28 +206,31 @@ export function setupPanel(
       on.length > CHIP_LIMIT
         ? ""
         : on
-            .map(
-              (s) => `<span class="active-chip" style="--c:${colorOf(s)}">
-                <button type="button" data-zoom="${s.id}" title="Zoom to ${esc(s.name)}">${esc(s.name)}</button>
-                <button type="button" data-off="${s.id}" aria-label="Remove ${esc(s.name)}">×</button>
-              </span>`,
-            )
+            .map((s) => {
+              const name = layerText(s).name;
+              return `<span class="active-chip" style="--c:${colorOf(s)}">
+                <button type="button" data-zoom="${s.id}" title="${esc(t("panel.zoomTo", { name }))}">${esc(name)}</button>
+                <button type="button" data-off="${s.id}" aria-label="${esc(t("panel.remove", { name }))}">×</button>
+              </span>`;
+            })
             .join("");
+    const strong = (n: number) => `<strong>${fmtNumber(n)}</strong>`;
     const head = on.length
-      ? `<span><strong>${on.length}</strong> of ${sources.length} layers · <strong>${things.toLocaleString()}</strong> things</span>
-         <button type="button" class="btn btn-ghost btn-sm" data-clear title="Take every layer off the map">${icon("x")}Clear</button>`
-      : "<span>Nothing on the map yet. Pick a theme below.</span>";
+      ? `<span>${fillHtml(t("panel.onMap"), { on: strong(on.length), total: fmtNumber(sources.length), things: strong(things) })}</span>
+         <button type="button" class="btn btn-ghost btn-sm" data-clear title="${esc(t("panel.clearTip"))}">${icon("x")}${esc(t("panel.clear"))}</button>`
+      : `<span>${esc(t("panel.empty"))}</span>`;
+    const showAll = esc(t("panel.showAll"));
     const note = store.onlyNew
-      ? `<p class="new-note">Only what is new since yesterday. <button type="button" data-everything>Show all</button></p>`
+      ? `<p class="new-note">${esc(t("panel.onlyNew"))} <button type="button" data-everything>${showAll}</button></p>`
       : store.area
-        ? `<p class="new-note">Only what is in this part of the map. <button type="button" data-everywhere>Show all</button></p>`
+        ? `<p class="new-note">${esc(t("panel.onlyHere"))} <button type="button" data-everywhere>${showAll}</button></p>`
         : "";
     const html = `<div class="active-head">${head}</div>${note}${chips ? `<div class="active-chips">${chips}</div>` : ""}`;
     // Rebuilt only when it changed: this runs every frame while layers load or the days play.
     if (html !== activeHtml) replaceKeepingFocus(activeEl, html);
     activeHtml = html;
     // the "Layers" button of the closed panel shows the same count
-    expandCount.textContent = `${on.length} / ${sources.length}`;
+    expandCount.textContent = `${fmtNumber(on.length)} / ${fmtNumber(sources.length)}`;
 
     const bar = document.getElementById("progress")!;
     const { total, done } = store.progress;
@@ -217,12 +250,12 @@ export function setupPanel(
     const withData = found.filter((s) => s.count > 0).map((s) => s.id);
     // Without any layer that has data, "Show all" would only switch everything off.
     const showAll = withData.length
-      ? `<button type="button" class="btn btn-sm theme-show" data-only-found="${withData.join(",")}">Show all</button>`
+      ? `<button type="button" class="btn btn-sm theme-show" data-only-found="${withData.join(",")}">${esc(t("panel.showAll"))}</button>`
       : "";
     resultsEl.innerHTML = found.length
-      ? `<div class="results-head"><span>${found.length} found</span>${showAll}</div>
+      ? `<div class="results-head"><span>${esc(t("panel.found", { count: fmtNumber(found.length) }))}</span>${showAll}</div>
          <ul>${found.map(row).join("")}</ul>`
-      : `<p class="empty">No layer matches “${esc(q)}”.</p>`;
+      : `<p class="empty">${esc(t("panel.noMatch", { q }))}</p>`;
     update();
   }
 
@@ -273,4 +306,24 @@ export function setupPanel(
   searchEl.addEventListener("input", search);
   store.onChange(update);
   update();
+
+  return {
+    /** Renders everything again in the language now in force. */
+    retranslate() {
+      sortLayers();
+      renderThemes();
+      activeHtml = "";
+      // Open descriptions are closed: they were written in the language before.
+      search();
+      update();
+    },
+  };
+}
+
+/** Like `fill`, for HTML: the text around the placeholders is escaped, the values (already HTML) are not. */
+function fillHtml(text: string, html: Record<string, string>): string {
+  return text
+    .split(/\{(\w+)\}/)
+    .map((part, i) => (i % 2 === 1 ? (html[part] ?? esc(`{${part}}`)) : esc(part)))
+    .join("");
 }

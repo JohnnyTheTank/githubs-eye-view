@@ -43,3 +43,5 @@ Each ADR records one decision: the context, what we decided and what follows fro
 | [0036](0036-osint-positioning.md)                    | Present the project as OSINT, with a lens across themes  | Accepted |
 | [0037](0037-area-filter.md)                          | Filter by area in the browser, over every layer          | Accepted |
 | [0038](0038-toolbar-and-no-spin.md)                  | One toolbar top right, and no idle spin                  | Accepted |
+| [0039](0039-colour-scheme.md)                        | A light colour scheme next to the dark one               | Accepted |
+| [0040](0040-ui-languages.md)                         | The UI in eight languages, without a library             | Accepted |

@@ -3,6 +3,7 @@ import type { ExpressionSpecification, GeoJSONSource, Map as MapLibre } from "ma
 import { CATEGORY_COLORS } from "./config.ts";
 import { type Area, filterToArea } from "./lib/area.ts";
 import type { LayerEntry } from "./lib/catalogue.ts";
+import { forScheme } from "./lib/colour.ts";
 import { dataRoot, decodeLayer, type MapFile, type Range, randomSpot } from "./lib/mapdata.ts";
 
 const PARALLEL_DOWNLOADS = 6;
@@ -12,8 +13,34 @@ const SUFFIXES = ["halo", "core", "heat", "line", "fill", "outline"] as const;
 
 export type Bounds = [[number, number], [number, number]];
 
+/** The colour a layer is drawn with in the colour scheme on screen (docs/features/colour-scheme.md). */
 export function colorOf(s: LayerEntry): string {
-  return s.color ?? CATEGORY_COLORS[s.category];
+  return forScheme(s.color ?? CATEGORY_COLORS[s.category], scheme());
+}
+
+/** The scheme the page shows: set before the first paint by index.html, kept by scheme.ts. */
+const scheme = () => (document.documentElement.dataset.scheme === "light" ? "light" : "dark");
+
+/** What the data layers draw that is not the layer's own colour. */
+const INK = {
+  dark: { stroke: "#0b0f17", heatPeak: "#ffffff" },
+  light: { stroke: "#ffffff", heatPeak: "#0f1a2a" },
+};
+
+function heatColor(color: string): ExpressionSpecification {
+  return [
+    "interpolate",
+    ["linear"],
+    ["heatmap-density"],
+    0,
+    "rgba(0,0,0,0)",
+    0.3,
+    `${color}55`,
+    0.7,
+    `${color}bb`,
+    1,
+    INK[scheme()].heatPeak,
+  ];
 }
 
 export interface Drawn {
@@ -307,19 +334,7 @@ export class LayerStore {
           "heatmap-weight": ["+", 0.3, ["get", "_v"]],
           "heatmap-intensity": ["interpolate", ["linear"], ["zoom"], 0, 0.6, 9, 2],
           "heatmap-radius": ["interpolate", ["linear"], ["zoom"], 0, 4, 9, 22],
-          "heatmap-color": [
-            "interpolate",
-            ["linear"],
-            ["heatmap-density"],
-            0,
-            "rgba(0,0,0,0)",
-            0.3,
-            `${color}55`,
-            0.7,
-            `${color}bb`,
-            1,
-            "#ffffff",
-          ],
+          "heatmap-color": heatColor(color),
           "heatmap-opacity": 0.85,
         },
       });
@@ -391,11 +406,31 @@ export class LayerStore {
           "circle-color": color,
           "circle-radius": radius(["+", 0.7, ["*", 1.3, ["get", "_v"]]]),
           "circle-opacity": 0.92,
-          "circle-stroke-color": "#0b0f17",
+          "circle-stroke-color": INK[scheme()].stroke,
           "circle-stroke-width": dense ? 0 : 0.6,
         },
       });
     }
+  }
+
+  /** Draws every layer on the map again in the colours of the scheme now on screen. */
+  recolour() {
+    const map = this.map;
+    const set = map.setPaintProperty as (layer: string, property: string, value: unknown) => void;
+    const paint = (layer: string, property: string, value: unknown) => {
+      if (map.getLayer(layer)) set.call(map, layer, property, value);
+    };
+    for (const id of this.loaded.keys()) {
+      const color = colorOf(this.byId.get(id)!);
+      paint(`${id}::heat`, "heatmap-color", heatColor(color));
+      paint(`${id}::fill`, "fill-color", color);
+      paint(`${id}::outline`, "line-color", color);
+      paint(`${id}::line`, "line-color", color);
+      paint(`${id}::halo`, "circle-color", color);
+      paint(`${id}::core`, "circle-color", color);
+      paint(`${id}::core`, "circle-stroke-color", INK[scheme()].stroke);
+    }
+    this.notify();
   }
 
   /** The day whose data a layer on the map shows: not always `day`, while another day is loading. */
