@@ -17,6 +17,11 @@ Automatic Identification System: radio broadcasts in which ships report position
 Showing only what lies in one rectangle of the map, the part on screen when "Only what's here" was pressed: every
 [Layer](#layer) with something there, cut down to it. See [Only what's here](features/area-filter.md).
 
+### Atom feed
+
+A static XML file that a feed reader can subscribe to: `feed/<layer>.xml` lists what is [New](#new-feature) on one
+[Layer](#layer), `feed/new.xml` what is new across the layers of the OSINT [Lens](#lens). See [Feeds](features/feeds.md).
+
 ### Bale (cotton)
 
 The pressed bundle in which ginned cotton is counted.
@@ -261,6 +266,13 @@ A block of IP addresses announced in the internet's routing system (BGP).
 
 What a [Source](#source) becomes on the [Globe](#globe): one GeoJSON file, drawn with one [Style](#style), switchable in the
 [Layer panel](#layer-panel). Usually one source produces one layer; a [Merged layer](#merged-layer) combines several.
+
+### Layer page
+
+The static HTML page of one [Layer](#layer), written at build time to `layer/<id>/`: description, [Theme](#theme), count,
+[Upstream date](#upstream-date), source repositories with their licences, and a link that opens the layer on the
+[Globe](#globe). Readable without JavaScript. See [Layer pages](features/layer-pages.md) and
+[ADR 0047](adr/0047-static-layer-pages.md).
 
 ### Layer panel
 

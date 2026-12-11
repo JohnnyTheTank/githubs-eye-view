@@ -18,6 +18,11 @@ curl -s https://johnnythetank.github.io/githubs-eye-view/data/usgs-earthquakes.g
 
 The fields are described in the [Data model](data-model.md).
 
+## Feeds
+
+What is new, as Atom: `https://johnnythetank.github.io/githubs-eye-view/feed/new.xml` for the OSINT layers and
+`feed/<layer id>.xml` for one layer. Subscribe in any feed reader. See [Feeds](../features/feeds.md).
+
 ## Parquet: one table per day
 
 Each day of the [Data archive](../features/archive.md) is also one flat table, a Parquet file in the same release:
