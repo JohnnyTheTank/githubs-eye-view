@@ -1233,10 +1233,18 @@ a:hover {
   .item label {
     padding: 9px 8px;
   }
+  /* The Layers button keeps the map controls' 10px from the bottom left corner. While the map credits are open they
+     span the bottom, so the button (and the slider above it) step up over them. */
+  :root {
+    --map-foot: 10px;
+  }
+  body:has(.maplibregl-compact-show) {
+    --map-foot: 46px;
+  }
   .expand {
     top: auto;
-    bottom: calc(46px + env(safe-area-inset-bottom));
-    left: 12px;
+    bottom: calc(var(--map-foot) + env(safe-area-inset-bottom));
+    left: 10px;
     height: 42px;
     padding: 0 18px;
   }
@@ -1256,7 +1264,7 @@ a:hover {
   .panel.hidden ~ .timeline {
     left: 10px;
     right: 56px;
-    bottom: calc(92px + env(safe-area-inset-bottom));
+    bottom: calc(var(--map-foot) + 46px + env(safe-area-inset-bottom));
   }
   /* The open panel covers the place of the slider. */
   .panel:not(.hidden) ~ .timeline {
