@@ -5,7 +5,7 @@ import { compact, defineSource, num, point } from "../lib/define.ts";
  * Commercial ports of entry on the US–Canada and US–Mexico borders, keyed by CBP port number.
  * Coordinates are approximate crossing locations (bridges / border stations) from well-known places.
  */
-const PORTS: Record<string, [number, number]> = {
+export const PORTS: Record<string, [number, number]> = {
   "070801": [-75.983, 44.347], // Alexandria Bay, Thousand Islands Bridge
   "300401": [-122.735, 49.004], // Blaine, Pacific Highway
   "300403": [-123.068, 49.002], // Point Roberts
