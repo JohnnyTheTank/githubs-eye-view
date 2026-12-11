@@ -8,7 +8,13 @@ async function copy(text: string, button: HTMLButtonElement) {
     await navigator.clipboard.writeText(text);
     button.textContent = "Copied";
   } catch {
-    window.prompt("Copy this", text);
+    try {
+      // The old way out: a dialog with the text selected.
+      window.prompt("Copy this", text);
+    } catch {
+      // Some embedded browsers have no dialogs.
+      button.textContent = "Copy failed";
+    }
   }
   setTimeout(() => {
     button.textContent = label;

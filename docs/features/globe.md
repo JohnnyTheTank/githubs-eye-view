@@ -21,6 +21,9 @@
   [ADR 0015](../adr/0015-compact-map-files.md)); a bar at the top shows progress. See [Performance](../topics/performance.md).
 - Above 60 layers the halos are hidden.
 
+**Phones:** buttons are tall enough for a finger, the panel is a sheet at the bottom, and the footer keeps only its links
+(source code, report or remove data).
+
 **Code:** `web/layers.ts` (drawing), `web/main.ts` (map), `web/lib/mapdata.ts` (format).
 
 **Lines:** layers with many lines (route networks) are drawn thinner and more transparent so that points stay visible.
