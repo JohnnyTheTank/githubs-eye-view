@@ -13,6 +13,8 @@ How the map stays fast with hundreds of layers, and what to watch when changing 
 Measured on 2026-12-11 with 538 datasets in 299 layers and 246 000 features. Program code adds about 0.49 MB compressed (mostly MapLibre),
 plus the basemap tiles.
 
+The [past days](../features/archive.md) on the site (about 6 MB each) are not downloaded by the map today.
+
 ## Size budget
 
 `npm run size` (after `npm run build`) compares gzip sizes with fixed [budgets](../GLOSSARY.md#size-budget) in

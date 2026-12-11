@@ -5,16 +5,18 @@
 so copying the URL shares the view. "Share" copies the same link and offers the code to
 [embed](embed.md) the view.
 
-| Hash part           | Opens                  |
-| ------------------- | ---------------------- |
-| `view=zoom/lat/lon` | the camera             |
-| `theme=flights`     | every layer of a theme |
-| `layers=id1,id2`    | exactly these layers   |
-| `layers=all`        | everything             |
-| `layers=none`       | an empty map           |
+| Hash part           | Opens                            |
+| ------------------- | -------------------------------- |
+| `view=zoom/lat/lon` | the camera                       |
+| `theme=flights`     | every layer of a theme           |
+| `layers=id1,id2`    | exactly these layers             |
+| `layers=all`        | everything                       |
+| `layers=none`       | an empty map                     |
+| `new=1`             | [only what is new](whats-new.md) |
 
 Example: `#view=5/38/139&layers=bear-sightings`. The shortest form is written: `layers=all` when everything with data
-is on, `theme=…` when exactly one theme is, otherwise the list. Themes are `flights`, `ships`, `transit`, `space`,
+is on, `theme=…` when exactly one theme is, otherwise the list. In [What's new](whats-new.md), `new=1` alone stands for
+every layer with something new. Themes are `flights`, `ships`, `transit`, `space`,
 `hazards`, `weather`, `wildlife`, `environment`, `energy`, `internet`, `economy`, `health`, `security` and `culture`.
 
 - Older links with `?theme=…` or `?layers=…` in the query still open; the page moves the selection into the hash.

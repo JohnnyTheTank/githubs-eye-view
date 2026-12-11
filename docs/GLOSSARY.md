@@ -72,6 +72,11 @@ The GitHub Actions workflow `.github/workflows/collect.yml`. It restores the pub
 [Collector](#collector), commits the [Manifest](#manifest) and deploys the [Globe](#globe) to GitHub Pages. A push is
 published by the [Deploy workflow](#deploy-workflow) instead.
 
+### Data archive
+
+One compressed copy of the [Data directory](#data-directory) per day, as an asset of a yearly GitHub release. See
+[Data archive](features/archive.md).
+
 ### Data center moratorium
 
 A local pause on approving new data centres.
@@ -154,6 +159,11 @@ A heat source detected by satellite. It is not necessarily a wildfire.
 ### Fire radiative power
 
 The heat output of a [Fire hotspot](#fire-hotspot) in megawatts.
+
+### First seen
+
+When the [Collector](#collector) first found a [Feature](#feature), stored as `firstSeen`. Unknown for features that were
+already there when counting began ([ADR 0028](adr/0028-first-seen.md)).
 
 ### Flood warning level
 
@@ -265,6 +275,11 @@ The European Union's network of protected nature sites.
 ### NAVAREA warning
 
 An official notice to ships about a hazard or activity in a sea area.
+
+### New feature
+
+A [Feature](#feature) with a [First seen](#first-seen) time within the last 36 hours, in a dataset where at most 60% are
+that recent. See [What's new](features/whats-new.md).
 
 ### Normal high water level
 

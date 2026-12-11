@@ -7,6 +7,7 @@
   the results on the map.
 - **Actions:** "Highlights" ([Featured layers](../GLOSSARY.md#featured-layers)), "Everything", "Clear", "Spin"
   ([Idle spin](idle-spin.md)), "Share" ([Share links](sharing.md)).
+- **What's new:** [only what is new since yesterday](whats-new.md); rows show how much as "+N".
 - **Take the tour:** starts the [Guided tour](tour.md).
 - **Surprise me:** switches on a random layer, flies to one of its things and opens the popup. The layer goes again with
   the next surprise, so the visitor's own selection stays as it was.

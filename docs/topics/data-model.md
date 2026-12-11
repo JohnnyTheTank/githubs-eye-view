@@ -36,14 +36,15 @@
 A GeoJSON FeatureCollection. Geometries are Point, LineString, MultiLineString, Polygon or MultiPolygon with coordinates
 rounded to 4 decimals. Properties follow [Feature properties](../GLOSSARY.md#feature-properties):
 
-| Property | Type    | Meaning                                                 |
-| -------- | ------- | ------------------------------------------------------- |
-| `title`  | string  | Popup heading                                           |
-| `value`  | number? | Drives marker size (normalised per layer at build time) |
-| `label`  | string? | Short display of the value, e.g. `M4.6` or `€0.52/kWh`  |
-| `time`   | string? | ISO 8601 time of the observation                        |
-| `url`    | string? | Link to details                                         |
-| `extra`  | object? | A few raw fields, shown as a table                      |
+| Property    | Type    | Meaning                                                       |
+| ----------- | ------- | ------------------------------------------------------------- |
+| `title`     | string  | Popup heading                                                 |
+| `value`     | number? | Drives marker size (normalised per layer at build time)       |
+| `label`     | string? | Short display of the value, e.g. `M4.6` or `€0.52/kWh`        |
+| `time`      | string? | ISO 8601 time of the observation                              |
+| `url`       | string? | Link to details                                               |
+| `extra`     | object? | A few raw fields, shown as a table                            |
+| `firstSeen` | string? | [First seen](../GLOSSARY.md#first-seen), set by the collector |
 
 The types are defined in `collector/lib/define.ts` (collector) and `web/config.ts` (browser).
 
@@ -55,5 +56,7 @@ Derived from the GeoJSON at build time ([ADR 0015](../adr/0015-compact-map-files
   (types in `web/lib/catalogue.ts`). Feature property `_s` is the index of the source within a merged layer.
 - `data/map/<id>.json` ([Map file](../GLOSSARY.md#map-file)): `n`, then `pt` (flat `[lon, lat, …]` in 1/10000 degree and
   sizes 0..100), `ln` and `pg` (delta-encoded, simplified lines and polygon rings), and `r`: per source of the layer the
-  values behind size 0 and 100 (`lo`, `hi`, with `below`/`above` when outliers are cut off), for the size key.
+  values behind size 0 and 100 (`lo`, `hi`, with `below`/`above` when outliers are cut off), for the size key; `new`:
+  indexes of the [New](../GLOSSARY.md#new-feature) features. The catalogue counts them per layer in `fresh`.
+- `data/history/index.json` and `data/history/<day>/map/<id>.json`: past days ([Data archive](../features/archive.md)).
 - `data/details/<id>/<n>.json` ([Detail chunk](../GLOSSARY.md#detail-chunk)): the properties of features `250·n` and up.
