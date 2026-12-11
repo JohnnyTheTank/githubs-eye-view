@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-11T02:43:29.177Z",
+ "generatedAt": "2026-12-11T03:36:34.772Z",
  "sources": [
   {
    "id": "abidjan-duty-pharmacies",
@@ -12,10 +12,10 @@
    "color": "#f7b801",
    "unit": "pharmacies on duty",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 22,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "ac-transit-buses",
@@ -28,10 +28,10 @@
    "color": "#3ddc97",
    "unit": "km/h",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
-   "count": 319,
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 282,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "aida-cruise-ships",
@@ -44,10 +44,10 @@
    "color": "#ff4f8b",
    "unit": "knots",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 11,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "airport-departures",
@@ -60,10 +60,10 @@
    "color": "#4dd2ff",
    "unit": "departures",
    "license": "ODbL-1.0",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 1046,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "alagoas-fire-calls",
@@ -76,10 +76,10 @@
    "color": "#ff7b00",
    "unit": "fires (30 days)",
    "license": "GPL-3.0",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 55,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "alberta-er-wait-times",
@@ -92,10 +92,41 @@
    "color": "#80ed99",
    "unit": "minutes",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 23,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "alpine-avalanche-danger",
+   "name": "Alpine avalanche danger",
+   "repo": "purple-lettuce/Bergbedingungen",
+   "category": "nature",
+   "theme": "hazards",
+   "description": "Today's avalanche danger level for a warning region in Switzerland, Austria or northern Italy.",
+   "style": "fill",
+   "color": "#ff9f1c",
+   "unit": "danger level 1-5",
+   "license": "CC-BY-4.0 (SLF, Euregio and Carinthia avalanche services)",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 251,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "alpine-trail-closures",
+   "name": "Closed trails and outdoor areas",
+   "repo": "purple-lettuce/Bergbedingungen",
+   "category": "nature",
+   "theme": "environment",
+   "description": "A hiking trail, climbing spot or protected area that is closed right now (Digitize the Planet).",
+   "style": "point",
+   "color": "#e0533d",
+   "license": "CC0-1.0",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 1233,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "amazon-river-levels",
@@ -108,10 +139,10 @@
    "color": "#2dd4bf",
    "unit": "m",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 23,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "andhra-reservoirs",
@@ -124,10 +155,10 @@
    "color": "#59a5ff",
    "unit": "% of capacity",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 111,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "ann-arbor-invasive-plants",
@@ -139,10 +170,10 @@
    "style": "point",
    "color": "#c6ff00",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 136,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "antarctic-icebergs",
@@ -154,10 +185,10 @@
    "style": "point",
    "color": "#bfefff",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 38,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "arizona-power-outages",
@@ -170,10 +201,26 @@
    "color": "#ff9f1c",
    "unit": "customers affected",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 9,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "asia-ski-lifts",
+   "name": "Ski lifts running (Japan, China, North America)",
+   "repo": "howreyf/ski-lift-status",
+   "category": "nature",
+   "theme": "weather",
+   "description": "A ski resort in Japan, China or North America with lifts running at the latest daily check.",
+   "style": "point",
+   "color": "#caf0f8",
+   "unit": "open lifts",
+   "license": "unspecified",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 20,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "astronauts-in-space",
@@ -186,10 +233,10 @@
    "color": "#ffffff",
    "unit": "people in space",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 4,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "asuncion-flights",
@@ -202,10 +249,10 @@
    "color": "#ff7847",
    "unit": "flights in the week",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 16,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "aurora-forecast",
@@ -218,10 +265,10 @@
    "color": "#39ff88",
    "unit": "% chance",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 1613,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "australia-nem-renewables",
@@ -234,10 +281,26 @@
    "color": "#8cff66",
    "unit": "% renewable",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 5,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "bangalore-events",
+   "name": "Events in Bengaluru this week",
+   "repo": "blr-today/dataset",
+   "category": "society",
+   "theme": "culture",
+   "description": "A venue in Bengaluru and how many talks, workshops, shows and other events it hosts in seven days.",
+   "style": "point",
+   "color": "#ffbe0b",
+   "unit": "events in 7 days",
+   "license": "ODbL-1.0",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 240,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "bchydro-outages",
@@ -250,10 +313,10 @@
    "color": "#4dc3ff",
    "unit": "customers out",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 74,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "beef-cows-drought",
@@ -266,10 +329,25 @@
    "color": "#c97b3a",
    "unit": "% of beef cows in D1+",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 48,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "berlin-christmas-markets",
+   "name": "Christmas markets in Berlin",
+   "repo": "technologiestiftung/weihnachtsmarktkarte",
+   "category": "society",
+   "theme": "culture",
+   "description": "A Christmas market in or around Berlin that is open now or still to come this season, with its opening hours.",
+   "style": "point",
+   "color": "#e5383b",
+   "license": "MIT",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 62,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "bike-share-stations",
@@ -282,10 +360,26 @@
    "color": "#7cff6b",
    "unit": "bikes available",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 6586,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "bird-migration-radar",
+   "name": "Night bird migration (weather radar)",
+   "repo": "Asensio94/sub-nocte",
+   "category": "nature",
+   "theme": "wildlife",
+   "description": "Density of birds flying over a European weather radar during the latest processed night.",
+   "style": "point",
+   "color": "#b8ff5c",
+   "unit": "birds per km²",
+   "license": "CC0-1.0 data, MIT code",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 41,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "bjj-tournaments",
@@ -298,10 +392,10 @@
    "color": "#c1ff72",
    "unit": "upcoming tournaments",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 32,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "blocked-websites",
@@ -314,10 +408,10 @@
    "color": "#ff4d8d",
    "unit": "blocked domains",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 71,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "bolivia-road-conditions",
@@ -330,10 +424,10 @@
    "color": "#e94bff",
    "unit": "severity (1 caution … 3 impassable)",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 21,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "bolivia-schools",
@@ -346,10 +440,10 @@
    "color": "#ffd60a",
    "unit": "pupils enrolled",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 1395,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "brazil-city-reservoirs",
@@ -362,10 +456,10 @@
    "color": "#1fd1f9",
    "unit": "% full",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 12,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "brazil-reservoirs",
@@ -378,10 +472,10 @@
    "color": "#1e9bff",
    "unit": "% of useful volume",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 460,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "brazil-speed-cameras",
@@ -394,10 +488,10 @@
    "color": "#f9c74f",
    "unit": "km/h limit",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 2926,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "brazil-toll-road-traffic",
@@ -410,10 +504,10 @@
    "color": "#fff23d",
    "unit": "toll-equivalent vehicles per month",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 67,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "britain-power-cuts",
@@ -425,10 +519,10 @@
    "style": "point",
    "color": "#fff04d",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 14,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "broward-sargassum-forecast",
@@ -441,10 +535,10 @@
    "color": "#b5a642",
    "unit": "%",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 8,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "bucharest-heating-faults",
@@ -457,10 +551,10 @@
    "color": "#ff5e57",
    "unit": "severity (1 reduced, 2 stopped)",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 341,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "bucharest-meetups",
@@ -473,10 +567,25 @@
    "color": "#ffcf56",
    "unit": "registered guests",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 48,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "bulgaria-drone-zones",
+   "name": "Bulgarian drone zones",
+   "repo": "MartinovEm/drone-zones-bg",
+   "category": "infrastructure",
+   "theme": "flights",
+   "description": "A zone where drone flights in Bulgaria are banned or restricted, from the civil aviation authority.",
+   "style": "fill",
+   "color": "#ff4d6d",
+   "license": "GPL-3.0",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 889,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "ca-algae-advisories",
@@ -489,10 +598,10 @@
    "color": "#39e07a",
    "unit": "1 = caution, 2 = warning, 3 = danger",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 41,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "california-air-quality",
@@ -505,10 +614,10 @@
    "color": "#80ed99",
    "unit": "US AQI",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 127,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "california-brown-pelicans",
@@ -520,10 +629,10 @@
    "style": "point",
    "color": "#e8b4ff",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 30,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "california-chp-incidents",
@@ -535,10 +644,26 @@
    "style": "point",
    "color": "#ffa23a",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 214,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "california-power-outages",
+   "name": "California power outages",
+   "repo": "abcotvdata/power_outage_tracker",
+   "category": "infrastructure",
+   "theme": "energy",
+   "description": "A power outage reported by PG&E, Southern California Edison, SDG&E or SMUD, planned or not.",
+   "style": "point",
+   "color": "#ffcc33",
+   "unit": "customers affected",
+   "license": "unspecified",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 163,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "cargo-airline-routes",
@@ -551,10 +676,10 @@
    "color": "#ffb000",
    "unit": "flights per week",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 947,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "cdc-travel-health-notices",
@@ -567,10 +692,10 @@
    "color": "#06d6a0",
    "unit": "highest notice level 1–4",
    "license": "AGPL-3.0",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 59,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "cdmx-fuel-prices",
@@ -583,10 +708,26 @@
    "color": "#ff9100",
    "unit": "MXN/litre",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 672,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "central-bank-rates",
+   "name": "Central bank interest rates",
+   "repo": "Interest-Rate-Decision/central-bank-interest-rates",
+   "category": "society",
+   "theme": "economy",
+   "description": "The policy interest rate of a major central bank, with its next decision date.",
+   "style": "point",
+   "color": "#c6ff00",
+   "unit": "%",
+   "license": "attribution (interestratedecision.com)",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 10,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "chatgpt-plus-prices",
@@ -599,10 +740,10 @@
    "color": "#10a37f",
    "unit": "USD / month",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
-   "count": 166,
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 164,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "chile-earthquakes",
@@ -615,10 +756,10 @@
    "color": "#ff5e3a",
    "unit": "magnitude",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
-   "count": 321,
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 324,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "chile-ev-chargers",
@@ -631,10 +772,10 @@
    "color": "#00ffb3",
    "unit": "kW",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 704,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "chile-fuel-prices",
@@ -647,10 +788,10 @@
    "color": "#ff8f6b",
    "unit": "CLP/litre",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 1580,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "china-air-quality",
@@ -663,10 +804,10 @@
    "color": "#b8f500",
    "unit": "AQI (China)",
    "license": "Apache-2.0",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
-   "count": 1525,
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 1510,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "chokepoint-transits",
@@ -679,10 +820,26 @@
    "color": "#ff7a00",
    "unit": "ships per day",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 8,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "clinical-trials-by-country",
+   "name": "Clinical trials looking for participants",
+   "repo": "ConorsCode/open-trials-data",
+   "category": "society",
+   "theme": "health",
+   "description": "How many interventional clinical trials registered at ClinicalTrials.gov are recruiting with a site in a country.",
+   "style": "point",
+   "color": "#4cc9f0",
+   "unit": "recruiting trials",
+   "license": "MIT",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 165,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "cloud-regions",
@@ -695,10 +852,10 @@
    "color": "#7aa2ff",
    "unit": "IPv4 prefixes",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 209,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "cloudflare-pops",
@@ -710,10 +867,10 @@
    "style": "point",
    "color": "#f6821f",
    "unit": "1 = operational … 5 = major outage",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 342,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "colombia-fire-hotspots",
@@ -726,10 +883,10 @@
    "color": "#ff5400",
    "unit": "MW fire radiative power",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
-   "count": 216,
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 279,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "colombia-rain-stations",
@@ -742,10 +899,10 @@
    "color": "#4cc9f0",
    "unit": "mm in 7 days",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
-   "count": 524,
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 515,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "colombia-reservoirs",
@@ -758,10 +915,10 @@
    "color": "#00e5c0",
    "unit": "% of usable volume",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 23,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "connecticut-trout-stocking",
@@ -774,10 +931,10 @@
    "color": "#4fffd0",
    "unit": "stockings",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 53,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "cordoba-power-cuts",
@@ -790,10 +947,10 @@
    "color": "#ffd000",
    "unit": "hours without power",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
-   "count": 26,
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 20,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "croatia-train-stations",
@@ -806,10 +963,10 @@
    "color": "#5ee0ff",
    "unit": "trains today",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 460,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "currency-moves",
@@ -822,10 +979,25 @@
    "color": "#c6ff4d",
    "unit": "% over 30 days",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 22,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "cyprus-duty-pharmacies",
+   "name": "Pharmacies on call in Cyprus",
+   "repo": "AlexOpus6/oncallpharm-cy",
+   "category": "society",
+   "theme": "health",
+   "description": "A pharmacy in Cyprus that is on call tonight, from the health ministry's rota.",
+   "style": "point",
+   "color": "#52b788",
+   "license": "unspecified",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 18,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "czech-ev-chargers",
@@ -838,10 +1010,10 @@
    "color": "#5dff9a",
    "unit": "kW",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 2535,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "dach-student-tech-jobs",
@@ -854,10 +1026,10 @@
    "color": "#2fd37a",
    "unit": "open postings",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 256,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "db-rail-disruptions",
@@ -869,10 +1041,10 @@
    "style": "point",
    "color": "#ff3b4e",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 20,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "dee-mersey-water-levels",
@@ -885,10 +1057,10 @@
    "color": "#5ee6eb",
    "unit": "m",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 3,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "deepstate-occupied-ukraine",
@@ -900,10 +1072,10 @@
    "style": "fill",
    "color": "#ff2d55",
    "license": "GPL-3.0",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 1,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "developer-conferences",
@@ -916,10 +1088,10 @@
    "color": "#00f5d4",
    "unit": "conferences (6 months)",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 224,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "dresden-fireworks",
@@ -931,10 +1103,10 @@
    "style": "point",
    "color": "#ff70a6",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 4,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "drone-incidents",
@@ -947,10 +1119,10 @@
    "color": "#ff6ec7",
    "unit": "reports in 90 days",
    "license": "CC-BY-4.0",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 222,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "dublin-bike-share",
@@ -963,10 +1135,10 @@
    "color": "#9dff4d",
    "unit": "bikes available",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 113,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "easa-conflict-zones",
@@ -979,10 +1151,10 @@
    "color": "#ff3b6b",
    "unit": "active bulletins",
    "license": "AGPL-3.0",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 20,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "easa-gnss-regions",
@@ -994,10 +1166,10 @@
    "style": "fill",
    "color": "#ff7b00",
    "license": "ODbL-1.0",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 45,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "ebola-drc-cases",
@@ -1010,10 +1182,10 @@
    "color": "#f72585",
    "unit": "confirmed cases",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 12,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "egypt-air-quality",
@@ -1026,10 +1198,10 @@
    "color": "#e9c46a",
    "unit": "US AQI",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 8,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "england-flood-warnings",
@@ -1042,10 +1214,10 @@
    "color": "#1e90ff",
    "unit": "1 = flood alert, 2 = flood warning, 3 = severe flood warning",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 5,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "england-river-levels",
@@ -1058,10 +1230,10 @@
    "color": "#00b4d8",
    "unit": "m above stage datum",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 2470,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "entergy-outages",
@@ -1074,10 +1246,10 @@
    "color": "#ff5fa2",
    "unit": "customers out",
    "license": "Apache-2.0",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
-   "count": 8,
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 6,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "essential-energy-outages",
@@ -1090,10 +1262,10 @@
    "color": "#ff9f1c",
    "unit": "customers out",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 50,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "eu-power-prices",
@@ -1106,10 +1278,10 @@
    "color": "#f9f871",
    "unit": "€/MWh",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 9,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "europe-fall-foliage",
@@ -1122,10 +1294,10 @@
    "color": "#ff8c1a",
    "unit": "1 = early, 2 = near/past peak, 3 = peak",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 236,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "europe-respiratory-illness",
@@ -1138,10 +1310,10 @@
    "color": "#5e60ff",
    "unit": "consultations per 100,000",
    "license": "EUPL-1.2",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 27,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "europe-sea-temperature",
@@ -1154,10 +1326,10 @@
    "color": "#2ec4ff",
    "unit": "°C",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 3535,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "europe-ski-lifts",
@@ -1170,10 +1342,10 @@
    "color": "#a5b4fc",
    "unit": "open lifts",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 304,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "europe-wind-solar-share",
@@ -1186,10 +1358,10 @@
    "color": "#8dff6a",
    "unit": "% of demand",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 14,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "f1-race-calendar",
@@ -1201,10 +1373,10 @@
    "style": "point",
    "color": "#ff1801",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 24,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "faa-airport-delays",
@@ -1217,10 +1389,10 @@
    "color": "#ffd23f",
    "unit": "min average delay",
    "license": "AGPL-3.0",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 3,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "fema-shelters",
@@ -1233,10 +1405,10 @@
    "color": "#5ce1e6",
    "unit": "people sheltered",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 5,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "finland-wastewater-covid",
@@ -1249,10 +1421,10 @@
    "color": "#80ffdb",
    "unit": "normalised RNA count",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 8,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "florida-power-outages",
@@ -1265,10 +1437,10 @@
    "color": "#ff9f43",
    "unit": "customers without power",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
-   "count": 21,
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 20,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "flown-flight-tracks",
@@ -1281,10 +1453,10 @@
    "color": "#8fb8ff",
    "unit": "flights that day",
    "license": "ODbL-1.0",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 1200,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "flowtrail-paddling",
@@ -1297,10 +1469,10 @@
    "color": "#2ee6a6",
    "unit": "1 too low, 2 barely, 3 good, 4 high, 5 dangerous",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 31,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "food-recalls",
@@ -1313,10 +1485,26 @@
    "color": "#f9844a",
    "unit": "alerts in 30 days",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 32,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "france-apprenticeships",
+   "name": "Tech apprenticeships in France",
+   "repo": "Dymayo/alternances-tech-2026",
+   "category": "society",
+   "theme": "economy",
+   "description": "Open work-study (alternance) positions in software, data, security and networks per French city.",
+   "style": "point",
+   "color": "#4dffc3",
+   "unit": "open positions",
+   "license": "MIT",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 55,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "france-drought-restrictions",
@@ -1329,10 +1517,10 @@
    "color": "#f4a261",
    "unit": "1 watch, 2 alert, 3 heightened alert, 4 crisis",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 43,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "france-fuel-prices",
@@ -1345,10 +1533,10 @@
    "color": "#ffd23f",
    "unit": "€/litre",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 1556,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "france-pollen",
@@ -1361,10 +1549,10 @@
    "color": "#f4e04d",
    "unit": "pollen index 1 (very low) – 6 (extremely high)",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 96,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "france-road-events",
@@ -1376,10 +1564,10 @@
    "style": "point",
    "color": "#ff8c1a",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 347,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "france-youth-pass-seats",
@@ -1392,10 +1580,10 @@
    "color": "#b6ff00",
    "unit": "trains with free seats",
    "license": "AGPL-3.0",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 126,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "fremont-air-quality",
@@ -1408,10 +1596,10 @@
    "color": "#a3ff5c",
    "unit": "US AQI (PM2.5)",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 6,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "fuji-bear-sightings",
@@ -1424,10 +1612,10 @@
    "color": "#c47a3d",
    "unit": "bears seen",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 19,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "fukui-river-levels",
@@ -1440,10 +1628,10 @@
    "color": "#5eead4",
    "unit": "m",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 100,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "gaza-west-bank-casualties",
@@ -1456,10 +1644,25 @@
    "color": "#ff4365",
    "unit": "people killed (cumulative)",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 2,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "gdacs-disaster-alerts",
+   "name": "GDACS disaster alerts",
+   "repo": "metacog-osint/elements",
+   "category": "nature",
+   "theme": "hazards",
+   "description": "A cyclone, flood or drought that the UN and EU disaster alert system GDACS listed in the last two weeks.",
+   "style": "point",
+   "color": "#ff5d2e",
+   "license": "AGPL-3.0",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 38,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "georgia-restaurant-scores",
@@ -1472,10 +1675,42 @@
    "color": "#b9fbc0",
    "unit": "inspection score (100 = best)",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 947,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "german-waterway-gauges",
+   "name": "German waterway water levels",
+   "repo": "Mottalib-10M/pegelheute.de",
+   "category": "nature",
+   "theme": "weather",
+   "description": "Latest water level at a gauge on a German federal waterway such as the Elbe, Rhine or Danube.",
+   "style": "point",
+   "color": "#3a86ff",
+   "unit": "cm",
+   "license": "DL-DE-Zero-2.0 (PEGELONLINE data)",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 186,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "germany-data-centres",
+   "name": "New data centres in Germany",
+   "repo": "okfde/datacenters-map",
+   "category": "infrastructure",
+   "theme": "internet",
+   "description": "A planned, building or recently opened data centre in Germany, with its power capacity where known.",
+   "style": "point",
+   "color": "#ff66d9",
+   "unit": "MW",
+   "license": "CC-BY-NC-SA-4.0",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 188,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "germany-electricity-flows",
@@ -1488,10 +1723,10 @@
    "color": "#ffe14d",
    "unit": "GWh net per day",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 11,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "germany-groundwater",
@@ -1504,10 +1739,10 @@
    "color": "#3d7bff",
    "unit": "percentile of past levels (0 = lowest, 100 = highest)",
    "license": "Apache-2.0",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 4990,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "germany-hospital-bed-occupancy",
@@ -1520,10 +1755,10 @@
    "color": "#ffa8c5",
    "unit": "% of beds occupied",
    "license": "CC-BY-4.0",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 16,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "germany-icu-occupancy",
@@ -1536,10 +1771,10 @@
    "color": "#ff5d8f",
    "unit": "% of ICU beds occupied",
    "license": "CC-BY-4.0",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 16,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "germany-influenza-cases",
@@ -1552,10 +1787,10 @@
    "color": "#ff7eb6",
    "unit": "cases per 100,000",
    "license": "CC-BY-4.0",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 16,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "germany-parking",
@@ -1568,10 +1803,10 @@
    "color": "#7aa8ff",
    "unit": "free spaces",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 41,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "germany-power-outages",
@@ -1583,10 +1818,10 @@
    "style": "point",
    "color": "#ffe14d",
    "license": "0BSD",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 1946,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "germany-respiratory-consultations",
@@ -1599,10 +1834,10 @@
    "color": "#00bbf9",
    "unit": "visits per 100,000 residents",
    "license": "CC-BY-4.0",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 16,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "germany-rsv-cases",
@@ -1615,10 +1850,10 @@
    "color": "#c77dff",
    "unit": "cases per 100,000",
    "license": "CC-BY-4.0",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 16,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "germany-station-delays",
@@ -1631,10 +1866,10 @@
    "color": "#ff2d95",
    "unit": "minutes late on average",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 3000,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "germany-wastewater-covid",
@@ -1647,10 +1882,10 @@
    "color": "#9ef01a",
    "unit": "thousand gene copies per litre",
    "license": "CC-BY-4.0",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 64,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "global-fire-hotspots",
@@ -1663,10 +1898,10 @@
    "color": "#ff4d00",
    "unit": "fire radiative power, MW",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 3000,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "gps-jamming",
@@ -1679,10 +1914,10 @@
    "color": "#ff2e88",
    "unit": "% aircraft affected",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 2119,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "great-lakes-water-levels",
@@ -1695,10 +1930,10 @@
    "color": "#48cae4",
    "unit": "m above chart datum",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 31,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "greece-fuel-prices",
@@ -1711,10 +1946,10 @@
    "color": "#6ea8ff",
    "unit": "€/litre",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 54,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "gujarat-blood-stock",
@@ -1727,10 +1962,10 @@
    "color": "#e5383b",
    "unit": "units in stock",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 34,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "h5n1-poultry-flocks-us",
@@ -1743,10 +1978,10 @@
    "color": "#ff3b3b",
    "unit": "flocks",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 26,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "h5n1-wild-birds-us",
@@ -1759,10 +1994,10 @@
    "color": "#ff5cc8",
    "unit": "detections",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 91,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "highway-truck-counts",
@@ -1775,10 +2010,10 @@
    "color": "#f4d35e",
    "unit": "trucks in frame",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 1855,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "ho-chi-minh-traffic",
@@ -1791,10 +2026,10 @@
    "color": "#ffea00",
    "unit": "km/h",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 12,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "hong-kong-car-parks",
@@ -1807,10 +2042,10 @@
    "color": "#ff8ad8",
    "unit": "free spaces",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 590,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "hong-kong-defibrillators",
@@ -1823,10 +2058,10 @@
    "color": "#80ff72",
    "unit": "defibrillators",
    "license": "AGPL-3.0",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 432,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "hong-kong-flights",
@@ -1839,10 +2074,10 @@
    "color": "#ff5252",
    "unit": "departures",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 107,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "hong-kong-sports-courses",
@@ -1855,10 +2090,10 @@
    "color": "#b8f200",
    "unit": "places free",
    "license": "AGPL-3.0",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 168,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "hong-kong-traffic-cameras",
@@ -1870,10 +2105,10 @@
    "style": "point",
    "color": "#c08cff",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 1013,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "iceland-fuel-prices",
@@ -1886,10 +2121,10 @@
    "color": "#e040fb",
    "unit": "ISK/litre",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 243,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "india-airport-delays",
@@ -1902,10 +2137,26 @@
    "color": "#ff7847",
    "unit": "% late",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 3,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "india-egg-prices",
+   "name": "Egg prices in India",
+   "repo": "manthriashishraj-dev/india-mandi-egg-prices",
+   "category": "society",
+   "theme": "economy",
+   "description": "Average price of one egg this month in a market tracked by India's egg board (NECC).",
+   "style": "point",
+   "color": "#ffd27f",
+   "unit": "₹ per egg",
+   "license": "unspecified",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 34,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "india-ev-chargers",
@@ -1918,10 +2169,10 @@
    "color": "#39ffb0",
    "unit": "kW",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 3000,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "india-fuel-prices",
@@ -1934,10 +2185,10 @@
    "color": "#ff7ac8",
    "unit": "₹/litre",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 230,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "india-fuel-stations",
@@ -1950,10 +2201,10 @@
    "color": "#ff8f5a",
    "unit": "stations",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 195,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "india-onion-prices",
@@ -1966,10 +2217,10 @@
    "color": "#e56bff",
    "unit": "INR/kg",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 24,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "india-pm25-stations",
@@ -1982,10 +2233,10 @@
    "color": "#c77dff",
    "unit": "µg/m³ PM2.5 (daily mean)",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 85,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "india-river-gauges",
@@ -1998,10 +2249,10 @@
    "color": "#2dd4bf",
    "unit": "m",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 56,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "indonesia-felt-earthquakes",
@@ -2014,10 +2265,10 @@
    "color": "#ff4d6d",
    "unit": "magnitude",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 17,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "indonesia-rice-prices",
@@ -2030,10 +2281,10 @@
    "color": "#f7f1b5",
    "unit": "IDR/kg",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 34,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "inflation-by-country",
@@ -2046,10 +2297,10 @@
    "color": "#ff9d5c",
    "unit": "% per year",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 128,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "internet-disruptions",
@@ -2062,10 +2313,10 @@
    "color": "#ff3b3b",
    "unit": "open signals",
    "license": "AGPL-3.0",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 8,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "iptv-channels",
@@ -2078,10 +2329,26 @@
    "color": "#48bfe3",
    "unit": "channels",
    "license": "Unlicense",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 231,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "ipv4-addresses-by-country",
+   "name": "IPv4 addresses per country",
+   "repo": "ipverse/rir-ip",
+   "category": "infrastructure",
+   "theme": "internet",
+   "description": "IPv4 addresses that the regional internet registries have handed out to a country.",
+   "style": "point",
+   "color": "#e040fb",
+   "unit": "million addresses",
+   "license": "CC0-1.0",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 238,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "iraq-dollar-rate",
@@ -2094,10 +2361,10 @@
    "color": "#2a9d8f",
    "unit": "IQD per US dollar",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 5,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "ireland-tides",
@@ -2109,10 +2376,10 @@
    "style": "point",
    "color": "#4d96ff",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 38,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "italy-earthquakes",
@@ -2125,10 +2392,10 @@
    "color": "#ff6f91",
    "unit": "magnitude",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 99,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "italy-flood-alerts",
@@ -2141,10 +2408,10 @@
    "color": "#9d7bff",
    "unit": "0 = none, 1 = yellow, 2 = orange, 3 = red",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 187,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "italy-fuel-prices",
@@ -2157,10 +2424,10 @@
    "color": "#ffa53f",
    "unit": "€/litre",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 1144,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "izmir-reservoirs",
@@ -2173,10 +2440,10 @@
    "color": "#38b6ff",
    "unit": "% of capacity",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 5,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "japan-bear-sightings",
@@ -2189,10 +2456,10 @@
    "color": "#c8743a",
    "unit": "bears seen",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 107,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "japan-blood-appeals",
@@ -2205,10 +2472,10 @@
    "color": "#ff0a54",
    "unit": "appeals",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 7,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "japan-boar-deer-sightings",
@@ -2221,10 +2488,10 @@
    "color": "#d9a066",
    "unit": "animals",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 73,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "japan-dams",
@@ -2237,10 +2504,10 @@
    "color": "#38e8c8",
    "unit": "% storage rate",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 304,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "japan-embassy-safety-alerts",
@@ -2253,10 +2520,10 @@
    "color": "#ff8fab",
    "unit": "alerts (14 days)",
    "license": "AGPL-3.0",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 69,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "japan-gasoline-prices",
@@ -2269,10 +2536,41 @@
    "color": "#ff7f50",
    "unit": "JPY/litre",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 47,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "japan-manhole-cards",
+   "name": "Where Japan hands out manhole cards",
+   "repo": "mkakh/mhcard-map",
+   "category": "society",
+   "theme": "culture",
+   "description": "A place in Japan that gives away collectible cards showing a local manhole cover design.",
+   "style": "point",
+   "color": "#b08968",
+   "unit": "card designs",
+   "license": "MIT",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 1167,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "japan-pokemon-manholes",
+   "name": "Pokémon manhole covers in Japan",
+   "repo": "nishiokya/pokefuta-tracker",
+   "category": "society",
+   "theme": "culture",
+   "description": "A Pokéfuta, one of the Pokémon-decorated manhole covers set into pavements across Japan.",
+   "style": "point",
+   "color": "#ffcb05",
+   "license": "unspecified",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 494,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "japan-power-prices",
@@ -2285,10 +2583,26 @@
    "color": "#ffa6f0",
    "unit": "¥/kWh",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 10,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "japan-road-traffic",
+   "name": "Japanese road traffic counts",
+   "repo": "code4fukui/opentraffic",
+   "category": "transport",
+   "theme": "transit",
+   "description": "Vehicles counted in one day at a permanent traffic counter on a Japanese road (JARTIC).",
+   "style": "point",
+   "color": "#ffd166",
+   "unit": "vehicles per day",
+   "license": "MIT",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 1739,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "japan-ski-snow",
@@ -2301,10 +2615,10 @@
    "color": "#cfe8ff",
    "unit": "cm",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 507,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "japan-tide-gauges",
@@ -2317,10 +2631,73 @@
    "color": "#2fa8ff",
    "unit": "cm",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 156,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "jersey-defibrillators",
+   "name": "Defibrillators in Jersey",
+   "repo": "glitchjsy/opendata-downloads",
+   "category": "society",
+   "theme": "health",
+   "description": "Public defibrillators (AEDs) in a roughly one-kilometre square of the island of Jersey.",
+   "style": "point",
+   "color": "#9ef01a",
+   "unit": "defibrillators",
+   "license": "unspecified",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 32,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "jersey-food-hygiene",
+   "name": "Food hygiene ratings, Jersey",
+   "repo": "glitchjsy/opendata-downloads",
+   "category": "society",
+   "theme": "health",
+   "description": "The hygiene rating, from 0 to 5, of a food business on the island of Jersey.",
+   "style": "point",
+   "color": "#ffd60a",
+   "unit": "rating out of 5",
+   "license": "unspecified",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 755,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "jersey-public-toilets",
+   "name": "Public toilets in Jersey",
+   "repo": "glitchjsy/opendata-downloads",
+   "category": "society",
+   "theme": "culture",
+   "description": "A public toilet on the island of Jersey.",
+   "style": "point",
+   "color": "#48cae4",
+   "license": "unspecified",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 55,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "jersey-recycling-points",
+   "name": "Recycling points in Jersey",
+   "repo": "glitchjsy/opendata-downloads",
+   "category": "society",
+   "theme": "environment",
+   "description": "A public recycling point on the island of Jersey and what it takes.",
+   "style": "point",
+   "color": "#06d6a0",
+   "unit": "kinds of material",
+   "license": "unspecified",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 58,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "karnataka-power-stations",
@@ -2333,10 +2710,10 @@
    "color": "#ff8a5c",
    "unit": "MW",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 14,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "kashmir-air-quality",
@@ -2349,10 +2726,10 @@
    "color": "#c77dff",
    "unit": "US AQI",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 28,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "kazakhstan-air-quality",
@@ -2365,10 +2742,10 @@
    "color": "#34d399",
    "unit": "µg/m³ PM2.5",
    "license": "CC-BY-NC-4.0",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 159,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "kennet-river-levels",
@@ -2381,10 +2758,10 @@
    "color": "#48cae4",
    "unit": "m above stage datum",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 43,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "kerala-dams",
@@ -2397,10 +2774,42 @@
    "color": "#3ad7ff",
    "unit": "% of storage",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 35,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "korea-exhibitions",
+   "name": "Exhibitions in South Korea",
+   "repo": "allmytown-cpu/art-map",
+   "category": "society",
+   "theme": "culture",
+   "description": "A South Korean museum, gallery or hall and how many exhibitions it is showing today.",
+   "style": "point",
+   "color": "#b8c0ff",
+   "unit": "exhibitions",
+   "license": "unspecified",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 201,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "korea-festivals",
+   "name": "Festivals in South Korea",
+   "repo": "acencoff22-rgb/festival-calendar",
+   "category": "society",
+   "theme": "culture",
+   "description": "A festival in South Korea that is on now or starts within three weeks, from tourism and culture portals.",
+   "style": "point",
+   "color": "#ff5d8f",
+   "unit": "days still to run",
+   "license": "unspecified",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 54,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "korea-invasive-species",
@@ -2412,10 +2821,10 @@
    "style": "point",
    "color": "#ff4d8d",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 414,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "korea-notams",
@@ -2428,10 +2837,10 @@
    "color": "#ff9ad5",
    "unit": "notices",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
-   "count": 260,
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 259,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "lake-constance-level",
@@ -2444,10 +2853,10 @@
    "color": "#48cae4",
    "unit": "cm",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 1,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "light-up-brisbane",
@@ -2459,10 +2868,10 @@
    "style": "point",
    "color": "#ff5ef7",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 5,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "lightning-strikes",
@@ -2473,10 +2882,10 @@
    "description": "The most recent lightning strikes detected worldwide, refreshed every few minutes.",
    "style": "point",
    "color": "#fff35c",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
-   "count": 348,
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 437,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "london-bird-hotspots",
@@ -2489,10 +2898,10 @@
    "color": "#7dff6b",
    "unit": "species",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 5,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "london-cinema-screenings",
@@ -2505,10 +2914,10 @@
    "color": "#f15bb5",
    "unit": "screenings (7 days)",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 191,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "long-haul-routes",
@@ -2521,10 +2930,25 @@
    "color": "#c77dff",
    "unit": "km",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 418,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "louisville-traffic-incidents",
+   "name": "Louisville highway incidents",
+   "repo": "markschaver/TRIMARC",
+   "category": "transport",
+   "theme": "transit",
+   "description": "A crash, breakdown or lane blockage reported on a Louisville-area highway in the last seven days.",
+   "style": "point",
+   "color": "#ff6b6b",
+   "license": "unspecified",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 54,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "low-cost-airline-routes",
@@ -2537,10 +2961,10 @@
    "color": "#3dffb4",
    "unit": "flights per week",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 1200,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "luxembourg-bike-share",
@@ -2553,10 +2977,10 @@
    "color": "#00e5a0",
    "unit": "bikes available",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 145,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "major-airports",
@@ -2569,10 +2993,10 @@
    "color": "#b9a4ff",
    "unit": "m of runway",
    "license": "Unlicense",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 1152,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "malaga-car-parks",
@@ -2585,10 +3009,10 @@
    "color": "#6fe3ff",
    "unit": "free spaces",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 10,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "malaysia-air-quality",
@@ -2601,10 +3025,10 @@
    "color": "#b8e986",
    "unit": "API",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 68,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "malaysia-grocery-basket",
@@ -2617,10 +3041,10 @@
    "color": "#7ee8a2",
    "unit": "MYR per basket",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 12,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "maple-ridge-litter",
@@ -2633,10 +3057,25 @@
    "color": "#ffe066",
    "unit": "items",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 207,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "mardi-gras-parades",
+   "name": "Mardi Gras parade routes, Gulf Coast",
+   "repo": "BirchDesignLab/mardiGrasMambo",
+   "category": "society",
+   "theme": "culture",
+   "description": "The route of a coming Mardi Gras parade in Mississippi, Louisiana or Alabama, with its date.",
+   "style": "line",
+   "color": "#b5179e",
+   "license": "MIT",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 30,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "mauritius-flights",
@@ -2649,10 +3088,10 @@
    "color": "#ffe14d",
    "unit": "flights in the week",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 27,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "mauritius-power-cuts",
@@ -2665,10 +3104,10 @@
    "color": "#ffc857",
    "unit": "planned cuts",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 5,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "mcbroken",
@@ -2680,10 +3119,10 @@
    "style": "point",
    "color": "#ffc72c",
    "license": "Unlicense",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 2929,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "measles-north-america",
@@ -2696,10 +3135,10 @@
    "color": "#ff7b54",
    "unit": "confirmed cases",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 416,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "measles-pennsylvania",
@@ -2712,10 +3151,10 @@
    "color": "#ffb4a2",
    "unit": "cases this year",
    "license": "BSD-2-Clause",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 46,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "measles-us-counties",
@@ -2728,10 +3167,10 @@
    "color": "#ff9f1c",
    "unit": "cases in 12 months",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 390,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "mekong-fire-hotspots",
@@ -2744,10 +3183,10 @@
    "color": "#ff7a1a",
    "unit": "MW fire radiative power",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 1198,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "merchant-ship-attacks",
@@ -2759,10 +3198,10 @@
    "style": "point",
    "color": "#ff9ecf",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 181,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "metro-stations-world",
@@ -2775,10 +3214,26 @@
    "color": "#b99bff",
    "unit": "lines served",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 2973,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "mexico-measles",
+   "name": "Measles cases in Mexico",
+   "repo": "lapanquecita/sarampion",
+   "category": "society",
+   "theme": "health",
+   "description": "Confirmed measles cases this year among residents of a Mexican state.",
+   "style": "point",
+   "color": "#ff006e",
+   "unit": "cases this year",
+   "license": "MIT",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 31,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "military-transport-flights",
@@ -2791,10 +3246,10 @@
    "color": "#b6e35a",
    "unit": "flights that day",
    "license": "ODbL-1.0",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 82,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "milwaukee-power-outages",
@@ -2807,10 +3262,10 @@
    "color": "#f6e05e",
    "unit": "customers affected",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 8,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "moma-artist-nationalities",
@@ -2823,10 +3278,10 @@
    "color": "#e0aaff",
    "unit": "artists",
    "license": "CC0-1.0",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 114,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "morocco-duty-pharmacies",
@@ -2838,10 +3293,10 @@
    "style": "point",
    "color": "#2ee6a6",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 213,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "mullvad-vpn-relays",
@@ -2854,10 +3309,10 @@
    "color": "#ffd166",
    "unit": "servers",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 89,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "myanmar-fire-activity",
@@ -2870,10 +3325,10 @@
    "color": "#f94144",
    "unit": "fire index over 7 days",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 192,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "natura-2000-habitat-changes",
@@ -2886,10 +3341,10 @@
    "color": "#ff7b54",
    "unit": "hectares",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 565,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "nature-peak-season",
@@ -2902,10 +3357,10 @@
    "color": "#ff5fa2",
    "unit": "recent reports",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 365,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "navarea-military-warnings",
@@ -2917,10 +3372,10 @@
    "style": "point",
    "color": "#ff3cac",
    "license": "AGPL-3.0",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 61,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "neotropical-eagles",
@@ -2932,10 +3387,10 @@
    "style": "point",
    "color": "#ffb347",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 158,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "nepal-rain-gauges",
@@ -2948,10 +3403,10 @@
    "color": "#8e7dff",
    "unit": "mm in 24 h",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 286,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "nepal-river-levels",
@@ -2964,10 +3419,26 @@
    "color": "#34e4ea",
    "unit": "0 = below warning, 1 = warning, 2 = danger",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 48,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "netflix-prices",
+   "name": "Netflix price by country",
+   "repo": "tompec/netflix-prices",
+   "category": "society",
+   "theme": "economy",
+   "description": "Monthly price of the Netflix Standard plan in a country, converted to US dollars.",
+   "style": "point",
+   "color": "#ff2d55",
+   "unit": "USD per month",
+   "license": "CC-BY-4.0",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 238,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "netflix-top-show",
@@ -2979,10 +3450,10 @@
    "style": "point",
    "color": "#e50914",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 94,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "netherlands-inaccessible-bus-stops",
@@ -2995,10 +3466,41 @@
    "color": "#ff8a5c",
    "unit": "% of stops not accessible",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 343,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "netherlands-rail-disruptions",
+   "name": "Dutch rail disruptions",
+   "repo": "lassebenni/git-scraper-ns-storingen",
+   "category": "transport",
+   "theme": "transit",
+   "description": "A disruption or engineering work that affects Dutch trains now or within the next week.",
+   "style": "point",
+   "color": "#ff8a1f",
+   "license": "unspecified",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 24,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "networks-by-country",
+   "name": "Internet networks per country",
+   "repo": "ipverse/as-metadata",
+   "category": "infrastructure",
+   "theme": "internet",
+   "description": "Number of autonomous systems (independently run networks) registered in a country.",
+   "style": "point",
+   "color": "#8c9eff",
+   "unit": "networks",
+   "license": "CC0-1.0",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 240,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "new-grad-jobs",
@@ -3011,10 +3513,10 @@
    "color": "#3ddc97",
    "unit": "open postings",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
-   "count": 499,
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 497,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "new-orleans-311",
@@ -3026,10 +3528,10 @@
    "style": "point",
    "color": "#a06cd5",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 999,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "news-mood",
@@ -3042,10 +3544,10 @@
    "color": "#ffd166",
    "unit": "GDELT tone (negative = gloomy)",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 210,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "nfl-upcoming-games",
@@ -3058,10 +3560,10 @@
    "color": "#7bff00",
    "unit": "games (5 weeks)",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 30,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "nordic-road-temperatures",
@@ -3074,10 +3576,10 @@
    "color": "#8fd8ff",
    "unit": "°C road surface",
    "license": "Apache-2.0",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
-   "count": 1763,
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 1762,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "nordic-speed-cameras",
@@ -3089,10 +3591,10 @@
    "style": "point",
    "color": "#ffd23f",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 3291,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "north-carolina-groundwater",
@@ -3105,10 +3607,10 @@
    "color": "#6d8cff",
    "unit": "percentile of past levels (0 = lowest, 100 = highest)",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 59,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "norway-shadow-fleet",
@@ -3120,10 +3622,10 @@
    "style": "point",
    "color": "#ff1f5a",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 134,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "nostr-relays",
@@ -3136,10 +3638,10 @@
    "color": "#b983ff",
    "unit": "relays",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 104,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "nova-scotia-outages",
@@ -3152,10 +3654,26 @@
    "color": "#3dffb0",
    "unit": "customers out",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 3,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "nuclear-power-plants",
+   "name": "Nuclear power plants",
+   "repo": "louisgagnon/nuclear-power-plants-worldwide",
+   "category": "infrastructure",
+   "theme": "energy",
+   "description": "A commercial nuclear power plant: operating, under construction, planned or shut down.",
+   "style": "point",
+   "color": "#b6ff00",
+   "unit": "MW",
+   "license": "unspecified",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 362,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "nyc-311-by-zip",
@@ -3168,10 +3686,10 @@
    "color": "#ffa62b",
    "unit": "requests in 7 days",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 197,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "nyc-rare-birds",
@@ -3184,10 +3702,10 @@
    "color": "#ffd23f",
    "unit": "reports",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 379,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "nyc-rat-sightings",
@@ -3199,10 +3717,26 @@
    "style": "heat",
    "color": "#c2a878",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 7221,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "nyc-subway-elevator-outages",
+   "name": "NYC subway elevator and escalator outages",
+   "repo": "joshgreenman1973/nyc-lifts",
+   "category": "transport",
+   "theme": "transit",
+   "description": "A New York subway station where an elevator or escalator is out of service right now.",
+   "style": "point",
+   "color": "#f4d35e",
+   "unit": "units out",
+   "license": "unspecified",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 23,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "nz-wastewater-covid",
@@ -3215,10 +3749,10 @@
    "color": "#2ec4b6",
    "unit": "million genome copies per person per day",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 11,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "ocean-buoys",
@@ -3230,10 +3764,10 @@
    "style": "point",
    "color": "#00f5d4",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 933,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "ofac-sanctions-programs",
@@ -3246,10 +3780,10 @@
    "color": "#b388ff",
    "unit": "listed entries",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 18,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "open-proxies",
@@ -3262,10 +3796,10 @@
    "color": "#7cfc98",
    "unit": "proxies",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
-   "count": 434,
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 444,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "orangutan-habitat-deforestation",
@@ -3278,10 +3812,10 @@
    "color": "#ff9f1c",
    "unit": "alerts",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 1614,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "orbital-launch-sites",
@@ -3294,10 +3828,26 @@
    "color": "#ff5fa2",
    "unit": "launch attempts since 2025",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 27,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "ottawa-drop-in",
+   "name": "Drop-in sports and swimming, Ottawa",
+   "repo": "ottrec/data",
+   "category": "society",
+   "theme": "culture",
+   "description": "A city recreation centre, pool or rink in Ottawa and how many drop-in sessions it offers in a week.",
+   "style": "point",
+   "color": "#00bbf9",
+   "unit": "sessions per week",
+   "license": "unspecified",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 57,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "ouagadougou-duty-pharmacies",
@@ -3309,10 +3859,10 @@
    "style": "point",
    "color": "#00d68f",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 52,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "parallel-fx-gap",
@@ -3325,10 +3875,10 @@
    "color": "#c3f73a",
    "unit": "% gap to parallel rate",
    "license": "CC-BY-4.0",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 24,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "paris-car-parks",
@@ -3341,10 +3891,10 @@
    "color": "#c3a6ff",
    "unit": "€ per hour",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 84,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "peru-dengue",
@@ -3357,10 +3907,10 @@
    "color": "#ff70a6",
    "unit": "cases this year",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 24,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "peru-earthquakes",
@@ -3373,10 +3923,10 @@
    "color": "#ff9966",
    "unit": "magnitude",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 17,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "philippines-dams",
@@ -3389,10 +3939,10 @@
    "color": "#72efdd",
    "unit": "m below normal high water level",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 9,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "philippines-job-openings",
@@ -3405,10 +3955,10 @@
    "color": "#4dffa6",
    "unit": "open postings",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 293,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "philippines-volcano-alerts",
@@ -3421,10 +3971,10 @@
    "color": "#ff2e2e",
    "unit": "alert level 0–5",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 5,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "phivolcs-earthquakes",
@@ -3437,10 +3987,10 @@
    "color": "#f9a03f",
    "unit": "magnitude",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
-   "count": 331,
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 330,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "pizza-express",
@@ -3452,10 +4002,10 @@
    "style": "point",
    "color": "#4ea8de",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 346,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "police-camera-registries",
@@ -3468,10 +4018,10 @@
    "color": "#00a6fb",
    "unit": "registered cameras",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 342,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "port-calls",
@@ -3484,10 +4034,10 @@
    "color": "#e86bff",
    "unit": "port calls per day",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 9,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "portugal-fuel-prices",
@@ -3500,10 +4050,10 @@
    "color": "#00c853",
    "unit": "€/litre",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 3046,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "protected-wetlands-water",
@@ -3516,10 +4066,10 @@
    "color": "#35e0c8",
    "unit": "hectares of water",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 11,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "pse-power-outages",
@@ -3532,10 +4082,10 @@
    "color": "#ff8a3d",
    "unit": "customers out",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
-   "count": 161,
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 157,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "puerto-rico-power-outages",
@@ -3548,10 +4098,10 @@
    "color": "#ffc233",
    "unit": "customers without power",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 7,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "puerto-rico-power-plants",
@@ -3564,10 +4114,10 @@
    "color": "#ff7a59",
    "unit": "MW",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 15,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "qld-croc-sightings",
@@ -3579,10 +4129,10 @@
    "style": "point",
    "color": "#2ee86b",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 2,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "qld-events",
@@ -3594,10 +4144,10 @@
    "style": "point",
    "color": "#f8961e",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 21,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "qld-koala-sightings",
@@ -3610,10 +4160,10 @@
    "color": "#b8c4ff",
    "unit": "koalas",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 3,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "qld-marine-strandings",
@@ -3626,10 +4176,10 @@
    "color": "#2ee6c9",
    "unit": "animals",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 45,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "quebec-er-occupancy",
@@ -3642,10 +4192,10 @@
    "color": "#4cc9f0",
    "unit": "% stretcher occupancy",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 107,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "quebec-power-outages",
@@ -3658,10 +4208,10 @@
    "color": "#ffd23f",
    "unit": "customers without power",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 130,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "queensland-bushfires",
@@ -3674,10 +4224,10 @@
    "color": "#ff3d00",
    "unit": "0 = information, 1 = advice, 2 = watch and act, 3 = emergency",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 33,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "queensland-power-outages",
@@ -3690,10 +4240,10 @@
    "color": "#ffcf3f",
    "unit": "customers out",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
-   "count": 69,
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 55,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "queensland-traffic",
@@ -3706,10 +4256,10 @@
    "color": "#ff7849",
    "unit": "priority (1 low … 4 red alert)",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
-   "count": 609,
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 602,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "queenstown-native-planting",
@@ -3722,10 +4272,10 @@
    "color": "#6fe06a",
    "unit": "plants",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 50,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "rainier-snowpack",
@@ -3738,10 +4288,10 @@
    "color": "#e0f7ff",
    "unit": "inches SWE",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 10,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "rennes-car-parks",
@@ -3754,10 +4304,25 @@
    "color": "#58c4ff",
    "unit": "free spaces",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 9,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "rhine-ruhr-christmas-markets",
+   "name": "Christmas markets in Cologne and Dortmund",
+   "repo": "andreitere/cologne-christmas-markets",
+   "category": "society",
+   "theme": "culture",
+   "description": "A Christmas market in Cologne or Dortmund this Advent season.",
+   "style": "point",
+   "color": "#f4a261",
+   "license": "unspecified",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 23,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "rhine-water-levels",
@@ -3770,10 +4335,10 @@
    "color": "#00b4d8",
    "unit": "cm",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 4,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "rhode-island-bird-hotspots",
@@ -3786,10 +4351,10 @@
    "color": "#6fffe9",
    "unit": "species",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 52,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "riau-fire-hotspots",
@@ -3802,10 +4367,10 @@
    "color": "#ff2d55",
    "unit": "MW fire radiative power",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 23,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "rocket-debris-zones",
@@ -3817,10 +4382,10 @@
    "style": "fill",
    "color": "#ff8a1f",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 66,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "rocket-launches",
@@ -3833,10 +4398,10 @@
    "color": "#ff9d00",
    "unit": "scheduled launches",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 22,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "rocky-mountain-power-outages",
@@ -3849,10 +4414,10 @@
    "color": "#ffd60a",
    "unit": "customers out",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
-   "count": 8,
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 7,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "russia-airspace-closures",
@@ -3865,10 +4430,25 @@
    "color": "#ff4d4d",
    "unit": "km radius",
    "license": "GPL-3.0",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
-   "count": 1035,
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 1049,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "russian-arctic-navigation-warnings",
+   "name": "Arctic and Baltic notices to mariners",
+   "repo": "havardgulldahl/navwarns",
+   "category": "transport",
+   "theme": "ships",
+   "description": "A spot named in a navigational warning in force off Russia's Arctic coast, in the Baltic or off Norway.",
+   "style": "point",
+   "color": "#9bf6ff",
+   "license": "GPL-3.0",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 644,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "sacramento-police-helicopter",
@@ -3881,10 +4461,10 @@
    "color": "#7aa2ff",
    "unit": "deployments in 30 days",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 55,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "salish-sea-ferry-routes",
@@ -3896,10 +4476,10 @@
    "style": "line",
    "color": "#00c2ff",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 99,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "salish-sea-large-ships",
@@ -3912,10 +4492,10 @@
    "color": "#8affc1",
    "unit": "knots",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 34,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "sarajevo-air-quality",
@@ -3928,10 +4508,10 @@
    "color": "#f4a261",
    "unit": "µg/m³ PM2.5 or PM10",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 9,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "sarawak-river-levels",
@@ -3944,10 +4524,10 @@
    "color": "#14d9c4",
    "unit": "m above sea level",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 120,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "satellite-internet-prefixes",
@@ -3960,10 +4540,10 @@
    "color": "#9d7bff",
    "unit": "IP prefixes",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 3435,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "satellites",
@@ -3976,10 +4556,10 @@
    "color": "#a0f0ff",
    "unit": "km altitude",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 3000,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "sbc-reservoirs",
@@ -3992,10 +4572,10 @@
    "color": "#3fa9f5",
    "unit": "ft above sea level",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 6,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "seaplane-bases",
@@ -4007,10 +4587,10 @@
    "style": "point",
    "color": "#35e0ff",
    "license": "Unlicense",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
-   "count": 1280,
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 1281,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "selangor-reservoirs",
@@ -4023,10 +4603,10 @@
    "color": "#22c1dd",
    "unit": "% of capacity",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 9,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "seoul-defibrillators",
@@ -4039,10 +4619,10 @@
    "color": "#80ff72",
    "unit": "defibrillators",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 582,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "seoul-public-toilets",
@@ -4054,10 +4634,10 @@
    "style": "point",
    "color": "#90e0ef",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 1528,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "seoul-subway-ridership",
@@ -4070,10 +4650,10 @@
    "color": "#6c8cff",
    "unit": "boardings per day",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 466,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "seoul-sunday-clinics",
@@ -4085,10 +4665,10 @@
    "style": "point",
    "color": "#38e8ff",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 1725,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "seoul-sunday-pharmacies",
@@ -4100,10 +4680,10 @@
    "style": "point",
    "color": "#5eead4",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 1515,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "sf-muni-bunching",
@@ -4116,10 +4696,10 @@
    "color": "#ffb02e",
    "unit": "minutes between vehicles",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
-   "count": 86,
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 54,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "sf-muni-vehicles",
@@ -4132,10 +4712,10 @@
    "color": "#ff5c5c",
    "unit": "km/h",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
-   "count": 703,
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 683,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "sf-restaurant-inspections",
@@ -4148,10 +4728,26 @@
    "color": "#fee440",
    "unit": "violations found",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 844,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "singapore-air-temperature",
+   "name": "Singapore temperatures",
+   "repo": "ddanieltan/daily-weather-sg",
+   "category": "nature",
+   "theme": "weather",
+   "description": "Last air temperature of the latest archived day at a weather station in Singapore (data.gov.sg).",
+   "style": "point",
+   "color": "#fb8500",
+   "unit": "°C",
+   "license": "unspecified",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 18,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "singapore-car-parks",
@@ -4164,10 +4760,10 @@
    "color": "#4dffd2",
    "unit": "free lots",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 1995,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "singapore-ev-chargers",
@@ -4180,10 +4776,10 @@
    "color": "#7cff6b",
    "unit": "free connectors",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 2849,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "singapore-free-taxis",
@@ -4196,10 +4792,10 @@
    "color": "#ffe14d",
    "unit": "free taxis",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 288,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "singapore-speed-cameras",
@@ -4211,10 +4807,10 @@
    "style": "point",
    "color": "#ffe14d",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 100,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "sismosfera-earthquakes",
@@ -4227,10 +4823,10 @@
    "color": "#e85dff",
    "unit": "magnitude",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 500,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "slovenia-defibrillators",
@@ -4243,10 +4839,10 @@
    "color": "#80ff72",
    "unit": "defibrillators",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 961,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "slovenia-fuel-prices",
@@ -4259,10 +4855,10 @@
    "color": "#ffe066",
    "unit": "€/litre",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 515,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "snotel-swe-percentile",
@@ -4275,10 +4871,10 @@
    "color": "#b8e1ff",
    "unit": "percentile",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 684,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "south-africa-notams",
@@ -4291,10 +4887,10 @@
    "color": "#ffa63d",
    "unit": "notices",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 569,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "south-tyrol-fuel-prices",
@@ -4307,10 +4903,10 @@
    "color": "#ff9ecf",
    "unit": "€/litre petrol",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 158,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "southeast-asia-border-crossings",
@@ -4322,10 +4918,10 @@
    "style": "point",
    "color": "#ff9ef0",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 45,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "southeast-asia-ferry-links",
@@ -4337,10 +4933,10 @@
    "style": "line",
    "color": "#4de8c2",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 23,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "space-debris",
@@ -4353,10 +4949,10 @@
    "color": "#c9c2b0",
    "unit": "km altitude",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 2682,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "spain-bird-areas-projects",
@@ -4369,10 +4965,10 @@
    "color": "#f78fff",
    "unit": "notices",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 159,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "spain-earthquakes",
@@ -4385,10 +4981,26 @@
    "color": "#ff6f61",
    "unit": "magnitude",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 86,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "spain-ecological-flows",
+   "name": "Spanish rivers vs. legal minimum flow",
+   "repo": "Asensio94/caudal-ecologico",
+   "category": "nature",
+   "theme": "environment",
+   "description": "Latest daily river flow at a Spanish gauge as a share of the legal ecological minimum for the month.",
+   "style": "point",
+   "color": "#2ee6d6",
+   "unit": "% of legal minimum",
+   "license": "MIT",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 59,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "spain-france-satellite-fires",
@@ -4401,10 +5013,10 @@
    "color": "#ff5722",
    "unit": "fire radiative power, MW",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
-   "count": 28,
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 42,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "spain-fuel-prices",
@@ -4417,10 +5029,10 @@
    "color": "#ffcc00",
    "unit": "€/litre",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 8000,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "spain-reservoirs",
@@ -4433,10 +5045,10 @@
    "color": "#2ec4ff",
    "unit": "% of capacity",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 375,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "speedtest-servers",
@@ -4448,10 +5060,10 @@
    "style": "point",
    "color": "#00c2ff",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 420,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "sri-lanka-dengue",
@@ -4464,10 +5076,10 @@
    "color": "#9bf03a",
    "unit": "cases per week",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 26,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "sri-lanka-rain-gauges",
@@ -4480,10 +5092,10 @@
    "color": "#6c8cff",
    "unit": "mm in 24 h",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 97,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "sri-lanka-river-gauges",
@@ -4496,10 +5108,10 @@
    "color": "#5eead4",
    "unit": "m",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 22,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "sri-lanka-weather",
@@ -4512,10 +5124,10 @@
    "color": "#ffb703",
    "unit": "°C",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 24,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "student-protests",
@@ -4528,10 +5140,10 @@
    "color": "#ffd23f",
    "unit": "news reports",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
-   "count": 35,
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 36,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "stuttgart-gelbe-karten",
@@ -4543,10 +5155,10 @@
    "style": "point",
    "color": "#ffe14d",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 500,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "sweden-it-job-ads",
@@ -4559,10 +5171,10 @@
    "color": "#00d9a0",
    "unit": "open ads",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 9,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "swiss-mobile-antennas",
@@ -4575,10 +5187,10 @@
    "color": "#c77dff",
    "unit": "antenna sites",
    "license": "AGPL-3.0",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 1555,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "swiss-shared-rides",
@@ -4591,10 +5203,10 @@
    "color": "#35f0ff",
    "unit": "rides in a day",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 83,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "switzerland-defibrillators",
@@ -4607,10 +5219,10 @@
    "color": "#80ff72",
    "unit": "defibrillators",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 2756,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "tainan-mosquito-eggs",
@@ -4623,10 +5235,10 @@
    "color": "#d4ff3f",
    "unit": "eggs",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 271,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "taipei-cinema-screenings",
@@ -4639,10 +5251,42 @@
    "color": "#f15bb5",
    "unit": "screenings in 7 days",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 6,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "taiwan-air-quality",
+   "name": "Taiwan air quality",
+   "repo": "xuan-weather/xuan-weather",
+   "category": "nature",
+   "theme": "environment",
+   "description": "Latest air quality index at a government monitoring station in Taiwan (Ministry of Environment).",
+   "style": "point",
+   "color": "#80ed99",
+   "unit": "AQI",
+   "license": "unspecified",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 84,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "taiwan-childcare-centres",
+   "name": "Infant daycare centres in Taiwan",
+   "repo": "kiang/ncwisweb.sfaa.gov.tw",
+   "category": "society",
+   "theme": "culture",
+   "description": "A licensed daycare centre for babies and toddlers in Taiwan and how many children it may take.",
+   "style": "point",
+   "color": "#ffafcc",
+   "unit": "places",
+   "license": "CC-BY-4.0",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 2016,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "taiwan-dengue",
@@ -4655,10 +5299,10 @@
    "color": "#f97316",
    "unit": "cases this year",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 19,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "taiwan-earthquakes",
@@ -4671,10 +5315,10 @@
    "color": "#ff7849",
    "unit": "magnitude",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 3,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "taiwan-er-crowding",
@@ -4687,10 +5331,10 @@
    "color": "#ff477e",
    "unit": "waiting for a bed",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 55,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "taiwan-fatal-crashes",
@@ -4703,10 +5347,10 @@
    "color": "#ff3d6e",
    "unit": "deaths",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 354,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "taiwan-land-changes",
@@ -4719,10 +5363,10 @@
    "color": "#e07a3f",
    "unit": "violations",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 1269,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "taiwan-power-plants",
@@ -4735,10 +5379,26 @@
    "color": "#ff7043",
    "unit": "MW",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 21,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "taiwan-rain-gauges",
+   "name": "Taiwan rain gauges",
+   "repo": "xuan-weather/xuan-weather",
+   "category": "nature",
+   "theme": "weather",
+   "description": "Rain that fell in the last 24 hours at an automatic gauge in Taiwan (Central Weather Administration).",
+   "style": "point",
+   "color": "#4895ef",
+   "unit": "mm in 24 h",
+   "license": "unspecified",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 1340,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "taiwan-reservoirs",
@@ -4751,10 +5411,10 @@
    "color": "#00bbf9",
    "unit": "% of capacity",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 19,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "taiwan-strait-ships",
@@ -4767,10 +5427,10 @@
    "color": "#2fd8ff",
    "unit": "knots",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 3000,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "taiwan-temples",
@@ -4783,10 +5443,10 @@
    "color": "#ffbe0b",
    "unit": "temples",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 354,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "taiwan-water-outages",
@@ -4798,10 +5458,26 @@
    "style": "point",
    "color": "#90cdf4",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 59,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "taiwan-weather-stations",
+   "name": "Taiwan temperatures",
+   "repo": "xuan-weather/xuan-weather",
+   "category": "nature",
+   "theme": "weather",
+   "description": "Latest air temperature at an automatic weather station in Taiwan (Central Weather Administration).",
+   "style": "point",
+   "color": "#ffb703",
+   "unit": "°C",
+   "license": "unspecified",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 844,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "tamil-nadu-liquor-sales",
@@ -4814,10 +5490,10 @@
    "color": "#e0a3ff",
    "unit": "rupees sold per day",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 38,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "tech-internships",
@@ -4830,10 +5506,10 @@
    "color": "#7df9ff",
    "unit": "internships",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 247,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "tehran-airport-flights",
@@ -4846,10 +5522,10 @@
    "color": "#00e0c7",
    "unit": "flights in the week",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 13,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "tennessee-trout-stocking",
@@ -4862,10 +5538,10 @@
    "color": "#3fd8ff",
    "unit": "stockings",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 49,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "tesla-supercharger-prices",
@@ -4878,10 +5554,10 @@
    "color": "#e82127",
    "unit": "€/kWh",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 1750,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "thailand-reservoirs",
@@ -4894,10 +5570,10 @@
    "color": "#3fc1ff",
    "unit": "% of capacity",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 496,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "tokyo-blood-donation-buses",
@@ -4909,10 +5585,10 @@
    "style": "point",
    "color": "#ff4d6d",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 41,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "tokyo-cinema-screenings",
@@ -4925,10 +5601,10 @@
    "color": "#f15bb5",
    "unit": "screenings in 7 days",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 51,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "top-github-users-by-country",
@@ -4941,10 +5617,10 @@
    "color": "#8b949e",
    "unit": "public contributions",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 139,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "tor-relays-by-country",
@@ -4957,10 +5633,10 @@
    "color": "#9d4edd",
    "unit": "relays",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 79,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "tor-relays",
@@ -4973,10 +5649,10 @@
    "color": "#b45cff",
    "unit": "relays",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 75,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "toronto-serious-collisions",
@@ -4989,10 +5665,10 @@
    "color": "#ff4d8d",
    "unit": "people killed or seriously injured",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 264,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "travel-safety-scores",
@@ -5005,10 +5681,10 @@
    "color": "#00d084",
    "unit": "score 1–10 (10 = safest)",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 177,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "tsa-wait-times",
@@ -5021,10 +5697,25 @@
    "color": "#ffb02e",
    "unit": "minutes",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 40,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "tucuman-duty-pharmacies",
+   "name": "Pharmacies on duty in Tucumán",
+   "repo": "Matoma1607/bot-farmacias-tucuman",
+   "category": "society",
+   "theme": "health",
+   "description": "A pharmacy in the Argentine province of Tucumán that is on 24-hour duty today.",
+   "style": "point",
+   "color": "#74c69d",
+   "license": "unspecified",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 26,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "turkiye-duty-pharmacies",
@@ -5036,10 +5727,10 @@
    "style": "point",
    "color": "#ff3d68",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
-   "count": 1183,
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 1178,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "turkiye-earthquakes",
@@ -5052,10 +5743,10 @@
    "color": "#ff8552",
    "unit": "magnitude",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 176,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "turkiye-ev-chargers",
@@ -5068,10 +5759,10 @@
    "color": "#38e8c6",
    "unit": "kW (fastest plug)",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 8000,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "ufo-sightings",
@@ -5084,10 +5775,10 @@
    "color": "#39ff14",
    "unit": "evidence grade (1 claim … 5 official)",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 131,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "uk-airport-delays",
@@ -5100,10 +5791,10 @@
    "color": "#ff7ad9",
    "unit": "% of departures late",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 25,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "uk-airspace-notams",
@@ -5116,10 +5807,10 @@
    "color": "#59a6ff",
    "unit": "km radius",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 128,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "uk-food-banks",
@@ -5132,10 +5823,10 @@
    "color": "#9be564",
    "unit": "items needed",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 1022,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "uk-fuel-prices",
@@ -5148,10 +5839,10 @@
    "color": "#ff5c8a",
    "unit": "pence/litre",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 730,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "uk-meteors",
@@ -5164,10 +5855,26 @@
    "color": "#fff27a",
    "unit": "km/s entry speed",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 328,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "uk-mobile-library-stops",
+   "name": "Mobile library stops this week, UK",
+   "repo": "LibrariesHacked/mobilelibraries-data",
+   "category": "society",
+   "theme": "culture",
+   "description": "A public stop where a UK mobile library van is due in the next seven days, and when.",
+   "style": "point",
+   "color": "#ff8fab",
+   "unit": "minutes the van stays",
+   "license": "MIT",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 1985,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "uk-visa-sponsor-jobs",
@@ -5180,10 +5887,10 @@
    "color": "#ff66d9",
    "unit": "open roles",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 130,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "ukraine-air-raid-alerts",
@@ -5196,10 +5903,10 @@
    "color": "#ff3b5c",
    "unit": "alerts in 7 days",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 24,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "ukraine-blackout-schedules",
@@ -5212,10 +5919,10 @@
    "color": "#4dd2ff",
    "unit": "hours without power today",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 23,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "united-utilities-reservoirs",
@@ -5228,10 +5935,10 @@
    "color": "#4dd0e1",
    "unit": "% full",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 5,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "us-airspace-bans",
@@ -5244,10 +5951,10 @@
    "color": "#d94dff",
    "unit": "rules in force",
    "license": "AGPL-3.0",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 17,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "us-beef-imports",
@@ -5260,10 +5967,10 @@
    "color": "#ff8f8f",
    "unit": "tonnes",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 23,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "us-border-wait-trucks",
@@ -5276,10 +5983,10 @@
    "color": "#ffa62b",
    "unit": "minutes",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 53,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "us-cattle-auction-prices",
@@ -5292,10 +5999,10 @@
    "color": "#d8845f",
    "unit": "$ per 100 lb",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 25,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "us-congress-delegations",
@@ -5308,10 +6015,10 @@
    "color": "#4361ee",
    "unit": "% of the state's members who are Democrats",
    "license": "CC0-1.0",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 52,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "us-cotton-harvest",
@@ -5324,10 +6031,10 @@
    "color": "#f5f1d6",
    "unit": "bales",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 14,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "us-covid-hospital-admissions",
@@ -5340,10 +6047,10 @@
    "color": "#fb5607",
    "unit": "admissions per week",
    "license": "Apache-2.0",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 52,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "us-data-center-moratoria",
@@ -5356,10 +6063,10 @@
    "color": "#ff4fd8",
    "unit": "exposed campuses",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 107,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "us-data-center-pipeline",
@@ -5372,10 +6079,10 @@
    "color": "#a98bff",
    "unit": "pipeline campuses",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 46,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "us-dc-fast-charger-prices",
@@ -5388,10 +6095,10 @@
    "color": "#39ff14",
    "unit": "$/kWh",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 5623,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "us-drought-counties",
@@ -5404,10 +6111,10 @@
    "color": "#e9a23b",
    "unit": "drought class (1 = D0 … 5 = D4)",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 2132,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "us-fishing-licence-prices",
@@ -5420,10 +6127,10 @@
    "color": "#5aa9ff",
    "unit": "US$",
    "license": "CC-BY-4.0",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 50,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "us-flight-restrictions",
@@ -5436,10 +6143,10 @@
    "color": "#ff5e8a",
    "unit": "ft ceiling",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 74,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "us-flu-hospital-admissions",
@@ -5452,10 +6159,10 @@
    "color": "#ffbe0b",
    "unit": "admissions per 100,000 per week",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 52,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "us-forecast-accuracy",
@@ -5468,10 +6175,10 @@
    "color": "#7ee8fa",
    "unit": "% of forecasts accurate",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 11,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "us-goat-prices",
@@ -5484,10 +6191,26 @@
    "color": "#c9b8ff",
    "unit": "$ per 100 lb",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 11,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "us-grid-demand",
+   "name": "US electricity demand by grid region",
+   "repo": "MaxListon/beat-the-grid",
+   "category": "infrastructure",
+   "theme": "energy",
+   "description": "Latest hourly electricity demand of a US balancing authority (grid operator region), from EIA data.",
+   "style": "point",
+   "color": "#ffea00",
+   "unit": "MW",
+   "license": "MIT",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 32,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "us-lake-levels",
@@ -5500,10 +6223,10 @@
    "color": "#00b4d8",
    "unit": "% full",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 219,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "us-mexico-border-wait-cars",
@@ -5516,10 +6239,26 @@
    "color": "#ffcf4d",
    "unit": "minutes",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 42,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "us-minimum-wage",
+   "name": "US minimum wage by state",
+   "repo": "AvihaiHemo/us-state-pay-laws",
+   "category": "society",
+   "theme": "economy",
+   "description": "Hourly minimum wage in a US state or DC now, and what is set to change in 2027.",
+   "style": "point",
+   "color": "#00e676",
+   "unit": "USD per hour",
+   "license": "CC-BY-4.0",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 51,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "us-parachute-areas",
@@ -5532,10 +6271,10 @@
    "color": "#f2ff59",
    "unit": "ft max altitude",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 682,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "us-pollen-index",
@@ -5548,10 +6287,10 @@
    "color": "#d4ff3f",
    "unit": "pollen index 0–12",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 243,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "us-river-gauges",
@@ -5564,10 +6303,10 @@
    "color": "#4895ef",
    "unit": "0 = no flooding, 1 = action, 2 = minor, 3 = moderate, 4 = major flood",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 71,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "us-road-cameras",
@@ -5579,10 +6318,26 @@
    "style": "point",
    "color": "#7de2d1",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 1902,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "us-rtk-gps-reliability",
+   "name": "US precision GPS reliability",
+   "repo": "acpatrick/heliograph",
+   "category": "infrastructure",
+   "theme": "space",
+   "description": "How often centimetre-grade GPS (RTK) held its fix over the last day between two NOAA stations.",
+   "style": "point",
+   "color": "#c77dff",
+   "unit": "% of time good",
+   "license": "unspecified",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 41,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "us-sigmets",
@@ -5594,10 +6349,10 @@
    "style": "fill",
    "color": "#b98bff",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 30,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "us-startup-raises",
@@ -5610,10 +6365,10 @@
    "color": "#5dff9b",
    "unit": "USD raised",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 27,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "us-state-gas-prices",
@@ -5626,10 +6381,26 @@
    "color": "#ff9f1c",
    "unit": "USD/gallon",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 51,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "us-surf-spots",
+   "name": "US surf spot waves",
+   "repo": "billywall732/snow-surf-report",
+   "category": "nature",
+   "theme": "weather",
+   "description": "Modelled wave height at a well-known US surf break, from the Open-Meteo marine forecast.",
+   "style": "point",
+   "color": "#00f5d4",
+   "unit": "ft wave height",
+   "license": "MIT",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 52,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "us-travel-advisories",
@@ -5642,10 +6413,25 @@
    "color": "#ffd23f",
    "unit": "advisory level 1–4",
    "license": "AGPL-3.0",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 217,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "us-weather-warnings",
+   "name": "US severe weather warnings",
+   "repo": "metacog-osint/elements",
+   "category": "nature",
+   "theme": "weather",
+   "description": "A severe storm, winter, wind, flood or freeze warning from the US National Weather Service.",
+   "style": "point",
+   "color": "#ff2e88",
+   "license": "AGPL-3.0",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 27,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "us-wildfires",
@@ -5658,10 +6444,10 @@
    "color": "#ff4d00",
    "unit": "acres",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 162,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "usgs-earthquakes",
@@ -5673,10 +6459,10 @@
    "style": "point",
    "color": "#ff6b3d",
    "unit": "magnitude",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
-   "count": 41,
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 40,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "usvi-beach-water",
@@ -5689,10 +6475,10 @@
    "color": "#ff8fab",
    "unit": "enterococci MPN/100 mL",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 45,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "usvi-ocean-conditions",
@@ -5705,10 +6491,10 @@
    "color": "#ff7b54",
    "unit": "°C-weeks (coral) / m (tide gauges)",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 10,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "via-rail-trains",
@@ -5721,10 +6507,25 @@
    "color": "#ffd400",
    "unit": "minutes late",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 7,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "vienna-christmas-markets",
+   "name": "Christmas markets in Vienna",
+   "repo": "kramire/vienna-christmas-markets",
+   "category": "society",
+   "theme": "culture",
+   "description": "A Christmas or Advent market in Vienna that is open now or still to come this season.",
+   "style": "point",
+   "color": "#2a9d8f",
+   "license": "unspecified",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 28,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "viina-ukraine-war-events",
@@ -5737,10 +6538,10 @@
    "color": "#ff9f1c",
    "unit": "news reports (3 days)",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 60,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "virginia-forest-clearing",
@@ -5753,10 +6554,10 @@
    "color": "#ffa94d",
    "unit": "acres",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 2305,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "vor-beacons",
@@ -5768,10 +6569,10 @@
    "style": "point",
    "color": "#ff7ad9",
    "license": "Unlicense",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 3653,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "vpn-server-cities",
@@ -5784,10 +6585,10 @@
    "color": "#5eead4",
    "unit": "servers",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 340,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "vpn-speeds",
@@ -5800,10 +6601,10 @@
    "color": "#35f2a1",
    "unit": "Mbit/s",
    "license": "CC-BY-4.0",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 141,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "vpngate-relays",
@@ -5816,10 +6617,10 @@
    "color": "#2ee6d6",
    "unit": "servers",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
-   "count": 14,
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 8,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "warn-layoffs",
@@ -5832,10 +6633,10 @@
    "color": "#ff6f59",
    "unit": "employees affected",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 222,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "wastewater-covid",
@@ -5848,10 +6649,10 @@
    "color": "#f72585",
    "unit": "level 1 = not detected … 6 = very high",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 138,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "wastewater-flu-a",
@@ -5864,10 +6665,10 @@
    "color": "#4cc9f0",
    "unit": "level 1 = not detected … 6 = very high",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 138,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "western-australia-outages",
@@ -5880,10 +6681,10 @@
    "color": "#ffb000",
    "unit": "customers affected",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 74,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "whale-sightings",
@@ -5895,10 +6696,26 @@
    "style": "point",
    "color": "#4fd1ff",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
-   "count": 72,
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 91,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
+  },
+  {
+   "id": "who-dengue-cases",
+   "name": "Dengue cases by country (WHO)",
+   "repo": "DengueGlobalObservatory/WHOGlobal-crawler",
+   "category": "society",
+   "theme": "health",
+   "description": "Dengue cases a country reported to the WHO for the latest of the recent months it has reported.",
+   "style": "point",
+   "color": "#ff9e00",
+   "unit": "cases in a month",
+   "license": "unspecified",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 125,
+   "status": "ok",
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "who-outbreak-news",
@@ -5910,10 +6727,10 @@
    "style": "point",
    "color": "#c77dff",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 3,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "wildlife-live-cams",
@@ -5925,10 +6742,10 @@
    "style": "point",
    "color": "#00e5ff",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 103,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "wildlife-trade-cases",
@@ -5941,10 +6758,10 @@
    "color": "#ff2e63",
    "unit": "news sources",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 275,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "wizz-air-routes",
@@ -5956,10 +6773,10 @@
    "style": "line",
    "color": "#ff4fa3",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 706,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "wmata-escalators",
@@ -5972,10 +6789,10 @@
    "color": "#ff4d6d",
    "unit": "escalators out",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
-   "count": 20,
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 17,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "world-cargo-ships",
@@ -5988,10 +6805,10 @@
    "color": "#ffa53d",
    "unit": "knots",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 518,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "world-fuel-prices",
@@ -6004,10 +6821,10 @@
    "color": "#ffb347",
    "unit": "USD/litre",
    "license": "MIT",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 34,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "world-passenger-ships",
@@ -6020,10 +6837,10 @@
    "color": "#ff6ec7",
    "unit": "knots",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 219,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "xcel-colorado-outages",
@@ -6036,10 +6853,10 @@
    "color": "#b18cff",
    "unit": "customers out",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
-   "count": 4,
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 3,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "yellowstone-earthquakes",
@@ -6052,10 +6869,10 @@
    "color": "#ffb347",
    "unit": "magnitude",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
-   "count": 198,
+   "checkedAt": "2026-12-11T03:36:34.772Z",
+   "count": 197,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   },
   {
    "id": "zurich-pool-guests",
@@ -6068,10 +6885,10 @@
    "color": "#00b4d8",
    "unit": "guests at the busiest moment",
    "license": "unspecified",
-   "checkedAt": "2026-12-11T02:43:29.177Z",
+   "checkedAt": "2026-12-11T03:36:34.772Z",
    "count": 10,
    "status": "ok",
-   "updatedAt": "2026-12-11T02:43:29.177Z"
+   "updatedAt": "2026-12-11T03:36:34.772Z"
   }
  ]
 }
