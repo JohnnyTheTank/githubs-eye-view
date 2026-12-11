@@ -1,6 +1,6 @@
 # Demo guide
 
-Live map: https://johnnythetank.github.io/githubs-eye/
+Live map: https://johnnythetank.github.io/githubs-eye-view/
 
 ## Before you start
 
@@ -13,9 +13,9 @@ Live map: https://johnnythetank.github.io/githubs-eye/
    repositories that scrape the world every day: flights and ships, but also bears and broken ice-cream machines."
 2. **Themes:** in the [Layer panel](../GLOSSARY.md#layer-panel) press "Show" next to _Flights & airspace_, then
    _Ships & seaways_, then _Wildlife_.
-3. **Bears in Japan:** https://johnnythetank.github.io/githubs-eye/#view=5/38/139&layers=bear-sightings and click a
+3. **Bears in Japan:** https://johnnythetank.github.io/githubs-eye-view/#view=5/38/139&layers=bear-sightings and click a
    dot. Show the link to the repository in the popup.
-4. **GPS jamming** (the red squares): https://johnnythetank.github.io/githubs-eye/#view=4.2/32/45&layers=gps-jamming, from
+4. **GPS jamming** (the red squares): https://johnnythetank.github.io/githubs-eye-view/#view=4.2/32/45&layers=gps-jamming, from
    Eastern Europe to the Gulf.
 5. **Broken ice-cream machines:** search for "ice-cream" and press ⌖ to fly there.
 6. **Search for "price"** and press "Show all": fuel, supercharger and subscription prices.

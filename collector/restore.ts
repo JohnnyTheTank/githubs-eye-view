@@ -10,7 +10,7 @@ import { fetchBytes, fetchJson } from "./lib/fetch.ts";
 import { loadSources, type Manifest } from "./run.ts";
 
 const DATA_DIR = join(dirname(fileURLToPath(import.meta.url)), "..", "data");
-const SITE = (process.env.SITE_URL ?? "https://johnnythetank.github.io/githubs-eye").replace(/\/$/, "");
+const SITE = (process.env.SITE_URL ?? "https://johnnythetank.github.io/githubs-eye-view").replace(/\/$/, "");
 
 mkdirSync(DATA_DIR, { recursive: true });
 let manifest: Manifest;

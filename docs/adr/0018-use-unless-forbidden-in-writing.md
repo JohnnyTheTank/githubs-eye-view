@@ -6,7 +6,7 @@
 ## Context
 
 Many source repositories have no licence file, or their publishers set conditions such as "non-commercial only". Earlier
-rounds held such sources back or removed them. GitHub's Eye has no commercial use.
+rounds held such sources back or removed them. GitHub's Eye View has no commercial use.
 
 ## Decision
 

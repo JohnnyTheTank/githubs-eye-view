@@ -14,11 +14,11 @@
   cities from [GeoNames](https://www.geonames.org/) (CC BY 4.0).
 - **Basemap:** [OpenFreeMap](https://openfreemap.org), © [OpenMapTiles](https://www.openmaptiles.org/),
   © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors. Shown in the map's attribution control.
-- **Name:** "GitHub's Eye" is an independent project and is not affiliated with or endorsed by GitHub, Inc.
+- **Name:** "GitHub's Eye View" is an independent project and is not affiliated with or endorsed by GitHub, Inc.
 
 ## Reuse policy
 
-GitHub's Eye is a non-commercial project. Data is used unless its repository or publisher forbids redistribution or reuse
+GitHub's Eye View is a non-commercial project. Data is used unless its repository or publisher forbids redistribution or reuse
 in writing ([ADR 0018](../adr/0018-use-unless-forbidden-in-writing.md)). Conditions that do not forbid our use
 ("attribution required", "non-commercial only") are met and recorded in the source's licence field. Anyone who reuses
 this map or its data commercially has to clear the rights themselves.

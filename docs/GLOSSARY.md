@@ -1,6 +1,6 @@
 # Glossary
 
-This file is the **single source of truth** for the words used in GitHub's Eye. Code comments, ADRs, feature pages and topic
+This file is the **single source of truth** for the words used in GitHub's Eye View. Code comments, ADRs, feature pages and topic
 pages link here instead of defining terms again. When you introduce a new term, add it here first (alphabetical order).
 
 ### AIS

@@ -1,4 +1,4 @@
-# GitHub's Eye
+# GitHub's Eye View
 
 **A "god's eye view" of the world, built from more than 480 GitHub repositories that scrape it every day.**
 
@@ -7,7 +7,7 @@ McDonald's ice-cream machines, GPS jamming, Antarctic icebergs, power outages on
 sightings in New York, air-raid alerts in Ukraine, wastewater pathogens, mosquito eggs in Taiwan, and much more, all on
 one dark 3D globe.
 
-**Live map:** https://johnnythetank.github.io/githubs-eye/
+**Live map:** https://johnnythetank.github.io/githubs-eye-view/
 
 ## How it works
 
@@ -43,10 +43,10 @@ More in [Running locally](docs/topics/running-locally.md). To add a dataset, see
 
 ## Credits and licence
 
-GitHub's Eye is a non-commercial project.
+GitHub's Eye View is a non-commercial project.
 
 Code: MIT. Layer data belongs to the linked repositories and their upstream publishers. Gazetteer data from
 mledoze/countries (ODbL), US Census Bureau, OurAirports and GeoNames (CC BY 4.0). Basemap © OpenFreeMap, OpenMapTiles,
 OpenStreetMap contributors. Details in [Licences and attribution](docs/topics/licences-and-attribution.md).
 
-GitHub's Eye is an independent project. It is **not affiliated with or endorsed by GitHub, Inc.**
+GitHub's Eye View is an independent project. It is **not affiliated with or endorsed by GitHub, Inc.**

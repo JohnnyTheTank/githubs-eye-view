@@ -1,6 +1,6 @@
 import type { FetchOpts } from "./define.ts";
 
-const UA = "githubs-eye-collector (+https://github.com/JohnnyTheTank/githubs-eye)";
+const UA = "githubs-eye-view-collector (+https://github.com/JohnnyTheTank/githubs-eye-view)";
 
 export function rawUrl(repo: string, branch: string, path: string): string {
   const p = path.split("/").map(encodeURIComponent).join("/");

@@ -10,7 +10,7 @@ The site is static: HTML, JS, CSS and the [Data directory](../GLOSSARY.md#data-d
 ## Decision
 
 The [Daily workflow](../GLOSSARY.md#daily-workflow) builds with Vite and deploys `dist/` with `actions/deploy-pages`. Vite
-uses `base: "./"` so the site works under `https://<user>.github.io/githubs-eye/`. The data folder is copied into
+uses `base: "./"` so the site works under `https://<user>.github.io/githubs-eye-view/`. The data folder is copied into
 `dist/data` by a small Vite plugin, which also serves it at `/data` during development.
 
 ## Consequences
