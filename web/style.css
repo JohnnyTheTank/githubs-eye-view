@@ -650,6 +650,9 @@ a:hover {
   color: var(--text);
   font-size: 12px;
 }
+.open-full:hover {
+  text-decoration: none;
+}
 .embed .panel,
 .embed .panel ~ .expand,
 .embed .star {
@@ -783,15 +786,13 @@ a:hover {
   color: var(--text);
   font-weight: 500;
   text-decoration: none;
-  transition:
-    transform 0.15s,
-    border-color 0.15s;
+  transition: border-color 0.15s;
 }
 
 .star:hover,
 .star:focus-visible {
   border-color: #ffd34d;
-  transform: translateY(-1px);
+  text-decoration: none;
 }
 
 .star-icon {
