@@ -109,7 +109,7 @@ export const GROUPS: Group[] = [
     "transit",
     "#ff8c42",
     "Accidents, road works, blockades and closures.",
-    "queensland-traffic france-road-events bolivia-road-conditions california-chp-incidents",
+    "queensland-traffic france-road-events bolivia-road-conditions california-chp-incidents louisville-traffic-incidents",
   ),
   g(
     "border-waits",
@@ -169,7 +169,7 @@ export const GROUPS: Group[] = [
     "weather",
     "#2dd4bf",
     "Water levels at gauges.",
-    "england-river-levels us-river-gauges fukui-river-levels nepal-river-levels kennet-river-levels amazon-river-levels rhine-water-levels dee-mersey-water-levels lake-constance-level great-lakes-water-levels sarawak-river-levels india-river-gauges sri-lanka-river-gauges",
+    "england-river-levels us-river-gauges fukui-river-levels nepal-river-levels kennet-river-levels amazon-river-levels rhine-water-levels dee-mersey-water-levels lake-constance-level great-lakes-water-levels sarawak-river-levels india-river-gauges sri-lanka-river-gauges german-waterway-gauges",
   ),
   g(
     "rain-gauges",
@@ -177,7 +177,7 @@ export const GROUPS: Group[] = [
     "weather",
     "#818cf8",
     "Measured rain and temperature.",
-    "colombia-rain-stations nepal-rain-gauges sri-lanka-rain-gauges sri-lanka-weather",
+    "colombia-rain-stations nepal-rain-gauges sri-lanka-rain-gauges sri-lanka-weather taiwan-rain-gauges taiwan-weather-stations singapore-air-temperature",
   ),
   g(
     "tide-gauges",
@@ -251,7 +251,7 @@ export const GROUPS: Group[] = [
     "environment",
     "#a7f3d0",
     "Pollution measured or modelled at stations and cities.",
-    "china-air-quality california-air-quality india-pm25-stations kashmir-air-quality sarajevo-air-quality egypt-air-quality fremont-air-quality kazakhstan-air-quality malaysia-air-quality",
+    "china-air-quality california-air-quality india-pm25-stations kashmir-air-quality sarajevo-air-quality egypt-air-quality fremont-air-quality kazakhstan-air-quality malaysia-air-quality taiwan-air-quality",
   ),
   g("pollen", "Pollen", "environment", "#fde047", "Pollen forecasts.", "france-pollen us-pollen-index"),
   g(
@@ -277,7 +277,7 @@ export const GROUPS: Group[] = [
     "energy",
     "#ffb020",
     "Current outages and planned cuts.",
-    "germany-power-outages quebec-power-outages pse-power-outages queensland-power-outages western-australia-outages bchydro-outages essential-energy-outages britain-power-cuts arizona-power-outages rocky-mountain-power-outages entergy-outages milwaukee-power-outages nova-scotia-outages xcel-colorado-outages mauritius-power-cuts ukraine-blackout-schedules cordoba-power-cuts florida-power-outages puerto-rico-power-outages",
+    "germany-power-outages quebec-power-outages pse-power-outages queensland-power-outages western-australia-outages bchydro-outages essential-energy-outages britain-power-cuts arizona-power-outages rocky-mountain-power-outages entergy-outages milwaukee-power-outages nova-scotia-outages xcel-colorado-outages mauritius-power-cuts ukraine-blackout-schedules cordoba-power-cuts florida-power-outages puerto-rico-power-outages california-power-outages",
   ),
   g(
     "ev-charging",
@@ -352,7 +352,7 @@ export const GROUPS: Group[] = [
     "health",
     "#fb7185",
     "Reported measles cases in North America.",
-    "measles-us-counties measles-north-america measles-pennsylvania",
+    "measles-us-counties measles-north-america measles-pennsylvania mexico-measles",
   ),
   g(
     "dengue",
@@ -384,7 +384,7 @@ export const GROUPS: Group[] = [
     "health",
     "#fcd34d",
     "Health inspection results.",
-    "georgia-restaurant-scores sf-restaurant-inspections",
+    "georgia-restaurant-scores sf-restaurant-inspections jersey-food-hygiene",
   ),
   // conflict and safety
   g(
@@ -418,7 +418,7 @@ export const GROUPS: Group[] = [
     "economy",
     "#5eead4",
     "Open positions from job boards.",
-    "philippines-job-openings sweden-it-job-ads",
+    "philippines-job-openings sweden-it-job-ads france-apprenticeships",
   ),
   g(
     "road-crashes",
@@ -450,15 +450,15 @@ export const GROUPS: Group[] = [
     "health",
     "#86efac",
     "Which pharmacies are on call today.",
-    "turkiye-duty-pharmacies morocco-duty-pharmacies ouagadougou-duty-pharmacies",
+    "turkiye-duty-pharmacies morocco-duty-pharmacies ouagadougou-duty-pharmacies cyprus-duty-pharmacies tucuman-duty-pharmacies",
   ),
   g(
     "defibrillators",
     "Public defibrillators",
     "health",
     "#fb7185",
-    "Defibrillators (AEDs), counted per small grid square.",
-    "seoul-defibrillators hong-kong-defibrillators switzerland-defibrillators slovenia-defibrillators",
+    "Public defibrillators (AEDs), as single devices or counted per small grid square.",
+    "seoul-defibrillators hong-kong-defibrillators switzerland-defibrillators slovenia-defibrillators jersey-defibrillators",
   ),
   g(
     "cinema-screenings",
@@ -475,5 +475,46 @@ export const GROUPS: Group[] = [
     "#67e8f9",
     "Water levels in wells.",
     "germany-groundwater north-carolina-groundwater",
+  ),
+  // third round
+  g(
+    "rail-disruptions",
+    "Rail disruptions",
+    "transit",
+    "#f97316",
+    "Disruptions and engineering works on the railways.",
+    "netherlands-rail-disruptions db-rail-disruptions",
+  ),
+  g(
+    "elevator-outages",
+    "Broken lifts and escalators",
+    "transit",
+    "#e879f9",
+    "Metro lifts and escalators out of service.",
+    "nyc-subway-elevator-outages wmata-escalators",
+  ),
+  g(
+    "ski-lifts",
+    "Ski lifts open",
+    "weather",
+    "#bfdbfe",
+    "How many lifts ski resorts are running.",
+    "europe-ski-lifts asia-ski-lifts",
+  ),
+  g(
+    "christmas-markets",
+    "Christmas markets",
+    "culture",
+    "#f87171",
+    "Christmas markets of this season.",
+    "berlin-christmas-markets vienna-christmas-markets rhine-ruhr-christmas-markets",
+  ),
+  g(
+    "public-toilets",
+    "Public toilets",
+    "culture",
+    "#93c5fd",
+    "Toilets open to everyone.",
+    "seoul-public-toilets jersey-public-toilets",
   ),
 ];

@@ -3,7 +3,7 @@
 | Feature                                 | Summary                                               |
 | --------------------------------------- | ----------------------------------------------------- |
 | [Collector](collector.md)               | Downloads every source and writes uniform GeoJSON     |
-| [Source catalogue](source-catalogue.md) | 340+ daily-updated repositories in four categories    |
+| [Source catalogue](source-catalogue.md) | 390+ daily-updated repositories in four categories    |
 | [Globe](globe.md)                       | Dark 3D globe with glowing data layers                |
 | [Layer panel](layer-panel.md)           | Themes, search, layers on the map, zoom to layer      |
 | [Popups](popups.md)                     | Click a dot to see what it is and where it comes from |
