@@ -579,6 +579,39 @@ a:hover {
 }
 
 /* On phones the panel is a sheet over the lower part of the screen. */
+.star {
+  position: fixed;
+  top: calc(14px + env(safe-area-inset-top));
+  right: calc(14px + env(safe-area-inset-right));
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  background: var(--panel);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text);
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    transform 0.15s,
+    border-color 0.15s;
+}
+
+.star:hover,
+.star:focus-visible {
+  border-color: #ffd34d;
+  transform: translateY(-1px);
+}
+
+.star-icon {
+  color: #ffd34d;
+  font-size: 17px;
+  line-height: 1;
+}
+
 @media (max-width: 700px) {
   .panel {
     top: auto;
@@ -641,4 +674,14 @@ a:hover {
   border-radius: 4px;
   font-size: 10px;
   opacity: 0.6;
+}
+
+@media (max-width: 700px) {
+  .star {
+    padding: 8px 12px;
+  }
+
+  .star-long {
+    display: none;
+  }
 }

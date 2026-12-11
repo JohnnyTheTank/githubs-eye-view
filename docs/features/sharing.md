@@ -13,3 +13,8 @@ Themes are `flights`, `ships`, `transit`, `space`, `hazards`, `weather`, `wildli
 `economy`, `health`, `security` and `culture`. Opening a shared link does not overwrite the visitor's remembered selection.
 
 **Code:** `web/main.ts` (`initialLayers`, `shareUrl`).
+
+## Star button
+
+A link in the top right corner opens the repository on GitHub, where visitors can star it. GitHub does not allow other
+sites to set a star for the visitor.
