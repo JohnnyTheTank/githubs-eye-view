@@ -62,6 +62,9 @@ export default {
     "panel.show": "Mostrar",
     "panel.showOnlyTip": "Mostrar solo este tema",
     "panel.showOnly": "Mostrar solo {name}",
+    "panel.hideTheme": "Ocultar",
+    "panel.hideThemeTip": "Quitar este tema del mapa",
+    "panel.hideOnly": "Quitar {name} del mapa",
     "panel.found": "Resultados: {count}",
     "panel.noMatch": "Ninguna capa coincide con “{q}”.",
     "panel.zoomTip": "Acercar a esta capa",
@@ -143,6 +146,18 @@ export default {
     culture: "Vida urbana & rarezas",
   },
   groups: {
+    "military-flights": [
+      "Vuelos militares",
+      "Aeronaves militares y de Estado en el aire ahora, y rutas de vuelos de transporte militar.",
+    ],
+    "shadow-fleet": [
+      "Buques sancionados y ocultos",
+      "Petroleros sancionados captados por AIS o verificados por satélite, y buques que el radar vio sin AIS.",
+    ],
+    protests: [
+      "Protestas y huelgas",
+      "Protestas notificadas: noticias mundiales, Irán, Italia, estudiantes y países con cifras de protestas inusuales.",
+    ],
     "airline-routes": ["Redes de rutas aéreas", "Rutas de carga, de largo recorrido y de bajo coste."],
     "flights-at-airports": [
       "Vuelos en aeropuertos seleccionados",

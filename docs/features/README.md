@@ -17,4 +17,5 @@
 | [Guided tour](tour.md)                  | Nine stops, on the first visit or by button              |
 | [Colour scheme](colour-scheme.md)       | Automatic, light or dark, from the toolbar               |
 | [Languages](languages.md)               | The interface in eight languages                         |
+| [Agent tools](agent-tools.md)           | AI agents in the browser work the map through WebMCP     |
 | [Daily workflow](daily-workflow.md)     | Scheduled collection, deploy on push, checks             |

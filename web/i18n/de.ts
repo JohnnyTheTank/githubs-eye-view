@@ -61,6 +61,9 @@ export default {
     "panel.show": "Zeigen",
     "panel.showOnlyTip": "Nur dieses Thema zeigen",
     "panel.showOnly": "Nur {name} zeigen",
+    "panel.hideTheme": "Ausblenden",
+    "panel.hideThemeTip": "Dieses Thema von der Karte nehmen",
+    "panel.hideOnly": "{name} von der Karte nehmen",
     "panel.found": "{count} gefunden",
     "panel.noMatch": "Keine Ebene passt zu „{q}“.",
     "panel.zoomTip": "Auf diese Ebene zoomen",
@@ -142,6 +145,18 @@ export default {
     culture: "Stadtleben & Kurioses",
   },
   groups: {
+    "military-flights": [
+      "Militärflüge",
+      "Militär- und Staatsflugzeuge, die gerade in der Luft sind, und Routen militärischer Transportflüge.",
+    ],
+    "shadow-fleet": [
+      "Sanktionierte und dunkle Schiffe",
+      "Sanktionierte Tanker, per AIS empfangen oder per Satellit geprüft, und Schiffe, die Radar ohne AIS sah.",
+    ],
+    protests: [
+      "Proteste und Streiks",
+      "Gemeldete Proteste: Weltnachrichten, Iran, Italien, Studierende und Länder mit auffällig vielen Protestmeldungen.",
+    ],
     "airline-routes": ["Streckennetze von Airlines", "Fracht-, Langstrecken- und Billigflieger-Routen."],
     "flights-at-airports": [
       "Flüge an ausgewählten Flughäfen",

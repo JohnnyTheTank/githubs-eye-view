@@ -1,5 +1,5 @@
 /**
- * The colour scheme toggle in the toolbar (docs/features/colour-scheme.md, ADR 0039). The inline script in index.html
+ * The colour scheme toggle in the toolbar (docs/features/colour-scheme.md, ADR 0040). The inline script in index.html
  * has already set `data-scheme` before the first paint; this keeps it in step with the button and the system.
  */
 import { icon } from "./icons.ts";

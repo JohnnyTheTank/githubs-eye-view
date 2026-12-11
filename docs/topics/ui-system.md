@@ -23,7 +23,7 @@ of `web/style.css`; icons in `web/icons.ts`.
 | `--h-lg` 36, `--h-md` 32, `--h-sm` 26 px   | map controls, panel controls, controls inside rows |
 
 Every colour is a token, with a dark value in `:root` and a light one under `:root[data-scheme="light"]`
-([Colour scheme](../features/colour-scheme.md), [ADR 0039](../adr/0039-colour-scheme.md)). A new colour needs both.
+([Colour scheme](../features/colour-scheme.md), [ADR 0040](../adr/0040-colour-scheme.md)). A new colour needs both.
 
 On phones `--h-md` and `--h-sm` grow to 36 and 34 px, so everything is big enough for a finger, and fields use 16 px
 text so iOS does not zoom.
@@ -57,7 +57,7 @@ use no emoji; the theme list keeps its emoji, which are content.
 ## Texts
 
 Every text a visitor reads goes through `t("key")` ([Languages](../features/languages.md),
-[ADR 0040](../adr/0040-ui-languages.md)): add the key to `web/i18n/en.ts` and to every other catalogue. Static
+[ADR 0041](../adr/0041-ui-languages.md)): add the key to `web/i18n/en.ts` and to every other catalogue. Static
 markup marks its texts instead:
 
 - `data-i18n="key"` replaces the element's text. Put it on a `<span>` next to an icon, not on the button.

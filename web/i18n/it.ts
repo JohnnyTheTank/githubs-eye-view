@@ -61,6 +61,9 @@ export default {
     "panel.show": "Mostra",
     "panel.showOnlyTip": "Mostra solo questo tema",
     "panel.showOnly": "Mostra solo {name}",
+    "panel.hideTheme": "Nascondi",
+    "panel.hideThemeTip": "Togli questo tema dalla mappa",
+    "panel.hideOnly": "Togli {name} dalla mappa",
     "panel.found": "{count} trovati",
     "panel.noMatch": "Nessun livello corrisponde a «{q}».",
     "panel.zoomTip": "Zoom su questo livello",
@@ -143,6 +146,18 @@ export default {
     culture: "Vita in città e curiosità",
   },
   groups: {
+    "military-flights": [
+      "Voli militari",
+      "Aerei militari e di Stato in volo ora, e rotte dei voli di trasporto militare.",
+    ],
+    "shadow-fleet": [
+      "Navi sanzionate e oscurate",
+      "Petroliere sanzionate captate via AIS o verificate via satellite, e navi viste dal radar senza AIS.",
+    ],
+    protests: [
+      "Proteste e scioperi",
+      "Proteste segnalate: notizie dal mondo, Iran, Italia, studenti e paesi con segnalazioni insolite.",
+    ],
     "airline-routes": ["Reti di rotte aeree", "Rotte di compagnie cargo, a lungo raggio e low cost."],
     "flights-at-airports": [
       "Voli in aeroporti selezionati",

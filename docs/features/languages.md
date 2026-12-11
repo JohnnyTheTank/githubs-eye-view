@@ -1,7 +1,7 @@
 # Languages
 
 **What:** the interface in English, Deutsch, Français, Español, Italiano, Português, 日本語 and 中文
-([UI language](../GLOSSARY.md#ui-language), [ADR 0040](../adr/0040-ui-languages.md)).
+([UI language](../GLOSSARY.md#ui-language), [ADR 0041](../adr/0041-ui-languages.md)).
 
 - The language button in the [Toolbar](../GLOSSARY.md#toolbar) shows the current code ("EN") and opens a list of the
   languages in their own names. The list works with the keyboard: arrows, Home and End, Enter, Escape.

@@ -3,6 +3,11 @@
 This file is the **single source of truth** for the words used in GitHub's Eye View. Code comments, ADRs, feature pages and topic
 pages link here instead of defining terms again. When you introduce a new term, add it here first (alphabetical order).
 
+### Agent tool
+
+An action of the page that an AI agent in the browser can call through [WebMCP](#webmcp), such as showing layers,
+flying to a place or listing the features near a point. See [Agent tools](features/agent-tools.md).
+
 ### AIS
 
 Automatic Identification System: radio broadcasts in which ships report position, speed and type.
@@ -530,6 +535,12 @@ The amount of virus genetic material measured in sewage, a sign of how widesprea
 ### WastewaterSCAN level
 
 The category from 0 ("not calculated") to 6 ("very high") that the WastewaterSCAN dashboard gives each pathogen at a sewage plant.
+
+### WebMCP
+
+A proposed web standard (W3C Web Machine Learning group) with which a page registers [Agent tools](#agent-tool):
+named functions with a description and a JSON schema, offered through `document.modelContext`. In Chrome as an origin
+trial from version 149.
 
 ### ZEPA
 

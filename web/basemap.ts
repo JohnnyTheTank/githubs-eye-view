@@ -1,6 +1,6 @@
 /**
  * Restyles OpenFreeMap's dark style: continents and place names readable on the globe, both quieter than the data.
- * The light colour scheme paints the same style with other colours (ADR 0039), so switching keeps the data layers.
+ * The light colour scheme paints the same style with other colours (ADR 0040), so switching keeps the data layers.
  */
 import type { DataDrivenPropertyValueSpecification, Map as MapLibre, SkySpecification } from "maplibre-gl";
 import type { Scheme } from "./lib/scheme.ts";

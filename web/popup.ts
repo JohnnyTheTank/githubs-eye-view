@@ -8,7 +8,7 @@ import { fmtAgo, fmtDay, layerText, t } from "./lib/i18n.ts";
 import { DETAIL_CHUNK, dataRoot } from "./lib/mapdata.ts";
 import { esc, safeUrl } from "./util.ts";
 
-interface Hit {
+export interface Hit {
   layer: string;
   index: number;
   /** The past day that was on the map when this was picked. */
@@ -17,7 +17,8 @@ interface Hit {
 
 const chunks = new Map<string, Promise<Record<string, any>[]>>();
 
-function details(hit: Hit): Promise<Record<string, any>> {
+/** One feature's properties, from its detail chunk; chunks are fetched once. */
+export function details(hit: Hit): Promise<Record<string, any>> {
   const key = `${dataRoot(hit.day)}/details/${hit.layer}/${Math.floor(hit.index / DETAIL_CHUNK)}.json`;
   let chunk = chunks.get(key);
   if (!chunk) {
@@ -85,6 +86,7 @@ export function setupPopups(map: MapLibre, store: LayerStore): Popups {
         // A merged layer: each feature remembers which of the layer's sources it came from.
         const from = s.sources[Number(p._s ?? 0)];
         const rows = Object.entries((p.extra ?? {}) as Record<string, unknown>)
+          .filter(([, v]) => v != null && v !== "")
           .slice(0, 10)
           .map(([k, v]) => `<tr><th>${esc(k.replace(/_/g, " "))}</th><td>${esc(v)}</td></tr>`)
           .join("");

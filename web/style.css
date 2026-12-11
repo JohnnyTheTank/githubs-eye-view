@@ -1,4 +1,4 @@
-/* Colours: dark by default, light under data-scheme="light" (docs/topics/ui-system.md, ADR 0039). index.html sets
+/* Colours: dark by default, light under data-scheme="light" (docs/topics/ui-system.md, ADR 0040). index.html sets
    data-scheme before the first paint. Below these two blocks no rule names a colour of its own. */
 :root {
   color-scheme: dark;
@@ -369,9 +369,15 @@ a:hover {
   flex: 1;
   min-height: 140px;
   overflow-y: auto;
+  /* The chips of the layers on the map take whatever height the theme list leaves free; see panel.ts for their floor. */
+  display: flex;
+  flex-direction: column;
   padding: 6px 10px 10px;
   scrollbar-width: thin;
   scrollbar-color: var(--scrollbar) transparent;
+}
+.scroll > :not(.active) {
+  flex: none;
 }
 .scroll ul {
   list-style: none;
@@ -392,9 +398,17 @@ a:hover {
 }
 
 .active {
+  /* Shrinks only down to the chips' floor, which panel.ts sets on it and on the chips. */
+  flex: 0 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
   padding: 4px 8px 8px;
   border-bottom: 1px solid var(--line);
   margin-bottom: 6px;
+}
+.active > * {
+  flex: none;
 }
 .active-head {
   display: flex;
@@ -417,7 +431,9 @@ a:hover {
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
-  max-height: 108px;
+  /* Must come after ".active > *". */
+  flex: 0 1 auto;
+  min-height: 0;
   overflow-y: auto;
   scrollbar-width: thin;
 }

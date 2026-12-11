@@ -62,6 +62,9 @@ export default {
     "panel.show": "Afficher",
     "panel.showOnlyTip": "Afficher uniquement ce thème",
     "panel.showOnly": "Afficher uniquement {name}",
+    "panel.hideTheme": "Masquer",
+    "panel.hideThemeTip": "Retirer ce thème de la carte",
+    "panel.hideOnly": "Retirer {name} de la carte",
     "panel.found": "Résultats : {count}",
     "panel.noMatch": "Aucune couche ne correspond à « {q} ».",
     "panel.zoomTip": "Zoomer sur cette couche",
@@ -145,6 +148,18 @@ export default {
     culture: "Vie urbaine & curiosités",
   },
   groups: {
+    "military-flights": [
+      "Vols militaires",
+      "Avions militaires et d’État en vol en ce moment, et trajets des vols de transport militaire.",
+    ],
+    "shadow-fleet": [
+      "Navires sanctionnés et invisibles",
+      "Pétroliers sanctionnés captés par AIS ou vérifiés par satellite, et navires vus au radar sans AIS.",
+    ],
+    protests: [
+      "Manifestations et grèves",
+      "Manifestations signalées : actualité mondiale, Iran, Italie, étudiants et pays aux signalements inhabituels.",
+    ],
     "airline-routes": ["Réseaux des compagnies aériennes", "Lignes cargo, long-courrier et low-cost."],
     "flights-at-airports": [
       "Vols dans certains aéroports",

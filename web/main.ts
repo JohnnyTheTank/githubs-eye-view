@@ -189,19 +189,21 @@ async function boot() {
   };
   header();
 
+  /** Switches a layer on and frames it once drawn; false when it has nothing to frame. */
+  const zoomTo = async (id: string) => {
+    if (mobile.matches) showPanel(false);
+    await store.show(id);
+    const b = store.loaded.get(id)?.bounds;
+    if (!b) return false;
+    // Layers spread over most of the world cannot be framed: show the whole globe instead.
+    if (b[1][0] - b[0][0] > 150) map.easeTo({ zoom: 1.6, duration: 1200 });
+    else map.fitBounds(b, { padding: 60, maxZoom: 8, duration: 1500 });
+    return true;
+  };
   let here: Here | undefined;
   const panelView = setupPanel(sources, store, {
     showEverywhere: () => here?.off(),
-    zoomTo(id) {
-      if (mobile.matches) showPanel(false);
-      void store.show(id).then(() => {
-        const b = store.loaded.get(id)?.bounds;
-        if (!b) return;
-        // Layers spread over most of the world cannot be framed: show the whole globe instead.
-        if (b[1][0] - b[0][0] > 150) map.easeTo({ zoom: 1.6, duration: 1200 });
-        else map.fitBounds(b, { padding: 60, maxZoom: 8, duration: 1500 });
-      });
-    },
+    zoomTo: (id) => void zoomTo(id),
   });
   const popups = setupPopups(map, store);
   const days = await history;
@@ -338,6 +340,28 @@ async function boot() {
   });
   const visit = { link: arrivedWithHash || initial.fromUrl, embed };
   if (greetsWithTour(visit, (key) => localStorage.getItem(key), [STORAGE_KEY, TOUR_SEEN_KEY])) tour.start();
+
+  // Agent tools (ADR 0039): only browsers with WebMCP download them, and an embed offers none.
+  if (!embed && ("modelContext" in document || "modelContext" in navigator)) {
+    const { setupAgentTools } = await import("./agent.ts");
+    setupAgentTools({
+      map,
+      store,
+      popups,
+      here,
+      tour,
+      layers: sources,
+      days,
+      zoomTo,
+      shareLink() {
+        writeSelection(store, sources);
+        return location.href;
+      },
+      onFly() {
+        if (mobile.matches) showPanel(false);
+      },
+    });
+  }
 }
 
 // The language comes first: everything after it writes text.

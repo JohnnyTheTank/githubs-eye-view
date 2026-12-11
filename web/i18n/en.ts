@@ -1,5 +1,5 @@
 /**
- * The English UI texts: the source every other catalogue translates (docs/features/languages.md, ADR 0040).
+ * The English UI texts: the source every other catalogue translates (docs/features/languages.md, ADR 0041).
  * `{name}` is filled in by `t()`. An object picks a plural form by the `count` parameter (Intl.PluralRules).
  * Theme and group names are not here: in English they come from the collector (collector/lib/themes.ts, groups.ts).
  */
@@ -64,6 +64,9 @@ export const en = {
   "panel.show": "Show",
   "panel.showOnlyTip": "Show only this theme",
   "panel.showOnly": "Show only {name}",
+  "panel.hideTheme": "Hide",
+  "panel.hideThemeTip": "Take this theme off the map",
+  "panel.hideOnly": "Take {name} off the map",
   "panel.found": "{count} found",
   "panel.noMatch": "No layer matches “{q}”.",
   "panel.zoomTip": "Zoom to this layer",

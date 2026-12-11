@@ -1,4 +1,4 @@
-# 0039: A light colour scheme next to the dark one
+# 0040: A light colour scheme next to the dark one
 
 - Status: Accepted
 - Date: 2026-12-11

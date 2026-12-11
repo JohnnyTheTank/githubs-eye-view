@@ -1,5 +1,5 @@
 /**
- * The UI languages (docs/features/languages.md, ADR 0040): the language in force, `t()` and the formats of numbers,
+ * The UI languages (docs/features/languages.md, ADR 0041): the language in force, `t()` and the formats of numbers,
  * dates and times. No DOM: `web/language.ts` loads catalogues and applies them to the page.
  */
 import type { Theme } from "../../collector/lib/themes.ts";

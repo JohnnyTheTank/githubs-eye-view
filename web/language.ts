@@ -1,6 +1,6 @@
 /**
  * The language switcher in the toolbar and the translation of the page's own markup (docs/features/languages.md,
- * ADR 0040). English ships with the page; every other catalogue is a chunk of its own, loaded when it is needed.
+ * ADR 0041). English ships with the page; every other catalogue is a chunk of its own, loaded when it is needed.
  */
 import type { MessageKey } from "./i18n/en.ts";
 import { type Catalogue, currentLang, LANG_KEY, LANGUAGES, type Lang, pickLang, setLang, t } from "./lib/i18n.ts";

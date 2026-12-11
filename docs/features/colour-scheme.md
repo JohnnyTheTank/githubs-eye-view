@@ -1,7 +1,7 @@
 # Colour scheme
 
 **What:** the [Globe](globe.md) in light or dark ([Colour scheme](../GLOSSARY.md#colour-scheme),
-[ADR 0039](../adr/0039-colour-scheme.md)).
+[ADR 0040](../adr/0040-colour-scheme.md)).
 
 - The last button in the [Toolbar](../GLOSSARY.md#toolbar) cycles **automatic → light → dark**. Its icon shows the
   choice: a half-filled circle, a sun or a moon. Its tooltip says it in words.

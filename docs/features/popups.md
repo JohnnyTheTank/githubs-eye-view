@@ -7,7 +7,7 @@ download.
 
 - the layer name in its colour, and for a [Merged layer](../GLOSSARY.md#merged-layer) the name of the source,
 - the feature `title`, the `label` or `value` with its unit, and how long ago it was observed (`time`),
-- up to 10 `extra` fields as a table ([Feature properties](../GLOSSARY.md#feature-properties)),
+- up to 10 `extra` fields that have a value, as a table ([Feature properties](../GLOSSARY.md#feature-properties)),
 - links to the item's details (`url`, only http/https) and to the source repository,
 - "‹ n of m here ›" to page through overlapping things.
 

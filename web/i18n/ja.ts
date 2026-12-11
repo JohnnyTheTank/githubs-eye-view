@@ -62,6 +62,9 @@ export default {
     "panel.show": "表示",
     "panel.showOnlyTip": "このテーマだけを表示",
     "panel.showOnly": "{name}だけを表示",
+    "panel.hideTheme": "非表示",
+    "panel.hideThemeTip": "このテーマを地図から外す",
+    "panel.hideOnly": "{name}を地図から外す",
     "panel.found": "{count}件見つかりました",
     "panel.noMatch": "「{q}」に一致するレイヤーはありません。",
     "panel.zoomTip": "このレイヤーにズーム",
@@ -143,6 +146,15 @@ export default {
     culture: "都市生活・珍しいもの",
   },
   groups: {
+    "military-flights": ["軍用機の飛行", "現在飛行中の軍用機・政府機と、軍事輸送便のルート。"],
+    "shadow-fleet": [
+      "制裁対象船・AIS 停止船",
+      "AIS で受信または衛星で確認された制裁対象タンカーと、AIS なしでレーダーに映った船舶。",
+    ],
+    protests: [
+      "抗議・ストライキ",
+      "報道された抗議活動：世界のニュース、イラン、イタリア、学生、抗議報道が急増した国。",
+    ],
     "airline-routes": ["航空会社の路線網", "貨物便、長距離便、格安航空会社の路線。"],
     "flights-at-airports": [
       "一部の空港の発着便",

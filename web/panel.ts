@@ -12,6 +12,8 @@ import { esc } from "./util.ts";
 
 /** With more layers on than this, the "on the map" list shows a summary instead of one chip per layer. */
 const CHIP_LIMIT = 40;
+/** The chip list grows into the panel's free height; when the panel is short it keeps at least this much (4 rows). */
+const CHIPS_MIN_HEIGHT = 108;
 
 /** A layer's theme name in the current language. */
 const themeOf = (theme: Theme) => themeName(theme, THEMES[theme]?.label ?? "");
@@ -194,6 +196,16 @@ export function setupPanel(
         ? `${fmtNumber(on)}/${fmtNumber(list.length)}`
         : fmtNumber(list.length);
       section.classList.toggle("on", on > 0);
+      // With the whole theme on the map, "Show" would change nothing: the button takes the theme off instead.
+      const all = on === list.length;
+      const button = section.querySelector<HTMLElement>(".theme-show")!;
+      const label = themeOf(section.dataset.theme as Theme);
+      const text = t(all ? "panel.hideTheme" : "panel.show");
+      if (button.textContent !== text) {
+        button.textContent = text;
+        button.title = t(all ? "panel.hideThemeTip" : "panel.showOnlyTip");
+        button.setAttribute("aria-label", t(all ? "panel.hideOnly" : "panel.showOnly", { name: label }));
+      }
     }
 
     for (const el of document.querySelectorAll<HTMLElement>("[data-legend]")) {
@@ -227,7 +239,17 @@ export function setupPanel(
         : "";
     const html = `<div class="active-head">${head}</div>${note}${chips ? `<div class="active-chips">${chips}</div>` : ""}`;
     // Rebuilt only when it changed: this runs every frame while layers load or the days play.
-    if (html !== activeHtml) replaceKeepingFocus(activeEl, html);
+    if (html !== activeHtml) {
+      replaceKeepingFocus(activeEl, html);
+      // The chips grow into the panel's free height (style.css) but keep a floor when the theme list needs the room.
+      // Measured from the content, as the box itself may be squeezed right now.
+      activeEl.style.minHeight = "";
+      const chipList = activeEl.querySelector<HTMLElement>(".active-chips");
+      const floor = chipList ? Math.min(chipList.scrollHeight, CHIPS_MIN_HEIGHT) : 0;
+      if (chipList) chipList.style.minHeight = `${floor}px`;
+      const borders = activeEl.offsetHeight - activeEl.clientHeight;
+      activeEl.style.minHeight = `${activeEl.scrollHeight + borders - (chipList?.clientHeight ?? 0) + floor}px`;
+    }
     activeHtml = html;
     // the "Layers" button of the closed panel shows the same count
     expandCount.textContent = `${fmtNumber(on.length)} / ${fmtNumber(sources.length)}`;
@@ -279,7 +301,9 @@ export function setupPanel(
       t.setAttribute("aria-expanded", String(!ul.hidden));
       update();
     } else if (d.only) {
-      store.only(inTheme.get(d.only as Theme)!.map((s) => s.id));
+      const ids = inTheme.get(d.only as Theme)!.map((s) => s.id);
+      if (ids.every((id) => store.enabled.has(id))) store.set(ids, false);
+      else store.only(ids);
     } else if (d.onlyFound !== undefined) {
       store.only(d.onlyFound.split(",").filter(Boolean));
     } else if (d.everything !== undefined) {

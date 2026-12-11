@@ -1,4 +1,4 @@
-# 0040: The UI in eight languages, without a library
+# 0041: The UI in eight languages, without a library
 
 - Status: Accepted
 - Date: 2026-12-11
