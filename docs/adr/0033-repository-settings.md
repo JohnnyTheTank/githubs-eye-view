@@ -12,7 +12,9 @@ force-pushed or deleted, and workflows used actions by moving tags.
 
 A ruleset that requires pull requests would also stop the daily commit. The workflow pushes with its own
 `GITHUB_TOKEN`, which acts as the GitHub Actions app. GitHub refuses that app as a bypass actor of a ruleset in a
-personal repository ("must be part of the ruleset source or owner organization", tried on 11 December 2026).
+personal repository ("must be part of the ruleset source or owner organization", tried on 11 December 2026). Classic
+branch protection refuses the same exception: "allow specified actors to bypass required pull requests" is only for
+repositories of an organization.
 
 ## Decision
 
@@ -22,7 +24,8 @@ personal repository ("must be part of the ruleset source or owner organization",
 - Auto-merge and "Update branch" are on.
 - The ruleset "Protect main" forbids deleting `main`, force pushes and merge commits on it, for everyone. It does not
   require a pull request or passing checks, so the daily commit keeps working.
-- Workflows use actions pinned to a commit SHA, with the version in a comment; Dependabot updates both.
+- Workflows use actions pinned to a commit SHA, with the version in a comment; Dependabot updates both. The
+  repository enforces this: a workflow with an action by tag or branch fails to start.
 - Dependabot alerts and security updates, secret scanning with push protection, and private vulnerability reporting
   are on. [SECURITY.md](../../SECURITY.md) says how to report.
 - Wiki and Projects are off: the documentation lives in `docs/`.
