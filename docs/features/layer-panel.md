@@ -10,6 +10,8 @@
   unfiltered.
 - **Second row:** "What's new" ([only what is new since yesterday](whats-new.md); rows show how much as "+N"; hidden
   when nothing is new), "Surprise me" and "Tour".
+- **Unusual today:** under the chips, the layers that stand out from the past days ([Unusual today](unusual-today.md));
+  hidden without them.
 - Sharing, the place search and "Only what's here" are in the [Toolbar](../GLOSSARY.md#toolbar), top right.
 - **Only what's here:** while the [Area filter](../GLOSSARY.md#area-filter) is on, a note says so and offers "Show all"
   ([Only what's here](area-filter.md)).

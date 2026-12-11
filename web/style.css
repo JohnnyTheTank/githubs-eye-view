@@ -1439,3 +1439,54 @@ a:hover {
     flex: none;
   }
 }
+
+/* Unusual today (docs/features/unusual-today.md): one button per layer, in the colour of its layer. */
+.unusual {
+  padding: 4px 8px 8px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 6px;
+}
+.unusual h2 {
+  margin: 2px 0 6px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.unusual button {
+  display: grid;
+  gap: 1px;
+  width: 100%;
+  padding: 6px 8px 6px 10px;
+  border: none;
+  border-left: 3px solid var(--c, var(--accent));
+  border-radius: 6px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.unusual button:hover {
+  background: var(--tint);
+}
+.unusual button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.unusual-name {
+  font-size: 12.5px;
+}
+.unusual-effect {
+  font-size: 11.5px;
+  color: var(--good);
+}
+.unusual-detail {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--muted);
+}
+/* A search replaces the theme list; the list of unusual layers makes way as well. */
+.scroll:has(#results:not([hidden])) .unusual {
+  display: none;
+}

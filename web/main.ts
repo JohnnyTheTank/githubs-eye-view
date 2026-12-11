@@ -39,6 +39,7 @@ import { setupShare } from "./share.ts";
 import { setupSurprise } from "./surprise.ts";
 import { setupTimeline } from "./timeline.ts";
 import { setupTour } from "./tour.ts";
+import { setupUnusual } from "./unusual.ts";
 
 const STORAGE_KEY = "githubs-eye:layers:v2";
 const BASEMAP = "https://tiles.openfreemap.org/styles/dark";
@@ -215,6 +216,10 @@ async function boot() {
   });
   const popups = setupPopups(map, store);
   const days = await history;
+  // Only a site with past days has anything unusual to show; the section stays hidden until the file has arrived.
+  const unusual = setupUnusual(document.getElementById("unusual")!, store, sources, {
+    zoomTo: (id) => void zoomTo(id),
+  });
   const timeline = setupTimeline(document.getElementById("timeline")!, store, days);
   setupPlaceSearch(document.getElementById("place-search") as HTMLFormElement, {
     map,
@@ -293,10 +298,12 @@ async function boot() {
     // isStyleLoaded() is false while tiles load; the style itself is there once it has loaded once.
     void styleReady.then(() => paintBasemap(map, next));
     store.recolour();
+    void unusual.then((u) => u.retranslate());
   });
   onLang(() => {
     header();
     panelView.retranslate();
+    void unusual.then((u) => u.retranslate());
     timeline.retranslate();
     here?.render();
     hotspots.render();
