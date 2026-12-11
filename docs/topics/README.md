@@ -13,4 +13,5 @@
 | [Demo guide](demo-guide.md)                             | Anyone presenting the map                    |
 | [Performance](performance.md)                           | Anyone changing how the map loads or draws   |
 | [UI system](ui-system.md)                               | Anyone adding or restyling a control         |
+| [End-to-end tests](end-to-end-tests.md)                 | Anyone changing what the page does           |
 | [Repository settings](repository-settings.md)           | Maintainers                                  |

@@ -14,5 +14,14 @@
     "verbatimModuleSyntax": true,
     "noUncheckedIndexedAccess": false
   },
-  "include": ["collector", "scripts", "web", "test", "vite.config.ts", "vitest.config.ts"]
+  "include": [
+    "collector",
+    "scripts",
+    "web",
+    "test",
+    "e2e",
+    "vite.config.ts",
+    "vitest.config.ts",
+    "playwright.config.ts"
+  ]
 }

@@ -29,3 +29,29 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npm run size
+
+  # A real browser against the production build and a tiny fixture, not the collected data, which pull requests do not
+  # have (ADR 0049, docs/topics/end-to-end-tests.md). A separate job, so it runs beside `check` and is not in the way of
+  # a quick lint failure.
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Only Chromium (its headless shell), with the system libraries it needs.
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run e2e
+      # What failed, to look at afterwards: traces (`npx playwright show-trace`), screenshots and the HTML report.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: e2e-results
+          path: |
+            test-results/
+            playwright-report/
+          retention-days: 7

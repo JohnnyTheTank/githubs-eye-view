@@ -8,7 +8,7 @@ How the site is kept up to date. Three GitHub Actions workflows share the work
 | ------------- | ------------------------------------------ | ------------------------------------- |
 | `collect.yml` | daily at 05:00 UTC, or "Run workflow"      | collects everything, commits, deploys |
 | `deploy.yml`  | on every push to `main`, or "Run workflow" | checks the code and publishes it      |
-| `ci.yml`      | on pull requests, and inside `deploy.yml`  | lint, type-check, test, build, size   |
+| `ci.yml`      | on pull requests, and inside `deploy.yml`  | lint, types, test, e2e, build, size   |
 
 `collect.yml` and `deploy.yml` never run at the same time; a run that has to wait is queued, not dropped.
 

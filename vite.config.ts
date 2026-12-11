@@ -16,9 +16,15 @@ import type { Manifest } from "./web/config.ts";
 import { type Catalogue, type LayerEntry, mergeFeatures, planLayers } from "./web/lib/catalogue.ts";
 import { brief, detailChunks, encodeLayer, type Feature } from "./web/lib/mapdata.ts";
 
-const DATA_DIR = resolve(import.meta.dirname, "data");
+/**
+ * Where the collector's files are read from, where past days are, and where the build goes. The end-to-end tests point
+ * all three at a tiny fixture and a directory of their own (docs/topics/end-to-end-tests.md); otherwise `data/`,
+ * `history/` and `dist/`.
+ */
+const DATA_DIR = resolve(import.meta.dirname, process.env.EYE_DATA_DIR ?? "data");
 /** Past days, one directory each, filled by `npm run history`. */
-const HISTORY_DIR = resolve(import.meta.dirname, "history");
+const HISTORY_DIR = resolve(import.meta.dirname, process.env.EYE_HISTORY_DIR ?? "history");
+const OUT_DIR = resolve(import.meta.dirname, process.env.EYE_OUT_DIR ?? "dist");
 
 function readFeatures(id: string, dir: string): Feature[] {
   const file = join(dir, `${id}.geojson`);
@@ -192,7 +198,7 @@ function dataDir(): Plugin {
     },
     closeBundle() {
       if (!existsSync(DATA_DIR)) return;
-      const out = resolve(import.meta.dirname, "dist", "data");
+      const out = join(OUT_DIR, "data");
       cpSync(DATA_DIR, out, { recursive: true });
       writeCompact(out);
       writeHistory(out);
@@ -204,7 +210,7 @@ export default defineConfig({
   root: "web",
   base: "./",
   build: {
-    outDir: "../dist",
+    outDir: OUT_DIR,
     emptyOutDir: true,
     chunkSizeWarningLimit: 1500,
   },

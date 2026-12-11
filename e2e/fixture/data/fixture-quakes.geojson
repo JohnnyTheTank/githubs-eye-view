@@ -1,0 +1,96 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.0,
+     36.5
+    ]
+   },
+   "properties": {
+    "title": "Fixture quake Alpha",
+    "value": 5.1,
+    "url": "https://example.org/quakes/alpha",
+    "time": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -115.0,
+     33.0
+    ]
+   },
+   "properties": {
+    "title": "Fixture quake Bravo",
+    "value": 3.2,
+    "time": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -125.0,
+     41.0
+    ]
+   },
+   "properties": {
+    "title": "Fixture quake Charlie",
+    "value": 4.4,
+    "time": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -110.0,
+     38.0
+    ]
+   },
+   "properties": {
+    "title": "Fixture quake Delta",
+    "value": 2.8,
+    "time": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -118.0,
+     45.0
+    ]
+   },
+   "properties": {
+    "title": "Fixture quake Echo",
+    "value": 3.9,
+    "time": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.0,
+     31.0
+    ]
+   },
+   "properties": {
+    "title": "Fixture quake Foxtrot",
+    "value": 4.8,
+    "time": "2026-12-01T06:00:00Z"
+   }
+  }
+ ]
+}
