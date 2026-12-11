@@ -5,9 +5,9 @@ scrape it every day.**
 
 <!-- stats:start -->
 [![Collect and deploy](https://github.com/JohnnyTheTank/githubs-eye-view/actions/workflows/collect.yml/badge.svg)](https://github.com/JohnnyTheTank/githubs-eye-view/actions/workflows/collect.yml)
-![308 layers](https://img.shields.io/badge/layers-308-39d0ff)
-![596 datasets](https://img.shields.io/badge/datasets-596-39d0ff)
-![529 repositories](https://img.shields.io/badge/repositories-529-39d0ff)
+![310 layers](https://img.shields.io/badge/layers-310-39d0ff)
+![605 datasets](https://img.shields.io/badge/datasets-605-39d0ff)
+![538 repositories](https://img.shields.io/badge/repositories-538-39d0ff)
 <!-- stats:end -->
 
 [![A dark 3D globe covered in flight paths and glowing data points](docs/assets/globe.png)](https://johnnythetank.github.io/githubs-eye-view/)
@@ -51,11 +51,11 @@ Click a dot to see what it is and which repository it came from. The address bar
 | ✈️ Flights & airspace | 18 | Paths airliners actually flew, GPS jamming (daily) |
 | 🚢 Ships & seaways | 10 | Ship positions (AIS), Navigation warnings |
 | 🚆 Rail, road & city transit | 31 | Road closures and incidents, Free parking spaces |
-| 🛰️ Space & sky | 10 | Satellites overhead now, Aurora right now |
+| 🛰️ Space & sky | 11 | Satellites overhead now, Aurora right now |
 | 🔥 Quakes, fires & floods | 18 | Lightning strikes, Earthquakes |
 | 🌊 Weather, water & snow | 26 | Antarctic icebergs, River and lake levels |
 | 🐻 Wildlife | 20 | Bear sightings, Whale sightings |
-| 🌿 Air, land & farming | 28 | Air quality, Land and forest changes seen from space |
+| 🌿 Air, land & farming | 29 | Air quality, Land and forest changes seen from space |
 | ⚡ Power & charging | 16 | Power outages, Electric car chargers |
 | 🌐 Internet & tech | 20 | VPN servers, Tor relays |
 | 💶 Prices, money & jobs | 26 | Fuel prices, Job openings |

@@ -372,6 +372,21 @@
    "updatedAt": "2026-12-11T09:17:33.426Z"
   },
   {
+   "id": "belize-power-cuts",
+   "name": "Power cuts in Belize",
+   "repo": "belize-outages/bel-outages",
+   "category": "infrastructure",
+   "theme": "energy",
+   "description": "A power cut that Belize Electricity has announced for today or the coming week.",
+   "style": "point",
+   "color": "#fff04d",
+   "license": "unspecified",
+   "checkedAt": "2026-12-11T12:15:36.868Z",
+   "count": 1,
+   "status": "ok",
+   "updatedAt": "2026-12-11T12:15:36.868Z"
+  },
+  {
    "id": "berlin-christmas-markets",
    "name": "Christmas markets in Berlin",
    "repo": "technologiestiftung/weihnachtsmarktkarte",
@@ -505,6 +520,22 @@
    "count": 12,
    "status": "ok",
    "updatedAt": "2026-12-11T09:17:33.426Z"
+  },
+  {
+   "id": "brazil-gnss-stations",
+   "name": "Satellite positioning reference stations in Brazil",
+   "repo": "maessa-oliveira/rbmc-mapa",
+   "category": "infrastructure",
+   "theme": "space",
+   "description": "A station of Brazil's network that surveyors use to correct satellite positioning, with the days it delivered data.",
+   "style": "point",
+   "color": "#c4b5fd",
+   "unit": "days with data",
+   "license": "MIT",
+   "checkedAt": "2026-12-11T12:15:38.330Z",
+   "count": 206,
+   "status": "ok",
+   "updatedAt": "2026-12-11T12:15:38.330Z"
   },
   {
    "id": "brazil-reservoirs",
@@ -2185,6 +2216,22 @@
    "updatedAt": "2026-12-11T12:11:45.717Z"
   },
   {
+   "id": "georgia-power-outages",
+   "name": "Power cuts in Georgia (US)",
+   "repo": "gwgfree/georgia-outages",
+   "category": "infrastructure",
+   "theme": "energy",
+   "description": "A power cut that a utility in the US state of Georgia shows on its outage map.",
+   "style": "point",
+   "color": "#fff04d",
+   "unit": "customers affected",
+   "license": "unspecified",
+   "checkedAt": "2026-12-11T12:15:40.278Z",
+   "count": 57,
+   "status": "ok",
+   "updatedAt": "2026-12-11T12:15:40.278Z"
+  },
+  {
    "id": "georgia-restaurant-scores",
    "name": "Atlanta-area restaurant health scores",
    "repo": "acklenx/healthmap",
@@ -2200,6 +2247,21 @@
    "count": 947,
    "status": "ok",
    "updatedAt": "2026-12-11T09:17:33.426Z"
+  },
+  {
+   "id": "german-bathing-waters",
+   "name": "Bathing waters in Germany",
+   "repo": "wosatex/badegewaesser-deutschland",
+   "category": "nature",
+   "theme": "environment",
+   "description": "An official bathing spot in Germany with its water quality rating and the date of the latest sample, from the state health authorities.",
+   "style": "point",
+   "color": "#38bdf8",
+   "license": "unspecified",
+   "checkedAt": "2026-12-11T12:15:42.253Z",
+   "count": 2317,
+   "status": "ok",
+   "updatedAt": "2026-12-11T12:15:42.253Z"
   },
   {
    "id": "german-waterway-gauges",
@@ -4701,6 +4763,22 @@
    "updatedAt": "2026-12-11T09:17:33.426Z"
   },
   {
+   "id": "new-york-power-outages",
+   "name": "Power cuts in New York City (Con Edison)",
+   "repo": "danish0305/sce-outage-tracker",
+   "category": "infrastructure",
+   "theme": "energy",
+   "description": "A power cut on Con Edison's outage map in New York City and Westchester, at the latest reading.",
+   "style": "point",
+   "color": "#fff04d",
+   "unit": "customers affected",
+   "license": "unspecified",
+   "checkedAt": "2026-12-11T12:15:43.863Z",
+   "count": 11,
+   "status": "ok",
+   "updatedAt": "2026-12-11T12:15:43.863Z"
+  },
+  {
    "id": "news-mood",
    "name": "News mood by country",
    "repo": "s-m-a-r-t-ism/Planet.Mood",
@@ -4817,6 +4895,22 @@
    "count": 59,
    "status": "ok",
    "updatedAt": "2026-12-11T09:17:33.426Z"
+  },
+  {
+   "id": "northeast-power-outages",
+   "name": "Power cuts in the US Northeast by county",
+   "repo": "wxdenyss/NortheastPowerOutages",
+   "category": "infrastructure",
+   "theme": "energy",
+   "description": "A county in the north-eastern US with customers without power, added up from the utilities' maps.",
+   "style": "point",
+   "color": "#fff04d",
+   "unit": "customers affected",
+   "license": "unspecified",
+   "checkedAt": "2026-12-11T12:15:45.135Z",
+   "count": 51,
+   "status": "ok",
+   "updatedAt": "2026-12-11T12:15:45.135Z"
   },
   {
    "id": "norway-shadow-fleet",
@@ -6275,6 +6369,22 @@
    "updatedAt": "2026-12-11T09:17:33.426Z"
   },
   {
+   "id": "seattle-city-light-outages",
+   "name": "Power cuts in Seattle (City Light)",
+   "repo": "skyej944/scl-outages",
+   "category": "infrastructure",
+   "theme": "energy",
+   "description": "A current power cut on the network of Seattle City Light.",
+   "style": "point",
+   "color": "#fff04d",
+   "unit": "customers affected",
+   "license": "CC0-1.0",
+   "checkedAt": "2026-12-11T12:15:46.451Z",
+   "count": 1,
+   "status": "ok",
+   "updatedAt": "2026-12-11T12:15:46.451Z"
+  },
+  {
    "id": "selangor-reservoirs",
    "name": "Reservoirs in Selangor",
    "repo": "Yuyang16Z/global-reservoir-scrapers",
@@ -6641,6 +6751,21 @@
    "updatedAt": "2026-12-11T09:17:33.426Z"
   },
   {
+   "id": "socal-lane-closures",
+   "name": "Mountain road closures in Southern California",
+   "repo": "nielsenz/road-conditions-archive",
+   "category": "transport",
+   "theme": "transit",
+   "description": "A lane closure on a mountain road in Southern California, in effect or starting within two days (Caltrans).",
+   "style": "point",
+   "color": "#ff9f1c",
+   "license": "unspecified",
+   "checkedAt": "2026-12-11T12:15:47.748Z",
+   "count": 26,
+   "status": "ok",
+   "updatedAt": "2026-12-11T12:15:47.748Z"
+  },
+  {
    "id": "south-africa-notams",
    "name": "South African aviation notices",
    "repo": "Murdock011/notam-kml",
@@ -6975,6 +7100,22 @@
    "count": 24,
    "status": "ok",
    "updatedAt": "2026-12-11T09:17:33.426Z"
+  },
+  {
+   "id": "sse-power-cuts",
+   "name": "Power cuts in southern England and northern Scotland (SSEN)",
+   "repo": "robintw/sse_powercuts",
+   "category": "infrastructure",
+   "theme": "energy",
+   "description": "A current power cut on the network of SSEN Distribution.",
+   "style": "point",
+   "color": "#fff04d",
+   "unit": "customers affected",
+   "license": "unspecified",
+   "checkedAt": "2026-12-11T12:15:49.376Z",
+   "count": 8,
+   "status": "ok",
+   "updatedAt": "2026-12-11T12:15:49.376Z"
   },
   {
    "id": "student-protests",
