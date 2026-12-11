@@ -2,7 +2,7 @@
   "name": "githubs-eye-view",
   "version": "0.1.0",
   "private": true,
-  "description": "GitHub's Eye View: a world map of 100+ daily-updated open-data repositories on GitHub. Not affiliated with GitHub.",
+  "description": "GitHub's Eye View: a world map of hundreds of daily-updated open-data repositories on GitHub. Not affiliated with GitHub.",
   "type": "module",
   "license": "MIT",
   "author": "Jonathan Hornung",
@@ -20,9 +20,12 @@
     "format": "biome format --write .",
     "test": "vitest run",
     "docs:sources": "tsx collector/docs-sources.ts",
-    "restore": "tsx collector/restore.ts"
+    "restore": "tsx collector/restore.ts",
+    "screenshots": "tsx scripts/screenshots.ts"
   },
   "dependencies": {
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/space-grotesk": "^5.3.1",
     "maplibre-gl": "^6.22.0"
   },
   "devDependencies": {

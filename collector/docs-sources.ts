@@ -1,11 +1,13 @@
 /**
- * Writes docs/sources.md from the source definitions and the latest manifest.
+ * Writes docs/sources.md from the source definitions and the latest manifest, and the numbers in README.md.
  * Run with `npm run docs:sources` after adding or removing a source.
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Category } from "./lib/define.ts";
+import { GROUPS } from "./lib/groups.ts";
+import { projectStats, renderReadme } from "./lib/stats.ts";
 import { loadSources, type Manifest } from "./run.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -56,4 +58,6 @@ for (const cat of Object.keys(LABELS) as Category[]) {
   lines.push("");
 }
 writeFileSync(join(ROOT, "docs", "sources.md"), lines.join("\n"));
-console.log(`docs/sources.md: ${sources.length} sources, ${repos.size} repositories`);
+const readmePath = join(ROOT, "README.md");
+writeFileSync(readmePath, renderReadme(readFileSync(readmePath, "utf8"), projectStats(sources, GROUPS)));
+console.log(`docs/sources.md and README.md: ${sources.length} sources, ${repos.size} repositories`);

@@ -1,6 +1,6 @@
 # GitHub's Eye View: notes for agents
 
-A daily-updated world globe of 100+ git-scraping repositories. Read `docs/README.md` first.
+A daily-updated world globe of hundreds of git-scraping repositories. Read `docs/README.md` first.
 
 ## Rules
 
