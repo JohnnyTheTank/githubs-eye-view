@@ -20,6 +20,7 @@
   Under it, one chip per layer that is on, in its colour. Click the name to zoom to it, × to remove it. Above 40
   layers only the totals are shown. Removing a chip with the keyboard leaves the focus on the next chip. The chips take
   the height the theme list leaves free; only in a short panel do they scroll on their own, keeping at least four rows.
+  On phones they stand in one row that scrolls sideways, so the themes keep the room below.
 - **Themes** ([ADR 0016](../adr/0016-themes-in-the-layer-panel.md)): "Show" replaces the map's layers with the theme;
   once every layer of the theme is on, the button reads "Hide" and takes just that theme off. Clicking the name
   unfolds its layers.

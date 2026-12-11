@@ -159,6 +159,23 @@ export function setupPanel(
 
   let activeHtml = "";
 
+  /**
+   * The chips grow into the panel's free height (style.css) but keep a floor when the theme list needs the room; on
+   * phones they stand in one row, and the floor is that row. Measured from the content, as the box itself may be
+   * squeezed right now.
+   */
+  function fitChips() {
+    activeEl.style.minHeight = "";
+    const chipList = activeEl.querySelector<HTMLElement>(".active-chips");
+    if (chipList) chipList.style.minHeight = "";
+    const floor = chipList ? Math.min(chipList.scrollHeight, CHIPS_MIN_HEIGHT) : 0;
+    if (chipList) chipList.style.minHeight = `${floor}px`;
+    const borders = activeEl.offsetHeight - activeEl.clientHeight;
+    activeEl.style.minHeight = `${activeEl.scrollHeight + borders - (chipList?.clientHeight ?? 0) + floor}px`;
+  }
+  // Turning a phone or resizing the window across the phone layout changes the chips' rows, not their HTML.
+  window.matchMedia("(max-width: 700px)").addEventListener("change", fitChips);
+
   function update() {
     for (const li of document.querySelectorAll<HTMLElement>("[data-row]")) {
       const id = li.dataset.row!;
@@ -241,14 +258,7 @@ export function setupPanel(
     // Rebuilt only when it changed: this runs every frame while layers load or the days play.
     if (html !== activeHtml) {
       replaceKeepingFocus(activeEl, html);
-      // The chips grow into the panel's free height (style.css) but keep a floor when the theme list needs the room.
-      // Measured from the content, as the box itself may be squeezed right now.
-      activeEl.style.minHeight = "";
-      const chipList = activeEl.querySelector<HTMLElement>(".active-chips");
-      const floor = chipList ? Math.min(chipList.scrollHeight, CHIPS_MIN_HEIGHT) : 0;
-      if (chipList) chipList.style.minHeight = `${floor}px`;
-      const borders = activeEl.offsetHeight - activeEl.clientHeight;
-      activeEl.style.minHeight = `${activeEl.scrollHeight + borders - (chipList?.clientHeight ?? 0) + floor}px`;
+      fitChips();
     }
     activeHtml = html;
     // the "Layers" button of the closed panel shows the same count

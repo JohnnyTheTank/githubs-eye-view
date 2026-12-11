@@ -1294,4 +1294,26 @@ a:hover {
   .toolbar-sep {
     margin: 0 1px;
   }
+  /* "Search this area" would push the place search out of the toolbar: here it stays an icon, the refresh arrow on a
+     tint, and keeps its words in its name. */
+  .here.again {
+    width: var(--h-md);
+    padding: 0;
+    background: var(--accent-bg);
+  }
+  .here.again .here-label {
+    display: none;
+  }
+  /* The sheet is short: the chips of the layers on the map stand in one row that scrolls sideways, and the themes keep
+     the room below. */
+  .active-chips {
+    flex-wrap: nowrap;
+    /* A single row would otherwise stretch the chips to its own height, which may be squeezed while it is measured. */
+    align-items: flex-start;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  .active-chip {
+    flex: none;
+  }
 }

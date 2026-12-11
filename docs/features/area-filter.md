@@ -10,7 +10,8 @@ Dachau, press the button, and every layer with something around Dachau is on, cu
 - Points count when they lie inside, lines and areas when their extent reaches in; those are drawn whole.
 - Only below zoom 4 the button is greyed out: further out, the visible part of the globe is no rectangle.
 - While idle the button is an icon with a tooltip; pressed, it is tinted. The area stays fixed: after the map moves, the
-  button widens to read "Search this area" (also on phones) and filters again by the new view.
+  button widens to read "Search this area" and filters again by the new view. On phones it stays an icon, so the
+  place search keeps its room: the crosshair turns into a refresh arrow on a tint, and the words are its name.
 - The button again, unmoved, or "Show all" in the panel brings back the layers that were on before the first press.
 - Switching single layers on keeps the filter: they show only what is in the area, if anything.
 - "Highlights", "Everything", "Clear", a [Lens](../GLOSSARY.md#lens), a theme's "Show", [What's new](whats-new.md), "Surprise me" and the
