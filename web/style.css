@@ -407,6 +407,42 @@ a:hover {
   color: var(--muted);
   font-size: 11px;
 }
+.about p.key {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  color: var(--text);
+}
+.about ul.spans {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+.key i {
+  border-radius: 50%;
+  background: var(--c);
+}
+.key .lo {
+  width: 6px;
+  height: 6px;
+}
+.key .hi {
+  width: 16px;
+  height: 16px;
+  margin-left: 8px;
+}
+.key.areas i {
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--c);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--c) 18%, transparent);
+}
+.key.areas .hi {
+  background: color-mix(in srgb, var(--c) 58%, transparent);
+}
 .empty {
   color: var(--muted);
   font-size: 13px;

@@ -2,7 +2,7 @@
 import type { ExpressionSpecification, Map as MapLibre } from "maplibre-gl";
 import { CATEGORY_COLORS } from "./config.ts";
 import type { LayerEntry } from "./lib/catalogue.ts";
-import { decodeLayer, type MapFile } from "./lib/mapdata.ts";
+import { decodeLayer, type MapFile, type Range } from "./lib/mapdata.ts";
 
 const PARALLEL_DOWNLOADS = 6;
 /** Above this many layers the glow halos are hidden: they double the drawing work and blur into noise. */
@@ -15,10 +15,18 @@ export function colorOf(s: LayerEntry): string {
   return s.color ?? CATEGORY_COLORS[s.category];
 }
 
+export interface Drawn {
+  count: number;
+  bounds?: Bounds;
+  /** How a value shows: as the size of a dot, or as the opacity of an area. */
+  shape?: "dots" | "areas";
+  ranges?: (Range | null)[];
+}
+
 export class LayerStore {
   readonly enabled = new Set<string>();
-  /** id → feature count and bounding box of what is on the map. */
-  readonly loaded = new Map<string, { count: number; bounds?: Bounds }>();
+  /** id → feature count, bounding box and size key of what is on the map. */
+  readonly loaded = new Map<string, Drawn>();
   readonly loading = new Set<string>();
   private queue: string[] = [];
   private active = 0;
@@ -144,7 +152,8 @@ export class LayerStore {
     const map = this.map;
     const fc = decodeLayer(file);
     map.addSource(s.id, { type: "geojson", data: fc as any });
-    this.loaded.set(s.id, { count: file.n, bounds: boundsOf(file) });
+    const shape = s.style === "heat" ? undefined : file.pt ? "dots" : file.pg ? "areas" : undefined;
+    this.loaded.set(s.id, { count: file.n, bounds: boundsOf(file), shape, ranges: file.r });
     const color = colorOf(s);
     const dense = file.n > 1500;
     const manyLines = (file.ln?.length ?? 0) > 300;

@@ -67,7 +67,29 @@ export function setupPanel(sources: LayerEntry[], store: LayerStore, actions: { 
         </p>`,
       )
       .join("");
-    return `<div class="about"><p>${esc(s.description)}</p>${items}</div>`;
+    return `<div class="about"><p>${esc(s.description)}</p><div class="legend" data-legend="${s.id}"></div>${items}</div>`;
+  }
+
+  /** What small and large stand for; only for a layer that is on the map and varies in size. */
+  function legend(s: LayerEntry): string {
+    const drawn = store.loaded.get(s.id);
+    if (!drawn?.shape) return "";
+    const fmt = (n: number) => esc(n.toLocaleString(undefined, { maximumFractionDigits: 2 }));
+    const spans = s.sources.flatMap((x, i) => {
+      const r = drawn.ranges?.[i];
+      if (!r) return [];
+      const lo = `${r.below ? "≤ " : ""}${fmt(r.lo)}`;
+      const hi = `${r.above ? "≥ " : ""}${fmt(r.hi)}${x.unit ? ` ${esc(x.unit)}` : ""}`;
+      return [{ name: x.name, lo, hi }];
+    });
+    if (spans.length === 0) return "";
+    const key = (lo: string, hi: string) =>
+      `<p class="small key ${drawn.shape}"><i class="lo"></i><span>${lo}</span><i class="hi"></i><span>${hi}</span></p>`;
+    if (s.sources.length === 1) return key(spans[0].lo, spans[0].hi);
+    // Every dataset of a merged layer is scaled on its own, so each has its own span.
+    return `${key("lower", "higher, per dataset")}<ul class="spans">${spans
+      .map((x) => `<li>${esc(x.name)}: ${x.lo} – ${x.hi}</li>`)
+      .join("")}</ul>`;
   }
 
   browse.innerHTML = (Object.keys(THEMES) as Theme[])
@@ -109,6 +131,10 @@ export function setupPanel(sources: LayerEntry[], store: LayerStore, actions: { 
       const on = list.filter((s) => store.enabled.has(s.id)).length;
       section.querySelector(".theme-count")!.textContent = on ? `${on}/${list.length}` : String(list.length);
       section.classList.toggle("on", on > 0);
+    }
+
+    for (const el of document.querySelectorAll<HTMLElement>("[data-legend]")) {
+      el.innerHTML = legend(store.byId.get(el.dataset.legend!)!);
     }
 
     const on = byName.filter((s) => store.enabled.has(s.id));
@@ -186,7 +212,10 @@ export function setupPanel(sources: LayerEntry[], store: LayerStore, actions: { 
       const li = t.closest("li")!;
       const open = li.querySelector(".about");
       if (open) open.remove();
-      else li.insertAdjacentHTML("beforeend", about(store.byId.get(d.about)!));
+      else {
+        li.insertAdjacentHTML("beforeend", about(store.byId.get(d.about)!));
+        update();
+      }
       t.setAttribute("aria-expanded", String(!open));
     }
   });
