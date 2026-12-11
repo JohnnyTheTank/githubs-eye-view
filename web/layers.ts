@@ -2,7 +2,7 @@
 import type { ExpressionSpecification, Map as MapLibre } from "maplibre-gl";
 import { CATEGORY_COLORS } from "./config.ts";
 import type { LayerEntry } from "./lib/catalogue.ts";
-import { decodeLayer, type MapFile, type Range } from "./lib/mapdata.ts";
+import { decodeLayer, type MapFile, type Range, randomSpot } from "./lib/mapdata.ts";
 
 const PARALLEL_DOWNLOADS = 6;
 /** Above this many layers the glow halos are hidden: they double the drawing work and blur into noise. */
@@ -21,6 +21,7 @@ export interface Drawn {
   /** How a value shows: as the size of a dot, or as the opacity of an area. */
   shape?: "dots" | "areas";
   ranges?: (Range | null)[];
+  file: MapFile;
 }
 
 export class LayerStore {
@@ -153,7 +154,7 @@ export class LayerStore {
     const fc = decodeLayer(file);
     map.addSource(s.id, { type: "geojson", data: fc as any });
     const shape = s.style === "heat" ? undefined : file.pt ? "dots" : file.pg ? "areas" : undefined;
-    this.loaded.set(s.id, { count: file.n, bounds: boundsOf(file), shape, ranges: file.r });
+    this.loaded.set(s.id, { count: file.n, bounds: boundsOf(file), shape, ranges: file.r, file });
     const color = colorOf(s);
     const dense = file.n > 1500;
     const manyLines = (file.ln?.length ?? 0) > 300;
@@ -257,6 +258,12 @@ export class LayerStore {
         },
       });
     }
+  }
+
+  /** A random feature of a layer that is on the map. */
+  randomSpot(id: string) {
+    const drawn = this.loaded.get(id);
+    return drawn ? randomSpot(drawn.file) : null;
   }
 
   /** Layer ids that react to the pointer. */

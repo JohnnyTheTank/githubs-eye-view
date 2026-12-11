@@ -162,6 +162,26 @@ export function encodeLayer(
   return out;
 }
 
+/** One feature of the file: where it is and its index into the detail chunks. `random` returns 0 ≤ x < 1. */
+export function randomSpot(
+  m: MapFile,
+  random: () => number = Math.random,
+): { at: [number, number]; index: number } | null {
+  const points = m.pt ? m.pt.c.length / 2 : 0;
+  const lines = m.ln?.length ?? 0;
+  const total = points + lines + (m.pg?.length ?? 0);
+  if (total === 0) return null;
+  const k = Math.floor(random() * total);
+  if (k < points) {
+    const { c, i } = m.pt!;
+    return { at: [c[k * 2] / SCALE, c[k * 2 + 1] / SCALE], index: i ? i[k] : k };
+  }
+  // Lines and areas: their first vertex.
+  const [index, , parts] = k - points < lines ? m.ln![k - points] : m.pg![k - points - lines];
+  const first = (Array.isArray(parts[0][0]) ? parts[0][0] : parts[0]) as number[];
+  return { at: [first[0] / SCALE, first[1] / SCALE], index };
+}
+
 /** Back to GeoJSON. Each feature carries `_v` (size 0..1) and `i` (index into the detail chunks). */
 export function decodeLayer(m: MapFile): { type: "FeatureCollection"; features: Feature[] } {
   const features: Feature[] = [];
