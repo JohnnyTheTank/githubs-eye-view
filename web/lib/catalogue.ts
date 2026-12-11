@@ -5,6 +5,7 @@
 import type { Group } from "../../collector/lib/groups.ts";
 import type { Theme } from "../../collector/lib/themes.ts";
 import type { Category, Manifest, ManifestEntry } from "../config.ts";
+import { freshFlags } from "./fresh.ts";
 import { type Feature, type Range, sizeRange, sizes } from "./mapdata.ts";
 
 export interface SourceInfo {
@@ -28,6 +29,8 @@ export interface LayerEntry {
   style: ManifestEntry["style"];
   color?: string;
   count: number;
+  /** How many of them are new since yesterday (docs/features/whats-new.md). */
+  fresh?: number;
   /** One for a plain layer; several for a merged one. Features point into this list with `_s`. */
   sources: SourceInfo[];
 }
@@ -87,14 +90,18 @@ export function planLayers(manifest: Manifest, groups: Group[]): LayerEntry[] {
 export function mergeFeatures(
   members: Feature[][],
   dedupe?: Group["dedupe"],
-): { features: Feature[]; size: number[]; ranges: (Range | null)[] } {
+  now: number = Date.now(),
+): { features: Feature[]; size: number[]; ranges: (Range | null)[]; fresh: number[] } {
   const features: Feature[] = [];
   const size: number[] = [];
+  /** Indexes of the features that are new since yesterday. */
+  const fresh: number[] = [];
   /** Kept points by whole degree, for the duplicate search. */
   const grid = new Map<string, { lon: number; lat: number; t: number; s: number }[]>();
 
   members.forEach((list, s) => {
     const own = sizes(list);
+    const isNew = freshFlags(list, now);
     list.forEach((f, k) => {
       if (dedupe && f.geometry.type === "Point") {
         const [lon, lat] = f.geometry.coordinates as number[];
@@ -118,9 +125,10 @@ export function mergeFeatures(
           grid.set(cell, [...(grid.get(cell) ?? []), { lon, lat, t, s }]);
         }
       }
+      if (isNew[k]) fresh.push(features.length);
       features.push(members.length > 1 ? { ...f, properties: { ...f.properties, _s: s } } : f);
       size.push(own[k]);
     });
   });
-  return { features, size, ranges: members.map(sizeRange) };
+  return { features, size, ranges: members.map(sizeRange), fresh };
 }
