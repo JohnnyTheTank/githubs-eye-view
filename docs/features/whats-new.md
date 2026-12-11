@@ -11,7 +11,8 @@
 - The button only appears when something is new.
 
 **What is not marked:** datasets where more than 60% of the features are new (ships, flights, today's earthquake feed),
-and everything in a dataset on the day it is added.
+everything in a dataset on the day it is added, and datasets cut
+down to the [Feature cap](../GLOSSARY.md#feature-cap).
 
 **Code:** `collector/lib/first-seen.ts` (dates), `web/lib/fresh.ts` (what counts as new), `web/layers.ts` (filter),
 `web/panel.ts`, `web/lib/selection.ts`.
