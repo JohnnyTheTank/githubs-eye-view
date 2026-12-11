@@ -1,0 +1,169 @@
+{
+  "feed_version": 1,
+  "generated_at": "2026-12-10T20:02:46Z",
+  "utility_type": "water",
+  "region": "Srbija",
+  "notices": [
+    {
+      "key": "11ddb1d054720e85",
+      "source_id": "naissus-servisne",
+      "source_url": "https://jkpnaissus.co.rs/%d0%bd%d0%be%d0%b2%d0%be-%d1%81%d0%b0%d0%be%d0%bf%d1%88%d1%82%d0%b5%d1%9a%d0%b5-%d0%be-%d0%b2%d0%be%d0%b4%d0%be%d1%81%d0%bd%d0%b0%d0%b1%d0%b4%d0%b5%d0%b2%d0%b0%d1%9a%d1%83-31/",
+      "utility_type": "water",
+      "notice_type": "fault",
+      "status": "active",
+      "verification": "official",
+      "date": "2026-12-09",
+      "municipality": "Ниш",
+      "municipality_lat": "Niš",
+      "time_text": "do 18:00",
+      "planned_start_at": null,
+      "planned_end_at": null,
+      "estimated_restoration_at": "2026-12-09T18:00:00+01:00",
+      "title": "Продужетак радова у селу Мокра",
+      "locations": [
+        {
+          "settlement": "Мокра",
+          "settlement_lat": "Mokra",
+          "street": "Српских владара",
+          "street_lat": "Srpskih vladara",
+          "numbers": [
+            {
+              "raw": "ББ",
+              "from_raw": "ББ",
+              "to_raw": "ББ",
+              "from": null,
+              "to": null,
+              "without_number": true
+            }
+          ],
+          "partial": true,
+          "geo": {
+            "kind": "street",
+            "lines": [
+              [
+                [43.22367, 22.29842],
+                [43.22193, 22.30054],
+                [43.22123, 22.30199],
+                [43.21992, 22.30651],
+                [43.21872, 22.31014],
+                [43.21792, 22.31137],
+                [43.21769, 22.31172],
+                [43.21667, 22.31334]
+              ],
+              [
+                [43.20967, 22.29735],
+                [43.20945, 22.29713],
+                [43.2094, 22.29694],
+                [43.20963, 22.29535],
+                [43.20949, 22.29418],
+                [43.20923, 22.29267],
+                [43.20871, 22.29121],
+                [43.20849, 22.29029],
+                [43.20843, 22.28939],
+                [43.20826, 22.28908]
+              ]
+            ],
+            "street": "Srpskih vladara",
+            "approx": true,
+            "unit": "Bela Palanka",
+            "place": "Mokra"
+          }
+        }
+      ],
+      "region": "Niš",
+      "publisher": "JKP Naissus",
+      "warnings": [
+        "rečenica nije pročitana: Због поправке водоводне мреже биће у прекиду водоснабдевање до 18 часова у наведеној улици"
+      ],
+      "units": ["Crveni Krst", "Medijana", "Niška Banja", "Palilula (Niš)", "Pantelej", "Bela Palanka"],
+      "map_units": ["Bela Palanka"],
+      "center": [43.21381, 22.29931]
+    },
+    {
+      "key": "6303177e84098b64",
+      "source_id": "naissus-servisne",
+      "source_url": "https://jkpnaissus.co.rs/%d1%80%d0%b0%d0%b4%d0%be%d0%b2%d0%b8-%d0%ba%d0%b2%d0%b0%d1%80%d0%be%d0%b2%d0%b8-%d0%bd%d0%b0-%d0%b2%d0%be%d0%b4%d0%be%d0%b2%d0%be%d0%b4%d0%bd%d0%be%d1%98-%d0%bc%d1%80%d0%b5%d0%b6%d0%b8-%d0%b8-229/",
+      "utility_type": "water",
+      "notice_type": "fault",
+      "status": "active",
+      "verification": "official",
+      "date": "2026-12-09",
+      "municipality": "Ниш",
+      "municipality_lat": "Niš",
+      "time_text": "do 15:00",
+      "planned_start_at": null,
+      "planned_end_at": null,
+      "estimated_restoration_at": "2026-12-09T15:00:00+01:00",
+      "title": "Поправка квара у насељу Дуваниште",
+      "locations": [
+        {
+          "settlement": null,
+          "settlement_lat": null,
+          "street": "Николе Узуновића",
+          "street_lat": "Nikole Uzunovića",
+          "numbers": [],
+          "and_joined": "Николе Узуновића и Јужноморавских бригада",
+          "geo": {
+            "kind": "street",
+            "lines": [
+              [
+                [43.31861, 21.92675],
+                [43.3186, 21.93221],
+                [43.31852, 21.9324],
+                [43.31787, 21.93301],
+                [43.31772, 21.93305],
+                [43.31358, 21.93133]
+              ]
+            ],
+            "street": "Nikole Uzunovića",
+            "approx": false,
+            "unit": "Medijana"
+          }
+        },
+        {
+          "settlement": null,
+          "settlement_lat": null,
+          "street": "Јужноморавских бригада",
+          "street_lat": "Južnomoravskih brigada",
+          "numbers": [],
+          "and_joined": "Николе Узуновића и Јужноморавских бригада",
+          "geo": {
+            "kind": "street",
+            "lines": [[[43.31737, 21.92587], [43.31685, 21.92726], [43.31675, 21.92725], [43.31552, 21.93209]]],
+            "street": "Južnomoravskih brigada",
+            "approx": false,
+            "unit": "Medijana"
+          }
+        }
+      ],
+      "region": "Niš",
+      "publisher": "JKP Naissus",
+      "warnings": [],
+      "units": ["Crveni Krst", "Medijana", "Niška Banja", "Palilula (Niš)", "Pantelej"],
+      "map_units": ["Medijana"],
+      "center": [43.31714, 21.93012]
+    },
+    {
+      "key": "5a91c19ce788948e",
+      "source_id": "jpkp-lazarevac",
+      "source_url": "https://jpkp.rs/",
+      "utility_type": "water",
+      "notice_type": "planned_work",
+      "status": "planned",
+      "verification": "official",
+      "date": "2026-12-09",
+      "municipality": "Лазаревац",
+      "municipality_lat": "Lazarevac",
+      "time_text": "",
+      "planned_start_at": null,
+      "planned_end_at": null,
+      "estimated_restoration_at": null,
+      "title": "Планиране интервенције на водоводној мрежи",
+      "locations": [],
+      "region": "Beograd",
+      "publisher": "JPKP Lazarevac",
+      "warnings": ["mesta nisu prepoznata; vidi ceo tekst"],
+      "units": ["Lazarevac"]
+    }
+  ]
+}
