@@ -5,6 +5,7 @@ import {
   mercatorToLonLat,
   packedDegMin,
   parseDegMinString,
+  sample,
 } from "../collector/lib/geo.ts";
 
 describe("geo helpers", () => {
@@ -39,5 +40,20 @@ describe("geo helpers", () => {
     expect(lon).toBeLessThan(15);
     expect(lat).toBeGreaterThan(52);
     expect(lat).toBeLessThan(54);
+  });
+});
+
+describe("sample", () => {
+  const list = Array.from({ length: 10 }, (_, i) => i);
+
+  it("takes items at even steps across the whole list", () => {
+    expect(sample(list, 4)).toEqual([0, 2, 5, 7]);
+    expect(sample(list, 20)).toBe(list);
+    expect(
+      sample(
+        Array.from({ length: 12_000 }, (_, i) => i),
+        8000,
+      ),
+    ).toHaveLength(8000);
   });
 });

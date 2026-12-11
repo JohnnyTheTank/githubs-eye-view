@@ -69,10 +69,17 @@ Helpers: `point()`, `num()`, `pick()`, `compact()` in `collector/lib/define.ts`;
 `collector/lib/csv.ts`; `mercatorToLonLat()`, `decodePolyline()`, `geohashCenter()`, `packedDegMin()`, `ringCentroid()` in
 `collector/lib/geo.ts`.
 
+Shared readers (`collector/sources/_*.ts`) are tested in `test/helpers/` with shortened real files in `test/fixtures/`
+and the fake context in `test/fake-context.ts`. Add a test when you add a helper.
+
 ## Rules
 
 - **Fresh data only.** For history files keep the latest snapshot or the last few days. The collector keeps at most 8 000
-  features per source ([Feature cap](../GLOSSARY.md#feature-cap)).
+  features per source ([Feature cap](../GLOSSARY.md#feature-cap)), taken as an
+  [Even sample](../GLOSSARY.md#even-sample). If your list is ordered by importance (newest or strongest first), cut it
+  to `MAX_FEATURES` yourself.
+- **Read through `ctx`.** Build addresses with `ctx.raw()` or `ctx.listDir()`: that is how the collector learns the
+  [Upstream date](../GLOSSARY.md#upstream-date). A shared download cache must still call `ctx.raw()` in every source.
 - **No private individuals.** Drop names of people, user handles and exact home addresses. Aggregate when the data is about
   people (see [ADR 0008](../adr/0008-privacy.md)).
 - **Regions become points.** Data per country, state or county is placed at the region's centre with `value` driving the size

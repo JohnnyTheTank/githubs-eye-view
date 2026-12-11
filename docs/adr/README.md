@@ -27,3 +27,6 @@ Each ADR records one decision: the context, what we decided and what follows fro
 | [0020](0020-name-github-s-eye-view.md)               | Call the project "GitHub's Eye View"                     | Accepted |
 | [0021](0021-self-hosted-fonts.md)                    | Serve the fonts with the site                            | Accepted |
 | [0022](0022-collect-on-schedule-deploy-on-push.md)   | Collect on a schedule, deploy on push                    | Accepted |
+| [0023](0023-hold-back-collapsed-results.md)          | Hold back a result that has collapsed                    | Accepted |
+| [0024](0024-sample-instead-of-truncate.md)           | Sample evenly at the feature cap                         | Accepted |
+| [0025](0025-upstream-date.md)                        | Show when the upstream data last changed                 | Accepted |

@@ -14,7 +14,9 @@ let cache: Promise<any> | undefined;
 
 /** data.json is ~23 MB; several layers read it, so download it once per collector run. */
 function load(ctx: SourceContext): Promise<any> {
-  cache ??= ctx.json(ctx.raw(WASTEWATER_REPO, "main", "docs/data.json"), { maxBytes: 60_000_000 }).catch((e) => {
+  // Asked on every call, so that every layer records that it reads this file (ADR 0025).
+  const url = ctx.raw(WASTEWATER_REPO, "main", "docs/data.json");
+  cache ??= ctx.json(url, { maxBytes: 60_000_000 }).catch((e) => {
     cache = undefined;
     throw e;
   });

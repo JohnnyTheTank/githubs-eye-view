@@ -1,4 +1,4 @@
-import { compact, defineSource, type GeoFeature, point } from "../lib/define.ts";
+import { compact, defineSource, type GeoFeature, MAX_FEATURES, point } from "../lib/define.ts";
 
 /** Rounds to ~100 m: sightings are often reported at a home address. */
 const coarse = (v: number) => Math.round(v * 1000) / 1000;
@@ -35,7 +35,9 @@ export default defineSource({
           point(coarse(p[1]), coarse(p[0]), { title: "Rat sighting", label: String(p[2]), time: `${p[2]}-01` }),
         ),
     );
-    // Newest first, so the feature cap trims the oldest month.
-    return out.sort((a, b) => String(b.properties.time).localeCompare(String(a.properties.time)));
+    // Newest first; over the feature cap the oldest are dropped.
+    return out
+      .sort((a, b) => String(b.properties.time).localeCompare(String(a.properties.time)))
+      .slice(0, MAX_FEATURES);
   },
 });

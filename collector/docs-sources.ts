@@ -46,13 +46,13 @@ for (const cat of Object.keys(LABELS) as Category[]) {
   lines.push(
     `## ${LABELS[cat]} (${list.length})`,
     "",
-    "| Layer | What one item is | Repository | Licence | Features | Status |",
-    "|---|---|---|---|---|---|",
+    "| Layer | What one item is | Repository | Licence | Features | Status | Upstream changed |",
+    "|---|---|---|---|---|---|---|",
   );
   for (const s of list) {
     const m = stats.get(s.id);
     lines.push(
-      `| ${cell(s.name)} <br><sub>\`${s.id}\`</sub> | ${cell(s.description)} | [${s.repo}](https://github.com/${s.repo}) | ${s.license ?? "unspecified"} | ${m?.count ?? "–"} | ${m?.status ?? "–"} |`,
+      `| ${cell(s.name)} <br><sub>\`${s.id}\`</sub> | ${cell(s.description)} | [${s.repo}](https://github.com/${s.repo}) | ${s.license ?? "unspecified"} | ${m?.count ?? "–"} | ${m?.status ?? "–"} | ${m?.upstreamAt?.slice(0, 10) ?? "–"} |`,
     );
   }
   lines.push("");

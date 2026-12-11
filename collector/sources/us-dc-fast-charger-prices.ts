@@ -1,4 +1,4 @@
-import { compact, defineSource, point } from "../lib/define.ts";
+import { compact, defineSource, MAX_FEATURES, point } from "../lib/define.ts";
 
 export default defineSource({
   id: "us-dc-fast-charger-prices",
@@ -17,7 +17,8 @@ export default defineSource({
     // Keep stations with a published guest price; newest checks first so the cap drops the stalest.
     const priced = list
       .filter((s) => typeof s.guest?.per_kwh === "number")
-      .sort((a, b) => String(b.fetched_on).localeCompare(String(a.fetched_on)));
+      .sort((a, b) => String(b.fetched_on).localeCompare(String(a.fetched_on)))
+      .slice(0, MAX_FEATURES);
     return compact(
       priced.map((s) => {
         const g = s.guest;

@@ -1,6 +1,6 @@
 # 0006: Cap features per layer and round coordinates
 
-- Status: Accepted
+- Status: Accepted; which features are kept changed by [0024](0024-sample-instead-of-truncate.md)
 - Date: 2026-12-11
 
 ## Context
@@ -17,4 +17,4 @@ only fresh data (latest snapshot or last few days) and to aggregate when that is
 ## Consequences
 
 - Layer files stay small, and git diffs of `data/` stay readable.
-- Truncation is silent; a source that needs a smarter choice than "first 8 000" must sort or filter itself.
+- Capping is silent; a source that needs a smarter choice than an even sample must sort or filter itself.

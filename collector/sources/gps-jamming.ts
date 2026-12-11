@@ -1,4 +1,4 @@
-import { defineSource, type GeoFeature, num } from "../lib/define.ts";
+import { defineSource, type GeoFeature, MAX_FEATURES, num } from "../lib/define.ts";
 
 export default defineSource({
   id: "gps-jamming",
@@ -43,7 +43,7 @@ export default defineSource({
         },
       });
     }
-    // Strongest first, in case the feature cap applies.
-    return out.sort((a, b) => (b.properties.value ?? 0) - (a.properties.value ?? 0));
+    // Over the feature cap the weakest squares are dropped.
+    return out.sort((a, b) => (b.properties.value ?? 0) - (a.properties.value ?? 0)).slice(0, MAX_FEATURES);
   },
 });

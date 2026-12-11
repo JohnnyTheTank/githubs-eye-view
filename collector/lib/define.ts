@@ -6,6 +6,9 @@ export type Category = "nature" | "transport" | "infrastructure" | "society";
 /** How the web app draws a layer. */
 export type LayerStyle = "point" | "heat" | "line" | "fill";
 
+/** The collector keeps at most this many features per source (ADR 0006, 0024). */
+export const MAX_FEATURES = 8000;
+
 export interface GeoFeature {
   type: "Feature";
   geometry:
