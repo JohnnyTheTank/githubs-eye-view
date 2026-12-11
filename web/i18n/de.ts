@@ -73,6 +73,7 @@ export default {
     "panel.zoomTip": "Auf diese Ebene zoomen",
     "panel.zoomTo": "Auf {name} zoomen",
     "panel.aboutTip": "Infos zu dieser Ebene",
+    "panel.layerPage": "Seite zu dieser Ebene",
     "panel.about": "Infos zu {name}",
     "panel.remove": "{name} entfernen",
     "panel.merged": "Fasst {count} Datensätze zusammen",

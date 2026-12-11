@@ -73,6 +73,7 @@ export default {
     "panel.zoomTip": "Zoomer sur cette couche",
     "panel.zoomTo": "Zoomer sur {name}",
     "panel.aboutTip": "À propos de cette couche",
+    "panel.layerPage": "Page de cette couche",
     "panel.about": "À propos de {name}",
     "panel.remove": "Retirer {name}",
     "panel.merged": "Regroupe {count} jeux de données",

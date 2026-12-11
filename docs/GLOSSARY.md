@@ -267,6 +267,13 @@ A block of IP addresses announced in the internet's routing system (BGP).
 What a [Source](#source) becomes on the [Globe](#globe): one GeoJSON file, drawn with one [Style](#style), switchable in the
 [Layer panel](#layer-panel). Usually one source produces one layer; a [Merged layer](#merged-layer) combines several.
 
+### Layer page
+
+The static HTML page of one [Layer](#layer), written at build time to `layer/<id>/`: description, [Theme](#theme), count,
+[Upstream date](#upstream-date), source repositories with their licences, and a link that opens the layer on the
+[Globe](#globe). Readable without JavaScript. See [Layer pages](features/layer-pages.md) and
+[ADR 0047](adr/0047-static-layer-pages.md).
+
 ### Layer panel
 
 The sidebar of the [Globe](#globe): search, actions, the [Layers](#layer) on the map, the [Themes](#theme) and attribution.

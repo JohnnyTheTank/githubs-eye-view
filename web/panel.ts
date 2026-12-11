@@ -107,7 +107,12 @@ export function setupPanel(
         </p>`;
       })
       .join("");
-    return `<div class="about"><p>${esc(layerText(s).description)}</p><div class="legend" data-legend="${s.id}"></div>${items}</div>`;
+    // The static page exists for every layer with data, once built (ADR 0047); not on the development server.
+    const page =
+      s.count > 0
+        ? `<p class="small"><a href="layer/${esc(s.id)}/" target="_blank" rel="noopener">${esc(t("panel.layerPage"))} ↗</a></p>`
+        : "";
+    return `<div class="about"><p>${esc(layerText(s).description)}</p><div class="legend" data-legend="${s.id}"></div>${items}${page}</div>`;
   }
 
   /** What small and large stand for; only for a layer that is on the map and varies in size. */

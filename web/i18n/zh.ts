@@ -71,6 +71,7 @@ export default {
     "panel.zoomTip": "缩放至此图层",
     "panel.zoomTo": "缩放至{name}",
     "panel.aboutTip": "关于此图层",
+    "panel.layerPage": "此图层的页面",
     "panel.about": "关于{name}",
     "panel.remove": "移除{name}",
     "panel.merged": "合并自 {count} 个数据集",
