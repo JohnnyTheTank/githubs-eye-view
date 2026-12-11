@@ -47,6 +47,7 @@ export default {
     "panel.tourTip": "开始导览",
     "panel.themes": "主题",
     "panel.footData": "非商业项目。数据归所链接的各仓库及其上游来源所有。底图 © {openfreemap}、{osm} 贡献者。",
+    "panel.footToggle": "关于与法律信息",
     "panel.footSource": "源代码",
     "panel.footReport": "反馈问题或申请删除数据",
     "panel.footFeed": "Atom 订阅",

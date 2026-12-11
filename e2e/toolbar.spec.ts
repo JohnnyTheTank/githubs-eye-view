@@ -52,3 +52,15 @@ test("the place search flies to a place Photon found", async ({ page }) => {
   await expect.poll(async () => (await cameraOf(page)).lat, { timeout: 15_000 }).toBeCloseTo(50.94, 0);
   expect((await cameraOf(page)).lng).toBeCloseTo(6.96, 0);
 });
+
+test("the footer is closed at the start and opens to the notice and the links", async ({ page }) => {
+  await openSite(page, VIEW);
+  const foot = page.locator(".foot details");
+  await expect(foot).not.toHaveAttribute("open", "");
+  await expect(page.getByRole("link", { name: "Report or remove data" })).toBeHidden();
+
+  await foot.locator("summary").click();
+  await expect(foot).toHaveAttribute("open", "");
+  await expect(page.getByRole("link", { name: "Report or remove data" })).toBeVisible();
+  await expect(page.locator(".foot")).toContainText("A non-commercial project");
+});
