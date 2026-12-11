@@ -1,6 +1,6 @@
 # GitHub's Eye
 
-**A "god's eye view" of the world, built from more than 390 GitHub repositories that scrape it every day.**
+**A "god's eye view" of the world, built from more than 420 GitHub repositories that scrape it every day.**
 
 Flight paths, ships, ferries and rocket launches, but also the things nobody maps: bear sightings in Japan, broken
 McDonald's ice-cream machines, GPS jamming, Antarctic icebergs, power outages on four continents, UFO reports, rat

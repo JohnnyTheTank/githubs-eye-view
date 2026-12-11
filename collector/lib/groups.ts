@@ -42,8 +42,8 @@ export const GROUPS: Group[] = [
     "Flights at selected airports",
     "flights",
     "#7fd1ff",
-    "Departures and arrivals at Hong Kong, Tehran, Mauritius and Asunción.",
-    "hong-kong-flights tehran-airport-flights mauritius-flights asuncion-flights",
+    "Departures and arrivals at Hong Kong, Tehran, Mauritius, Asunción and Incheon.",
+    "hong-kong-flights tehran-airport-flights mauritius-flights asuncion-flights incheon-flights",
   ),
   g(
     "airport-delays",
@@ -177,7 +177,7 @@ export const GROUPS: Group[] = [
     "weather",
     "#818cf8",
     "Measured rain and temperature.",
-    "colombia-rain-stations nepal-rain-gauges sri-lanka-rain-gauges sri-lanka-weather taiwan-rain-gauges taiwan-weather-stations singapore-air-temperature",
+    "colombia-rain-stations nepal-rain-gauges sri-lanka-rain-gauges sri-lanka-weather taiwan-rain-gauges taiwan-weather-stations singapore-air-temperature nbri-rain-gauges chile-weather-stations",
   ),
   g(
     "tide-gauges",
@@ -185,7 +185,7 @@ export const GROUPS: Group[] = [
     "weather",
     "#22d3ee",
     "Tide gauges and next high tides.",
-    "japan-tide-gauges ireland-tides",
+    "japan-tide-gauges ireland-tides us-high-tides",
   ),
   g(
     "snow",
@@ -372,11 +372,11 @@ export const GROUPS: Group[] = [
   ),
   g(
     "us-hospital-admissions",
-    "US hospital admissions (flu, COVID)",
+    "US hospital admissions (flu, COVID, RSV)",
     "health",
     "#fda4af",
     "Weekly admissions per state.",
-    "us-flu-hospital-admissions us-covid-hospital-admissions",
+    "us-flu-hospital-admissions us-covid-hospital-admissions us-rsv-hospital-admissions",
   ),
   g(
     "restaurant-inspections",
@@ -418,7 +418,7 @@ export const GROUPS: Group[] = [
     "economy",
     "#5eead4",
     "Open positions from job boards.",
-    "philippines-job-openings sweden-it-job-ads france-apprenticeships",
+    "philippines-job-openings sweden-it-job-ads france-apprenticeships quant-finance-jobs tech-company-openings",
   ),
   g(
     "road-crashes",
@@ -438,11 +438,11 @@ export const GROUPS: Group[] = [
   ),
   g(
     "germany-respiratory-cases",
-    "Flu and RSV cases in Germany",
+    "Flu, RSV and COVID in Germany",
     "health",
     "#c4b5fd",
-    "Notified cases per state.",
-    "germany-influenza-cases germany-rsv-cases",
+    "Notified cases and incidence per state.",
+    "germany-influenza-cases germany-rsv-cases germany-covid-cases",
   ),
   g(
     "duty-pharmacies",
