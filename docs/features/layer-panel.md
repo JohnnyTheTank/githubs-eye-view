@@ -13,7 +13,8 @@
   clicking the name unfolds its layers.
 - Each layer: checkbox (the coloured dot), name, "n×" for a [Merged layer](../GLOSSARY.md#merged-layer), feature count, badges `loading`, `stale` and `no data`, ⌖ to zoom to it,
   and `i` for description, repository, unit, licence and data age.
-- The selection is remembered in `localStorage`.
+- The selection is remembered in `localStorage` and kept in the URL hash ([Share links](sharing.md)).
+- In a window too short for the whole panel, the panel scrolls as a whole; the page itself never scrolls.
 - On phones the panel is a sheet over the lower part of the screen and starts closed.
 
 **Code:** `web/panel.ts`, `web/index.html`, `web/style.css`.

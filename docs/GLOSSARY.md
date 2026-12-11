@@ -331,7 +331,8 @@ Tankers used to move sanctioned oil.
 
 ### Share link
 
-A URL that opens the map with a [Theme](#theme) or a set of [Layers](#layer). See [Share links](features/sharing.md).
+A URL that opens the map with a camera and a [Theme](#theme) or a set of [Layers](#layer). The address bar always
+holds one. See [Share links](features/sharing.md).
 
 ### SIGMET
 

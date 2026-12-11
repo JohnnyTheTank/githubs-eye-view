@@ -2,10 +2,10 @@ import * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import "./style.css";
-import { THEMES } from "../collector/lib/themes.ts";
 import { FEATURED } from "./config.ts";
 import { LayerStore } from "./layers.ts";
 import type { Catalogue, LayerEntry } from "./lib/catalogue.ts";
+import { hashWithSelection, layerIdsFor, readSelection, selectionParam } from "./lib/selection.ts";
 import { setupPanel } from "./panel.ts";
 import { setupPopups } from "./popup.ts";
 import { ago } from "./util.ts";
@@ -114,38 +114,29 @@ document.getElementById("collapse")!.addEventListener("click", () => showPanel(f
 document.getElementById("expand")!.addEventListener("click", () => showPanel(true));
 if (mobile.matches) panel.classList.add("hidden");
 window.addEventListener("resize", fitPadding);
+// The page itself never scrolls; this undoes a scroll the browser makes on its own, e.g. to show a focused element.
+window.addEventListener("scroll", () => window.scrollTo(0, 0));
 
 // ---------- boot ----------
-/** Links and remembered selections may name a source that is now part of a merged layer. */
-function layerIdsFor(ids: string[], layers: LayerEntry[]): string[] {
-  const alias = new Map(layers.flatMap((l) => l.sources.map((x) => [x.id, l.id] as const)));
-  return [...new Set(ids.map((id) => alias.get(id) ?? id))];
-}
-
-function initialLayers(layers: LayerEntry[]): string[] {
-  const params = new URLSearchParams(location.search);
-  const theme = params.get("theme");
-  if (theme && theme in THEMES) return layers.filter((s) => s.theme === theme).map((s) => s.id);
-  const list = params.get("layers");
-  if (list === "all") return layers.map((s) => s.id);
-  if (list) return layerIdsFor(list.split(","), layers);
+/** The selection the URL names (hash first, then the query of older links), else the remembered one, else highlights. */
+function initialLayers(layers: LayerEntry[]): { ids: string[]; fromUrl: boolean } {
+  const fromUrl =
+    readSelection(new URLSearchParams(location.hash.slice(1)), layers) ??
+    readSelection(new URLSearchParams(location.search), layers);
+  if (fromUrl) return { ids: fromUrl, fromUrl: true };
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "null");
-    if (Array.isArray(saved)) return layerIdsFor(saved, layers);
+    if (Array.isArray(saved)) return { ids: layerIdsFor(saved, layers), fromUrl: false };
   } catch {
     // a broken entry just means: start with the highlights
   }
-  return FEATURED;
+  return { ids: FEATURED, fromUrl: false };
 }
 
-/** A link that opens the map with the same layers and view. */
-function shareUrl(store: LayerStore, sources: LayerEntry[]): string {
-  const ids = [...store.enabled].sort();
-  const same = (other: string[]) => other.length === ids.length && other.every((id) => store.enabled.has(id));
-  const withData = (list: LayerEntry[]) => list.filter((s) => s.count > 0).map((s) => s.id);
-  const theme = Object.keys(THEMES).find((t) => same(withData(sources.filter((s) => s.theme === t))));
-  const query = same(withData(sources)) ? "?layers=all" : theme ? `?theme=${theme}` : `?layers=${ids.join(",")}`;
-  return `${location.origin}${location.pathname}${query}${location.hash}`;
+/** Writes the selection into the hash, next to the camera, and drops the query of older links. */
+function writeSelection(store: LayerStore, layers: LayerEntry[]) {
+  const hash = hashWithSelection(location.hash, selectionParam(store.enabled, layers));
+  history.replaceState(history.state, "", `${location.pathname}${hash}`);
 }
 
 async function boot() {
@@ -183,7 +174,8 @@ async function boot() {
   }
   const share = document.getElementById("share") as HTMLButtonElement;
   share.addEventListener("click", async () => {
-    const url = shareUrl(store, sources);
+    writeSelection(store, sources);
+    const url = location.href;
     try {
       await navigator.clipboard.writeText(url);
       share.textContent = "Copied";
@@ -195,10 +187,23 @@ async function boot() {
     }, 2000);
   });
 
-  store.set(initialLayers(sources), true);
-  // Remember the selection from now on (not the initial one, so a shared link does not overwrite it).
+  const initial = initialLayers(sources);
+  store.set(initial.ids, true);
+  writeSelection(store, sources);
+  // From now on the URL follows every change, and so does the remembered selection; a shared link is only
+  // remembered once the visitor changes it.
+  let last = [...store.enabled].sort().join(",");
   store.onChange(() => {
-    if (!location.search) localStorage.setItem(STORAGE_KEY, JSON.stringify([...store.enabled]));
+    const now = [...store.enabled].sort().join(",");
+    if (now === last) return;
+    last = now;
+    writeSelection(store, sources);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([...store.enabled]));
+  });
+  // A hash typed into the address bar, or Back and Forward, switches the layers too.
+  window.addEventListener("hashchange", () => {
+    const ids = readSelection(new URLSearchParams(location.hash.slice(1)), sources);
+    if (ids && ids.slice().sort().join(",") !== last) store.only(ids);
   });
   queueSpin();
 }

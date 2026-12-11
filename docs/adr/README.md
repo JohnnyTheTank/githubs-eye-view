@@ -23,3 +23,4 @@ Each ADR records one decision: the context, what we decided and what follows fro
 | [0016](0016-themes-in-the-layer-panel.md)            | Group layers by theme in the panel                       | Accepted |
 | [0017](0017-merged-layers.md)                        | Merge sources that show the same thing into one layer    | Accepted |
 | [0018](0018-use-unless-forbidden-in-writing.md)      | Use data unless reuse is forbidden in writing            | Accepted |
+| [0019](0019-selection-in-the-url-hash.md)            | Keep the layer selection in the URL hash                 | Accepted |

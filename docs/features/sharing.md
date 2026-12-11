@@ -1,18 +1,28 @@
 # Share links
 
-**What:** "Share" copies a link that opens the map with the same layers and camera.
+**What:** the address bar always holds a link to what is on screen: the camera and the layers, in the hash
+([ADR 0019](../adr/0019-selection-in-the-url-hash.md)). It changes with every move and every layer switched on or off,
+so copying the URL shares the view. "Share" copies the same link.
 
-| Link                 | Opens                  |
-| -------------------- | ---------------------- |
-| `?theme=flights`     | every layer of a theme |
-| `?layers=id1,id2`    | exactly these layers   |
-| `?layers=all`        | everything             |
-| `#view=zoom/lat/lon` | the camera             |
+| Hash part           | Opens                  |
+| ------------------- | ---------------------- |
+| `view=zoom/lat/lon` | the camera             |
+| `theme=flights`     | every layer of a theme |
+| `layers=id1,id2`    | exactly these layers   |
+| `layers=all`        | everything             |
+| `layers=none`       | an empty map           |
 
-Themes are `flights`, `ships`, `transit`, `space`, `hazards`, `weather`, `wildlife`, `environment`, `energy`, `internet`,
-`economy`, `health`, `security` and `culture`. Opening a shared link does not overwrite the visitor's remembered selection.
+Example: `#view=5/38/139&layers=bear-sightings`. The shortest form is written: `layers=all` when everything with data
+is on, `theme=…` when exactly one theme is, otherwise the list. Themes are `flights`, `ships`, `transit`, `space`,
+`hazards`, `weather`, `wildlife`, `environment`, `energy`, `internet`, `economy`, `health`, `security` and `culture`.
 
-**Code:** `web/main.ts` (`initialLayers`, `shareUrl`).
+- Older links with `?theme=…` or `?layers=…` in the query still open; the page moves the selection into the hash.
+- Editing the hash by hand, or Back and Forward, switches the layers.
+- Opening a shared link does not overwrite the visitor's remembered selection until they change the layers.
+- Old source ids of a [Merged layer](../GLOSSARY.md#merged-layer) are mapped to the merged layer.
+
+**Code:** `web/lib/selection.ts` (reading and writing the selection), `web/main.ts` (`initialLayers`,
+`writeSelection`).
 
 ## Star button
 

@@ -1,0 +1,48 @@
+/**
+ * The layer selection in the URL, next to MapLibre's camera (`#view=…&theme=flights`), so the address bar always holds
+ * a link to what is on screen. See docs/features/sharing.md.
+ */
+import type { LayerEntry } from "./catalogue.ts";
+
+/** Hash and query keys that carry a selection. */
+const KEYS = ["theme", "layers"] as const;
+
+/** Links and remembered selections may name a source that is now part of a merged layer. */
+export function layerIdsFor(ids: string[], layers: LayerEntry[]): string[] {
+  const alias = new Map(layers.flatMap((l) => l.sources.map((x) => [x.id, l.id] as const)));
+  return [...new Set(ids.map((id) => alias.get(id) ?? id))];
+}
+
+/** The selection a set of URL parameters names, or null when it names none. */
+export function readSelection(params: URLSearchParams, layers: LayerEntry[]): string[] | null {
+  const theme = params.get("theme");
+  if (theme) return layers.filter((s) => s.theme === theme).map((s) => s.id);
+  const list = params.get("layers");
+  if (list === null) return null;
+  if (list === "all") return layers.map((s) => s.id);
+  if (list === "" || list === "none") return [];
+  return layerIdsFor(list.split(","), layers);
+}
+
+/** The shortest parameter that names exactly these layers: everything, one theme, or the list. */
+export function selectionParam(enabled: ReadonlySet<string>, layers: LayerEntry[]): string {
+  const same = (other: string[]) => other.length === enabled.size && other.every((id) => enabled.has(id));
+  const withData = (list: LayerEntry[]) => list.filter((s) => s.count > 0).map((s) => s.id);
+  if (enabled.size === 0) return "layers=none";
+  if (same(withData(layers))) return "layers=all";
+  const themes = [...new Set(layers.map((s) => s.theme))];
+  const theme = themes.find((t) => same(withData(layers.filter((s) => s.theme === t))));
+  return theme ? `theme=${theme}` : `layers=${[...enabled].sort().join(",")}`;
+}
+
+/**
+ * The hash with the selection replaced and every other parameter (MapLibre's `view`) kept.
+ * Written unencoded, as MapLibre writes its own part, so the link stays readable.
+ */
+export function hashWithSelection(hash: string, param: string): string {
+  const parts = hash
+    .replace(/^#/, "")
+    .split("&")
+    .filter((p) => p && !KEYS.some((k) => p === k || p.startsWith(`${k}=`)));
+  return `#${[...parts, param].join("&")}`;
+}
