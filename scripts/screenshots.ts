@@ -18,7 +18,7 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /** Headline laid over the link preview, which is seen without any surrounding text. */
 const OVERLAY = `
-  document.querySelectorAll(".star, .place-search, .panel, .expand, .maplibregl-ctrl-bottom-right .maplibregl-ctrl-group")
+  document.querySelectorAll(".toolbar, .panel, .expand, .maplibregl-ctrl-bottom-right .maplibregl-ctrl-group")
     .forEach((el) => { el.style.display = "none"; });
   const box = document.createElement("div");
   box.style.cssText = "position:fixed;left:64px;top:0;bottom:0;width:470px;display:flex;flex-direction:column;"
@@ -37,6 +37,15 @@ const SHOTS = [
     width: 1600,
     height: 900,
     path: "/#view=2.1/32/10",
+    scheme: "dark",
+    script: "",
+  },
+  {
+    file: "docs/assets/globe-light.png",
+    width: 1600,
+    height: 900,
+    path: "/#view=2.1/32/10",
+    scheme: "light",
     script: "",
   },
   {
@@ -44,6 +53,7 @@ const SHOTS = [
     width: 1200,
     height: 630,
     path: "/#view=1.75/28/-32",
+    scheme: "dark",
     script: OVERLAY,
   },
 ];
@@ -52,7 +62,16 @@ async function main() {
   const profile = mkdtempSync(join(tmpdir(), "eye-shots-"));
   const chrome = spawn(
     CHROME,
-    ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--hide-scrollbars", "about:blank"],
+    [
+      "--headless=new",
+      "--remote-debugging-port=0",
+      `--user-data-dir=${profile}`,
+      "--hide-scrollbars",
+      // English, whatever the system's language: the site picks its language from the browser's.
+      "--lang=en-GB",
+      "--accept-lang=en-GB,en",
+      "about:blank",
+    ],
     { stdio: "ignore" },
   );
   try {
@@ -87,9 +106,14 @@ async function main() {
         ws.send(JSON.stringify({ id, method, params }));
       });
 
-    // Reduced motion keeps the globe from spinning, so the pictures are repeatable.
-    await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
     for (const shot of SHOTS) {
+      // Reduced motion keeps camera moves short, so the pictures are repeatable; the scheme follows the system.
+      await send("Emulation.setEmulatedMedia", {
+        features: [
+          { name: "prefers-reduced-motion", value: "reduce" },
+          { name: "prefers-color-scheme", value: shot.scheme },
+        ],
+      });
       const { width, height } = shot;
       await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: false });
       await send("Page.navigate", { url: "about:blank" });

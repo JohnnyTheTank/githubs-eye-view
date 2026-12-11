@@ -10,13 +10,18 @@ scrape it every day.**
 ![538 repositories](https://img.shields.io/badge/repositories-538-39d0ff)
 <!-- stats:end -->
 
-[![A dark 3D globe covered in flight paths and glowing data points](docs/assets/globe.png)](https://johnnythetank.github.io/githubs-eye-view/)
+<a href="https://johnnythetank.github.io/githubs-eye-view/">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/globe-light.png">
+    <img src="docs/assets/globe.png" alt="A 3D globe covered in flight paths and glowing data points, with the layer panel on the left and the toolbar top right">
+  </picture>
+</a>
 
 **[Open the live map →](https://johnnythetank.github.io/githubs-eye-view/)**
 
 Airspace closures and GPS jamming, the shadow fleet and ship positions, conflict events, air-raid alerts, sanctions,
-internet shutdowns and power outages, all on one dark globe. And the things nobody maps: bear sightings in Japan, broken
-McDonald's ice-cream machines, Antarctic icebergs, UFO reports and rat sightings in New York.
+internet shutdowns and power outages, all on one globe, dark or light. And the things nobody maps: bear sightings in
+Japan, broken McDonald's ice-cream machines, Antarctic icebergs, UFO reports and rat sightings in New York.
 
 ## Try these
 
@@ -26,11 +31,19 @@ McDonald's ice-cream machines, Antarctic icebergs, UFO reports and rat sightings
 - 🍦 [Broken McDonald's ice-cream machines](https://johnnythetank.github.io/githubs-eye-view/#layers=mcbroken)
 - 🧊 [Antarctic icebergs](https://johnnythetank.github.io/githubs-eye-view/#view=2/-70/0&layers=antarctic-icebergs)
 - 🚢 [Everything at sea](https://johnnythetank.github.io/githubs-eye-view/#theme=ships)
+- 🎯 [Everything around the Baltic Sea](https://johnnythetank.github.io/githubs-eye-view/#view=4/59/20&area=9,53,31,66)
 
-A first visit starts with a short tour. "Find a place…" flies to any town, street or sight. On the map, "What's new"
-shows only what appeared since yesterday, "Surprise me" flies to something random and a slider plays through the last
-two weeks. "Share" copies a link to the current view, or the code to [embed it](docs/features/embed.md) in your own
-page.
+A first visit starts with a short tour.
+
+- **Toolbar, top right:** "Find a place…" flies to any town, street or sight. "Only what's here" shows every layer
+  that has something in the part of the map on screen, cut down to it. "Share" copies a link to the current view, or
+  the code to [embed it](docs/features/embed.md) in your own page. The last two buttons switch the
+  [language](docs/features/languages.md) (English, Deutsch, Français, Español, Italiano, Português, 日本語, 中文) and
+  the [colour scheme](docs/features/colour-scheme.md) (automatic, light, dark).
+- **Panel, on the left:** "Highlights", "OSINT" and "Everything" pick the layers; "What's new" shows only what
+  appeared since yesterday, "Surprise me" flies to something random and "Tour" starts the tour again. Search finds a
+  layer by name, repository or theme.
+- **Bottom:** a slider plays through the last two weeks.
 
 Click a dot to see what it is and which repository it came from. The address bar always holds a link to what you see.
 
@@ -38,10 +51,19 @@ Click a dot to see what it is and which repository it came from. The address bar
 
 - **One lens across all themes:** the [OSINT button](docs/features/layer-panel.md) shows airspace, shipping, conflict,
   sanctions, internet and outage layers together.
+- **One area across all layers:** [Only what's here](docs/features/area-filter.md) filters every layer to the visible
+  part of the map; the link keeps the area.
 - **Provenance:** every popup links the repository the data came from.
 - **History:** a [time slider](docs/features/time-slider.md) plays through the last two weeks, and
   [daily archives](docs/features/archive.md) keep more.
 - **Raw data:** GeoJSON without a key, see [Use the data](#use-the-data).
+
+## For AI agents
+
+The page offers [agent tools](docs/features/agent-tools.md) through [WebMCP](https://github.com/webmachinelearning/webmcp):
+an AI agent in the browser can list and show layers, fly to a place, set filters, find things near a point and open
+their popups. Everything it does happens on screen, as if the visitor had clicked. Text from the repositories is
+marked as untrusted. For now this needs Chrome 149 or later with WebMCP switched on; other browsers load nothing.
 
 ## What is on the map
 
@@ -142,8 +164,9 @@ More in [Running locally](docs/topics/running-locally.md).
 - Data is used unless its repository or publisher forbids it in writing
   ([ADR 0018](docs/adr/0018-use-unless-forbidden-in-writing.md)). Many repositories name no licence; those are shown
   with attribution.
-- The place search sends what you type to [Photon](https://photon.komoot.io) (OpenStreetMap data); nothing else leaves
-  the page apart from map tiles ([ADR 0034](docs/adr/0034-place-search-through-photon.md)).
+- The place search, and an agent that flies to a place by name, send that name to [Photon](https://photon.komoot.io)
+  (OpenStreetMap data); nothing else leaves the page apart from map tiles
+  ([ADR 0034](docs/adr/0034-place-search-through-photon.md)).
 - **Want something gone?** [Open a removal request](https://github.com/JohnnyTheTank/githubs-eye-view/issues/new?template=remove-data.yml)
   (public, so please without personal data).
 
@@ -166,7 +189,8 @@ GitHub, Inc.**
 - [Glossary](docs/GLOSSARY.md): the single source of truth for project terms
 - [Architecture decisions](docs/adr/README.md)
 - [Features](docs/features/README.md)
-- [Topics](docs/topics/README.md), including [performance](docs/topics/performance.md)
+- [Topics](docs/topics/README.md), including [performance](docs/topics/performance.md) and the
+  [UI system](docs/topics/ui-system.md)
 - [Contributing](CONTRIBUTING.md)
 - [Security policy](SECURITY.md)
 
