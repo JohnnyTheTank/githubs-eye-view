@@ -18,8 +18,6 @@
   --accent-line: rgba(57, 208, 255, 0.5);
   --accent-glow: rgba(57, 208, 255, 0.6);
   --good: #3ee6a6;
-  --star: #ffd34d;
-  --star-bg: rgba(255, 211, 77, 0.1);
   --ring: 0 0 0 3px rgba(57, 208, 255, 0.18);
   /* A faint wash on hovered rows and resting buttons, and a stronger one on hovered ghost buttons. */
   --tint: rgba(255, 255, 255, 0.04);
@@ -33,6 +31,8 @@
   --h-lg: 36px;
   --h-md: 32px;
   --h-sm: 26px;
+  /* The panel's width on wide screens; web/panel-resize.ts changes it (ADR 0042). */
+  --panel-w: 360px;
   --font: "Space Grotesk", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, monospace;
 }
@@ -54,8 +54,6 @@
   --accent-line: rgba(10, 127, 174, 0.45);
   --accent-glow: rgba(10, 127, 174, 0.35);
   --good: #0c7d55;
-  --star: #c98a00;
-  --star-bg: rgba(201, 138, 0, 0.12);
   --ring: 0 0 0 3px rgba(10, 127, 174, 0.2);
   --tint: rgba(15, 30, 60, 0.035);
   --tint-strong: rgba(15, 30, 60, 0.07);
@@ -106,7 +104,7 @@ a:hover {
   top: 14px;
   left: 14px;
   bottom: 14px;
-  width: 360px;
+  width: var(--panel-w);
   max-width: calc(100vw - 28px);
   display: flex;
   flex-direction: column;
@@ -369,6 +367,9 @@ a:hover {
   flex: 1;
   min-height: 140px;
   overflow-y: auto;
+  /* Holds the hidden checkboxes and other absolutely placed parts of the list. Without it they are placed against the
+     panel, stick out below it far down an unfolded theme and give the panel a second scrollbar. */
+  position: relative;
   /* The chips of the layers on the map take whatever height the theme list leaves free; see panel.ts for their floor. */
   display: flex;
   flex-direction: column;
@@ -718,6 +719,47 @@ a:hover {
   display: none;
 }
 
+/* The handle on the panel's right edge: a thin line shows on hover, focus and while dragging. */
+.panel-resize {
+  position: absolute;
+  top: 30px;
+  bottom: 30px;
+  left: calc(14px + var(--panel-w) - 5px);
+  z-index: 3;
+  width: 10px;
+  cursor: col-resize;
+  touch-action: none;
+}
+.panel-resize::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 4px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--accent);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.panel-resize:hover::after,
+.panel-resize:focus-visible::after,
+.panel-resizing .panel-resize::after {
+  opacity: 0.8;
+}
+.panel-resize:focus-visible {
+  outline: none;
+}
+.panel.hidden ~ .panel-resize {
+  display: none;
+}
+/* While dragging, the pointer keeps its look over the map and no text gets selected. */
+.panel-resizing,
+.panel-resizing * {
+  cursor: col-resize !important;
+  user-select: none;
+}
+
 /* the "Layers" button is only needed while the panel is hidden */
 .panel:not(.hidden) ~ .expand {
   display: none;
@@ -729,8 +771,8 @@ a:hover {
   right: 56px;
   bottom: 40px;
   z-index: 3;
-  /* Never over the panel, which reaches 374px from the left. */
-  width: min(340px, calc(100vw - 440px));
+  /* Never over the panel, which reaches 14px + its width from the left. */
+  width: min(340px, calc(100vw - var(--panel-w) - 80px));
   padding: 12px 16px 14px;
   background: var(--panel);
   border: 1px solid var(--line);
@@ -762,7 +804,7 @@ a:hover {
 .timeline {
   position: absolute;
   /* Between the panel and the map controls. */
-  left: 390px;
+  left: calc(var(--panel-w) + 30px);
   right: 56px;
   bottom: 34px;
   z-index: 2;
@@ -820,6 +862,7 @@ a:hover {
 }
 .embed .panel,
 .embed .panel ~ .expand,
+.embed .panel-resize,
 .embed .toolbar {
   display: none;
 }
@@ -928,7 +971,7 @@ a:hover {
   color: var(--muted);
 }
 
-/* ---------- toolbar, top right: place search, area filter, share, star ---------- */
+/* ---------- toolbar, top right: place search, area filter, share, GitHub ---------- */
 .toolbar {
   position: fixed;
   top: calc(14px + env(safe-area-inset-top));
@@ -962,13 +1005,6 @@ a:hover {
 }
 .toolbar .btn {
   height: var(--h-md);
-}
-
-.star .ico {
-  color: var(--star);
-}
-.star:hover:not(:disabled) {
-  background: var(--star-bg);
 }
 
 /* "Only what's here": an icon while idle, with its words once the map has moved away from the filtered area. */
@@ -1159,6 +1195,10 @@ a:hover {
   }
   .panel.hidden {
     transform: translateY(110%);
+  }
+  /* The sheet always spans the screen. */
+  .panel-resize {
+    display: none;
   }
   .brand {
     padding: 10px 14px 6px;

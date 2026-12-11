@@ -37,6 +37,8 @@ export const en = {
   "panel.loadFailed": "The layer catalogue could not be loaded. Please reload.",
   "panel.updated": "{layers} layers · {datasets} datasets · collected {ago}",
   "panel.hide": "Hide panel",
+  "panel.resize": "Panel width",
+  "panel.resizeTip": "Drag to change the width · double-click to reset",
   "panel.searchLabel": "Search layers",
   "panel.searchPlaceholder": "Search layers: jamming, outage, bears…",
   "panel.highlights": "Highlights",

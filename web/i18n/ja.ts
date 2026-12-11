@@ -35,6 +35,8 @@ export default {
     "panel.loadFailed": "レイヤーカタログを読み込めませんでした。ページを再読み込みしてください。",
     "panel.updated": "{layers}レイヤー · {datasets}データセット · {ago}に収集",
     "panel.hide": "パネルを隠す",
+    "panel.resize": "パネルの幅",
+    "panel.resizeTip": "ドラッグで幅を変更 · ダブルクリックで元に戻す",
     "panel.searchLabel": "レイヤーを検索",
     "panel.searchPlaceholder": "レイヤーを検索：電波妨害、停電、クマ…",
     "panel.highlights": "ハイライト",

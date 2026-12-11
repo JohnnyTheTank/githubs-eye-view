@@ -30,6 +30,7 @@ import {
   selectionParam,
 } from "./lib/selection.ts";
 import { setupPanel } from "./panel.ts";
+import { setupPanelResize } from "./panel-resize.ts";
 import { setupPlaceSearch } from "./place-search.ts";
 import { setupPopups } from "./popup.ts";
 import { chosenScheme, currentScheme, onScheme, setupScheme } from "./scheme.ts";
@@ -77,7 +78,7 @@ function fitPadding() {
   map.setPadding({
     top: 0,
     right: 0,
-    left: open && !mobile.matches ? 380 : 0,
+    left: open && !mobile.matches ? panel.offsetWidth + 20 : 0,
     bottom: open && mobile.matches ? panel.offsetHeight : 0,
   });
 }
@@ -103,6 +104,7 @@ if (mobile.matches || embed) {
   panel.inert = true;
 }
 window.addEventListener("resize", fitPadding);
+setupPanelResize(document.getElementById("panel-resize")!, fitPadding);
 // The page itself never scrolls; this undoes a scroll the browser makes on its own, e.g. to show a focused element.
 window.addEventListener("scroll", () => window.scrollTo(0, 0));
 

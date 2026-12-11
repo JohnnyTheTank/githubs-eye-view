@@ -34,6 +34,8 @@ export default {
     "panel.loadFailed": "Impossibile caricare il catalogo dei livelli. Ricarica la pagina.",
     "panel.updated": "{layers} livelli · {datasets} dataset · raccolti {ago}",
     "panel.hide": "Nascondi pannello",
+    "panel.resize": "Larghezza del pannello",
+    "panel.resizeTip": "Trascina per cambiare la larghezza · doppio clic per ripristinarla",
     "panel.searchLabel": "Cerca livelli",
     "panel.searchPlaceholder": "Cerca livelli: disturbo GPS, blackout, orsi…",
     "panel.highlights": "In evidenza",

@@ -34,6 +34,8 @@ export default {
     "panel.loadFailed": "无法加载图层目录，请刷新页面。",
     "panel.updated": "{layers} 个图层 · {datasets} 个数据集 · 采集于{ago}",
     "panel.hide": "隐藏面板",
+    "panel.resize": "面板宽度",
+    "panel.resizeTip": "拖动以调整宽度 · 双击恢复默认",
     "panel.searchLabel": "搜索图层",
     "panel.searchPlaceholder": "搜索图层：干扰、停电、熊…",
     "panel.highlights": "精选",

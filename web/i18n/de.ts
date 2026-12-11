@@ -34,6 +34,8 @@ export default {
     "panel.loadFailed": "Der Ebenenkatalog konnte nicht geladen werden. Bitte die Seite neu laden.",
     "panel.updated": "{layers} Ebenen · {datasets} Datensätze · gesammelt {ago}",
     "panel.hide": "Seitenleiste ausblenden",
+    "panel.resize": "Breite der Seitenleiste",
+    "panel.resizeTip": "Ziehen ändert die Breite · Doppelklick setzt sie zurück",
     "panel.searchLabel": "Ebenen durchsuchen",
     "panel.searchPlaceholder": "Ebenen suchen: Störsender, Ausfall, Bären…",
     "panel.highlights": "Highlights",
