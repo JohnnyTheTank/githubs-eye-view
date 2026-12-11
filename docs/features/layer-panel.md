@@ -14,6 +14,10 @@
 - Each layer: checkbox (the coloured dot), name, "n×" for a [Merged layer](../GLOSSARY.md#merged-layer), feature count, badges `loading`, `stale` and `no data`, ⌖ to zoom to it,
   and `i` for description, repository, unit, licence and the [Upstream date](../GLOSSARY.md#upstream-date). A layer is
   badged `stale` when all its sources are [Stale](../GLOSSARY.md#stale).
+- Under `i`, a layer that is on the map shows its size key: the value behind the smallest and the largest dot (areas:
+  faintest and strongest). Sizes cover the [Normalised value](../GLOSSARY.md#normalised-value) range, so `≤` and `≥`
+  mark outliers beyond it. A [Merged layer](../GLOSSARY.md#merged-layer) lists one span per dataset. Heat layers have no
+  key.
 - The footer links to the source code and to "Report or remove data" (the issue templates on GitHub).
 - The selection is remembered in `localStorage` and kept in the URL hash ([Share links](sharing.md)).
 - In a window too short for the whole panel, the panel scrolls as a whole; the page itself never scrolls.

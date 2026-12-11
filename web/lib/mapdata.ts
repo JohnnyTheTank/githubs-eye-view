@@ -21,24 +21,46 @@ export interface MapFile {
   ln?: [number, number, number[][]][];
   /** Polygons: [feature index, size, polygons of delta-encoded rings]. */
   pg?: [number, number, number[][][]][];
+  /** What the sizes stand for, one entry per source of the layer (a plain layer has one). */
+  r?: (Range | null)[];
+}
+
+/** The values behind the smallest and the largest size. */
+export interface Range {
+  lo: number;
+  hi: number;
+  /** Some values lie outside: the extremes are cut off. */
+  below?: boolean;
+  above?: boolean;
 }
 
 export const DETAIL_CHUNK = 250;
 const SCALE = 10_000;
 const TOLERANCE = 0.005; // degrees, about 500 m
 
-/** Sizes 0..100 from `value`, so marker sizes are comparable across layers. */
-export function sizes(features: Feature[]): number[] {
-  const vals = features.map((f) => f.properties?.value).filter((v): v is number => typeof v === "number");
-  if (vals.length === 0) return features.map(() => 35);
-  const sorted = [...vals].sort((a, b) => a - b);
+const valuesOf = (features: Feature[]) =>
+  features.map((f) => f.properties?.value).filter((v): v is number => typeof v === "number");
+
+/** The span of values that the sizes cover, or null when there is nothing to tell apart. */
+export function sizeRange(features: Feature[]): Range | null {
+  const sorted = valuesOf(features).sort((a, b) => a - b);
+  if (sorted.length === 0) return null;
   // Robust range: ignore the extreme 2 % so one outlier does not flatten everything else.
   const lo = sorted[Math.floor(sorted.length * 0.02)];
   const hi = sorted[Math.min(sorted.length - 1, Math.ceil(sorted.length * 0.98))];
+  if (lo === hi) return null;
+  return { lo, hi, ...(sorted[0] < lo && { below: true }), ...(sorted[sorted.length - 1] > hi && { above: true }) };
+}
+
+/** Sizes 0..100 from `value`, so marker sizes are comparable across layers. */
+export function sizes(features: Feature[]): number[] {
+  if (valuesOf(features).length === 0) return features.map(() => 35);
+  const range = sizeRange(features);
   return features.map((f) => {
     const v = f.properties?.value;
     if (typeof v !== "number") return 35;
-    return hi === lo ? 50 : Math.round(Math.max(0, Math.min(1, (v - lo) / (hi - lo))) * 100);
+    if (!range) return 50;
+    return Math.round(Math.max(0, Math.min(1, (v - range.lo) / (range.hi - range.lo))) * 100);
   });
 }
 
@@ -105,7 +127,11 @@ function ring(r: Pos[]): number[] {
   return packLine(s.length >= 4 ? s : r);
 }
 
-export function encodeLayer(features: Feature[], size: number[] = sizes(features)): MapFile {
+export function encodeLayer(
+  features: Feature[],
+  size: number[] = sizes(features),
+  ranges: (Range | null)[] = [sizeRange(features)],
+): MapFile {
   const c: number[] = [];
   const v: number[] = [];
   const index: number[] = [];
@@ -132,6 +158,7 @@ export function encodeLayer(features: Feature[], size: number[] = sizes(features
   }
   if (ln.length > 0) out.ln = ln;
   if (pg.length > 0) out.pg = pg;
+  if (ranges.some((r) => r)) out.r = ranges;
   return out;
 }
 

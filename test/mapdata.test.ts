@@ -6,6 +6,7 @@ import {
   encodeLayer,
   type Feature,
   simplify,
+  sizeRange,
   sizes,
 } from "../web/lib/mapdata.ts";
 
@@ -91,5 +92,24 @@ describe("compact layer files", () => {
     const chunks = detailChunks(features);
     expect(chunks.map((c) => c.length)).toEqual([DETAIL_CHUNK, 1]);
     expect(chunks[1][0]).toEqual({ title: `${DETAIL_CHUNK}` });
+  });
+});
+
+describe("size range", () => {
+  const points = (...values: number[]) => values.map((value) => feature("Point", [1, 1], { value }));
+
+  it("names the values behind the smallest and largest size", () => {
+    expect(sizeRange(points(2, 5, 9))).toEqual({ lo: 2, hi: 9 });
+  });
+
+  it("says when outliers are cut off", () => {
+    const many = Array.from({ length: 101 }, (_, i) => i);
+    expect(sizeRange(points(...many))).toEqual({ lo: 2, hi: 99, below: true, above: true });
+  });
+
+  it("is silent when all dots are alike", () => {
+    expect(sizeRange(points(3, 3))).toBeNull();
+    expect(sizeRange([feature("Point", [1, 1])])).toBeNull();
+    expect(encodeLayer(points(3, 3)).r).toBeUndefined();
   });
 });

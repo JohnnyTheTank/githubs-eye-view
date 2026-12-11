@@ -47,10 +47,10 @@ function writeCompact(out: string) {
   mkdirSync(join(out, "map"), { recursive: true });
   const counts = new Map<string, number>();
   for (const layer of plan().layers) {
-    const { features, size } = buildLayer(layer);
+    const { features, size, ranges } = buildLayer(layer);
     counts.set(layer.id, features.length);
     if (features.length === 0) continue;
-    writeFileSync(join(out, "map", `${layer.id}.json`), JSON.stringify(encodeLayer(features, size)));
+    writeFileSync(join(out, "map", `${layer.id}.json`), JSON.stringify(encodeLayer(features, size, ranges)));
     mkdirSync(join(out, "details", layer.id), { recursive: true });
     detailChunks(features).forEach((chunk, k) => {
       writeFileSync(join(out, "details", layer.id, `${k}.json`), JSON.stringify(chunk));
@@ -103,7 +103,7 @@ function dataDir(): Plugin {
           if (!built) return next();
           return send(
             compact[1] === "map"
-              ? encodeLayer(built.features, built.size)
+              ? encodeLayer(built.features, built.size, built.ranges)
               : (detailChunks(built.features)[Number(compact[3])] ?? []),
           );
         }

@@ -5,7 +5,7 @@
 import type { Group } from "../../collector/lib/groups.ts";
 import type { Theme } from "../../collector/lib/themes.ts";
 import type { Category, Manifest, ManifestEntry } from "../config.ts";
-import { type Feature, sizes } from "./mapdata.ts";
+import { type Feature, type Range, sizeRange, sizes } from "./mapdata.ts";
 
 export interface SourceInfo {
   id: string;
@@ -84,7 +84,10 @@ export function planLayers(manifest: Manifest, groups: Group[]): LayerEntry[] {
  * Concatenates the member features, marking each with its source. Sizes are computed per member, because
  * their values have different units.
  */
-export function mergeFeatures(members: Feature[][], dedupe?: Group["dedupe"]): { features: Feature[]; size: number[] } {
+export function mergeFeatures(
+  members: Feature[][],
+  dedupe?: Group["dedupe"],
+): { features: Feature[]; size: number[]; ranges: (Range | null)[] } {
   const features: Feature[] = [];
   const size: number[] = [];
   /** Kept points by whole degree, for the duplicate search. */
@@ -119,5 +122,5 @@ export function mergeFeatures(members: Feature[][], dedupe?: Group["dedupe"]): {
       size.push(own[k]);
     });
   });
-  return { features, size };
+  return { features, size, ranges: members.map(sizeRange) };
 }
