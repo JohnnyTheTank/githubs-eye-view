@@ -15,3 +15,20 @@
 - **Basemap:** [OpenFreeMap](https://openfreemap.org), © [OpenMapTiles](https://www.openmaptiles.org/),
   © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors. Shown in the map's attribution control.
 - **Name:** "GitHub's Eye" is an independent project and is not affiliated with or endorsed by GitHub, Inc.
+
+## Sources we do not use
+
+Rejected because reuse is not allowed or not clearly granted. Do not add them again without permission.
+
+| Data                                                                   | Why                                                           |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------- |
+| parkrun events                                                         | No licence; parkrun restricts reuse of its data               |
+| TeleGeography submarine cables                                         | TeleGeography licenses this data commercially                 |
+| PeeringDB data centres and exchange points                             | PeeringDB's acceptable use policy limits bulk republication   |
+| Thai, Selangor, Sarawak, Andhra reservoirs (global-reservoir-scrapers) | The repository says they must not (or not yet) be republished |
+| Concerts scraped from ticketing sites                                  | The ticketing sites' terms                                    |
+| Russian fuel availability from a bank's map API                        | No stated reuse terms                                         |
+| Australian casual jobs (workopia)                                      | Promotional sample of a commercial job board                  |
+| Maps of where people are stopped or detained                           | Privacy and safety                                            |
+
+Repositories without a licence file ("unspecified") have not been checked one by one against their original owners' terms.
