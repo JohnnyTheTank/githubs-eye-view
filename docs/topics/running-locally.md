@@ -11,12 +11,13 @@ npm run dev                                       # http://localhost:5173
 
 Other commands:
 
-| Command                          | What it does                                              |
-| -------------------------------- | --------------------------------------------------------- |
-| `npm run collect -- --only <id>` | Runs one source                                           |
-| `npm run docs:sources`           | Regenerates [docs/sources.md](../sources.md)              |
-| `npm run gazetteer`              | Rebuilds the [Gazetteer](../GLOSSARY.md#gazetteer) tables |
-| `npm test`                       | Unit tests (Vitest)                                       |
-| `npm run typecheck`              | TypeScript check                                          |
-| `npm run lint`                   | Biome                                                     |
-| `npm run build`                  | Production build into `dist/`, including the data files   |
+| Command                          | What it does                                                                  |
+| -------------------------------- | ----------------------------------------------------------------------------- |
+| `npm run collect -- --only <id>` | Runs one source                                                               |
+| `npm run docs:sources`           | Regenerates [docs/sources.md](../sources.md) and the numbers in the README    |
+| `npm run gazetteer`              | Rebuilds the [Gazetteer](../GLOSSARY.md#gazetteer) tables                     |
+| `npm run screenshots`            | Retakes the README and link-preview pictures (needs `npm run dev` and Chrome) |
+| `npm test`                       | Unit tests (Vitest)                                                           |
+| `npm run typecheck`              | TypeScript check                                                              |
+| `npm run lint`                   | Biome                                                                         |
+| `npm run build`                  | Production build into `dist/`, including the data files                       |

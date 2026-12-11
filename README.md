@@ -1,13 +1,55 @@
 # GitHub's Eye View
 
-**A "god's eye view" of the world, built from more than 480 GitHub repositories that scrape it every day.**
+**A "god's eye view" of the world, built from hundreds of GitHub repositories that scrape it every day.**
+
+[![Collect and deploy](https://github.com/JohnnyTheTank/githubs-eye-view/actions/workflows/collect.yml/badge.svg)](https://github.com/JohnnyTheTank/githubs-eye-view/actions/workflows/collect.yml)
+<!-- stats:start -->
+![300 layers](https://img.shields.io/badge/layers-300-39d0ff)
+![543 datasets](https://img.shields.io/badge/datasets-543-39d0ff)
+![484 repositories](https://img.shields.io/badge/repositories-484-39d0ff)
+<!-- stats:end -->
+
+[![A dark 3D globe covered in flight paths and glowing data points](docs/assets/globe.png)](https://johnnythetank.github.io/githubs-eye-view/)
+
+**[Open the live map →](https://johnnythetank.github.io/githubs-eye-view/)**
 
 Flight paths, ships, ferries and rocket launches, but also the things nobody maps: bear sightings in Japan, broken
 McDonald's ice-cream machines, GPS jamming, Antarctic icebergs, power outages on four continents, UFO reports, rat
 sightings in New York, air-raid alerts in Ukraine, wastewater pathogens, mosquito eggs in Taiwan, and much more, all on
-one dark 3D globe.
+one dark globe.
 
-**Live map:** https://johnnythetank.github.io/githubs-eye-view/
+## Try these
+
+- 🐻 [Bears in Japan](https://johnnythetank.github.io/githubs-eye-view/#view=5/38/139&layers=bear-sightings)
+- 📡 [GPS jamming from Eastern Europe to the Gulf](https://johnnythetank.github.io/githubs-eye-view/#view=4.2/32/45&layers=gps-jamming)
+- 🍦 [Broken McDonald's ice-cream machines](https://johnnythetank.github.io/githubs-eye-view/#layers=mcbroken)
+- 🧊 [Antarctic icebergs](https://johnnythetank.github.io/githubs-eye-view/#view=2/-70/0&layers=antarctic-icebergs)
+- 🚢 [Everything at sea](https://johnnythetank.github.io/githubs-eye-view/#theme=ships)
+
+Click a dot to see what it is and which repository it came from. The address bar always holds a link to what you see.
+
+## What is on the map
+
+<!-- themes:start -->
+| Theme | Layers | For example |
+|---|---:|---|
+| ✈️ Flights & airspace | 18 | Paths airliners actually flew, GPS jamming (daily) |
+| 🚢 Ships & seaways | 10 | Ship positions (AIS), Navigation warnings |
+| 🚆 Rail, road & city transit | 31 | Road closures and incidents, Free parking spaces |
+| 🛰️ Space & sky | 10 | Satellites overhead now, Aurora right now |
+| 🔥 Quakes, fires & floods | 16 | Lightning strikes, Earthquakes |
+| 🌊 Weather, water & snow | 26 | Antarctic icebergs, Reservoirs and dams |
+| 🐻 Wildlife | 19 | Bear sightings, Whale sightings |
+| 🌿 Air, land & farming | 28 | Air quality, Land and forest changes seen from space |
+| ⚡ Power & charging | 15 | Power outages, Electric car chargers |
+| 🌐 Internet & tech | 19 | VPN servers, Tor relays |
+| 💶 Prices, money & jobs | 26 | Fuel prices, Job openings |
+| 🩺 Health | 29 | Pharmacies on night duty, COVID in wastewater |
+| 🛡️ Conflict & safety | 14 | Ukraine air-raid alerts (7 days), Government travel warnings |
+| 🛸 City life & oddities | 39 | UFO sighting reports, Broken McDonald's ice-cream machines |
+<!-- themes:end -->
+
+Every layer with its repository and licence: **[source catalogue](docs/sources.md)**.
 
 ## How it works
 
@@ -17,11 +59,53 @@ git-scraping repos ──raw files──▶ collector (daily GitHub Action) ─�
 
 1. Every [source](docs/GLOSSARY.md#source) is a dataset in a public repository that keeps it fresh
    ([git scraping](docs/GLOSSARY.md#git-scraping)).
-2. The [collector](docs/features/collector.md) downloads each one and turns it into uniform GeoJSON.
-3. The [daily workflow](docs/features/daily-workflow.md) commits the [manifest](docs/GLOSSARY.md#manifest) and deploys the
-   [globe](docs/features/globe.md) together with the layer data.
+2. The [collector](docs/features/collector.md) downloads each one and turns it into uniform GeoJSON. A source that fails
+   keeps its last good data.
+3. The [daily workflow](docs/features/daily-workflow.md) commits the [manifest](docs/GLOSSARY.md#manifest) and deploys
+   the [globe](docs/features/globe.md) together with the layer data.
 
-The full list of sources, with repositories and licences, is in **[docs/sources.md](docs/sources.md)**.
+There is no server and no database.
+
+## Use the data
+
+The files behind the map are public, as GeoJSON, with no key:
+
+```bash
+curl -s https://johnnythetank.github.io/githubs-eye-view/data/manifest.json
+curl -s https://johnnythetank.github.io/githubs-eye-view/data/usgs-earthquakes.geojson
+```
+
+The data keeps the licence of its source. Details: [Using the data](docs/topics/using-the-data.md).
+
+## Add a source
+
+A source is one file, `collector/sources/<id>.ts`, and is picked up automatically:
+
+```ts
+import { compact, defineSource, point } from "../lib/define.ts";
+
+export default defineSource({
+  id: "usgs-earthquakes",
+  name: "Earthquakes M2.5+ (USGS)",
+  repo: "simonw/usgs-scraper",
+  category: "nature",
+  theme: "hazards",
+  description: "Every magnitude 2.5+ earthquake worldwide in the past day.",
+  async collect(ctx) {
+    const fc = await ctx.json(ctx.raw(this.repo, "main", "usgs.json"));
+    return compact(
+      fc.features.map((f: any) =>
+        point(f.geometry.coordinates[0], f.geometry.coordinates[1], { title: f.properties.place }),
+      ),
+    );
+  },
+});
+```
+
+The full checklist is in [Adding a source](docs/topics/adding-a-source.md). No time to write code?
+[Suggest a repository](https://github.com/JohnnyTheTank/githubs-eye-view/issues/new?template=suggest-source.yml).
+
+Does the map show your data? There is a [badge](docs/topics/badge.md) for your README.
 
 ## Run it locally
 
@@ -31,22 +115,42 @@ npm run restore   # current data from the live site (or: GITHUB_TOKEN=$(gh auth 
 npm run dev
 ```
 
-More in [Running locally](docs/topics/running-locally.md). To add a dataset, see [Adding a source](docs/topics/adding-a-source.md).
+More in [Running locally](docs/topics/running-locally.md).
+
+## Privacy, licences and removal
+
+- No private individuals on the map: names, handles and home addresses are dropped, and data about people is aggregated
+  ([ADR 0008](docs/adr/0008-privacy.md)).
+- Data is used unless its repository or publisher forbids it in writing
+  ([ADR 0018](docs/adr/0018-use-unless-forbidden-in-writing.md)). Many repositories name no licence; those are shown
+  with attribution.
+- **Want something gone?** [Open a removal request](https://github.com/JohnnyTheTank/githubs-eye-view/issues/new?template=remove-data.yml)
+  (public, so please without personal data).
+
+## FAQ
+
+**How current is it?** The collector reads every repository once a day. How current the data inside is depends on that
+repository.
+
+**Why is a layer empty or marked stale?** Its repository changed its format, moved a file or had nothing to report.
+[Tell us](https://github.com/JohnnyTheTank/githubs-eye-view/issues/new?template=broken-layer.yml).
+
+**Can I rely on it?** No. It is a window on public data, not a source for navigation, safety or money decisions.
+
+**Is this a GitHub product?** No. GitHub's Eye View is an independent project, **not affiliated with or endorsed by
+GitHub, Inc.**
 
 ## Documentation
 
 - [Glossary](docs/GLOSSARY.md): the single source of truth for project terms
 - [Architecture decisions](docs/adr/README.md)
 - [Features](docs/features/README.md)
-- [Performance](docs/topics/performance.md)
-- [Topics](docs/topics/README.md)
+- [Topics](docs/topics/README.md), including [performance](docs/topics/performance.md)
+- [Contributing](CONTRIBUTING.md)
 
 ## Credits and licence
 
-GitHub's Eye View is a non-commercial project.
-
-Code: MIT. Layer data belongs to the linked repositories and their upstream publishers. Gazetteer data from
-mledoze/countries (ODbL), US Census Bureau, OurAirports and GeoNames (CC BY 4.0). Basemap © OpenFreeMap, OpenMapTiles,
-OpenStreetMap contributors. Details in [Licences and attribution](docs/topics/licences-and-attribution.md).
-
-GitHub's Eye View is an independent project. It is **not affiliated with or endorsed by GitHub, Inc.**
+A non-commercial project. Code: [MIT](LICENSE); what that does not cover is in [NOTICE](NOTICE). Layer data belongs to
+the linked repositories and their upstream publishers. Gazetteer data from mledoze/countries (ODbL), US Census Bureau,
+OurAirports and GeoNames (CC BY 4.0). Basemap © OpenFreeMap, OpenMapTiles, OpenStreetMap contributors. Fonts: Space
+Grotesk and JetBrains Mono (OFL). Details in [Licences and attribution](docs/topics/licences-and-attribution.md).

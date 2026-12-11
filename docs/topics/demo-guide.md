@@ -29,4 +29,4 @@ Links with a zoom above 4 do not spin, so they stay where you put them.
 - Data is collected every day at 05:00 UTC by the [Daily workflow](../features/daily-workflow.md). GitHub may start
   scheduled runs late. To refresh by hand: repository → Actions → "Collect and deploy" → "Run workflow".
 - Some layers are naturally small or quiet (crocodiles, koalas, WHO outbreak news): their upstream repository has little data.
-- The basemap and fonts load from external services, so the demo needs an internet connection.
+- The basemap loads from an external service, so the demo needs an internet connection.

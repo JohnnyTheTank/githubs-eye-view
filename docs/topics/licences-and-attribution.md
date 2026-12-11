@@ -1,6 +1,6 @@
 # Licences and attribution
 
-- **Code** in this repository: MIT (see `LICENSE`).
+- **Code** in this repository: MIT (see `LICENSE`; `NOTICE` says what it does not cover).
 - **Layer data** belongs to the source repositories and their upstream publishers. Each layer links to its repository in
   the [Layer panel](../features/layer-panel.md) and in popups; the [Source catalogue](../sources.md) lists each repository's
   licence as reported by GitHub. "unspecified" means the repository has no licence file: we show its data with attribution
@@ -14,6 +14,9 @@
   cities from [GeoNames](https://www.geonames.org/) (CC BY 4.0).
 - **Basemap:** [OpenFreeMap](https://openfreemap.org), © [OpenMapTiles](https://www.openmaptiles.org/),
   © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors. Shown in the map's attribution control.
+- **Fonts:** [Space Grotesk](https://github.com/floriankarsten/space-grotesk) and
+  [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono), both SIL Open Font License 1.1, served with the site
+  ([ADR 0021](../adr/0021-self-hosted-fonts.md)).
 - **Name:** "GitHub's Eye View" is an independent project and is not affiliated with or endorsed by GitHub, Inc.
 
 ## Reuse policy
@@ -22,6 +25,13 @@ GitHub's Eye View is a non-commercial project. Data is used unless its repositor
 in writing ([ADR 0018](../adr/0018-use-unless-forbidden-in-writing.md)). Conditions that do not forbid our use
 ("attribution required", "non-commercial only") are met and recorded in the source's licence field. Anyone who reuses
 this map or its data commercially has to clear the rights themselves.
+
+## Requesting removal
+
+Publishers and people concerned can ask for data to be removed with a
+[removal request](https://github.com/JohnnyTheTank/githubs-eye-view/issues/new?template=remove-data.yml). Issues are
+public, so the request should not contain personal data. Also reachable through the "Report or remove data" link in the
+[Layer panel](../features/layer-panel.md).
 
 ## Sources we do not use
 

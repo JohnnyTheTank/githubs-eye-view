@@ -1,12 +1,12 @@
 # Features
 
-| Feature                                 | Summary                                               |
-| --------------------------------------- | ----------------------------------------------------- |
-| [Collector](collector.md)               | Downloads every source and writes uniform GeoJSON     |
-| [Source catalogue](source-catalogue.md) | 480+ daily-updated repositories in four categories    |
-| [Globe](globe.md)                       | Dark 3D globe with glowing data layers                |
-| [Layer panel](layer-panel.md)           | Themes, search, layers on the map, zoom to layer      |
-| [Popups](popups.md)                     | Click a dot to see what it is and where it comes from |
-| [Share links](sharing.md)               | Links that open a theme or a set of layers            |
-| [Idle spin](idle-spin.md)               | Slow rotation for demos and kiosks                    |
-| [Daily workflow](daily-workflow.md)     | Scheduled collection, commit and deploy               |
+| Feature                                 | Summary                                                 |
+| --------------------------------------- | ------------------------------------------------------- |
+| [Collector](collector.md)               | Downloads every source and writes uniform GeoJSON       |
+| [Source catalogue](source-catalogue.md) | Hundreds of daily-updated repositories, four categories |
+| [Globe](globe.md)                       | Dark 3D globe with glowing data layers                  |
+| [Layer panel](layer-panel.md)           | Themes, search, layers on the map, zoom to layer        |
+| [Popups](popups.md)                     | Click a dot to see what it is and where it comes from   |
+| [Share links](sharing.md)               | Links that open a theme or a set of layers              |
+| [Idle spin](idle-spin.md)               | Slow rotation for demos and kiosks                      |
+| [Daily workflow](daily-workflow.md)     | Scheduled collection, commit and deploy                 |

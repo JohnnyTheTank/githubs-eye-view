@@ -25,3 +25,4 @@ Each ADR records one decision: the context, what we decided and what follows fro
 | [0018](0018-use-unless-forbidden-in-writing.md)      | Use data unless reuse is forbidden in writing            | Accepted |
 | [0019](0019-selection-in-the-url-hash.md)            | Keep the layer selection in the URL hash                 | Accepted |
 | [0020](0020-name-github-s-eye-view.md)               | Call the project "GitHub's Eye View"                     | Accepted |
+| [0021](0021-self-hosted-fonts.md)                    | Serve the fonts with the site                            | Accepted |
