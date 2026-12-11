@@ -15,4 +15,5 @@
 | [Time slider](time-slider.md)           | Step or play through the last two weeks                  |
 | [Data archive](archive.md)              | Every day's data, and two weeks of it on the site        |
 | [Guided tour](tour.md)                  | Nine stops, on the first visit or by button              |
+| [Agent tools](agent-tools.md)           | AI agents in the browser work the map through WebMCP     |
 | [Daily workflow](daily-workflow.md)     | Scheduled collection, deploy on push, checks             |

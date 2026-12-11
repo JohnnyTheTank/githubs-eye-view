@@ -10,10 +10,12 @@ export const MIN_ZOOM = 4;
 export interface Here {
   /** Back to everywhere, with the layers that were on before the first filter. */
   off(): void;
+  /** Filters every layer with data to an area, by default the visible one, as the button does. */
+  on(area?: Area): void;
 }
 
 /** The part of the map the visitor sees: the canvas without the panel's padding, in degrees. */
-function visibleArea(map: MapLibre): Area {
+export function visibleArea(map: MapLibre): Area {
   const canvas = map.getCanvas();
   const { top = 0, right = 0, bottom = 0, left = 0 } = map.getPadding();
   const pad = { top, right, bottom, left };
@@ -78,11 +80,15 @@ export function setupHere(
     else store.setArea(undefined);
   }
 
+  function on(area = visibleArea(map)) {
+    before ??= [...store.enabled];
+    store.setArea(area, withData);
+  }
+
   button.addEventListener("click", () => {
     if (store.area && !moved()) return off();
     if (map.getZoom() < MIN_ZOOM) return;
-    before ??= [...store.enabled];
-    store.setArea(visibleArea(map), withData);
+    on();
   });
   map.on("moveend", render);
   store.onChange(() => {
@@ -92,5 +98,5 @@ export function setupHere(
     render();
   });
   render();
-  return { off };
+  return { off, on };
 }

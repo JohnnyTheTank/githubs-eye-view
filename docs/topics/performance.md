@@ -37,6 +37,8 @@ four times (measured with 293 datasets): 10 s, 48 frames per second.
 ## Rules
 
 - Keep [Featured layers](../GLOSSARY.md#featured-layers) small: they are what every visitor downloads.
+- Code that only some visitors need is loaded on demand: the [Agent tools](../GLOSSARY.md#agent-tool) are a separate
+  chunk fetched only in browsers with WebMCP (it still counts toward the program code budget).
 - Map files carry no text. Anything a popup needs belongs in the properties and reaches the browser through detail chunks.
 - At most six downloads run at once. Glow halos are hidden above 60 layers.
 - The panel updates once per frame and changes existing rows instead of rebuilding them.

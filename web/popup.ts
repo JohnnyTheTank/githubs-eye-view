@@ -7,7 +7,7 @@ import { colorOf, type LayerStore } from "./layers.ts";
 import { DETAIL_CHUNK, dataRoot } from "./lib/mapdata.ts";
 import { ago, dayLabel, esc, safeUrl } from "./util.ts";
 
-interface Hit {
+export interface Hit {
   layer: string;
   index: number;
   /** The past day that was on the map when this was picked. */
@@ -16,7 +16,8 @@ interface Hit {
 
 const chunks = new Map<string, Promise<Record<string, any>[]>>();
 
-function details(hit: Hit): Promise<Record<string, any>> {
+/** One feature's properties, from its detail chunk; chunks are fetched once. */
+export function details(hit: Hit): Promise<Record<string, any>> {
   const key = `${dataRoot(hit.day)}/details/${hit.layer}/${Math.floor(hit.index / DETAIL_CHUNK)}.json`;
   let chunk = chunks.get(key);
   if (!chunk) {
