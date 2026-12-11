@@ -30,6 +30,22 @@ const g = (
 export const GROUPS: Group[] = [
   // flights and airspace
   g(
+    "military-flights",
+    "Military flights",
+    "flights",
+    "#9fe870",
+    "Military and state aircraft in the air now, and routes of military transport flights.",
+    "military-aircraft-live military-transport-flights",
+  ),
+  g(
+    "shadow-fleet",
+    "Sanctioned and dark vessels",
+    "ships",
+    "#ff2f92",
+    "Sanctioned tankers heard on AIS or checked by satellite, and ships that radar saw without AIS.",
+    "sanctioned-tankers-ais norway-shadow-fleet dark-vessel-detections",
+  ),
+  g(
     "airline-routes",
     "Airline route networks",
     "flights",
@@ -400,8 +416,16 @@ export const GROUPS: Group[] = [
     "Reported conflict events",
     "security",
     "#ff2e2e",
-    "Strikes, attacks and other war events as reported, each labelled confirmed, disputed or unverified.",
-    "middle-east-conflict-events sudan-conflict-events",
+    "Strikes, attacks, interceptions and other war events as reported; most are not independently verified.",
+    "middle-east-conflict-events sudan-conflict-events liveuamap-strike-places frontline-news-events air-defence-interceptions",
+  ),
+  g(
+    "protests",
+    "Protests and strikes",
+    "security",
+    "#ff6ec7",
+    "Reported protests: world news, Iran, Italy, students and countries with unusual protest reporting.",
+    "gdelt-protest-hotspots iran-protests italy-protests student-protests protest-reporting-surges",
   ),
   // second round
   g(

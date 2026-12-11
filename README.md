@@ -5,9 +5,9 @@ scrape it every day.**
 
 <!-- stats:start -->
 [![Collect and deploy](https://github.com/JohnnyTheTank/githubs-eye-view/actions/workflows/collect.yml/badge.svg)](https://github.com/JohnnyTheTank/githubs-eye-view/actions/workflows/collect.yml)
-![307 layers](https://img.shields.io/badge/layers-307-39d0ff)
-![592 datasets](https://img.shields.io/badge/datasets-592-39d0ff)
-![526 repositories](https://img.shields.io/badge/repositories-526-39d0ff)
+![310 layers](https://img.shields.io/badge/layers-310-39d0ff)
+![605 datasets](https://img.shields.io/badge/datasets-605-39d0ff)
+![538 repositories](https://img.shields.io/badge/repositories-538-39d0ff)
 <!-- stats:end -->
 
 [![A dark 3D globe covered in flight paths and glowing data points](docs/assets/globe.png)](https://johnnythetank.github.io/githubs-eye-view/)
@@ -57,10 +57,10 @@ Click a dot to see what it is and which repository it came from. The address bar
 | 🐻 Wildlife | 20 | Bear sightings, Whale sightings |
 | 🌿 Air, land & farming | 29 | Air quality, Land and forest changes seen from space |
 | ⚡ Power & charging | 16 | Power outages, Electric car chargers |
-| 🌐 Internet & tech | 19 | VPN servers, Tor relays |
+| 🌐 Internet & tech | 20 | VPN servers, Tor relays |
 | 💶 Prices, money & jobs | 26 | Fuel prices, Job openings |
 | 🩺 Health | 29 | Pharmacies on night duty, COVID in wastewater |
-| 🛡️ Conflict & safety | 15 | Ukraine air-raid alerts (7 days), Government travel warnings |
+| 🛡️ Conflict & safety | 17 | Ukraine air-raid alerts (7 days), Government travel warnings |
 | 🛸 City life & oddities | 39 | UFO sighting reports, Broken McDonald's ice-cream machines |
 <!-- themes:end -->
 
