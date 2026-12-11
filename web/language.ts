@@ -91,6 +91,8 @@ export function setupLanguage(button: HTMLButtonElement, list: HTMLElement) {
 
   function render() {
     code.textContent = currentLang().toUpperCase();
+    // The name holds the visible text, so a voice-control user can say it (WCAG 2.5.3).
+    button.setAttribute("aria-label", `${t("lang.label")}: ${code.textContent}`);
     list.innerHTML = langs
       .map(
         (l, i) =>

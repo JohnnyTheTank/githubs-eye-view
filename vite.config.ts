@@ -28,6 +28,7 @@ import {
 } from "./web/lib/layer-page.ts";
 import { LENSES } from "./web/lib/lenses.ts";
 import { brief, detailChunks, encodeLayer, type Feature } from "./web/lib/mapdata.ts";
+import { buildIndex, type LayerTitles, type SearchIndexFile, type ShardFile } from "./web/lib/search.ts";
 import { lensLayers } from "./web/lib/selection.ts";
 import { type SeriesChunk, type SeriesIndex, seriesChunks } from "./web/lib/series.ts";
 
@@ -81,6 +82,20 @@ function countedCatalogue(built: Map<string, { count: number; fresh: number }>):
   return catalogue;
 }
 
+/** The titles of a layer's features in feature order, for the search index (ADR 0046). */
+const titlesOf = (id: string, features: Feature[]): LayerTitles => ({
+  id,
+  titles: features.map((f) => f.properties?.title),
+});
+
+/** Writes data/search/index.json and data/search/<bucket>.json: the titles of the latest data, for "Find a thing". */
+function writeSearch(out: string, layers: LayerTitles[]) {
+  const { files, index } = buildIndex(layers);
+  mkdirSync(join(out, "search"), { recursive: true });
+  writeFileSync(join(out, "search", "index.json"), JSON.stringify(index));
+  for (const [bucket, file] of files) writeFileSync(join(out, "search", `${bucket}.json`), JSON.stringify(file));
+}
+
 const GAZETTEER_DIR = resolve(import.meta.dirname, "collector", "gazetteer", "data");
 /** Cities this big name a hotspot (docs/features/hotspots.md). */
 const PLACE_MIN_POPULATION = 50_000;
@@ -120,6 +135,7 @@ function writeCompact(out: string) {
   const views = new Map<string, string>();
   const news: FeedInput[] = [];
   const summaries = new Map<string, Summary>();
+  const titles: LayerTitles[] = [];
   for (const layer of plan().layers) {
     const { features, size, ranges, fresh } = buildLayer(layer);
     counts.set(layer.id, { count: features.length, fresh: fresh.length });
@@ -134,6 +150,7 @@ function writeCompact(out: string) {
       count: features.length,
     });
     if (features.length === 0) continue;
+    titles.push(titlesOf(layer.id, features));
     writeFileSync(join(out, "map", `${layer.id}.json`), JSON.stringify(encodeLayer(features, size, ranges, fresh)));
     mkdirSync(join(out, "details", layer.id), { recursive: true });
     detailChunks(features).forEach((chunk, k) => {
@@ -142,6 +159,7 @@ function writeCompact(out: string) {
   }
   const catalogue = countedCatalogue(counts);
   writeFileSync(join(out, "layers.json"), JSON.stringify(catalogue));
+  writeSearch(out, titles);
   writeFileSync(join(out, "hotspots.json"), JSON.stringify(hotspotsOf(catalogue, (l) => buildLayer(l).features)));
   return { catalogue, views, news, summaries };
 }
@@ -313,6 +331,19 @@ function devCatalogue(): Catalogue {
   return countedCatalogue(new Map(counts));
 }
 
+/** Development only: the search index of the latest data, built once per collection run. */
+let devSearch: { files: Map<number, ShardFile>; index: SearchIndexFile } | undefined;
+let devSearchFor = 0;
+function devSearchIndex() {
+  const catalogue = plan();
+  const written = statSync(join(DATA_DIR, "manifest.json")).mtimeMs;
+  if (!devSearch || devSearchFor !== written) {
+    devSearch = buildIndex(catalogue.layers.map((l) => titlesOf(l.id, devLayer(l.id, catalogue)!.features)));
+    devSearchFor = written;
+  }
+  return devSearch;
+}
+
 /** Development only: the series of one layer, kept until the next collection run. */
 const seriesCache = new Map<string, Map<number, SeriesChunk>>();
 let seriesFor = 0;
@@ -377,6 +408,9 @@ function dataDir(): Plugin {
         if (/^[/\\]?hotspots\.json$/.test(rel))
           return send(hotspotsOf(devCatalogue(), (l) => devLayer(l.id)!.features));
         if (/^[/\\]?history[/\\]index\.json$/.test(rel)) return send({ days: historyDays() });
+        if (/^[/\\]?search[/\\]index\.json$/.test(rel)) return send(devSearchIndex().index);
+        const bucket = /^[/\\]?search[/\\](\d+)\.json$/.exec(rel);
+        if (bucket) return send(devSearchIndex().files.get(Number(bucket[1])) ?? {});
         if (/^[/\\]?series[/\\]index\.json$/.test(rel)) return send(devSeriesIndex());
         const series = /^[/\\]?series[/\\]([a-z0-9-]+)[/\\](\d+)\.json$/.exec(rel);
         if (series) {

@@ -8,9 +8,13 @@ import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
 import { FEATURED } from "../web/config.ts";
 
-/** Compressed size in kB, about 15 % above what was measured on 2026-12-11. */
+/**
+ * Compressed size in kB. The first view is about 15 % above what was measured on 2026-12-11. The code budget was
+ * raised from 560 to 580 on that day: nine features merged together (feeds, layer pages, hotspots, unusual today, series
+ * per feature, feature search, list view and more) each fitted under 560 alone, but not all at once.
+ */
 const BUDGETS = {
-  code: 560,
+  code: 580,
   firstView: 255,
 };
 

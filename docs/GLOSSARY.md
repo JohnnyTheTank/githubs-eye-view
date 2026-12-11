@@ -186,6 +186,11 @@ The [Layers](#layer) switched on for first-time visitors and by the "Highlights"
 
 An earthquake that people reported feeling (BMKG: "gempa dirasakan"), as opposed to every recorded event.
 
+### Find a thing
+
+The panel's second search mode: finds [Features](#feature) of any [Layer](#layer) by the words in their title and flies
+there. Uses the [Search index](#search-index). See [Find a thing](features/feature-search.md).
+
 ### FIR
 
 Flight Information Region: a block of airspace managed by one air traffic authority.
@@ -300,6 +305,12 @@ The sidebar of the [Globe](#globe): search, actions, the [Layers](#layer) on the
 
 A curated selection of [Layers](#layer) that cuts across [Themes](#theme), with its own button and [Share link](#share-link).
 The first one is the [OSINT](#osint) lens. Listed in `web/lib/lenses.ts` ([ADR 0037](adr/0036-osint-positioning.md)).
+
+### List view
+
+The list of what is in the visible part of the [Globe](#globe), opened with a button in the [Toolbar](#toolbar): the layers
+that are on, each with its nearest [Features](#feature) and a button to fly there and open the popup. It exists because the
+dots on the canvas cannot be reached by keyboard or screen reader. See [List view](features/list-view.md).
 
 ### Manifest
 
@@ -439,6 +450,11 @@ The legal list under which the US Treasury places an entry, usually aimed at one
 
 Floating brown seaweed that washes onto beaches.
 
+### Search index
+
+The titles of all [Features](#feature), written at build time to `data/search/` in 512 [bucket](features/feature-search.md)
+files and an `index.json`, and fetched one file per query ([ADR 0046](adr/0046-feature-search.md)).
+
 ### Series
 
 The value of one [Feature](#feature) on each of the last days, from the [Data archive](features/archive.md) (the
@@ -461,8 +477,8 @@ A warning to pilots of dangerous weather in an area.
 
 ### Size budget
 
-The largest compressed size the program code and the data of the first view may have, checked by `npm run size`. See
-[Performance](topics/performance.md#size-budget).
+The largest compressed size the program code (580 kB) and the data of the first view (255 kB) may have, checked by
+`npm run size`. See [Performance](topics/performance.md#size-budget).
 
 ### SNOTEL
 
@@ -541,7 +557,7 @@ The slider under the [Globe](#globe) that shows the layers of a past day from th
 ### Toolbar
 
 The pill at the top right of the [Globe](#globe): [Place search](#place-search), then icon buttons for the
-[Area filter](#area-filter), [Share links](#share-link) and the repository on GitHub, and after a divider the
+[Area filter](#area-filter), the [List view](#list-view), [Share links](#share-link) and the repository on GitHub, and after a divider the
 [UI language](#ui-language) and the [Colour scheme](#colour-scheme). See [UI system](topics/ui-system.md).
 
 ### Toll-equivalent vehicle

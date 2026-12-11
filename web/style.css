@@ -47,14 +47,14 @@
   --line-strong: rgba(20, 45, 80, 0.3);
   --text: #0f1a2a;
   --muted: #56677e;
-  --accent: #0a7fae;
-  --accent-hover: #086a91;
+  --accent: #076b94;
+  --accent-hover: #055a7e;
   --on-accent: #ffffff;
-  --accent-bg: rgba(10, 127, 174, 0.1);
-  --accent-line: rgba(10, 127, 174, 0.45);
-  --accent-glow: rgba(10, 127, 174, 0.35);
+  --accent-bg: rgba(7, 107, 148, 0.1);
+  --accent-line: rgba(7, 107, 148, 0.45);
+  --accent-glow: rgba(7, 107, 148, 0.35);
   --good: #0c7d55;
-  --ring: 0 0 0 3px rgba(10, 127, 174, 0.2);
+  --ring: 0 0 0 3px rgba(7, 107, 148, 0.2);
   --tint: rgba(15, 30, 60, 0.035);
   --tint-strong: rgba(15, 30, 60, 0.07);
   --scrollbar: #b8c4d4;
@@ -96,6 +96,13 @@ a {
 }
 a:hover {
   text-decoration: underline;
+}
+/* One visible focus indicator for everything that takes the keyboard, in both colour schemes (WCAG 2.4.7, 1.4.11): a
+   2px line in the accent colour, which has 3:1 against every surface it sits on. Controls with a look of their own
+   add to it below. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 /* ---------- panel ---------- */
@@ -216,7 +223,6 @@ a:hover {
   text-decoration: none;
 }
 .btn:focus-visible {
-  outline: none;
   border-color: var(--accent);
   box-shadow: var(--ring);
 }
@@ -303,7 +309,6 @@ a:hover {
   color: var(--text);
   font: inherit;
   font-size: 13px;
-  outline: none;
   transition:
     border-color 0.15s,
     box-shadow 0.15s;
@@ -574,6 +579,9 @@ a:hover {
   max-width: 190px;
 }
 .active-chip button + button {
+  /* At least 24 x 24 px to hit (WCAG 2.5.8). */
+  min-width: 24px;
+  min-height: 24px;
   padding: 3px 8px 3px 3px;
   color: var(--muted);
 }
@@ -686,6 +694,73 @@ a:hover {
 .item .count {
   font-family: var(--mono);
   font-size: 10.5px;
+  color: var(--muted);
+}
+/* Find a thing (docs/features/feature-search.md): the panel's second search mode takes the place of the layer list. */
+.modes {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.modes .btn {
+  flex: 1 1 0;
+}
+.find {
+  display: none;
+}
+.panel.finding .find {
+  display: block;
+}
+.panel.finding #browse,
+.panel.finding #results,
+.panel.finding #active,
+.panel.finding .btn-row {
+  display: none;
+}
+.find-status {
+  margin: 0;
+  padding: 4px 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+.find-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 8px;
+  align-items: center;
+  padding: 6px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.find-item:hover,
+.find-item.active {
+  background: var(--tint);
+}
+.find-item.active {
+  outline: 1px solid var(--accent-line);
+}
+.find-item .dot {
+  grid-row: span 2;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 10px var(--c);
+}
+.find-title,
+.find-layer {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.find-title {
+  font-size: 12.5px;
+  color: var(--text);
+}
+.find-layer {
+  font-size: 11px;
   color: var(--muted);
 }
 .item.disabled {
@@ -1000,6 +1075,9 @@ a:hover {
   right: 6px;
   top: 4px;
 }
+.pop:focus {
+  outline: none;
+}
 .pop-src {
   font-family: var(--mono);
   font-size: 10.5px;
@@ -1181,6 +1259,14 @@ a:hover {
 .place-search .field input:focus {
   border-color: transparent;
   box-shadow: none;
+}
+/* The whole toolbar pill is the field's focus indicator, not the input inside it. */
+.place-search .field input:focus-visible {
+  outline: none;
+}
+.toolbar:has(.place-search input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 .place-key {
   position: absolute;
@@ -1393,8 +1479,8 @@ a:hover {
   padding: 0 4px;
   border: 1px solid var(--line-strong);
   border-radius: 4px;
+  color: var(--muted);
   font-size: 10px;
-  opacity: 0.6;
 }
 
 @media (max-width: 700px) {
@@ -1513,4 +1599,171 @@ a:hover {
 /* A search replaces the theme list; the list of unusual layers makes way as well. */
 .scroll:has(#results:not([hidden])) .unusual {
   display: none;
+}
+
+/* ---------- list view: what is in view, for keyboards and screen readers (docs/features/list-view.md) ---------- */
+.list-view {
+  position: fixed;
+  /* Under the toolbar. */
+  top: calc(66px + env(safe-area-inset-top));
+  right: calc(14px + env(safe-area-inset-right));
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  width: 340px;
+  /* Leaves the map controls at the bottom right free. */
+  max-height: calc(100dvh - 66px - 150px);
+  background: var(--panel);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 20px 60px var(--shadow-strong);
+}
+.list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 10px 0 16px;
+}
+.list-head h2 {
+  margin: 0;
+  font-size: 16px;
+}
+.list-summary {
+  margin: 2px 16px 8px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+}
+.list-body {
+  overflow-y: auto;
+  padding: 0 8px 10px;
+  border-top: 1px solid var(--line);
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar) transparent;
+}
+.list-note {
+  margin: 8px 8px 4px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.list-group {
+  margin-top: 8px;
+}
+.list-group-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 4px 8px;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.list-dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--c);
+}
+.list-group-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.list-group-count {
+  flex: none;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 400;
+}
+.list-items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.list-item {
+  display: grid;
+  width: 100%;
+  gap: 1px;
+  padding: 6px 8px 6px 26px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.list-item:hover {
+  background: var(--tint-strong);
+}
+.list-title {
+  font-size: 13px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.list-label {
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.list-label:empty {
+  display: none;
+}
+.list-km {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10.5px;
+}
+.list-more {
+  margin: 2px 0 0 26px;
+}
+
+/* No keyboard shortcut hint to leave room for: the place search needs every pixel the toolbar's buttons leave it. */
+@media (hover: none) {
+  .place-search .field input {
+    padding-right: 10px;
+  }
+}
+
+@media (max-width: 700px) {
+  /* A sheet over the lower half of the map, like the layer panel. */
+  .list-view {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    height: 55dvh;
+    max-height: none;
+    border-radius: 16px 16px 0 0;
+  }
+  .list-body {
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  }
+  /* The sheet and the Layers button, and the slider, share the lower part of the screen. */
+  .listing .expand,
+  .listing .timeline {
+    display: none;
+  }
+  .list-item {
+    padding-block: 9px;
+  }
+}
+
+/* Motion only when the visitor has not asked for less (WCAG 2.3.3). MapLibre jumps instead of flying on its own. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

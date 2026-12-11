@@ -217,8 +217,8 @@ describe("shared look", () => {
   it("takes both colour schemes from web/style.css", () => {
     const tokens = colourTokens(css);
     expect(tokens.dark).toContain("--accent: #39d0ff");
-    expect(tokens.light).toContain("--accent: #0a7fae");
-    expect(tokens.dark).not.toContain("--accent: #0a7fae");
+    expect(tokens.light).toContain("--accent: #076b94");
+    expect(tokens.dark).not.toContain("--accent: #076b94");
     const out = layerStyles(tokens, []);
     expect(out).toContain(':root[data-scheme="light"]{');
     expect(out).toContain("@media (prefers-color-scheme: light){:root:not([data-scheme]){");

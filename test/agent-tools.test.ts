@@ -57,6 +57,8 @@ describe("tool definitions", () => {
     expect(by.list_layers.annotations?.readOnlyHint).toBe(true);
     expect(by.find_features.annotations?.untrustedContentHint).toBe(true);
     expect(by.open_feature.annotations?.untrustedContentHint).toBe(true);
+    expect(by.search_things.annotations?.readOnlyHint).toBe(true);
+    expect(by.search_things.annotations?.untrustedContentHint).toBe(true);
     expect(by.show_layers.annotations?.readOnlyHint).toBeUndefined();
   });
 });
