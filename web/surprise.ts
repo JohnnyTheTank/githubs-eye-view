@@ -32,6 +32,7 @@ export function setupSurprise(
     if (added && added !== s.id) store.set([added], false);
     if (added !== s.id) added = store.enabled.has(s.id) ? undefined : s.id;
     popups.close();
+    store.setOnlyNew(false);
     await store.show(s.id);
     const spot = store.randomSpot(s.id);
     if (turn !== latest || !spot) return;

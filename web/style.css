@@ -179,7 +179,8 @@ a:hover {
 .chip:hover {
   border-color: var(--accent);
 }
-#spin[aria-pressed="true"] {
+#spin[aria-pressed="true"],
+#whats-new[aria-pressed="true"] {
   border-color: var(--accent);
   color: var(--accent);
 }
@@ -393,6 +394,24 @@ a:hover {
   border-radius: 4px;
   background: rgba(57, 208, 255, 0.15);
   color: var(--accent);
+}
+.fresh {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: #3ee6a6;
+}
+.new-note {
+  margin: 0 0 6px;
+  font-size: 12px;
+  color: #3ee6a6;
+}
+.new-note button {
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
 }
 .about {
   flex-basis: 100%;
