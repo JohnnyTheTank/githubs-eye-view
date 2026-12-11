@@ -2,6 +2,7 @@
 
 import type { LngLatLike, MapGeoJSONFeature, Map as MapLibre, MapMouseEvent } from "maplibre-gl";
 import * as maplibregl from "maplibre-gl";
+import { icon } from "./icons.ts";
 import { colorOf, type LayerStore } from "./layers.ts";
 import { DETAIL_CHUNK, dataRoot } from "./lib/mapdata.ts";
 import { ago, dayLabel, esc, safeUrl } from "./util.ts";
@@ -57,7 +58,7 @@ export interface Popups {
   close(): void;
 }
 
-export function setupPopups(map: MapLibre, store: LayerStore, onOpen: () => void): Popups {
+export function setupPopups(map: MapLibre, store: LayerStore): Popups {
   const popup = new maplibregl.Popup({ closeButton: true, maxWidth: "340px", className: "eye-popup" });
 
   function render(hits: Hit[], at: number) {
@@ -68,9 +69,9 @@ export function setupPopups(map: MapLibre, store: LayerStore, onOpen: () => void
     const merged = s.sources.length > 1;
     const pager =
       hits.length > 1
-        ? `<div class="pop-pager"><button type="button" data-step="-1" aria-label="Previous">‹</button>
+        ? `<div class="pop-pager"><button type="button" class="btn btn-ghost btn-icon btn-sm" data-step="-1" aria-label="Previous">${icon("chevron-left")}</button>
            <span>${at + 1} of ${hits.length} here</span>
-           <button type="button" data-step="1" aria-label="Next">›</button></div>`
+           <button type="button" class="btn btn-ghost btn-icon btn-sm" data-step="1" aria-label="Next">${icon("chevron-right")}</button></div>`
         : "";
     node.innerHTML = `${head}<p class="pop-time">Loading details…</p>${pager}`;
     node.addEventListener("click", (e) => {
@@ -111,7 +112,6 @@ export function setupPopups(map: MapLibre, store: LayerStore, onOpen: () => void
   }
 
   const open = (at: LngLatLike, hits: Hit[]) => {
-    onOpen();
     popup.setLngLat(at).addTo(map);
     render(hits, 0);
   };

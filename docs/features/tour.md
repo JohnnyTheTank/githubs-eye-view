@@ -1,6 +1,6 @@
 # Guided tour
 
-**What:** the "Take the tour" button starts the [Guided tour](../GLOSSARY.md#guided-tour): nine stops, each with a short
+**What:** the "Tour" button in the panel starts the [Guided tour](../GLOSSARY.md#guided-tour): nine stops, each with a short
 text, its own layers and a camera position.
 
 It also starts by itself on the first visit ([ADR 0031](../adr/0031-tour-on-the-first-visit.md)): only when the map is

@@ -4,7 +4,6 @@
 
 - ▶ plays from the picked day to the latest data; from the oldest day when the latest is on screen.
 - The layers, their counts and the size key follow the day. A layer without data that day is empty.
-- The camera stops [spinning](idle-spin.md) when the slider is used.
 - The link keeps the day as `day=2026-12-01` ([Share links](sharing.md)). A day older than two weeks shows the latest
   data.
 - Popups of past days show name, value, date and repository only ([ADR 0030](../adr/0030-popups-of-past-days.md)).

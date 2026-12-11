@@ -10,6 +10,7 @@ import "./style.css";
 import { styleBasemap } from "./basemap.ts";
 import { FEATURED } from "./config.ts";
 import { type Here, setupHere } from "./here.ts";
+import { fillIcons } from "./icons.ts";
 import { LayerStore } from "./layers.ts";
 import { type Area, areaIn, areaParam } from "./lib/area.ts";
 import type { Catalogue, LayerEntry } from "./lib/catalogue.ts";
@@ -23,6 +24,7 @@ import {
   lensLayers,
   onlyNewIn,
   readSelection,
+  sameIds,
   selectionParam,
 } from "./lib/selection.ts";
 import { setupPanel } from "./panel.ts";
@@ -42,6 +44,7 @@ const embed = isEmbed(location.search);
 document.body.classList.toggle("embed", embed);
 /** Read before the map writes its camera into the address. */
 const arrivedWithHash = location.hash !== "";
+fillIcons();
 
 maplibregl.setWorkerUrl(workerUrl);
 
@@ -87,51 +90,6 @@ map.on("style.load", () => {
   });
   styleBasemap(map);
 });
-
-// ---------- slow rotation until the visitor does something ----------
-const spinBtn = document.getElementById("spin") as HTMLButtonElement;
-// An embedded view stays where its author put it.
-let spinning = !embed && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-let spinQueued = false;
-/**
- * Always deferred: "moveend" also fires while another camera call is interrupting the rotation, and
- * starting a new ease from inside that call recurses until the page hangs.
- */
-function queueSpin() {
-  if (spinQueued) return;
-  spinQueued = true;
-  setTimeout(() => {
-    spinQueued = false;
-    spinStep();
-  }, 0);
-}
-function spinStep() {
-  if (!spinning || map.isMoving() || map.getZoom() > 4) return;
-  const c = map.getCenter();
-  c.lng -= 3;
-  map.easeTo({ center: c, duration: 1000, easing: (t: number) => t });
-}
-/**
- * Gestures only clear the flag: they interrupt the camera by themselves, and calling map.stop() during a
- * mousedown would also cancel the drag that is just starting.
- */
-function setSpin(on: boolean) {
-  const was = spinning;
-  spinning = on;
-  spinBtn.setAttribute("aria-pressed", String(on));
-  if (on && !was) queueSpin();
-}
-spinBtn.setAttribute("aria-pressed", String(spinning));
-spinBtn.addEventListener("click", () => {
-  setSpin(!spinning);
-  if (!spinning) map.stop();
-});
-map.on("moveend", queueSpin);
-// Arrow keys and +/- on the focused map move it too: the spin must not take over again afterwards.
-for (const ev of ["mousedown", "touchstart", "wheel", "keydown"] as const) {
-  map.getCanvasContainer().addEventListener(ev, () => setSpin(false), { passive: true });
-}
 
 // ---------- panel visibility ----------
 function showPanel(show: boolean) {
@@ -215,7 +173,6 @@ async function boot() {
   setupPanel(sources, store, {
     showEverywhere: () => here?.off(),
     zoomTo(id) {
-      setSpin(false);
       if (mobile.matches) showPanel(false);
       void store.show(id).then(() => {
         const b = store.loaded.get(id)?.bounds;
@@ -226,29 +183,22 @@ async function boot() {
       });
     },
   });
-  const popups = setupPopups(map, store, () => setSpin(false));
+  const popups = setupPopups(map, store);
   const days = await history;
-  const timeline = setupTimeline(document.getElementById("timeline")!, store, days, () => setSpin(false));
+  const timeline = setupTimeline(document.getElementById("timeline")!, store, days);
   setupPlaceSearch(document.getElementById("place-search") as HTMLFormElement, {
     map,
     onFly() {
-      setSpin(false);
       if (mobile.matches) showPanel(false);
     },
   });
-  here = setupHere(document.getElementById("here") as HTMLButtonElement, {
-    map,
-    store,
-    layers: sources,
-    onStart: () => setSpin(false),
-  });
+  here = setupHere(document.getElementById("here") as HTMLButtonElement, { map, store, layers: sources });
   setupSurprise(document.getElementById("surprise") as HTMLButtonElement, {
     map,
     store,
     popups,
     layers: sources,
     onFly() {
-      setSpin(false);
       if (mobile.matches) showPanel(false);
     },
   });
@@ -261,19 +211,26 @@ async function boot() {
     narrow: () => mobile.matches,
     onStart() {
       timeline.stop();
-      setSpin(false);
       if (mobile.matches) showPanel(false);
     },
   });
 
-  for (const b of document.querySelectorAll<HTMLButtonElement>("[data-preset]")) {
-    b.addEventListener("click", () => {
-      const preset = b.dataset.preset;
-      const lens = lensLayers(preset ?? "", sources);
-      if (lens.length > 0) return store.only(lens);
-      store.only(preset === "all" ? withData.map((s) => s.id) : preset === "none" ? [] : FEATURED);
-    });
-  }
+  /** The layers a preset button switches on: a lens, everything with data, or the highlights. */
+  const presetLayers = (preset: string) => {
+    const lens = lensLayers(preset, sources);
+    if (lens.length > 0) return lens;
+    return preset === "all" ? withData.map((s) => s.id) : FEATURED;
+  };
+  const presets = [...document.querySelectorAll<HTMLButtonElement>("[data-preset]")];
+  for (const b of presets) b.addEventListener("click", () => store.only(presetLayers(b.dataset.preset ?? "")));
+  /** A preset is pressed while the map shows exactly its layers, unfiltered. */
+  const markPresets = () => {
+    for (const b of presets) {
+      const ids = presetLayers(b.dataset.preset ?? "");
+      const exact = ids.length > 0 && !store.onlyNew && !store.area && sameIds(store.enabled, ids);
+      b.setAttribute("aria-pressed", String(exact));
+    }
+  };
   const whatsNew = document.getElementById("whats-new") as HTMLButtonElement;
   const withNew = withData.filter((s) => s.fresh).map((s) => s.id);
   whatsNew.hidden = withNew.length === 0;
@@ -293,10 +250,8 @@ async function boot() {
   const wanted = initial.fromUrl ? dayIn(urlParams(sources)) : undefined;
   if (wanted && days.includes(wanted)) void store.setDay(wanted);
   const area = initial.fromUrl ? areaIn(urlParams(sources)) : undefined;
-  if (area) {
-    setSpin(false);
-    store.setArea(area, initial.ids);
-  } else store.set(initial.ids, true);
+  if (area) store.setArea(area, initial.ids);
+  else store.set(initial.ids, true);
   writeSelection(store, sources);
   // From now on the URL follows every change, and so does the remembered selection; a shared link is only
   // remembered once the visitor changes it.
@@ -305,11 +260,13 @@ async function boot() {
   const state = () => stateOf([...store.enabled], store.onlyNew, store.day, store.area);
   let last = state();
   let shownDay = store.day;
+  markPresets();
   store.onChange(() => {
     // An open popup belongs to the day it was opened on.
     if (store.day !== shownDay) popups.close();
     shownDay = store.day;
     whatsNew.setAttribute("aria-pressed", String(store.onlyNew));
+    markPresets();
     const now = state();
     if (now === last) return;
     last = now;
@@ -341,7 +298,6 @@ async function boot() {
   });
   const visit = { link: arrivedWithHash || initial.fromUrl, embed };
   if (greetsWithTour(visit, (key) => localStorage.getItem(key), [STORAGE_KEY, TOUR_SEEN_KEY])) tour.start();
-  queueSpin();
 }
 
 boot().catch((e) => {

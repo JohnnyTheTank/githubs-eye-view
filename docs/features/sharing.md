@@ -2,7 +2,8 @@
 
 **What:** the address bar always holds a link to what is on screen: the camera and the layers, in the hash
 ([ADR 0019](../adr/0019-selection-in-the-url-hash.md)). It changes with every move and every layer switched on or off,
-so copying the URL shares the view. "Share" copies the same link and offers the code to
+so copying the URL shares the view. The share button in the [Toolbar](../GLOSSARY.md#toolbar) copies the same link,
+turns into a check mark for two seconds and opens a small note under the toolbar that offers the code to
 [embed](embed.md) the view.
 
 | Hash part           | Opens                            |
@@ -35,5 +36,5 @@ every layer with something new, and `area=…` alone every layer with data in th
 
 ## Star button
 
-A link in the top right corner opens the repository on GitHub, where visitors can star it. GitHub does not allow other
+The yellow star at the end of the [Toolbar](../GLOSSARY.md#toolbar) opens the repository on GitHub, where visitors can star it. GitHub does not allow other
 sites to set a star for the visitor.

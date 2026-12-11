@@ -1,7 +1,7 @@
 /** The place search under the star button (docs/features/place-search.md, ADR 0034). */
 import type { Map as MapLibre } from "maplibre-gl";
 import { type Place, parsePhoton, photonUrl } from "./lib/places.ts";
-import { esc } from "./util.ts";
+import { esc, isTypingTarget } from "./util.ts";
 
 const MIN_CHARS = 3;
 const WAIT_MS = 350;
@@ -121,5 +121,13 @@ export function setupPlaceSearch(form: HTMLFormElement, { map, onFly }: { map: M
   input.addEventListener("blur", () => setTimeout(() => form.classList.remove("open"), 150));
   input.addEventListener("focus", () => {
     if (places.length > 0 || !status.hidden) form.classList.add("open");
+  });
+  // "/" jumps into the field. Shift is allowed: many keyboards need it for the slash.
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || isTypingTarget(e.target)) return;
+    // Hidden in embed mode.
+    if (input.getClientRects().length === 0) return;
+    e.preventDefault();
+    input.focus();
   });
 }
