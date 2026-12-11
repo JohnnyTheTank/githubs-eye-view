@@ -6,6 +6,7 @@ export default defineSource({
   name: "TV channels per country",
   repo: "iptv-org/database",
   category: "society",
+  theme: "internet",
   description: "Number of TV channels on air in a country, from the iptv-org community database.",
   unit: "channels",
   color: "#48bfe3",

@@ -32,6 +32,7 @@ export default defineSource({
   name: "Reservoirs in Taiwan",
   repo: "MouMouHsu/taiwan-reservoirs",
   category: "infrastructure",
+  theme: "weather",
   description: "How full a major reservoir in Taiwan is, from the Water Resources Agency's latest reading.",
   unit: "% of capacity",
   color: "#00bbf9",

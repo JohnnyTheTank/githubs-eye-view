@@ -6,6 +6,7 @@ export default defineSource({
   name: "Québec emergency room occupancy",
   repo: "Arephan/quebec-er-wait-times",
   category: "society",
+  theme: "health",
   description: "How full the stretchers are in each emergency room in Québec, hour by hour.",
   unit: "% stretcher occupancy",
   color: "#4cc9f0",

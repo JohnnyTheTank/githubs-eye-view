@@ -15,6 +15,7 @@ export default defineSource({
   name: "Power outages in Germany",
   repo: "TobiX/flat-stoerungen",
   category: "infrastructure",
+  theme: "energy",
   description:
     "A power cut reported by a German grid operator to störungsauskunft.de in the last three days, or one still ongoing.",
   color: "#ffe14d",

@@ -10,6 +10,7 @@ export default defineSource({
   name: "Entergy outages by county",
   repo: "patricktrainer/entergy-outages",
   category: "infrastructure",
+  theme: "energy",
   description:
     "A county or parish in Entergy's service area (US Gulf South) where customers are without power right now.",
   unit: "customers out",

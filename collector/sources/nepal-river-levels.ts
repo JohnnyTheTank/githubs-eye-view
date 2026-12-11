@@ -7,6 +7,7 @@ export default defineSource({
   name: "River gauges in Nepal",
   repo: "prasidupadhya/nepal-hazard-map",
   category: "nature",
+  theme: "weather",
   description: "Latest water level at a river gauge of Nepal's hydrology department, compared with its warning level.",
   unit: "0 = below warning, 1 = warning, 2 = danger",
   color: "#34e4ea",

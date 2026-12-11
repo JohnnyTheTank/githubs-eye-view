@@ -8,6 +8,7 @@ export default defineSource({
   name: "Alagoas fire brigade call-outs",
   repo: "ajtga/fire-incidents",
   category: "society",
+  theme: "hazards",
   description: "Fires attended by the fire brigade of Alagoas, Brazil, in the past 30 days, counted per municipality.",
   unit: "fires (30 days)",
   color: "#ff7b00",

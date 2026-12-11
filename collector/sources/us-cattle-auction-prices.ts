@@ -19,6 +19,7 @@ export default defineSource({
   name: "Cattle auction prices (US)",
   repo: "AgEconTools/cattleprices",
   category: "nature",
+  theme: "environment",
   description: "The latest weekly auction price of a 500 to 600 pound steer calf in a US state.",
   unit: "$ per 100 lb",
   color: "#d8845f",

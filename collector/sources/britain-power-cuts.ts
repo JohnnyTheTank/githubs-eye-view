@@ -5,6 +5,7 @@ export default defineSource({
   name: "Power cuts in England & Wales",
   repo: "rvaughan/grid_watch",
   category: "infrastructure",
+  theme: "energy",
   description:
     "An unplanned power cut open right now on National Grid's distribution network (Midlands, South West England, South Wales).",
   color: "#fff04d",

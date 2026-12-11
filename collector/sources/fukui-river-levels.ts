@@ -21,6 +21,7 @@ export default defineSource({
   name: "River levels in Fukui (Japan)",
   repo: "code4fukui/waterlevel_fukui",
   category: "nature",
+  theme: "weather",
   description: "Latest water level at a river gauge in Japan's Fukui Prefecture.",
   unit: "m",
   color: "#5eead4",

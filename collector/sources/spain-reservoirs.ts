@@ -6,6 +6,7 @@ export default defineSource({
   name: "Reservoirs in Spain",
   repo: "Newtral-datos/embalses_automatico",
   category: "infrastructure",
+  theme: "weather",
   description: "How full a Spanish reservoir is according to the ministry's weekly hydrological bulletin.",
   unit: "% of capacity",
   color: "#2ec4ff",

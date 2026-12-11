@@ -51,6 +51,7 @@ export default defineSource({
   name: "Upcoming NFL games",
   repo: "nflverse/nfldata",
   category: "society",
+  theme: "culture",
   description: "Stadiums with an NFL game in the next five weeks, labelled with the next matchup.",
   unit: "games (5 weeks)",
   color: "#7bff00",

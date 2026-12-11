@@ -25,6 +25,7 @@ export default defineSource({
   name: "Wind and solar share in Europe",
   repo: "josepaulonunes/european-electricity-tracker",
   category: "infrastructure",
+  theme: "energy",
   description:
     "Share of a European grid's electricity demand covered by wind and solar over the latest 24 hours of data.",
   unit: "% of demand",

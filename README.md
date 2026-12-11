@@ -38,6 +38,7 @@ More in [Running locally](docs/topics/running-locally.md). To add a dataset, see
 - [Glossary](docs/GLOSSARY.md): the single source of truth for project terms
 - [Architecture decisions](docs/adr/README.md)
 - [Features](docs/features/README.md)
+- [Performance](docs/topics/performance.md)
 - [Topics](docs/topics/README.md)
 
 ## Credits and licence

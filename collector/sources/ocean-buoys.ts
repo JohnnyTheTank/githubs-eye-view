@@ -18,6 +18,7 @@ export default defineSource({
   name: "Ocean buoys and marine stations",
   repo: "gshaw/marine_data",
   category: "infrastructure",
+  theme: "weather",
   description: "A buoy or coastal weather station that is currently reporting to the US National Data Buoy Center.",
   color: "#00f5d4",
   license: "MIT",

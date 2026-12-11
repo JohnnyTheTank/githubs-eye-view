@@ -5,6 +5,7 @@ export default defineSource({
   name: "US parachute jumping areas",
   repo: "ddv5725910/3DWeather-Aviation-Data",
   category: "transport",
+  theme: "flights",
   description: "A published parachute jumping area in the United States that pilots are told to watch out for.",
   unit: "ft max altitude",
   color: "#f2ff59",

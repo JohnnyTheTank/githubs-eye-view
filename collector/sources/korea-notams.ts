@@ -6,6 +6,7 @@ export default defineSource({
   name: "Korean aviation notices",
   repo: "gdoomin/notam-json",
   category: "infrastructure",
+  theme: "flights",
   description:
     "A place in South Korea's flight region with notices to pilots (NOTAMs) in force, such as closures, outages or exercises.",
   unit: "notices",

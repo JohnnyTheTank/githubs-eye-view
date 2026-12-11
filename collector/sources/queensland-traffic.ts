@@ -30,6 +30,7 @@ export default defineSource({
   name: "Queensland road incidents",
   repo: "drzax/queensland-traffic-conditions",
   category: "transport",
+  theme: "transit",
   description:
     "A current roadworks site, hazard, flooded road, crash or closure on Queensland's roads, from QLDTraffic.",
   unit: "priority (1 low … 4 red alert)",

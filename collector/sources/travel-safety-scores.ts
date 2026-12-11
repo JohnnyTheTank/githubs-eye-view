@@ -5,6 +5,7 @@ export default defineSource({
   name: "Travel safety score",
   repo: "RiccardoDominici/IsItSafeToTravel",
   category: "society",
+  theme: "security",
   description:
     "A country's travel safety score from 1 (dangerous) to 10 (safe), combining conflict, crime, health, governance and official advisories.",
   unit: "score 1–10 (10 = safest)",

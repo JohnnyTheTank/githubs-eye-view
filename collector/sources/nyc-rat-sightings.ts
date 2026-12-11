@@ -11,6 +11,7 @@ export default defineSource({
   name: "NYC rat sightings",
   repo: "vitalcity-nyc/rat-map",
   category: "society",
+  theme: "wildlife",
   description: "A rat sighting reported to New York City's 311 line in the most recent months.",
   color: "#c2a878",
   style: "heat",

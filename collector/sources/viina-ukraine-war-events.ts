@@ -23,6 +23,7 @@ export default defineSource({
   name: "Ukraine war incidents (VIINA)",
   repo: "zhukovyuri/VIINA",
   category: "society",
+  theme: "security",
   description: "Places with war incidents reported by news media in the last three days of the invasion of Ukraine.",
   unit: "news reports (3 days)",
   color: "#ff9f1c",

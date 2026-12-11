@@ -21,6 +21,7 @@ export default defineSource({
   name: "City water reservoirs (Brazil)",
   repo: "fredferramenta/mananciais-data",
   category: "infrastructure",
+  theme: "weather",
   description:
     "Stored volume of a reservoir system that supplies drinking water to São Paulo, Belo Horizonte or Brasília.",
   unit: "% full",

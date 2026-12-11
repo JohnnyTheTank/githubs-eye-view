@@ -19,6 +19,7 @@ export default defineSource({
   name: "Daily ship calls at big ports",
   repo: "readingthenarrows/Narrows",
   category: "transport",
+  theme: "ships",
   description: "Cargo ships and tankers calling at major container ports on the latest reported day (IMF PortWatch).",
   unit: "port calls per day",
   color: "#e86bff",

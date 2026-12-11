@@ -7,6 +7,7 @@ export default defineSource({
   name: "US mass-layoff notices (WARN)",
   repo: "kadoa-org/layoffs-tracker",
   category: "society",
+  theme: "economy",
   description: "A WARN Act notice of a mass layoff or closure filed with a US state in the past 30 days.",
   unit: "employees affected",
   color: "#ff6f59",

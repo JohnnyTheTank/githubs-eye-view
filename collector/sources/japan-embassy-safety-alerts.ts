@@ -5,6 +5,7 @@ export default defineSource({
   name: "Japanese embassy safety alerts",
   repo: "metacog-osint/cordon",
   category: "society",
+  theme: "security",
   description: "Safety e-mails Japanese embassies sent to their citizens in each country in the past two weeks.",
   unit: "alerts (14 days)",
   color: "#ff8fab",

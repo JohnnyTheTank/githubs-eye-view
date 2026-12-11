@@ -12,6 +12,7 @@ export default defineSource({
   name: "Singapore EV chargers (live)",
   repo: "KCJJ0203/carpark-sg",
   category: "infrastructure",
+  theme: "energy",
   description: "A public EV charging site in Singapore with how many of its connectors are free right now.",
   unit: "free connectors",
   color: "#7cff6b",

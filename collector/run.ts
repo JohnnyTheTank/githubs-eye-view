@@ -24,6 +24,7 @@ export interface ManifestEntry {
   name: string;
   repo: string;
   category: SourceDef["category"];
+  theme: SourceDef["theme"];
   description: string;
   style: NonNullable<SourceDef["style"]>;
   color?: string;
@@ -114,6 +115,7 @@ async function main() {
         name: def.name,
         repo: def.repo,
         category: def.category,
+        theme: def.theme,
         description: def.description,
         style: def.style ?? "point",
         color: def.color,

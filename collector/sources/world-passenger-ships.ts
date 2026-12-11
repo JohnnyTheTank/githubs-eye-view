@@ -6,6 +6,7 @@ export default defineSource({
   name: "Cruise ships and ferries (AIS)",
   repo: OCEANUS_REPO,
   category: "transport",
+  theme: "ships",
   description:
     "Passenger ships, cruise liners and fast ferries broadcasting their position in the latest AIS snapshot.",
   unit: "knots",

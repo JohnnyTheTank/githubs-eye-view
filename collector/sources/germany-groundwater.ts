@@ -20,6 +20,7 @@ export default defineSource({
   name: "Groundwater levels (Germany)",
   repo: "oesst/groundwater-tracker",
   category: "nature",
+  theme: "weather",
   description: "A groundwater monitoring well in Germany, sized by how its latest level ranks against its own history.",
   unit: "percentile of past levels (0 = lowest, 100 = highest)",
   color: "#3d7bff",

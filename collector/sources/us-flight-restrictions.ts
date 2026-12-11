@@ -15,6 +15,7 @@ export default defineSource({
   name: "US temporary flight restrictions",
   repo: "ddv5725910/3DWeather-Aviation-Data",
   category: "infrastructure",
+  theme: "flights",
   description:
     "Airspace where the FAA currently restricts flying: wildfires, stadiums, VIP visits, space launches and security areas.",
   unit: "ft ceiling",

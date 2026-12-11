@@ -36,6 +36,7 @@ export default defineSource({
   name: "Iraq parallel-market dollar rate",
   repo: "HusseinKh90/Iraq-parallel-exchange-rate",
   category: "society",
+  theme: "economy",
   description:
     "Latest street-market price of one US dollar in Iraqi dinars in an Iraqi city, from local exchange channels.",
   unit: "IQD per US dollar",

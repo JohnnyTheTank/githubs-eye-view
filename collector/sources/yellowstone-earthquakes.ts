@@ -15,6 +15,7 @@ export default defineSource({
   name: "Yellowstone region earthquakes",
   repo: "richardsondev/yellowstone-seismic-events",
   category: "nature",
+  theme: "hazards",
   description:
     "An earthquake recorded by the University of Utah and Montana networks around Yellowstone and the Intermountain West in the past two weeks.",
   unit: "magnitude",

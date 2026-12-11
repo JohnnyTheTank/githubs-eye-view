@@ -19,6 +19,7 @@ export default defineSource({
   name: "Germany COVID in wastewater",
   repo: "robert-koch-institut/Abwassersurveillance_AMELAG",
   category: "society",
+  theme: "health",
   description: "Latest SARS-CoV-2 viral load measured at German sewage treatment plants.",
   unit: "thousand gene copies per litre",
   color: "#9ef01a",

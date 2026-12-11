@@ -5,6 +5,7 @@ export default defineSource({
   name: "Air quality around Tesla's Fremont plant",
   repo: "shinrajp/tesla-fremont-air",
   category: "nature",
+  theme: "environment",
   description:
     "An outdoor PurpleAir sensor near the Tesla factory in Fremont, California, with its EPA-corrected PM2.5 AQI of the past hour.",
   unit: "US AQI (PM2.5)",

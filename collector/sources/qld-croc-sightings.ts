@@ -5,6 +5,7 @@ export default defineSource({
   name: "Crocodile sightings in Queensland",
   repo: "stickland-ehp/scrape-qld-croc-sightings",
   category: "nature",
+  theme: "wildlife",
   description:
     "A crocodile sighting reported to the Queensland Government that wildlife officers are currently handling.",
   color: "#2ee86b",

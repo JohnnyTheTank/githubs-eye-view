@@ -18,6 +18,7 @@ export default defineSource({
   name: "European day-ahead power price forecast",
   repo: "Karel-deVries/power-forecast-live",
   category: "infrastructure",
+  theme: "energy",
   description:
     "Forecast day-ahead wholesale electricity price for the current hour in a European bidding zone (falls back to the day's average once the forecast day has passed).",
   unit: "€/MWh",

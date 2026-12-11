@@ -5,6 +5,7 @@ export default defineSource({
   name: "Queensland koala sightings",
   repo: "stickland-ehp/scrape-qld-koala-sightings",
   category: "nature",
+  theme: "wildlife",
   description: "The latest koala sightings reported to the Queensland government, with the animal's condition.",
   unit: "koalas",
   color: "#b8c4ff",

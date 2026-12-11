@@ -6,6 +6,7 @@ export default defineSource({
   name: "Power outages in Québec",
   repo: "hdoyle21/hydro_qc",
   category: "infrastructure",
+  theme: "energy",
   description: "A power outage or interruption in the latest snapshot of Hydro-Québec's outage map.",
   unit: "customers without power",
   color: "#ffd23f",

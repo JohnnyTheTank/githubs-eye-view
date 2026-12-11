@@ -18,6 +18,7 @@ export default defineSource({
   name: "Ships through the great straits",
   repo: "readingthenarrows/Narrows",
   category: "transport",
+  theme: "ships",
   description:
     "Ships that passed each major strait or canal on the latest reported day (IMF PortWatch, from AIS), with the weekly average.",
   unit: "ships per day",

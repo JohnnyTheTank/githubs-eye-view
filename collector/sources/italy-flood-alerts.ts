@@ -17,6 +17,7 @@ export default defineSource({
   name: "Flood and storm alerts (Italy)",
   repo: "pcm-dpc/DPC-Bollettini-Criticita-Idrogeologica-Idraulica",
   category: "nature",
+  theme: "hazards",
   description:
     "Today's alert level for floods, landslides and storms in one of Italy's civil protection warning zones.",
   unit: "0 = none, 1 = yellow, 2 = orange, 3 = red",

@@ -5,6 +5,7 @@ export default defineSource({
   name: "Queensland marine animal strandings",
   repo: "stickland-ehp/scrape-qld-marine-strandings",
   category: "nature",
+  theme: "wildlife",
   description: "A stranded sea turtle, dugong, dolphin or whale reported on the Queensland coast in recent months.",
   unit: "animals",
   color: "#2ee6c9",

@@ -238,6 +238,7 @@ export default defineSource({
   name: "Public cloud regions",
   repo: "tobilg/public-cloud-provider-ip-ranges",
   category: "infrastructure",
+  theme: "internet",
   description:
     "A data-centre region of AWS, Azure, Google Cloud or Oracle Cloud; bigger dots announce more public IPv4 address blocks.",
   unit: "IPv4 prefixes",

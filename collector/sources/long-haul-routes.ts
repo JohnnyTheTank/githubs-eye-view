@@ -54,6 +54,7 @@ export default defineSource({
   name: "Longest nonstop flights",
   repo: OVERHEAD_REPO,
   category: "transport",
+  theme: "flights",
   description: `Nonstop passenger routes longer than ${MIN_KM.toLocaleString("en-US")} km that were flown in the past 7 days.`,
   unit: "km",
   style: "line",

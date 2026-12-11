@@ -52,6 +52,7 @@ export default defineSource({
   name: "Paddleable rivers in western Germany",
   repo: "3ddruck12/flowtrail-pegel",
   category: "nature",
+  theme: "weather",
   description:
     "Whether a whitewater paddling section is too low, paddleable, high or dangerous, based on its river gauge.",
   unit: "1 too low, 2 barely, 3 good, 4 high, 5 dangerous",

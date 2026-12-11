@@ -10,6 +10,7 @@ export default defineSource({
   name: "Aurora right now",
   repo: "GefeiSHEN/NOAA-Aurora-Archive",
   category: "nature",
+  theme: "space",
   description:
     "The chance of seeing northern or southern lights overhead, from NOAA's latest short-term OVATION forecast.",
   unit: "% chance",

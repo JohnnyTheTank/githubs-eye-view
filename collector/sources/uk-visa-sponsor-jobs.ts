@@ -5,6 +5,7 @@ export default defineSource({
   name: "UK jobs at visa sponsors",
   repo: "urbanodx/uk-visa-sponsors-hiring",
   category: "society",
+  theme: "economy",
   description: "Open UK roles at employers licensed to sponsor work visas, counted by the employer's registered town.",
   unit: "open roles",
   color: "#ff66d9",

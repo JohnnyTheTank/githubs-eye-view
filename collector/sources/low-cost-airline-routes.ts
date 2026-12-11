@@ -41,6 +41,7 @@ export default defineSource({
   name: "Busiest low-cost airline routes",
   repo: OVERHEAD_REPO,
   category: "transport",
+  theme: "flights",
   description:
     "The most frequently flown routes of budget airlines (Ryanair, easyJet, Southwest, IndiGo, AirAsia …) in the past 7 days.",
   unit: "flights per week",

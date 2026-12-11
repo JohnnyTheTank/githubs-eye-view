@@ -6,6 +6,7 @@ export default defineSource({
   name: "Blocked websites by country",
   repo: "Yuix-Networks/blocked-sites-dataset",
   category: "society",
+  theme: "internet",
   description:
     "Number of domains OONI confirmed as blocked in a country during the latest full month (untested domains are not counted).",
   unit: "blocked domains",

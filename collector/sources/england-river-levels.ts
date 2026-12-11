@@ -8,6 +8,7 @@ export default defineSource({
   name: "River levels (England)",
   repo: "Cadarn/uk-ea-riverlevel-history",
   category: "nature",
+  theme: "weather",
   description: "An Environment Agency river gauge in England with its latest water level above the gauge's zero.",
   unit: "m above stage datum",
   color: "#00b4d8",

@@ -5,6 +5,7 @@ export default defineSource({
   name: "Earthquakes M2.5+ (USGS)",
   repo: "simonw/usgs-scraper",
   category: "nature",
+  theme: "hazards",
   description: "Every magnitude 2.5+ earthquake worldwide in the past day, as recorded by the USGS.",
   unit: "magnitude",
   color: "#ff6b3d",

@@ -19,6 +19,7 @@ export default defineSource({
   name: "Planned power cuts in Mauritius",
   repo: "MrSunshyne/mauritius-dataset-electricity",
   category: "infrastructure",
+  theme: "energy",
   description:
     "Planned electricity interruptions announced by the Central Electricity Board for today and the coming days, counted per district.",
   unit: "planned cuts",

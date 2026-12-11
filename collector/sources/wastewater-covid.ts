@@ -6,6 +6,7 @@ export default defineSource({
   name: "COVID-19 in US wastewater",
   repo: WASTEWATER_REPO,
   category: "society",
+  theme: "health",
   description: "Latest SARS-CoV-2 level in a US sewage treatment plant's wastewater (WastewaterSCAN).",
   unit: "level 1 = not detected … 6 = very high",
   color: "#f72585",

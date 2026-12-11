@@ -5,6 +5,7 @@ export default defineSource({
   name: "Tor relays per country",
   repo: "ipanalytics/Tor-Radar",
   category: "infrastructure",
+  theme: "internet",
   description: "Number of running Tor relays hosted in a country, with their exits and advertised bandwidth.",
   unit: "relays",
   color: "#9d4edd",

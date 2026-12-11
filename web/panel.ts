@@ -1,0 +1,176 @@
+/**
+ * The sidebar: what is on the map, themes to switch to, and a search over all layers.
+ * Rows are created once and then updated in place, so open descriptions and scroll position survive.
+ */
+import { THEMES, type Theme } from "../collector/lib/themes.ts";
+import type { ManifestEntry } from "./config.ts";
+import { colorOf, type LayerStore } from "./layers.ts";
+import { ago, esc } from "./util.ts";
+
+/** With more layers on than this, the "on the map" list shows a summary instead of one chip per layer. */
+const CHIP_LIMIT = 40;
+
+export function matches(s: ManifestEntry, q: string): boolean {
+  const theme = THEMES[s.theme]?.label ?? "";
+  const hay = `${s.name} ${s.description} ${s.repo} ${s.unit ?? ""} ${theme}`.toLowerCase();
+  return q
+    .toLowerCase()
+    .split(/\s+/)
+    .every((w) => hay.includes(w));
+}
+
+export function setupPanel(sources: ManifestEntry[], store: LayerStore, actions: { zoomTo(id: string): void }) {
+  const browse = document.getElementById("browse")!;
+  const activeEl = document.getElementById("active")!;
+  const searchEl = document.getElementById("search") as HTMLInputElement;
+  const resultsEl = document.getElementById("results")!;
+  const byName = [...sources].sort((a, b) => a.name.localeCompare(b.name));
+  const inTheme = new Map<Theme, ManifestEntry[]>();
+  for (const s of byName) inTheme.set(s.theme, [...(inTheme.get(s.theme) ?? []), s]);
+
+  function row(s: ManifestEntry): string {
+    const empty = s.count === 0;
+    return `
+      <li class="item ${empty ? "disabled" : ""}" data-row="${s.id}" style="--c:${colorOf(s)}">
+        <label>
+          <input type="checkbox" data-id="${s.id}" ${empty ? "disabled" : ""} />
+          <span class="dot"></span>
+          <span class="name">${esc(s.name)}</span>
+          <span class="badge" hidden></span>
+          <span class="count">${s.count.toLocaleString()}</span>
+        </label>
+        <button type="button" class="mini" data-zoom="${s.id}" title="Zoom to this layer" aria-label="Zoom to ${esc(s.name)}" ${empty ? "disabled" : ""}>⌖</button>
+        <button type="button" class="mini" data-about="${s.id}" title="About this layer" aria-label="About ${esc(s.name)}" aria-expanded="false">i</button>
+      </li>`;
+  }
+
+  function about(s: ManifestEntry): string {
+    return `<div class="about">
+      <p>${esc(s.description)}</p>
+      <p class="small">
+        <a href="https://github.com/${esc(s.repo)}" target="_blank" rel="noopener">${esc(s.repo)} ↗</a>
+        ${s.unit ? ` · value: ${esc(s.unit)}` : ""}
+        ${s.license ? ` · licence: ${esc(s.license)}` : ""}
+        ${s.updatedAt ? ` · data from ${esc(ago(s.updatedAt))}` : ""}
+        ${s.status === "error" ? " · last update failed, showing older data" : ""}
+      </p></div>`;
+  }
+
+  browse.innerHTML = (Object.keys(THEMES) as Theme[])
+    .filter((t) => inTheme.has(t))
+    .map(
+      (t) => `
+      <section class="theme" data-theme="${t}">
+        <div class="theme-head">
+          <button type="button" class="theme-open" data-open="${t}" aria-expanded="false">
+            <span class="theme-icon">${THEMES[t].icon}</span>
+            <span class="theme-name">${THEMES[t].label}</span>
+            <span class="theme-count"></span>
+          </button>
+          <button type="button" class="theme-show" data-only="${t}" title="Show only this theme">Show</button>
+        </div>
+        <ul hidden></ul>
+      </section>`,
+    )
+    .join("");
+
+  function update() {
+    for (const li of document.querySelectorAll<HTMLElement>("[data-row]")) {
+      const id = li.dataset.row!;
+      const on = store.enabled.has(id);
+      li.classList.toggle("on", on);
+      li.querySelector("input")!.checked = on;
+      const badge = li.querySelector<HTMLElement>(".badge")!;
+      const s = store.byId.get(id)!;
+      const text = store.loading.has(id) ? "loading" : s.count === 0 ? "no data" : s.status === "error" ? "stale" : "";
+      badge.textContent = text;
+      badge.hidden = text === "";
+    }
+    for (const section of browse.querySelectorAll<HTMLElement>(".theme")) {
+      const list = inTheme.get(section.dataset.theme as Theme)!;
+      const on = list.filter((s) => store.enabled.has(s.id)).length;
+      section.querySelector(".theme-count")!.textContent = on ? `${on}/${list.length}` : String(list.length);
+      section.classList.toggle("on", on > 0);
+    }
+
+    const on = byName.filter((s) => store.enabled.has(s.id));
+    const things = [...store.loaded.values()].reduce((a, b) => a + b.count, 0);
+    const chips =
+      on.length > CHIP_LIMIT
+        ? ""
+        : on
+            .map(
+              (s) => `<span class="active-chip" style="--c:${colorOf(s)}">
+                <button type="button" data-zoom="${s.id}" title="Zoom to ${esc(s.name)}">${esc(s.name)}</button>
+                <button type="button" data-off="${s.id}" aria-label="Remove ${esc(s.name)}">×</button>
+              </span>`,
+            )
+            .join("");
+    const head = on.length
+      ? `<strong>${on.length}</strong> of ${sources.length} layers · <strong>${things.toLocaleString()}</strong> things`
+      : "Nothing on the map yet. Pick a theme below.";
+    activeEl.innerHTML = `<p class="active-head">${head}</p>${chips ? `<div class="active-chips">${chips}</div>` : ""}`;
+
+    const bar = document.getElementById("progress")!;
+    const { total, done } = store.progress;
+    bar.hidden = total === 0;
+    bar.style.setProperty("--p", `${total ? Math.max(8, (done / total) * 100) : 0}%`);
+  }
+
+  function search() {
+    const q = searchEl.value.trim();
+    browse.hidden = q !== "";
+    resultsEl.hidden = q === "";
+    if (!q) {
+      resultsEl.innerHTML = "";
+      return;
+    }
+    const found = byName.filter((s) => matches(s, q));
+    const hidden = found.filter((s) => s.count > 0).map((s) => s.id);
+    resultsEl.innerHTML = found.length
+      ? `<div class="results-head"><span>${found.length} found</span>
+           <button type="button" class="theme-show" data-only-found="${hidden.join(",")}">Show all</button></div>
+         <ul>${found.map(row).join("")}</ul>`
+      : `<p class="empty">No layer matches “${esc(q)}”.</p>`;
+    update();
+  }
+
+  const panel = document.getElementById("panel")!;
+  panel.addEventListener("change", (e) => {
+    const t = e.target as HTMLInputElement;
+    if (t.dataset.id) store.set([t.dataset.id], t.checked);
+  });
+  panel.addEventListener("click", (e) => {
+    const t = (e.target as HTMLElement).closest<HTMLElement>("button");
+    if (!t) return;
+    const d = t.dataset;
+    if (d.open) {
+      const ul = t.closest(".theme")!.querySelector("ul")!;
+      if (!ul.firstElementChild)
+        ul.innerHTML = inTheme
+          .get(d.open as Theme)!
+          .map(row)
+          .join("");
+      ul.hidden = !ul.hidden;
+      t.setAttribute("aria-expanded", String(!ul.hidden));
+      update();
+    } else if (d.only) {
+      store.only(inTheme.get(d.only as Theme)!.map((s) => s.id));
+    } else if (d.onlyFound !== undefined) {
+      store.only(d.onlyFound.split(","));
+    } else if (d.off) {
+      store.set([d.off], false);
+    } else if (d.zoom) {
+      actions.zoomTo(d.zoom);
+    } else if (d.about) {
+      const li = t.closest("li")!;
+      const open = li.querySelector(".about");
+      if (open) open.remove();
+      else li.insertAdjacentHTML("beforeend", about(store.byId.get(d.about)!));
+      t.setAttribute("aria-expanded", String(!open));
+    }
+  });
+  searchEl.addEventListener("input", search);
+  store.onChange(update);
+  update();
+}

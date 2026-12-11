@@ -19,4 +19,4 @@ Other commands:
 | `npm test`                       | Unit tests (Vitest)                                       |
 | `npm run typecheck`              | TypeScript check                                          |
 | `npm run lint`                   | Biome                                                     |
-| `npm run build`                  | Production build into `dist/` (includes `data/`)          |
+| `npm run build`                  | Production build into `dist/`, including the data files   |

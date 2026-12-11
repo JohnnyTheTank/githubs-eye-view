@@ -6,6 +6,7 @@ export default defineSource({
   name: "US COVID hospital admissions",
   repo: "CDCgov/covid19-forecast-hub",
   category: "society",
+  theme: "health",
   description: "Weekly new hospital admissions with COVID-19 in each US state.",
   unit: "admissions per week",
   color: "#fb5607",

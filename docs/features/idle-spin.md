@@ -1,6 +1,7 @@
 # Idle spin
 
-**What:** the globe turns slowly westward while nobody touches it, which suits a demo screen. It pauses during dragging,
-zooming or touch, stops when a popup opens, and only runs below zoom 4. The "Spin" chip turns it on and off.
+**What:** the globe turns slowly westward until the visitor touches, drags, zooms or opens a popup, which suits a demo
+screen. It only runs below zoom 4, stays off for visitors who prefer reduced motion, and the "Spin" chip turns it on again.
 
-**Code:** `web/main.ts` (`spinStep`).
+**Code:** `web/main.ts` (`spinStep`, `queueSpin`). The next step is always deferred with a timer: starting an ease from
+inside another camera call recurses until the page hangs.

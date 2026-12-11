@@ -191,6 +191,7 @@ export default defineSource({
   name: "Spain fuel prices",
   repo: "AlejandroRHR/preciosEESS",
   category: "society",
+  theme: "economy",
   description:
     "Current diesel price at filling stations across Spain, from the Ministry for the Ecological Transition.",
   unit: "€/litre",

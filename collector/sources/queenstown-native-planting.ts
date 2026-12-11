@@ -24,6 +24,7 @@ export default defineSource({
   name: "Native tree planting (Queenstown, NZ)",
   repo: "qtn-community-tech-lab/whakatipu-planting-records",
   category: "nature",
+  theme: "environment",
   description: "Native plants that volunteers have put in the ground at a restoration site around Lake Wakatipu.",
   unit: "plants",
   color: "#6fe06a",

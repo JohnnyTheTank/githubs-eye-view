@@ -6,6 +6,7 @@ export default defineSource({
   name: "Measles cases, North America",
   repo: "sethmund/measles-map",
   category: "society",
+  theme: "health",
   description:
     "Confirmed measles cases this outbreak season in a Canadian province, Mexican state or US county (US health regions that are not a county are left out).",
   unit: "confirmed cases",

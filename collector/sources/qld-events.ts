@@ -5,6 +5,7 @@ export default defineSource({
   name: "Queensland tourism events",
   repo: "stickland-ehp/scrape-qld-events",
   category: "society",
+  theme: "culture",
   description: "A public event listed by Tourism & Events Queensland for the coming days.",
   color: "#f8961e",
   license: "unspecified",

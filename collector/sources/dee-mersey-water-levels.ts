@@ -21,6 +21,7 @@ export default defineSource({
   name: "Water levels on the Dee and Mersey (England)",
   repo: "jpolton/collect_river_levels",
   category: "nature",
+  theme: "weather",
   description: "A river, tide or groundwater gauge around Chester and Liverpool with its latest water level.",
   unit: "m",
   color: "#5ee6eb",

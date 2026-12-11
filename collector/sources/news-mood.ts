@@ -5,6 +5,7 @@ export default defineSource({
   name: "News mood by country",
   repo: "s-m-a-r-t-ism/Planet.Mood",
   category: "society",
+  theme: "security",
   description:
     "The average tone of a country's online news on the latest day (GDELT); bigger dots are less negative, smaller ones gloomier.",
   unit: "GDELT tone (negative = gloomy)",

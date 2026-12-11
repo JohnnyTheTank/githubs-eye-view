@@ -8,6 +8,7 @@ export default defineSource({
   name: "Fire hotspots in mainland Southeast Asia",
   repo: "piyaster11/thailand-pm25-watch",
   category: "nature",
+  theme: "hazards",
   description: "A fire seen by satellite in Thailand, Myanmar, Laos or Cambodia in the past 24 hours.",
   unit: "MW fire radiative power",
   color: "#ff7a1a",

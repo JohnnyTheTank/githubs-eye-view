@@ -64,6 +64,7 @@ export default defineSource({
   name: "Greek fuel prices",
   repo: "iMEdD-Lab/fuel_prices_data",
   category: "society",
+  theme: "economy",
   description: "Average pump price of a litre of unleaded 95 in a Greek prefecture on the latest observatory report.",
   unit: "€/litre",
   color: "#6ea8ff",

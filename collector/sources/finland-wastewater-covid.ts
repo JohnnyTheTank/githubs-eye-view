@@ -6,6 +6,7 @@ export default defineSource({
   name: "Finland COVID in wastewater",
   repo: "turvanen/jatevedet",
   category: "society",
+  theme: "health",
   description: "Latest SARS-CoV-2 RNA level at the wastewater plants in Finland's national surveillance.",
   unit: "normalised RNA count",
   color: "#80ffdb",

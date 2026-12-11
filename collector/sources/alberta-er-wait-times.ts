@@ -5,6 +5,7 @@ export default defineSource({
   name: "Alberta emergency wait times",
   repo: "ievsantillan/hss_ed-wait-times",
   category: "society",
+  theme: "health",
   description: "Estimated wait to see a doctor at emergency departments and urgent care centres in Alberta.",
   unit: "minutes",
   color: "#80ed99",

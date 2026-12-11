@@ -14,6 +14,7 @@ export default defineSource({
   name: "Power outages in Western Australia",
   repo: "wrignj08/lights-out",
   category: "infrastructure",
+  theme: "energy",
   description:
     "An area of Western Power's grid that is without electricity now, or has a planned interruption in the next two days.",
   unit: "customers affected",

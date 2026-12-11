@@ -6,6 +6,7 @@ export default defineSource({
   name: "Tor relays by country",
   repo: "socketz/tor-exit-nodes",
   category: "infrastructure",
+  theme: "internet",
   description: "Number of running Tor relays hosted in each country, and how many of them are exit nodes.",
   unit: "relays",
   color: "#b45cff",

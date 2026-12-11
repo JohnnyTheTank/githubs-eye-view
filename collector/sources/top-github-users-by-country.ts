@@ -31,6 +31,7 @@ export default defineSource({
   name: "Top GitHub developers per country",
   repo: "gayanvoice/top-github-users",
   category: "society",
+  theme: "internet",
   description:
     "Total public contributions of the most active GitHub users listed for a country (aggregated; no individual users shown).",
   unit: "public contributions",

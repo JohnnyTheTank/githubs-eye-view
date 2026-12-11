@@ -10,6 +10,7 @@ export default defineSource({
   name: "Jiu-jitsu tournaments",
   repo: "naifmardine/bjj-event-scraper",
   category: "society",
+  theme: "culture",
   description: "Cities hosting upcoming Brazilian jiu-jitsu competitions of the IBJJF, CBJJ and other federations.",
   unit: "upcoming tournaments",
   color: "#c1ff72",

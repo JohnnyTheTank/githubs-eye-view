@@ -32,6 +32,7 @@ export default defineSource({
   name: "Earthquakes (Philippines, PHIVOLCS scraper)",
   repo: "zekejulia/phivolcs-earthquake-data-scraper",
   category: "nature",
+  theme: "hazards",
   description:
     "An earthquake from the PHIVOLCS bulletin list during the past week, collected by an independent scraper.",
   unit: "magnitude",

@@ -23,6 +23,7 @@ export default defineSource({
   name: "Changes in protected nature (Spain, France)",
   repo: "Asensio94/centinela-natura",
   category: "nature",
+  theme: "environment",
   description:
     "Ground inside a protected Natura 2000 site in Cantabria or south-west France where satellites saw a change.",
   unit: "hectares",

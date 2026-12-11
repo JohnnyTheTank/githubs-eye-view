@@ -29,6 +29,7 @@ export default defineSource({
   name: "Naval warnings: exercises, launches, mines",
   repo: "metacog-osint/cordon",
   category: "society",
+  theme: "ships",
   description: "A sea area under a current navigational warning for military exercises, launches, mines or piracy.",
   color: "#ff3cac",
   license: "AGPL-3.0",

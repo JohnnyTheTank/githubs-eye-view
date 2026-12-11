@@ -5,6 +5,7 @@ export default defineSource({
   name: "Netflix #1 per country",
   repo: "dbready/netflix_top10",
   category: "society",
+  theme: "culture",
   description: "The most-watched Netflix TV show (and film) in a country in the latest weekly top 10.",
   color: "#e50914",
   license: "unspecified",

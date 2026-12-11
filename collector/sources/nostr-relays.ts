@@ -6,6 +6,7 @@ export default defineSource({
   name: "Nostr relays",
   repo: "permissionlesstech/georelays",
   category: "infrastructure",
+  theme: "internet",
   description: "Public Nostr relays that answered the latest crawl, grouped by the place their address maps to.",
   unit: "relays",
   color: "#b983ff",

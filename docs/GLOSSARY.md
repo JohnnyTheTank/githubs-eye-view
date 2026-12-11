@@ -29,10 +29,8 @@ Vehicles of one line arriving together, followed by a long gap.
 
 ### Category
 
-One of four groups a [Source](#source) belongs to: `nature` (environment, wildlife, geology, water, weather extremes),
-`transport` (aircraft, ships, trains, road traffic, shared bikes, space flight), `infrastructure` (energy, internet,
-communication, public services) and `society` (health, safety, culture, prices, oddities). Categories drive the sections
-and accent colours of the [Layer panel](#layer-panel).
+One of four broad groups a [Source](#source) belongs to: `nature`, `transport`, `infrastructure` and `society`. It sets
+the fallback colour and the sections of the [Source catalogue](#source-catalogue). The panel groups by [Theme](#theme).
 
 ### CBP port of entry
 
@@ -85,6 +83,10 @@ The wholesale electricity price fixed one day before delivery, per hour, in €/
 ### Debris hazard zone
 
 An area in which falling rocket stages may land.
+
+### Detail chunk
+
+A file with the popup properties of 250 [Features](#feature) of a [Layer](#layer), downloaded when one of them is clicked ([ADR 0015](adr/0015-compact-map-files.md)).
 
 ### DHW
 
@@ -207,12 +209,16 @@ What a [Source](#source) becomes on the [Globe](#globe): one GeoJSON file, drawn
 
 ### Layer panel
 
-The sidebar of the [Globe](#globe): [Categories](#category), a checkbox per [Layer](#layer), search, presets and attribution.
+The sidebar of the [Globe](#globe): search, actions, the [Layers](#layer) on the map, the [Themes](#theme) and attribution.
 
 ### Manifest
 
 `data/manifest.json`: the list of all [Layers](#layer) with name, repository, category, style, colour, unit, licence,
 feature count, [Status](#status) and timestamps. The [Globe](#globe) reads it first.
+
+### Map file
+
+The compact form of a [Layer](#layer) that the browser draws: positions and sizes, no text ([ADR 0015](adr/0015-compact-map-files.md)).
 
 ### MAX pass
 
@@ -240,8 +246,8 @@ The highest level a dam is meant to hold in normal operation.
 
 ### Normalised value
 
-`_v`, a number between 0 and 1 the [Globe](#globe) computes per [Layer](#layer) from `value` (2nd to 98th percentile), so
-marker sizes are comparable across layers with very different units.
+`_v`, a number between 0 and 1 computed per [Layer](#layer) from `value` (2nd to 98th percentile) at build time, so marker
+sizes are comparable across layers with very different units.
 
 ### Nostr relay
 
@@ -309,6 +315,10 @@ Floating brown seaweed that washes onto beaches.
 
 Tankers used to move sanctioned oil.
 
+### Share link
+
+A URL that opens the map with a [Theme](#theme) or a set of [Layers](#layer). See [Share links](features/sharing.md).
+
 ### SIGMET
 
 A warning to pilots of dangerous weather in an area.
@@ -366,6 +376,10 @@ Snow water equivalent: the depth of water the snowpack would make if melted.
 ### TFR
 
 Temporary Flight Restriction: US airspace that is closed or restricted for a limited time.
+
+### Theme
+
+The subject group a [Source](#source) belongs to in the [Layer panel](#layer-panel), such as flights, wildlife or prices. Listed in `collector/lib/themes.ts`. Not to be confused with the documentation topics in `docs/topics/`.
 
 ### Toll-equivalent vehicle
 

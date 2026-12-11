@@ -7,6 +7,7 @@ export default defineSource({
   name: "Airspace with GPS jamming warnings (EASA)",
   repo: "aviationmasters/aviationmasters-gnss-data",
   category: "transport",
+  theme: "flights",
   description:
     "A flight information region that the EU aviation safety agency lists as affected by satellite-navigation jamming or spoofing in the past 30 days.",
   style: "fill",

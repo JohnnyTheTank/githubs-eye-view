@@ -5,6 +5,7 @@ export default defineSource({
   name: "UFO sighting reports",
   repo: "dumbscif/wntr",
   category: "society",
+  theme: "culture",
   description:
     "A UFO/UAP sighting reported in the news in the last 30 days, placed at the named town; bigger dots have stronger evidence.",
   unit: "evidence grade (1 claim … 5 official)",

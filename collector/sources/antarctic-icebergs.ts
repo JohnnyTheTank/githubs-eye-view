@@ -21,6 +21,7 @@ export default defineSource({
   name: "Antarctic icebergs",
   repo: "Joel-hanson/Iceberg-locations",
   category: "nature",
+  theme: "weather",
   description: "The last reported position of a large named Antarctic iceberg tracked by the U.S. National Ice Center.",
   color: "#bfefff",
   license: "MIT",

@@ -6,6 +6,7 @@ export default defineSource({
   name: "Inflation by country",
   repo: "hikmahtech/quantamentry-inflation-data",
   category: "society",
+  theme: "economy",
   description: "Year-over-year consumer price inflation in a country, from its latest monthly print.",
   unit: "% per year",
   color: "#ff9d5c",

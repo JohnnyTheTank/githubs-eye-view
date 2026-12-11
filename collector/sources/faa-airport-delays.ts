@@ -14,6 +14,7 @@ export default defineSource({
   name: "US airports delayed or closed now",
   repo: "metacog-osint/cordon",
   category: "transport",
+  theme: "flights",
   description: "A US airport that the FAA currently lists with a ground stop, delay programme or closure.",
   unit: "min average delay",
   color: "#ffd23f",

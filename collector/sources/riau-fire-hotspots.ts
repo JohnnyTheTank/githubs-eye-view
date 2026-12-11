@@ -6,6 +6,7 @@ export default defineSource({
   name: "Fire hotspots in Riau (Sumatra)",
   repo: "roslynup/riau-hotspot-monitor",
   category: "nature",
+  theme: "hazards",
   description: "A heat source in the Riau area of Indonesia seen by NASA's VIIRS satellite sensors in recent days.",
   unit: "MW fire radiative power",
   color: "#ff2d55",

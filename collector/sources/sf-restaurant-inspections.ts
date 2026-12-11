@@ -8,6 +8,7 @@ export default defineSource({
   name: "San Francisco restaurant inspections",
   repo: "royho1/sf-restaurant-safety-map",
   category: "society",
+  theme: "health",
   description: "The latest health inspection of each San Francisco food business inspected in the past 90 days.",
   unit: "violations found",
   color: "#fee440",

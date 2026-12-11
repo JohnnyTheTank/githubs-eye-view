@@ -6,6 +6,7 @@ export default defineSource({
   name: "Measles cases, Pennsylvania",
   repo: "PittsburghPG/measles-tracker",
   category: "society",
+  theme: "health",
   description:
     "Cumulative measles cases this year in a Pennsylvania county, as reported by the state health department.",
   unit: "cases this year",

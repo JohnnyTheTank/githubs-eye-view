@@ -7,6 +7,7 @@ export default defineSource({
   name: "Paths airliners actually flew",
   repo: ADSB_DAY_REPO,
   category: "transport",
+  theme: "flights",
   description:
     "The typical ground track flown between busy airport pairs in one day, showing airways and detours around closed airspace.",
   unit: "flights that day",

@@ -9,3 +9,4 @@
 | [Running locally](running-locally.md)                   | Developers                                 |
 | [Troubleshooting sources](troubleshooting-sources.md)   | When a layer is stale or empty             |
 | [Demo guide](demo-guide.md)                             | Anyone presenting the map                  |
+| [Performance](performance.md)                           | Anyone changing how the map loads or draws |

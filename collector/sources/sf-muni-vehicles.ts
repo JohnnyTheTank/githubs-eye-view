@@ -5,6 +5,7 @@ export default defineSource({
   name: "San Francisco Muni vehicles",
   repo: "ksitcode00/sf-transit-pulse-site",
   category: "transport",
+  theme: "transit",
   description: "Every San Francisco Muni bus, tram and cable car reporting its position in the latest snapshot.",
   unit: "km/h",
   color: "#ff5c5c",

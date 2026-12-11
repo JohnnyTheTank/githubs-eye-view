@@ -9,6 +9,7 @@ export default defineSource({
   name: "Boar and deer sightings (Japan)",
   repo: "yasumorishima/japan-wildlife-sightings",
   category: "nature",
+  theme: "wildlife",
   description: "A wild boar, deer or monkey reported to a Japanese prefecture in the latest two months of data.",
   unit: "animals",
   color: "#d9a066",

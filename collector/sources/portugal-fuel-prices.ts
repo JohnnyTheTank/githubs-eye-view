@@ -5,6 +5,7 @@ export default defineSource({
   name: "Portugal fuel prices",
   repo: "luisalvesntc-hub/gas-prices-finder",
   category: "society",
+  theme: "economy",
   description: "Current price of 95-octane petrol at each filling station in Portugal.",
   unit: "€/litre",
   color: "#00c853",

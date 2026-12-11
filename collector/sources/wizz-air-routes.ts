@@ -33,6 +33,7 @@ export default defineSource({
   name: "Wizz Air seats open to pass holders",
   repo: "markvincevarga/wizzair-aycf-availability",
   category: "transport",
+  theme: "flights",
   description:
     "Routes Wizz Air currently offers to holders of its “All You Can Fly” flat-rate pass, from the latest daily check.",
   style: "line",

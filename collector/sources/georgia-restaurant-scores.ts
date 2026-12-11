@@ -8,6 +8,7 @@ export default defineSource({
   name: "Atlanta-area restaurant health scores",
   repo: "acklenx/healthmap",
   category: "society",
+  theme: "health",
   description:
     "Restaurants in Fulton, Cobb and Cherokee counties (Georgia, USA) scored by a health inspector in the past 30 days.",
   unit: "inspection score (100 = best)",

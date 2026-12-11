@@ -28,6 +28,7 @@ export default defineSource({
   name: "Military transport flights",
   repo: ADSB_DAY_REPO,
   category: "transport",
+  theme: "flights",
   description:
     "Flights by air-force transport, tanker and patrol aircraft that broadcast their position on one day (military flying is often not visible).",
   unit: "flights that day",

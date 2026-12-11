@@ -5,6 +5,7 @@ export default defineSource({
   name: "Gaza & West Bank death toll",
   repo: "TechForPalestine/palestine-datasets",
   category: "society",
+  theme: "security",
   description: "Reported number of Palestinians killed since 7 October 2023 in the Gaza Strip and the West Bank.",
   unit: "people killed (cumulative)",
   color: "#ff4365",

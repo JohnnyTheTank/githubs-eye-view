@@ -5,6 +5,7 @@ export default defineSource({
   name: "Shadow-fleet tankers off Norway",
   repo: "henrfo/ArcticShadowTracker",
   category: "transport",
+  theme: "ships",
   description:
     "Last satellite-checked position of each sanctioned shadow-fleet vessel seen in Norwegian and Arctic waters this week.",
   color: "#ff1f5a",

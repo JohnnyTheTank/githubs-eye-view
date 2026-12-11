@@ -5,6 +5,7 @@ export default defineSource({
   name: "Earthquakes (Chile)",
   repo: "rormenom/sismos-chile",
   category: "nature",
+  theme: "hazards",
   description:
     "An earthquake in and around Chile during the past week, merged from the CSN, USGS, GFZ and EMSC catalogues.",
   unit: "magnitude",

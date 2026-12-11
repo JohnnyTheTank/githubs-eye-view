@@ -8,6 +8,7 @@ export default defineSource({
   name: "Russian-occupied Ukraine (DeepState)",
   repo: "cyterat/deepstate-map-data",
   category: "society",
+  theme: "security",
   description: "Today's Russian-occupied territory of Ukraine as mapped by the DeepState project.",
   style: "fill",
   color: "#ff2d55",

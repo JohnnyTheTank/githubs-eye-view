@@ -8,6 +8,7 @@ export default defineSource({
   name: "Brown pelican sightings (California)",
   repo: "simonw/recent-california-brown-pelicans",
   category: "nature",
+  theme: "wildlife",
   description: "One of the latest California brown pelicans photographed and posted to iNaturalist.",
   color: "#e8b4ff",
   license: "unspecified",

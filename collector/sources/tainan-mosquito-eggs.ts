@@ -17,6 +17,7 @@ export default defineSource({
   name: "Dengue mosquito eggs (Tainan)",
   repo: "kiang/tainan-ovitrap.nmbdcrc.tw",
   category: "nature",
+  theme: "wildlife",
   description: "Aedes mosquito eggs counted this week in the egg traps of a village in Tainan, Taiwan.",
   unit: "eggs",
   color: "#d4ff3f",

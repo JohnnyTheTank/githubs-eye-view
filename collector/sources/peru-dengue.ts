@@ -34,6 +34,7 @@ export default defineSource({
   name: "Dengue in Peru",
   repo: "unimauro/dengue-peru",
   category: "society",
+  theme: "health",
   description: "Dengue cases reported so far this year in each department of Peru.",
   unit: "cases this year",
   color: "#ff70a6",

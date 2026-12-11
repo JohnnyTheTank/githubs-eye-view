@@ -6,6 +6,7 @@ export default defineSource({
   name: "Bird flu in wild birds (US)",
   repo: FLYWAY_REPO,
   category: "nature",
+  theme: "wildlife",
   description: "US counties where H5N1 bird flu was confirmed in wild birds during the latest four weeks of data.",
   unit: "detections",
   color: "#ff5cc8",

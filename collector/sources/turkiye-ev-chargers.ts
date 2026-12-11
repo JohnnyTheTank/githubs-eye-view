@@ -17,6 +17,7 @@ export default defineSource({
   name: "EV chargers in Türkiye",
   repo: "Albaylar/chargemap-epdk-data",
   category: "infrastructure",
+  theme: "energy",
   description:
     "A public electric-vehicle charging station licensed by Türkiye's energy regulator EPDK; bigger dots charge faster.",
   unit: "kW (fastest plug)",

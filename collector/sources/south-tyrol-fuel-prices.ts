@@ -5,6 +5,7 @@ export default defineSource({
   name: "Fuel prices in South Tyrol",
   repo: "suedtirolfinder/spritpreise-suedtirol",
   category: "society",
+  theme: "economy",
   description: "Today's petrol and diesel prices at a filling station in South Tyrol, Italy.",
   unit: "€/litre petrol",
   color: "#ff9ecf",

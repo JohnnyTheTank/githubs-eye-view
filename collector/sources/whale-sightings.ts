@@ -7,6 +7,7 @@ export default defineSource({
   name: "Whale sightings",
   repo: "stephenhartwd-blip/whale-sightings-json",
   category: "nature",
+  theme: "wildlife",
   description:
     "A whale, orca or shark sighting reported by whale-watching operators or on iNaturalist in the past two weeks.",
   color: "#4fd1ff",

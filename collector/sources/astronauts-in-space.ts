@@ -5,6 +5,7 @@ export default defineSource({
   name: "People in space, by home country",
   repo: "corquaid/international-space-station-APIs",
   category: "transport",
+  theme: "space",
   description: "How many people from each country are in orbit right now.",
   unit: "people in space",
   color: "#ffffff",

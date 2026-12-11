@@ -13,6 +13,7 @@ export default defineSource({
   name: "Cotton ginned this season (US)",
   repo: "BMR-Com/cotton-crop-progress",
   category: "nature",
+  theme: "environment",
   description: "Bales of cotton ginned so far this season in a US cotton-growing state.",
   unit: "bales",
   color: "#f5f1d6",

@@ -30,6 +30,7 @@ export default defineSource({
   name: "US sanctions listings by target country",
   repo: "markschaver/SDN",
   category: "society",
+  theme: "security",
   description:
     "Number of entries on the US Treasury's sanctions list (SDN) under programmes aimed at each country; terrorism and drug programmes are not counted.",
   unit: "listed entries",

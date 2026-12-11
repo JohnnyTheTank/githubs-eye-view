@@ -5,6 +5,7 @@ export default defineSource({
   name: "BC Hydro outages",
   repo: "outages/bchydro-outages",
   category: "infrastructure",
+  theme: "energy",
   description: "The area of a current power outage in British Columbia, Canada, as mapped by BC Hydro.",
   unit: "customers out",
   style: "fill",

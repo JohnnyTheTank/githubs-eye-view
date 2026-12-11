@@ -30,6 +30,7 @@ export default defineSource({
   name: "Light up Brisbane",
   repo: "drzax/light-up-brisbane",
   category: "society",
+  theme: "culture",
   description: "A Brisbane landmark and the colours it is lit in tonight (or next), with the cause it supports.",
   color: "#ff5ef7",
   license: "unspecified",

@@ -39,6 +39,7 @@ export default defineSource({
   name: "Dengue cases, Sri Lanka",
   repo: "dhananjaya-hbc/lanka-data-tracker",
   category: "society",
+  theme: "health",
   description: "Dengue cases reported in a Sri Lankan health district in the latest reported week.",
   unit: "cases per week",
   color: "#9bf03a",

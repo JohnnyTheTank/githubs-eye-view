@@ -6,6 +6,7 @@ export default defineSource({
   name: "VPN download speeds",
   repo: "VpnSpeedData/vpn-speed-data",
   category: "infrastructure",
+  theme: "internet",
   description:
     "Median download speed measured through commercial VPN servers in a city over the last 30 days (physical locations only).",
   unit: "Mbit/s",

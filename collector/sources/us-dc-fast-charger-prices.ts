@@ -5,6 +5,7 @@ export default defineSource({
   name: "US fast-charger prices",
   repo: "mjyousse/ev-price-feed",
   category: "infrastructure",
+  theme: "energy",
   description: "Guest price per kWh at DC fast-charging stations across the US, where the network publishes one.",
   unit: "$/kWh",
   color: "#39ff14",

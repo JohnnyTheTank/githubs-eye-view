@@ -10,6 +10,7 @@ export default defineSource({
   name: "Russian airspace closures",
   repo: "havardgulldahl/notams",
   category: "infrastructure",
+  theme: "flights",
   description:
     "An area of airspace that Russian aviation notices (NOTAMs) currently close or restrict, for example around drone alerts, firing ranges or launches.",
   unit: "km radius",

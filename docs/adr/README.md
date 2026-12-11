@@ -19,3 +19,5 @@ Each ADR records one decision: the context, what we decided and what follows fro
 | [0012](0012-lazy-layer-loading.md)                   | Load layers lazily in the browser                        | Accepted |
 | [0013](0013-leave-out-implausible-data.md)           | Leave out data that looks implausible                    | Accepted |
 | [0014](0014-layer-data-on-the-site.md)               | Keep layer data on the published site, not in git        | Accepted |
+| [0015](0015-compact-map-files.md)                    | Send compact map files and fetch details on click        | Accepted |
+| [0016](0016-themes-in-the-layer-panel.md)            | Group layers by theme in the panel                       | Accepted |

@@ -8,6 +8,7 @@ export default defineSource({
   name: "Bucharest meetups",
   repo: "FlorinPopaCodes/bucharest-meetup-tracker",
   category: "society",
+  theme: "culture",
   description: "An in-person community meetup or event in Bucharest happening in the next two weeks.",
   unit: "registered guests",
   color: "#ffcf56",

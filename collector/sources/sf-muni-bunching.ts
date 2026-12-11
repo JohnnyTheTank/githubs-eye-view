@@ -5,6 +5,7 @@ export default defineSource({
   name: "San Francisco bus bunching and gaps",
   repo: "ksitcode00/sf-transit-pulse-site",
   category: "transport",
+  theme: "transit",
   description: "A stop where Muni vehicles of one line are predicted to arrive bunched together or after a long gap.",
   unit: "minutes between vehicles",
   color: "#ffb02e",

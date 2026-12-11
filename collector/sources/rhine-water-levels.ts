@@ -14,6 +14,7 @@ export default defineSource({
   name: "Rhine water levels",
   repo: "robjrentrop/pegelstaende_rhein",
   category: "nature",
+  theme: "weather",
   description: "Latest hourly water level at four key Rhine gauges (Duisburg, Kaub, Cologne, Mannheim).",
   unit: "cm",
   color: "#00b4d8",

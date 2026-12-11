@@ -5,6 +5,7 @@ export default defineSource({
   name: "Upcoming rocket launches",
   repo: "ivanfurlan1/data-satarg",
   category: "transport",
+  theme: "space",
   description: "Launch pads with a rocket launch scheduled in the coming weeks, and what flies next.",
   unit: "scheduled launches",
   color: "#ff9d00",

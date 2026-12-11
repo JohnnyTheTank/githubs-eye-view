@@ -3,13 +3,17 @@
 **What:** the sidebar of the [Globe](../GLOSSARY.md#globe), see [Layer panel](../GLOSSARY.md#layer-panel).
 
 - Header with the number of repositories and the time of the last [Collection run](../GLOSSARY.md#collection-run).
-- **Search** filters layers by name, description, repository and unit (all words must match).
-- **Presets:** "Highlights" ([Featured layers](../GLOSSARY.md#featured-layers)), "All", "None"; "Spin" toggles
-  [Idle spin](idle-spin.md).
-- One section per [Category](../GLOSSARY.md#category) with a counter and "show all / hide all"; click the heading to collapse it.
-- Each layer: a coloured dot (filled when on), name, feature count, badges for `loading`, `stale` and `no data`, and an
-  "about" disclosure with description, repository link, unit, licence and data age.
+- **Search** over all layers (name, description, repository, unit, theme; all words must match). "Show all" puts exactly
+  the results on the map.
+- **Actions:** "Highlights" ([Featured layers](../GLOSSARY.md#featured-layers)), "Everything", "Clear", "Spin"
+  ([Idle spin](idle-spin.md)), "Share" ([Share links](sharing.md)).
+- **On the map:** one chip per layer that is on, in its colour. Click the name to zoom to it, × to remove it. Above 40
+  layers only the totals are shown.
+- **Themes** ([ADR 0016](../adr/0016-themes-in-the-layer-panel.md)): "Show" replaces the map's layers with the theme;
+  clicking the name unfolds its layers.
+- Each layer: checkbox (the coloured dot), name, feature count, badges `loading`, `stale` and `no data`, ⌖ to zoom to it,
+  and `i` for description, repository, unit, licence and data age.
 - The selection is remembered in `localStorage`.
-- On narrow screens the panel starts hidden behind a "Layers" button.
+- On phones the panel is a sheet over the lower part of the screen and starts closed.
 
-**Code:** `web/main.ts` (`renderList`, `itemHtml`), `web/index.html`.
+**Code:** `web/panel.ts`, `web/index.html`, `web/style.css`.

@@ -12,6 +12,7 @@ export default defineSource({
   name: "Sargassum seaweed forecast (Florida)",
   repo: "nareshrajesh787/sargassum-forecast",
   category: "nature",
+  theme: "environment",
   description: "Tomorrow's chance that sargassum seaweed piles up on a beach in Broward County, Florida.",
   unit: "%",
   color: "#b5a642",

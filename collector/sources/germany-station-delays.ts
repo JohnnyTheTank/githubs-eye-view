@@ -7,6 +7,7 @@ export default defineSource({
   name: "Train delays by German station",
   repo: "samarthum/db-delay-leaderboard",
   category: "transport",
+  theme: "transit",
   description: `Average arrival delay at each German railway station over the past twelve months (busiest ${LIMIT}).`,
   unit: "minutes late on average",
   color: "#ff2d95",

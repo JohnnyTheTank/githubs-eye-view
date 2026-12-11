@@ -16,6 +16,7 @@ export default defineSource({
   name: "UK airport delays (latest month)",
   repo: "ivitskiy/uk-flight-delay-index-data",
   category: "transport",
+  theme: "flights",
   description:
     "Share of departures from each UK airport that left more than 15 minutes late in the latest month of Civil Aviation Authority data.",
   unit: "% of departures late",

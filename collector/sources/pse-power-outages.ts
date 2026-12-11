@@ -5,6 +5,7 @@ export default defineSource({
   name: "Puget Sound Energy outages",
   repo: "richardsondev/pse-outages",
   category: "infrastructure",
+  theme: "energy",
   description: "The area of a current power outage in Puget Sound Energy's network around Seattle, Washington.",
   unit: "customers out",
   style: "fill",

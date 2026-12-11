@@ -14,6 +14,7 @@ export default defineSource({
   name: "Fishing licence prices (US)",
   repo: "MichaelAPerry/fishing-license-prices",
   category: "society",
+  theme: "economy",
   description: "What an adult resident pays for a yearly freshwater fishing licence in a US state.",
   unit: "US$",
   color: "#5aa9ff",

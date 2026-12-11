@@ -7,6 +7,7 @@ export default defineSource({
   name: "London film screenings",
   repo: "clusterflick/data-combined",
   category: "society",
+  theme: "culture",
   description: "Every London cinema and venue showing films, sized by its screenings in the coming week.",
   unit: "screenings (7 days)",
   color: "#f15bb5",

@@ -14,6 +14,7 @@ export default defineSource({
   name: "US Drought Monitor by county",
   repo: "sustainable-fsa/usdm-counties",
   category: "nature",
+  theme: "weather",
   description:
     "Every US county currently abnormally dry or in drought (D0–D4) in the latest weekly US Drought Monitor map.",
   unit: "drought class (1 = D0 … 5 = D4)",

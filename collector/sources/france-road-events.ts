@@ -14,6 +14,7 @@ export default defineSource({
   name: "French road incidents and works",
   repo: "thepriben/dataroads-FR84",
   category: "transport",
+  theme: "transit",
   description: "A current incident, roadworks or traffic measure on the French national road network (Bison Futé).",
   color: "#ff8c1a",
   license: "unspecified",

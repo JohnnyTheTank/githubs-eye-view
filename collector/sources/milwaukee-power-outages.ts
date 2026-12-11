@@ -5,6 +5,7 @@ export default defineSource({
   name: "Power outages around Milwaukee",
   repo: "tmoody1973/mke-power-outage-tracker",
   category: "infrastructure",
+  theme: "energy",
   description: "A We Energies outage in south-east Wisconsin seen on the utility's map in the last three days.",
   unit: "customers affected",
   color: "#f6e05e",

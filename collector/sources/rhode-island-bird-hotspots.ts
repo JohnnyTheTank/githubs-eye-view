@@ -7,6 +7,7 @@ export default defineSource({
   name: "Birding hotspots (Rhode Island)",
   repo: "RyanPocasset/RIAvianFlux",
   category: "nature",
+  theme: "wildlife",
   description: "A Rhode Island birding hotspot with the number of species recorded there in the latest week.",
   unit: "species",
   color: "#6fffe9",

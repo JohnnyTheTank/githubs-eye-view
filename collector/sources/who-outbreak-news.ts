@@ -8,6 +8,7 @@ export default defineSource({
   name: "WHO Disease Outbreak News",
   repo: "ihelfrich/hantavirus-observatory",
   category: "society",
+  theme: "health",
   description: "A recent WHO Disease Outbreak News notice, placed at the country it is about.",
   color: "#c77dff",
   license: "unspecified",

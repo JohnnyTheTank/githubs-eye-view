@@ -6,6 +6,7 @@ export default defineSource({
   name: "US data-centre moratoria",
   repo: "WattlasIO/us-data-center-data",
   category: "infrastructure",
+  theme: "internet",
   description:
     "A US county where planned data-centre campuses fall under a local building moratorium (one dot per county).",
   unit: "exposed campuses",

@@ -6,6 +6,7 @@ export default defineSource({
   name: "Air quality stations in China",
   repo: "StorywithLove/envdata",
   category: "nature",
+  theme: "environment",
   description: "Hourly air quality index measured at a monitoring station of China's national environment network.",
   unit: "AQI (China)",
   color: "#b8f500",

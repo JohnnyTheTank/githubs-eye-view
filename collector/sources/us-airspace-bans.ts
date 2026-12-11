@@ -7,6 +7,7 @@ export default defineSource({
   name: "US flight bans abroad",
   repo: "metacog-osint/cordon",
   category: "transport",
+  theme: "flights",
   description:
     "A country over which the FAA forbids, restricts or warns about flights by US operators (bans, notices and advisories).",
   unit: "rules in force",

@@ -19,6 +19,7 @@ export default defineSource({
   name: "UK fuel prices by town",
   repo: "fuelpricetoday/uk-fuel-prices-history",
   category: "society",
+  theme: "economy",
   description: "Average unleaded petrol price across the filling stations of each UK town on the latest day.",
   unit: "pence/litre",
   color: "#ff5c8a",

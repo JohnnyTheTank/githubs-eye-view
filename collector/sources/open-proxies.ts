@@ -5,6 +5,7 @@ export default defineSource({
   name: "Open proxy servers",
   repo: "monosans/proxy-list",
   category: "infrastructure",
+  theme: "internet",
   description:
     "Publicly reachable HTTP and SOCKS proxies that passed the latest check, counted per city of their exit address.",
   unit: "proxies",

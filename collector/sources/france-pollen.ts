@@ -119,6 +119,7 @@ export default defineSource({
   name: "Pollen forecast (France)",
   repo: "dimitri-tn/pollena-pollen-data",
   category: "nature",
+  theme: "environment",
   description:
     "A French département with today's pollen index averaged over its communes, from the regional air-quality agencies.",
   unit: "pollen index 1 (very low) – 6 (extremely high)",

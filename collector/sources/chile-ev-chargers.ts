@@ -5,6 +5,7 @@ export default defineSource({
   name: "Public EV chargers in Chile",
   repo: "rsalcedocampino/observatorio",
   category: "infrastructure",
+  theme: "energy",
   description: "A public electric-car charging site in Chile, sized by its power, with its latest reported state.",
   unit: "kW",
   color: "#00ffb3",

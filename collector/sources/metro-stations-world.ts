@@ -19,6 +19,7 @@ export default defineSource({
   name: "Metro stations of the world",
   repo: "imjustafox/publictransit-systems",
   category: "transport",
+  theme: "transit",
   description: `Every station of ${Object.keys(SYSTEMS).length} metro and light-rail networks, from a nightly refreshed catalogue.`,
   unit: "lines served",
   color: "#b99bff",

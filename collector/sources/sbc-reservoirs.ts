@@ -5,6 +5,7 @@ export default defineSource({
   name: "Santa Barbara reservoir levels",
   repo: "raylas/sbc-reservoirs-history",
   category: "nature",
+  theme: "weather",
   description: "Latest water surface elevation of each reservoir in Santa Barbara County, California.",
   unit: "ft above sea level",
   color: "#3fa9f5",

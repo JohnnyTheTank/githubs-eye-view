@@ -5,6 +5,7 @@ export default defineSource({
   name: "Iceland fuel prices",
   repo: "gasvaktin/gasvaktin",
   category: "society",
+  theme: "economy",
   description: "Current price of 95-octane petrol at every filling station in Iceland.",
   unit: "ISK/litre",
   color: "#e040fb",

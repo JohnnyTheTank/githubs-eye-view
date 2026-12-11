@@ -12,6 +12,7 @@ export default defineSource({
   name: "Tesla Supercharger prices in Europe",
   repo: "ivenkurz/supercharger-price",
   category: "infrastructure",
+  theme: "energy",
   description: "Peak price per kWh for Tesla drivers at each European Supercharger, converted to euros.",
   unit: "€/kWh",
   color: "#e82127",

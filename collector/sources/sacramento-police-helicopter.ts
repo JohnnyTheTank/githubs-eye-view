@@ -158,6 +158,7 @@ export default defineSource({
   name: "Sacramento police helicopter flights",
   repo: "jeremiak/sacramento-helicopter-notifications",
   category: "society",
+  theme: "security",
   description: "How often the Sacramento Police helicopter was called out over a neighbourhood in the past 30 days.",
   unit: "deployments in 30 days",
   color: "#7aa2ff",

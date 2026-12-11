@@ -1,0 +1,168 @@
+/**
+ * Compact form of a layer for the browser (ADR 0015). The map only needs positions and a size per feature;
+ * titles and other properties are fetched in small chunks when someone clicks. Shared by the build (Node)
+ * and the web app, so it must stay free of DOM and Node APIs.
+ */
+
+type Pos = number[];
+
+export interface Feature {
+  type: "Feature";
+  geometry: { type: string; coordinates: any };
+  properties: Record<string, any> | null;
+}
+
+export interface MapFile {
+  /** Number of features. */
+  n: number;
+  /** Points: flat [lon, lat, …] in 1/10000 degree, sizes 0..100, and feature indexes if not 0..n-1. */
+  pt?: { c: number[]; v: number[] | number; i?: number[] };
+  /** Lines: [feature index, size, delta-encoded parts]. */
+  ln?: [number, number, number[][]][];
+  /** Polygons: [feature index, size, polygons of delta-encoded rings]. */
+  pg?: [number, number, number[][][]][];
+}
+
+export const DETAIL_CHUNK = 250;
+const SCALE = 10_000;
+const TOLERANCE = 0.005; // degrees, about 500 m
+
+/** Sizes 0..100 from `value`, so marker sizes are comparable across layers. */
+export function sizes(features: Feature[]): number[] {
+  const vals = features.map((f) => f.properties?.value).filter((v): v is number => typeof v === "number");
+  if (vals.length === 0) return features.map(() => 35);
+  const sorted = [...vals].sort((a, b) => a - b);
+  // Robust range: ignore the extreme 2 % so one outlier does not flatten everything else.
+  const lo = sorted[Math.floor(sorted.length * 0.02)];
+  const hi = sorted[Math.min(sorted.length - 1, Math.ceil(sorted.length * 0.98))];
+  return features.map((f) => {
+    const v = f.properties?.value;
+    if (typeof v !== "number") return 35;
+    return hi === lo ? 50 : Math.round(Math.max(0, Math.min(1, (v - lo) / (hi - lo))) * 100);
+  });
+}
+
+/** Douglas-Peucker line simplification. */
+export function simplify(line: Pos[], tolerance = TOLERANCE): Pos[] {
+  if (line.length <= 2) return line;
+  const keep = new Uint8Array(line.length);
+  keep[0] = keep[line.length - 1] = 1;
+  const stack: [number, number][] = [[0, line.length - 1]];
+  while (stack.length > 0) {
+    const [a, b] = stack.pop()!;
+    const [ax, ay] = line[a];
+    const dx = line[b][0] - ax;
+    const dy = line[b][1] - ay;
+    const len = dx * dx + dy * dy;
+    let worst = 0;
+    let at = -1;
+    for (let i = a + 1; i < b; i++) {
+      const [px, py] = line[i];
+      const t = len === 0 ? 0 : Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / len));
+      const d = (px - ax - t * dx) ** 2 + (py - ay - t * dy) ** 2;
+      if (d > worst) {
+        worst = d;
+        at = i;
+      }
+    }
+    if (worst > tolerance * tolerance) {
+      keep[at] = 1;
+      stack.push([a, at], [at, b]);
+    }
+  }
+  return line.filter((_, i) => keep[i]);
+}
+
+function packLine(line: Pos[]): number[] {
+  const out: number[] = [];
+  let px = 0;
+  let py = 0;
+  for (const [lon, lat] of line) {
+    const x = Math.round(lon * SCALE);
+    const y = Math.round(lat * SCALE);
+    out.push(x - px, y - py);
+    px = x;
+    py = y;
+  }
+  return out;
+}
+
+function unpackLine(d: number[]): Pos[] {
+  const out: Pos[] = [];
+  let x = 0;
+  let y = 0;
+  for (let i = 0; i + 1 < d.length; i += 2) {
+    x += d[i];
+    y += d[i + 1];
+    out.push([x / SCALE, y / SCALE]);
+  }
+  return out;
+}
+
+/** A ring needs four positions; keep the original when simplification would collapse it. */
+function ring(r: Pos[]): number[] {
+  const s = simplify(r);
+  return packLine(s.length >= 4 ? s : r);
+}
+
+export function encodeLayer(features: Feature[]): MapFile {
+  const size = sizes(features);
+  const c: number[] = [];
+  const v: number[] = [];
+  const index: number[] = [];
+  const ln: NonNullable<MapFile["ln"]> = [];
+  const pg: NonNullable<MapFile["pg"]> = [];
+  features.forEach((f, i) => {
+    const { type, coordinates } = f.geometry;
+    if (type === "Point") {
+      c.push(Math.round(coordinates[0] * SCALE), Math.round(coordinates[1] * SCALE));
+      v.push(size[i]);
+      index.push(i);
+    } else if (type === "LineString" || type === "MultiLineString") {
+      const parts: Pos[][] = type === "LineString" ? [coordinates] : coordinates;
+      ln.push([i, size[i], parts.map((p) => packLine(simplify(p)))]);
+    } else if (type === "Polygon" || type === "MultiPolygon") {
+      const polys: Pos[][][] = type === "Polygon" ? [coordinates] : coordinates;
+      pg.push([i, size[i], polys.map((p) => p.map(ring))]);
+    }
+  });
+  const out: MapFile = { n: features.length };
+  if (c.length > 0) {
+    out.pt = { c, v: v.every((x) => x === v[0]) ? v[0] : v };
+    if (index.some((x, k) => x !== k)) out.pt.i = index;
+  }
+  if (ln.length > 0) out.ln = ln;
+  if (pg.length > 0) out.pg = pg;
+  return out;
+}
+
+/** Back to GeoJSON. Each feature carries `_v` (size 0..1) and `i` (index into the detail chunks). */
+export function decodeLayer(m: MapFile): { type: "FeatureCollection"; features: Feature[] } {
+  const features: Feature[] = [];
+  const add = (type: string, coordinates: unknown, i: number, v: number) =>
+    features.push({ type: "Feature", geometry: { type, coordinates }, properties: { _v: v / 100, i } });
+  if (m.pt) {
+    const { c, v, i } = m.pt;
+    for (let k = 0; k * 2 < c.length; k++) {
+      add("Point", [c[k * 2] / SCALE, c[k * 2 + 1] / SCALE], i ? i[k] : k, typeof v === "number" ? v : v[k]);
+    }
+  }
+  for (const [i, v, parts] of m.ln ?? []) add("MultiLineString", parts.map(unpackLine), i, v);
+  for (const [i, v, polys] of m.pg ?? [])
+    add(
+      "MultiPolygon",
+      polys.map((p) => p.map(unpackLine)),
+      i,
+      v,
+    );
+  return { type: "FeatureCollection", features };
+}
+
+/** Properties in feature order, cut into chunks of DETAIL_CHUNK. */
+export function detailChunks(features: Feature[]): unknown[][] {
+  const out: unknown[][] = [];
+  for (let i = 0; i < features.length; i += DETAIL_CHUNK) {
+    out.push(features.slice(i, i + DETAIL_CHUNK).map((f) => f.properties ?? {}));
+  }
+  return out;
+}

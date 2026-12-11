@@ -24,6 +24,7 @@ export default defineSource({
   name: "Bear sightings near Mt Fuji",
   repo: "spyral81/yamanakako-bear-data",
   category: "nature",
+  theme: "wildlife",
   description:
     "An Asian black bear sighting reported by Yamanashi Prefecture or Yamanakako village around Mt Fuji in the last 60 days.",
   unit: "bears seen",

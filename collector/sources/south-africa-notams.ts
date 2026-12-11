@@ -6,6 +6,7 @@ export default defineSource({
   name: "South African aviation notices",
   repo: "Murdock011/notam-kml",
   category: "infrastructure",
+  theme: "flights",
   description:
     "A place in South African airspace with notices to pilots (NOTAMs) in force, from the national civil aviation summary.",
   unit: "notices",

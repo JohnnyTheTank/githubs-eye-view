@@ -5,6 +5,7 @@ export default defineSource({
   name: "Fire hotspots in Colombia",
   repo: "Estado-X/nino-colombia",
   category: "nature",
+  theme: "hazards",
   description: "A heat source in Colombia seen by NASA's VIIRS satellite sensor in the past 24 hours.",
   unit: "MW fire radiative power",
   color: "#ff5400",

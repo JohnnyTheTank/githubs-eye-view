@@ -5,6 +5,7 @@ export default defineSource({
   name: "Next high tides in Ireland",
   repo: "conor3618/taoide-data",
   category: "nature",
+  theme: "weather",
   description: "The next predicted high and low water at a point on the Irish coast, from the Marine Institute.",
   color: "#4d96ff",
   license: "MIT",

@@ -6,6 +6,7 @@ export default defineSource({
   name: "Air quality in Egyptian cities (model)",
   repo: "mazenelnaghy-code/egypt-air-quality",
   category: "nature",
+  theme: "environment",
   description: "Latest modelled hourly air quality index for a major city in Egypt.",
   unit: "US AQI",
   color: "#e9c46a",

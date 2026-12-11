@@ -5,6 +5,7 @@ export default defineSource({
   name: "Broken McDonald's ice-cream machines",
   repo: "MrFlynn/mcbroken-archive",
   category: "society",
+  theme: "culture",
   description: "McDonald's restaurants whose ice-cream machine is currently reported broken by mcbroken.com.",
   color: "#ffc72c",
   license: "Unlicense",

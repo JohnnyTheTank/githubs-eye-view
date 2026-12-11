@@ -7,6 +7,7 @@ export default defineSource({
   name: "Rocky Mountain Power outages",
   repo: "richardsondev/rmp-outages",
   category: "infrastructure",
+  theme: "energy",
   description: "A current power outage on the Rocky Mountain Power grid in Utah, Idaho or Wyoming.",
   unit: "customers out",
   color: "#ffd60a",

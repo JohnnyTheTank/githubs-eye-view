@@ -5,6 +5,7 @@ export default defineSource({
   name: "Rain gauges in Nepal",
   repo: "prasidupadhya/nepal-hazard-map",
   category: "nature",
+  theme: "weather",
   description: "Rain measured over the past 24 hours by a station of Nepal's hydrology and meteorology department.",
   unit: "mm in 24 h",
   color: "#8e7dff",

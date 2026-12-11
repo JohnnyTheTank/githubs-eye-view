@@ -223,6 +223,7 @@ export default defineSource({
   name: "NYC 311 complaints by ZIP",
   repo: "joshgreenman1973/nyc-zip-pulse",
   category: "society",
+  theme: "culture",
   description: "Number of 311 service requests filed in a New York City ZIP code over the past 7 days.",
   unit: "requests in 7 days",
   color: "#ffa62b",

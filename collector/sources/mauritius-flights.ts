@@ -8,6 +8,7 @@ export default defineSource({
   name: "Flights at Mauritius airport",
   repo: "MrSunshyne/mauritius-dataset-flights",
   category: "transport",
+  theme: "flights",
   description: "Cities with a flight to or from Mauritius in the past week, from the airport's own flight board.",
   unit: "flights in the week",
   style: "line",

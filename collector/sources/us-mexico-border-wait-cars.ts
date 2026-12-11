@@ -28,6 +28,7 @@ export default defineSource({
   name: "Car waits at the US–Mexico border",
   repo: "sbc1-code/borderpulse",
   category: "transport",
+  theme: "transit",
   description:
     "Minutes a car or a pedestrian currently waits to enter the United States at each Mexican border crossing.",
   unit: "minutes",

@@ -19,6 +19,7 @@ export default defineSource({
   name: "Power outages in Arizona",
   repo: "vmanam1/az-power-outage-archive",
   category: "infrastructure",
+  theme: "energy",
   description: "A power outage on one of eleven Arizona utility outage maps in the latest hourly snapshot.",
   unit: "customers affected",
   color: "#ff9f1c",

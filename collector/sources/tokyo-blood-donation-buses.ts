@@ -89,6 +89,7 @@ export default defineSource({
   name: "Tokyo blood-donation buses",
   repo: "drdrongo/kenketsu-bus",
   category: "society",
+  theme: "health",
   description:
     "Where a Japanese Red Cross blood-donation bus stops in Tokyo today or in the coming week (placed near the ward or city office).",
   color: "#ff4d6d",

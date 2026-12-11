@@ -14,6 +14,7 @@ export default defineSource({
   name: "Tech new-grad job openings",
   repo: "SimplifyJobs/New-Grad-Positions",
   category: "society",
+  theme: "economy",
   description: "Number of open new-graduate tech job postings in a city (remote and country-wide postings left out).",
   unit: "open postings",
   color: "#3ddc97",

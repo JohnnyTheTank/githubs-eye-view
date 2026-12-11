@@ -5,6 +5,7 @@ export default defineSource({
   name: "US startup funding filings",
   repo: "DPWonder/fundedthisweek-open-data",
   category: "society",
+  theme: "economy",
   description:
     "Money that operating startups in a US city reported raising in SEC Form D filings over the latest filing days.",
   unit: "USD raised",

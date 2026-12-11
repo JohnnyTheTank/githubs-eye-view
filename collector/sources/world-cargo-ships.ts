@@ -6,6 +6,7 @@ export default defineSource({
   name: "Cargo ships and tankers (AIS)",
   repo: OCEANUS_REPO,
   category: "transport",
+  theme: "ships",
   description:
     "Freighters, container ships and tankers broadcasting their position in the latest worldwide AIS snapshot.",
   unit: "knots",

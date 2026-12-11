@@ -6,6 +6,7 @@ export default defineSource({
   name: "Xcel Energy outages in Colorado",
   repo: "mcmullarkey/co-xcel-outages-history",
   category: "infrastructure",
+  theme: "energy",
   description: "A current power outage in Xcel Energy's Colorado network; bigger dots mean more customers affected.",
   unit: "customers out",
   color: "#b18cff",

@@ -9,6 +9,7 @@ export default defineSource({
   name: "Ships around Taiwan (AIS)",
   repo: "s0914712/taiwan-grayzone-monitor",
   category: "transport",
+  theme: "ships",
   description: `Cargo ships, tankers, fishing and government vessels broadcasting AIS around Taiwan and off the Chinese coast in the latest snapshot (up to ${LIMIT}, ships under way first).`,
   unit: "knots",
   color: "#2fd8ff",

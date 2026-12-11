@@ -6,6 +6,7 @@ export default defineSource({
   name: "Singapore car park spaces",
   repo: "vincentwesley/sg-time-machine",
   category: "transport",
+  theme: "transit",
   description: "Free car lots right now in each public housing (HDB) car park in Singapore.",
   unit: "free lots",
   color: "#4dffd2",

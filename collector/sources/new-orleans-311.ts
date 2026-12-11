@@ -11,6 +11,7 @@ export default defineSource({
   name: "New Orleans 311 requests",
   repo: "patricktrainer/open-potholes",
   category: "society",
+  theme: "culture",
   description: "A recent 311 service request in New Orleans: trash pick-ups, streetlights, potholes, abandoned cars.",
   color: "#a06cd5",
   license: "unspecified",

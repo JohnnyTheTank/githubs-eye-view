@@ -17,6 +17,7 @@ export default defineSource({
   name: "Pollen index (US cities)",
   repo: "muzakandpotatoes/pollen_data",
   category: "nature",
+  theme: "environment",
   description: "A US city with its latest daily pollen index on a 0–12 scale.",
   unit: "pollen index 0–12",
   color: "#d4ff3f",

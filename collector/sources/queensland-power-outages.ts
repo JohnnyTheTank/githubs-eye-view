@@ -15,6 +15,7 @@ export default defineSource({
   name: "Queensland power outages",
   repo: "SamPetherbridge/scrape-qld-power-outages",
   category: "infrastructure",
+  theme: "energy",
   description:
     "The area of a current unplanned power outage, or of planned works happening today, in the Energex and Ergon Energy networks of Queensland, Australia.",
   unit: "customers out",

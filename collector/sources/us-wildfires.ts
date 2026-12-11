@@ -5,6 +5,7 @@ export default defineSource({
   name: "Wildfire incidents (US)",
   repo: "githamm/wildfire-data",
   category: "nature",
+  theme: "hazards",
   description: "A wildfire that US fire agencies currently list as an incident, with its size and containment.",
   unit: "acres",
   color: "#ff4d00",

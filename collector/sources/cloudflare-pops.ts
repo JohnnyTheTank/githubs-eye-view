@@ -13,6 +13,7 @@ export default defineSource({
   name: "Cloudflare data centre status",
   repo: "outages/cloudflare-outages",
   category: "infrastructure",
+  theme: "internet",
   description: "Status of every Cloudflare point of presence; bigger dots mean maintenance or an outage.",
   unit: "1 = operational … 5 = major outage",
   color: "#f6821f",

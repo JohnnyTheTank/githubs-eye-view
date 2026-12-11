@@ -14,6 +14,7 @@ export default defineSource({
   name: "Trout stocking (Connecticut)",
   repo: "kristoffersingleton/trout_tracker",
   category: "nature",
+  theme: "wildlife",
   description: "A Connecticut lake or river that the state stocked with trout in the past 45 days.",
   unit: "stockings",
   color: "#4fffd0",

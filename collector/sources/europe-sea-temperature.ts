@@ -36,6 +36,7 @@ export default defineSource({
   name: "Sea temperature at European beaches",
   repo: "YoamFarges/tempeau",
   category: "nature",
+  theme: "weather",
   description:
     "Yesterday's sea-surface temperature off a European beach or seaside town, from NOAA Coral Reef Watch satellite data.",
   unit: "°C",

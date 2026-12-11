@@ -5,6 +5,7 @@ export default defineSource({
   name: "Seoul subway boardings",
   repo: "Parvis123/seoul-crowd",
   category: "transport",
+  theme: "transit",
   description: "Average number of people entering each Seoul subway station per day in the latest month.",
   unit: "boardings per day",
   color: "#6c8cff",

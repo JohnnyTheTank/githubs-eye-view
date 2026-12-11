@@ -5,6 +5,7 @@ export default defineSource({
   name: "Beef cows in drought",
   repo: "AgEconTools/drought",
   category: "nature",
+  theme: "environment",
   description:
     "Share of each US state's beef cow herd located in moderate (D1) or worse drought in the latest Drought Monitor week.",
   unit: "% of beef cows in D1+",

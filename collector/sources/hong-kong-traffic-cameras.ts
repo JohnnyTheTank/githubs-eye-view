@@ -5,6 +5,7 @@ export default defineSource({
   name: "Hong Kong traffic cameras",
   repo: "HenryLok0/IT114115-FYP-EaseParkHK",
   category: "transport",
+  theme: "transit",
   description: "A Transport Department roadside camera in Hong Kong; the link opens its latest still image.",
   color: "#c08cff",
   license: "MIT",

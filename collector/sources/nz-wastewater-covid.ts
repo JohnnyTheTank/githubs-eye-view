@@ -6,6 +6,7 @@ export default defineSource({
   name: "New Zealand COVID in wastewater",
   repo: "ESR-NZ/covid_in_wastewater",
   category: "society",
+  theme: "health",
   description: "Latest weekly SARS-CoV-2 level at each New Zealand wastewater sampling site.",
   unit: "million genome copies per person per day",
   color: "#2ec4b6",

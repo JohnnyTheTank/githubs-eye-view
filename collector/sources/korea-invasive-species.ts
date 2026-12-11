@@ -37,6 +37,7 @@ export default defineSource({
   name: "Invasive species (South Korea)",
   repo: "cirmax82-beep/korea-invasive-species-map",
   category: "nature",
+  theme: "wildlife",
   description: "A designated invasive plant or animal observed in South Korea in the past two months.",
   color: "#ff4d8d",
   license: "unspecified",

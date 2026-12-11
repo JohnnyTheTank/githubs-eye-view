@@ -14,6 +14,7 @@ export default defineSource({
   name: "Space debris clouds",
   repo: "satvisorcom/satvisor-data",
   category: "transport",
+  theme: "space",
   description:
     "Where a tracked fragment of one of four big orbital break-ups is right now (the point on Earth directly below it).",
   unit: "km altitude",

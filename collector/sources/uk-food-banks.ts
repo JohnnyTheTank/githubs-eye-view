@@ -5,6 +5,7 @@ export default defineSource({
   name: "UK food banks and their needs",
   repo: "givefood/data",
   category: "society",
+  theme: "culture",
   description: "A food bank in the UK; bigger dots asked for more items in their latest shopping list on Give Food.",
   unit: "items needed",
   color: "#9be564",

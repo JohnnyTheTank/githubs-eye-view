@@ -6,6 +6,7 @@ export default defineSource({
   name: "Nova Scotia Power outages",
   repo: "danp/nspoweroutages",
   category: "infrastructure",
+  theme: "energy",
   description: "A current power outage in Nova Scotia, Canada, as shown on Nova Scotia Power's outage map.",
   unit: "customers out",
   color: "#3dffb0",

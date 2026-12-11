@@ -5,6 +5,7 @@ export default defineSource({
   name: "Open emergency shelters (FEMA)",
   repo: "simonw/scrape-fema-shelters",
   category: "society",
+  theme: "hazards",
   description:
     "An emergency shelter currently open in the US, from FEMA's National Shelter System; often empty when no disaster is under way.",
   unit: "people sheltered",

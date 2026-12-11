@@ -6,6 +6,7 @@ export default defineSource({
   name: "Official vs parallel exchange rates",
   repo: "sobe-tech/official-exchange-rates",
   category: "society",
+  theme: "economy",
   description:
     "A country's official central-bank exchange rate; bigger dots mean a larger gap to the parallel (black-market or P2P) rate.",
   unit: "% gap to parallel rate",

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { THEMES } from "../collector/lib/themes.ts";
 import { loadSources } from "../collector/run.ts";
 
 describe("source definitions", async () => {
@@ -12,6 +13,7 @@ describe("source definitions", async () => {
     expect(s.id).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
     expect(s.repo).toMatch(/^[\w.-]+\/[\w.-]+$/);
     expect(["nature", "transport", "infrastructure", "society"]).toContain(s.category);
+    expect(Object.keys(THEMES)).toContain(s.theme);
     expect(s.name.length).toBeGreaterThan(2);
     expect(s.description.length).toBeGreaterThan(10);
     if (s.color) expect(s.color).toMatch(/^#[0-9a-fA-F]{6}$/);

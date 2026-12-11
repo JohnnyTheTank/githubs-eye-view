@@ -8,6 +8,7 @@ export default defineSource({
   name: "Autumn colours forecast (Europe)",
   repo: "konradpab/fall-foliage-tracker",
   category: "nature",
+  theme: "environment",
   description:
     "A half-degree grid cell where the leaves are forecast to be colouring, at peak or just past peak today.",
   unit: "1 = early, 2 = near/past peak, 3 = peak",

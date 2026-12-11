@@ -6,6 +6,7 @@ export default defineSource({
   name: "Departures from Hong Kong",
   repo: "dsjwong/hkia-delay-predictor",
   category: "transport",
+  theme: "flights",
   description: "Where yesterday's departures from Hong Kong airport went, with average delay per destination.",
   unit: "departures",
   style: "line",

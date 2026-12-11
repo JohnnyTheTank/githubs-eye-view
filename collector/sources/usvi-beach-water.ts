@@ -7,6 +7,7 @@ export default defineSource({
   name: "US Virgin Islands beach water quality",
   repo: "cruciandataworks/usvi-beach-water-quality",
   category: "nature",
+  theme: "environment",
   description:
     "Latest enterococci bacteria count at each monitored US Virgin Islands beach, with nearby sargassum seaweed level.",
   unit: "enterococci MPN/100 mL",

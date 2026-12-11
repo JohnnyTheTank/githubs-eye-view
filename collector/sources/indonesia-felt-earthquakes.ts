@@ -7,6 +7,7 @@ export default defineSource({
   name: "Felt earthquakes (Indonesia, BMKG)",
   repo: "darcien/gempa_bumi",
   category: "nature",
+  theme: "hazards",
   description: "An earthquake that people in Indonesia felt during the past week, as reported by the BMKG agency.",
   unit: "magnitude",
   color: "#ff4d6d",

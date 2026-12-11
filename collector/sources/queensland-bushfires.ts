@@ -7,6 +7,7 @@ export default defineSource({
   name: "Bushfire warnings (Queensland)",
   repo: "stickland-ehp/scrape-qld-bushfire-incidents",
   category: "nature",
+  theme: "hazards",
   description: "A current vegetation fire that the Queensland Fire Department has published a notice or warning for.",
   unit: "0 = information, 1 = advice, 2 = watch and act, 3 = emergency",
   color: "#ff3d00",

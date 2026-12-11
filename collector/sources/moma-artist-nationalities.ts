@@ -29,6 +29,7 @@ export default defineSource({
   name: "Where MoMA's artists come from",
   repo: "MuseumofModernArt/collection",
   category: "society",
+  theme: "culture",
   description: "Artists represented in the collection of New York's Museum of Modern Art, counted by nationality.",
   unit: "artists",
   color: "#e0aaff",

@@ -12,6 +12,7 @@ export default defineSource({
   name: "Where US beef imports come from",
   repo: "AgEconTools/beeftrade",
   category: "nature",
+  theme: "environment",
   description: "Beef a country shipped to the United States in the latest twelve months of trade data.",
   unit: "tonnes",
   color: "#ff8f8f",

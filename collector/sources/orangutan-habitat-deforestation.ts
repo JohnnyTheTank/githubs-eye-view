@@ -22,6 +22,7 @@ export default defineSource({
   name: "Forest loss alerts in orangutan habitat",
   repo: "sergewich/orangutan-dashboard",
   category: "nature",
+  theme: "environment",
   description:
     "A 5 km square inside the range of an orangutan species with satellite deforestation alerts in the latest data.",
   unit: "alerts",

@@ -32,6 +32,7 @@ export default defineSource({
   name: "Currency moves against the dollar",
   repo: "datasets/exchange-rates",
   category: "society",
+  theme: "economy",
   description:
     "How much a currency gained or lost against the US dollar over the past 30 days (Federal Reserve reference rates).",
   unit: "% over 30 days",

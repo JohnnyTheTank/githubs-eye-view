@@ -69,6 +69,7 @@ export default defineSource({
   name: "Flood warnings (England)",
   repo: "Cadarn/uk-ea-flood-history",
   category: "nature",
+  theme: "hazards",
   description: "An Environment Agency flood alert or warning that is in force in England right now.",
   unit: "1 = flood alert, 2 = flood warning, 3 = severe flood warning",
   color: "#1e90ff",

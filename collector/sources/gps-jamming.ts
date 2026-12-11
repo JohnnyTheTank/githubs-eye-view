@@ -5,6 +5,7 @@ export default defineSource({
   name: "GPS jamming (daily)",
   repo: "glebprokopchuk/gps-jamming-daily",
   category: "infrastructure",
+  theme: "flights",
   description:
     "A 0.5° square where many aircraft reported degraded GPS accuracy yesterday (gpsjam.org method on adsb.lol data), a common sign of jamming or spoofing.",
   unit: "% aircraft affected",

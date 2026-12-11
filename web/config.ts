@@ -1,3 +1,5 @@
+import type { Theme } from "../collector/lib/themes.ts";
+
 export type Category = "nature" | "transport" | "infrastructure" | "society";
 
 export interface ManifestEntry {
@@ -5,6 +7,7 @@ export interface ManifestEntry {
   name: string;
   repo: string;
   category: Category;
+  theme: Theme;
   description: string;
   style: "point" | "heat" | "line" | "fill";
   color?: string;
@@ -22,35 +25,30 @@ export interface Manifest {
   sources: ManifestEntry[];
 }
 
-export const CATEGORIES: Record<Category, { label: string; color: string; icon: string }> = {
-  nature: { label: "Nature & environment", color: "#3ee6a6", icon: "◐" },
-  transport: { label: "Planes, ships & transport", color: "#5cb8ff", icon: "✈" },
-  infrastructure: { label: "Infrastructure & economy", color: "#ffb347", icon: "◈" },
-  society: { label: "Society, health & oddities", color: "#ff5fa2", icon: "◉" },
+/** Fallback marker colour per category. */
+export const CATEGORY_COLORS: Record<Category, string> = {
+  nature: "#3ee6a6",
+  transport: "#5cb8ff",
+  infrastructure: "#ffb347",
+  society: "#ff5fa2",
 };
 
 /**
- * Layers switched on for first-time visitors and by the "Highlights" button.
+ * Layers switched on for first-time visitors and by the "Highlights" button. Keep this list short and
+ * its files small: it is what a visitor downloads before seeing anything.
  * Ids that do not exist (or have no data) are skipped silently.
  */
 export const FEATURED: string[] = [
+  "flown-flight-tracks",
+  "world-cargo-ships",
   "japan-bear-sightings",
   "antarctic-icebergs",
   "whale-sightings",
   "lightning-strikes",
   "usgs-earthquakes",
-  "mcbroken",
   "gps-jamming",
-  "merchant-ship-attacks",
   "ufo-sightings",
+  "mcbroken",
   "satellites",
-  "cloudflare-pops",
-  "germany-power-outages",
   "ukraine-air-raid-alerts",
-  "internet-disruptions",
-  "aida-cruise-ships",
-  "bike-share-stations",
-  "flown-flight-tracks",
-  "world-cargo-ships",
-  "world-passenger-ships",
 ];

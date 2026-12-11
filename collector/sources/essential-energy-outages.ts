@@ -21,6 +21,7 @@ export default defineSource({
   name: "Essential Energy outages (NSW)",
   repo: "drzax/ausgrid-outages",
   category: "infrastructure",
+  theme: "energy",
   description:
     "The area of a current power outage in Essential Energy's network across regional New South Wales, Australia.",
   unit: "customers out",

@@ -20,6 +20,7 @@ export default defineSource({
   name: "Germany's electricity imports and exports",
   repo: "Soph/energy-import-export",
   category: "infrastructure",
+  theme: "energy",
   description:
     "Electricity traded between Germany and a neighbouring bidding zone on the latest complete day (scheduled flows).",
   unit: "GWh net per day",

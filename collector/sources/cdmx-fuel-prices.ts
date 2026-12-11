@@ -5,6 +5,7 @@ export default defineSource({
   name: "Mexico City fuel prices",
   repo: "ChumBucket-kitty/PreciosGasolina_CDMX",
   category: "society",
+  theme: "economy",
   description: "Current price of regular petrol at each filling station in Mexico City, from the energy regulator.",
   unit: "MXN/litre",
   color: "#ff9100",

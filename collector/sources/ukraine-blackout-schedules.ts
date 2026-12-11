@@ -36,6 +36,7 @@ export default defineSource({
   name: "Ukraine rolling blackout schedules",
   repo: "termit-uanic/wattlo-data",
   category: "infrastructure",
+  theme: "energy",
   description:
     "Average hours without power that today's published rolling-blackout schedule gives a Ukrainian region (one dot per region).",
   unit: "hours without power today",

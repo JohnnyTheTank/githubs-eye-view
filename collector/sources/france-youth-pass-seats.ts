@@ -24,6 +24,7 @@ export default defineSource({
   name: "French trains with free pass seats",
   repo: "offware-apps/Railmap",
   category: "transport",
+  theme: "transit",
   description:
     "Departures in the coming month with seats still free for holders of SNCF's MAX flat-rate pass, counted per departure town.",
   unit: "trains with free seats",

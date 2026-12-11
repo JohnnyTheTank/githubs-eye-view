@@ -27,6 +27,7 @@ export default defineSource({
   name: "River gauges and floods (US)",
   repo: "ashishkesari18/riverwatch",
   category: "nature",
+  theme: "weather",
   description:
     "A major US river gauge, or any NWS gauge that is at action stage or in flood right now, sized by its flood category.",
   unit: "0 = no flooding, 1 = action, 2 = minor, 3 = moderate, 4 = major flood",

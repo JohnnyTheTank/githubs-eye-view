@@ -7,6 +7,7 @@ export default defineSource({
   name: "Air quality and pollen forecast accuracy (US)",
   repo: "basicbill/Air-Quality-and-Pollen-Tracker",
   category: "nature",
+  theme: "environment",
   description:
     "A US city (by its airport code) with the share of air-quality and pollen forecasts that came true over the past 30 days.",
   unit: "% of forecasts accurate",

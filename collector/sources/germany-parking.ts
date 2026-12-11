@@ -6,6 +6,7 @@ export default defineSource({
   name: "Free parking spaces in German cities",
   repo: "defgsus/parking-data",
   category: "transport",
+  theme: "transit",
   description:
     "Free spaces in car parks in German and a few neighbouring cities at the end of the latest archived day (car parks without coordinates are summed per city).",
   unit: "free spaces",

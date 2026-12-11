@@ -6,6 +6,7 @@ export default defineSource({
   name: "Free taxis in Singapore",
   repo: "vincentwesley/sg-time-machine",
   category: "transport",
+  theme: "transit",
   description: "Taxis waiting for a ride in Singapore in the latest snapshot, counted per cell of about 1 km.",
   unit: "free taxis",
   color: "#ffe14d",

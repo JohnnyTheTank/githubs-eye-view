@@ -7,6 +7,7 @@ export default defineSource({
   name: "Police camera-sharing programmes",
   repo: "pmocek/scrape-axon-communityconnect",
   category: "society",
+  theme: "security",
   description:
     "US places where police ask residents and businesses to register or share cameras (Axon Community Connect).",
   unit: "registered cameras",

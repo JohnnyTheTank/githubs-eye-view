@@ -8,6 +8,7 @@ export default defineSource({
   name: "Drone incidents",
   repo: "droneincidents/dataset",
   category: "society",
+  theme: "flights",
   description:
     "Places with reported drone sightings, disruptions or attacks in the past 90 days, from a source-backed open dataset.",
   unit: "reports in 90 days",

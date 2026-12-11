@@ -26,6 +26,7 @@ export default defineSource({
   name: "Germany doctor visits for colds & flu",
   repo: "robert-koch-institut/ARE-Konsultationsinzidenz",
   category: "society",
+  theme: "health",
   description: "Weekly doctor consultations for acute respiratory illness in each German state.",
   unit: "visits per 100,000 residents",
   color: "#00bbf9",

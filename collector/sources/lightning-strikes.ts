@@ -5,6 +5,7 @@ export default defineSource({
   name: "Lightning strikes",
   repo: "Meteoscience1/lightning-strikes-data",
   category: "nature",
+  theme: "hazards",
   description: "The most recent lightning strikes detected worldwide, refreshed every few minutes.",
   color: "#fff35c",
   async collect(ctx) {

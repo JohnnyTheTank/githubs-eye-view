@@ -5,6 +5,7 @@ export default defineSource({
   name: "Formula 1 race calendar",
   repo: "sportstimes/f1",
   category: "society",
+  theme: "culture",
   description: "The circuit of each upcoming Formula 1 Grand Prix.",
   color: "#ff1801",
   license: "MIT",

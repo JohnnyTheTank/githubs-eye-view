@@ -6,6 +6,7 @@ export default defineSource({
   name: "Ho Chi Minh City traffic speed",
   repo: "koishihartmann/HCMC-Traffic-Flow-Data",
   category: "transport",
+  theme: "transit",
   description: "Current driving speed on a representative stretch of each of Ho Chi Minh City's main roads.",
   unit: "km/h",
   style: "line",

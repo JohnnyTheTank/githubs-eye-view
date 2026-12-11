@@ -5,6 +5,7 @@ export default defineSource({
   name: "Vel'OH! bikes in Luxembourg",
   repo: "achillin/veloh-data",
   category: "transport",
+  theme: "transit",
   description: "Bikes available right now at each Vel'OH! bike-share station in Luxembourg City.",
   unit: "bikes available",
   color: "#00e5a0",

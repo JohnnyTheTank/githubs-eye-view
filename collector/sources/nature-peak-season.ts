@@ -7,6 +7,7 @@ export default defineSource({
   name: "Nature at its peak (iNaturalist)",
   repo: "klee1611/peak-season",
   category: "nature",
+  theme: "environment",
   description: "A spot where recent iNaturalist photos show autumn maples or cherry blossoms turning or at their peak.",
   unit: "recent reports",
   color: "#ff5fa2",

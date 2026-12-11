@@ -6,6 +6,7 @@ export default defineSource({
   name: "Student protest news",
   repo: "roddesbordes-dev/student-protest-tracker",
   category: "society",
+  theme: "security",
   description:
     "News reports of student protests in a country over the recent window (GDELT), flagged when unusually high for that country.",
   unit: "news reports",

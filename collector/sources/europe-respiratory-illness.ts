@@ -6,6 +6,7 @@ export default defineSource({
   name: "Europe respiratory illness rate",
   repo: "EU-ECDC/Respiratory_viruses_weekly_data",
   category: "society",
+  theme: "health",
   description: "Weekly primary-care consultations for respiratory or flu-like illness in each European country (ECDC).",
   unit: "consultations per 100,000",
   color: "#5e60ff",

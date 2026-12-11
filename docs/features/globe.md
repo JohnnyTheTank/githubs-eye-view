@@ -16,8 +16,10 @@
 - The basemap's non-place labels are hidden and place labels dimmed so the data stands out.
 - The camera is kept in the URL (`#view=zoom/lat/lon`), so links reproduce the view.
 - Map padding keeps the globe centred in the space next to the [Layer panel](layer-panel.md).
-- Layers load lazily ([ADR 0012](../adr/0012-lazy-layer-loading.md)).
+- Layers load lazily from compact map files ([ADR 0012](../adr/0012-lazy-layer-loading.md),
+  [ADR 0015](../adr/0015-compact-map-files.md)); a bar at the top shows progress. See [Performance](../topics/performance.md).
+- Above 60 layers the halos are hidden.
 
-**Code:** `web/main.ts`, `web/style.css`, `web/config.ts`.
+**Code:** `web/layers.ts` (drawing), `web/main.ts` (map), `web/lib/mapdata.ts` (format).
 
 **Lines:** layers with many lines (route networks) are drawn thinner and more transparent so that points stay visible.

@@ -13,6 +13,7 @@ file in that folder automatically, so there is no registry to edit.
    - `name`: short English title shown in the layer panel.
    - `repo`: `owner/repo`.
    - `category`: `nature`, `transport`, `infrastructure` or `society` (see [Category](../GLOSSARY.md#category)).
+   - `theme`: the group in the layer panel, one of the keys in `collector/lib/themes.ts` (see [Theme](../GLOSSARY.md#theme)).
    - `description`: one English sentence saying what a dot means.
    - `unit`: what `value` measures (optional).
    - `color`: a hex colour that stands out on a dark globe.
@@ -32,6 +33,7 @@ export default defineSource({
   name: "Earthquakes M2.5+ (USGS)",
   repo: "simonw/usgs-scraper",
   category: "nature",
+  theme: "hazards",
   description: "Every magnitude 2.5+ earthquake worldwide in the past day.",
   unit: "magnitude",
   color: "#ff6b3d",

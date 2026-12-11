@@ -9,6 +9,7 @@ export default defineSource({
   name: "Toxic algae advisories (California)",
   repo: "ChelseaKR/ca-algae-alerts",
   category: "nature",
+  theme: "environment",
   description:
     "A lake or river where the latest harmful algal bloom report of the past 90 days is a caution, warning or danger advisory.",
   unit: "1 = caution, 2 = warning, 3 = danger",

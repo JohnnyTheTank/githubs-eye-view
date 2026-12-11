@@ -8,6 +8,7 @@ export default defineSource({
   name: "PM2.5 at stations in Delhi, Mumbai and Jaipur",
   repo: "Yashvardhan0505/aqi-forecast",
   category: "nature",
+  theme: "environment",
   description:
     "An air-quality monitoring station in Delhi, Mumbai or Jaipur with its most recent daily mean PM2.5 concentration.",
   unit: "µg/m³ PM2.5 (daily mean)",

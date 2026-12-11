@@ -19,6 +19,7 @@ export default defineSource({
   name: "Air quality around Sarajevo",
   repo: "bbasic1/ZagadjenjeSA",
   category: "nature",
+  theme: "environment",
   description: "Latest hourly fine-particle level measured by a monitoring station in the Sarajevo valley.",
   unit: "µg/m³ PM2.5 or PM10",
   color: "#f4a261",

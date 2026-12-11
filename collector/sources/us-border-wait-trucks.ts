@@ -70,6 +70,7 @@ export default defineSource({
   name: "US border wait times for trucks",
   repo: "Bfucil/freight-data",
   category: "transport",
+  theme: "transit",
   description: "Current commercial-vehicle wait at each US–Canada and US–Mexico port of entry, from CBP.",
   unit: "minutes",
   color: "#ffa62b",

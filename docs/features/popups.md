@@ -1,12 +1,17 @@
 # Popups
 
-**What:** clicking a dot, line or area opens a popup with:
+**Hover** (mouse only): a small label with the layer name, and "+n" when several things lie under the pointer. It needs no
+download.
+
+**Click:** a popup with
 
 - the layer name in its colour,
 - the feature `title`, the `label` or `value` with its unit, and how long ago it was observed (`time`),
 - up to 10 `extra` fields as a table ([Feature properties](../GLOSSARY.md#feature-properties)),
-- links to the item's details (`url`, only http/https) and to the source repository.
+- links to the item's details (`url`, only http/https) and to the source repository,
+- "‹ n of m here ›" to page through overlapping things.
 
-All text is HTML-escaped because it comes from third-party data. Clicking stops the [Idle spin](idle-spin.md).
+The text arrives from a [Detail chunk](../GLOSSARY.md#detail-chunk) on the first click. All of it is HTML-escaped because it
+comes from third-party data. Opening a popup stops the [Idle spin](idle-spin.md).
 
-**Code:** `web/main.ts` (`popupHtml`).
+**Code:** `web/popup.ts`.

@@ -8,6 +8,7 @@ export default defineSource({
   name: "Earthquakes (Peru, IGP)",
   repo: "jcparodi-hue/earthquake3d-igp",
   category: "nature",
+  theme: "hazards",
   description: "An earthquake reported by Peru's Geophysical Institute (IGP) during the past ten days.",
   unit: "magnitude",
   color: "#ff9966",

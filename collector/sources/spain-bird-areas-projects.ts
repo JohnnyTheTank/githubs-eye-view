@@ -12,6 +12,7 @@ export default defineSource({
   name: "Projects filed on bird sanctuaries (Spain)",
   repo: "Asensio94/estado-iba",
   category: "nature",
+  theme: "environment",
   description:
     "A protected bird area in Spain that energy or building projects in recent official gazette notices touch.",
   unit: "notices",

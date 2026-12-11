@@ -9,6 +9,7 @@ export default defineSource({
   name: "Rocket launch hazard zones",
   repo: "Joey0609/notams",
   category: "transport",
+  theme: "space",
   description:
     "An area that aviation notices have closed or flagged because rocket stages may fall there, from this month and last.",
   style: "fill",

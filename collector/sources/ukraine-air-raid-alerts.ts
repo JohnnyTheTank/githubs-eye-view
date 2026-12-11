@@ -43,6 +43,7 @@ export default defineSource({
   name: "Ukraine air-raid alerts (7 days)",
   repo: "Vadimkin/ukrainian-air-raid-sirens-dataset",
   category: "society",
+  theme: "security",
   description:
     "Number of official air-raid alerts in a Ukrainian oblast (any level: oblast, raion or hromada) in the past 7 days.",
   unit: "alerts in 7 days",

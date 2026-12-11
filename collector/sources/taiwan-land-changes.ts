@@ -67,6 +67,7 @@ export default defineSource({
   name: "Unlawful land changes (Taiwan, satellite)",
   repo: "kiang/landchg.tcd.gov.tw",
   category: "nature",
+  theme: "environment",
   description:
     "A 2 km square in Taiwan where satellite-spotted land changes were found to break land-use rules in recent months.",
   unit: "violations",

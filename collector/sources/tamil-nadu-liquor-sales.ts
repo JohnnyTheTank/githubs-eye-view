@@ -41,6 +41,7 @@ export default defineSource({
   name: "Tamil Nadu state liquor sales",
   repo: "reclaimchennai/tasmac-ledger",
   category: "society",
+  theme: "economy",
   description:
     "Sales of a Tamil Nadu district's state-run liquor shops on the latest published day, estimated from shelf stock.",
   unit: "rupees sold per day",

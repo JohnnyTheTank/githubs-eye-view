@@ -5,6 +5,7 @@ export default defineSource({
   name: "Hong Kong car park vacancies",
   repo: "HenryLok0/IT114115-FYP-EaseParkHK",
   category: "transport",
+  theme: "transit",
   description: "Free private-car spaces in car parks across Hong Kong, from the government's open parking feed.",
   unit: "free spaces",
   color: "#ff8ad8",

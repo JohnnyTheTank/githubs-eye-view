@@ -5,6 +5,7 @@ export default defineSource({
   name: "Lake Constance water level",
   repo: "kaisiegfried-lab/bodensee-pegel-daten",
   category: "nature",
+  theme: "weather",
   description: "Current water level of Lake Constance (Bodensee) at the Konstanz gauge.",
   unit: "cm",
   color: "#48cae4",

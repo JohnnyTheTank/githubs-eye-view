@@ -5,6 +5,7 @@ export default defineSource({
   name: "Drone and missile attacks on merchant ships",
   repo: "YVS-AMA/MIST",
   category: "transport",
+  theme: "ships",
   description:
     "A documented drone, missile or sea-drone attack on a merchant ship since 2023 (Black Sea, Red Sea, Gulf and beyond), at its approximate position.",
   color: "#ff9ecf",

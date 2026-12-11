@@ -24,6 +24,7 @@ export default defineSource({
   name: "Ebola 2026 confirmed cases",
   repo: "globaldothealth/outbreak-data",
   category: "society",
+  theme: "health",
   description:
     "Confirmed cases of the 2026 Bundibugyo Ebola outbreak, counted per province (or country outside DR Congo).",
   unit: "confirmed cases",

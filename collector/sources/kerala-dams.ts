@@ -11,6 +11,7 @@ export default defineSource({
   name: "Dam storage in Kerala",
   repo: "amith-vp/Kerala-Dam-Water-Levels",
   category: "infrastructure",
+  theme: "weather",
   description: "How full a hydropower or irrigation dam in Kerala, India, is according to the latest daily bulletin.",
   unit: "% of storage",
   color: "#3ad7ff",

@@ -6,6 +6,7 @@ export default defineSource({
   name: "Satellite internet IP blocks",
   repo: "ipanalytics/Sat-geoip",
   category: "infrastructure",
+  theme: "internet",
   description:
     "Number of IP address blocks of satellite internet operators (Starlink, Viasat, HughesNet …) geolocated to each city.",
   unit: "IP prefixes",

@@ -22,6 +22,7 @@ export default defineSource({
   name: "Water in protected wetlands (Spain, France)",
   repo: "Asensio94/vigilancia-humedales",
   category: "nature",
+  theme: "environment",
   description: "Hectares of open water that the latest clear satellite pass saw in a protected wetland.",
   unit: "hectares of water",
   color: "#35e0c8",

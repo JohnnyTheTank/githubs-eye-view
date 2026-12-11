@@ -6,6 +6,7 @@ export default defineSource({
   name: "Petrol prices by country",
   repo: "UrsaCode/oilprice",
   category: "society",
+  theme: "economy",
   description: "Latest official or national average price of a litre of regular petrol in a country, in US dollars.",
   unit: "USD/litre",
   color: "#ffb347",

@@ -10,6 +10,7 @@ export default defineSource({
   name: "Flights at Tehran international airport",
   repo: "erfnzdeh/ika-archive",
   category: "transport",
+  theme: "flights",
   description:
     "Cities with a flight to or from Tehran Imam Khomeini airport in the past week, from the airport's flight board.",
   unit: "flights in the week",

@@ -30,6 +30,7 @@ export default defineSource({
   name: "Taiwan power plant output",
   repo: "kiang/taipower_data",
   category: "infrastructure",
+  theme: "energy",
   description: "Electricity a large Taiwanese power plant is generating right now (Taipower's live unit table).",
   unit: "MW",
   color: "#ff7043",

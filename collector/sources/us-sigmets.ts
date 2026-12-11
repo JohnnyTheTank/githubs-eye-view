@@ -20,6 +20,7 @@ export default defineSource({
   name: "Dangerous flying weather (US)",
   repo: "louisadamian/sigmet-geojson",
   category: "transport",
+  theme: "flights",
   description:
     "An area where a SIGMET or AIRMET currently warns pilots of thunderstorms, icing, turbulence or poor visibility.",
   style: "fill",

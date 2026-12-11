@@ -5,6 +5,7 @@ export default defineSource({
   name: "Dam storage in Japan",
   repo: "WeatherNote/japan-dam-map",
   category: "infrastructure",
+  theme: "weather",
   description: "How full a Japanese dam reservoir is, as last reported on the river ministry's public gauge pages.",
   unit: "% storage rate",
   color: "#38e8c8",

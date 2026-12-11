@@ -29,6 +29,7 @@ export default defineSource({
   name: "Rare birds (New York State)",
   repo: "AreebaFatimaa/nyc-rare-birds",
   category: "nature",
+  theme: "wildlife",
   description: "A rare or unusual bird species reported to eBird in New York State during the past week.",
   unit: "reports",
   color: "#ffd23f",

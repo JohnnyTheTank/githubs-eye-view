@@ -6,6 +6,7 @@ export default defineSource({
   name: "Tide gauges in Japan",
   repo: "code4fukui/tidelevel",
   category: "nature",
+  theme: "weather",
   description: "Latest sea level observed at a Japanese tide station, relative to the station's reference height.",
   unit: "cm",
   color: "#2fa8ff",

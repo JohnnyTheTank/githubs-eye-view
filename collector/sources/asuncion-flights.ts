@@ -8,6 +8,7 @@ export default defineSource({
   name: "Flights at Asunción airport",
   repo: "roogpy/asu-tablero",
   category: "transport",
+  theme: "flights",
   description: "Cities with a flight to or from Asunción, Paraguay, in the past week, with delays and cancellations.",
   unit: "flights in the week",
   style: "line",

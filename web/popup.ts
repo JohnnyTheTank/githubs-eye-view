@@ -1,0 +1,135 @@
+/** Hover label and click popup. Details are downloaded only when someone asks for them. */
+
+import type { MapGeoJSONFeature, Map as MapLibre, MapMouseEvent } from "maplibre-gl";
+import * as maplibregl from "maplibre-gl";
+import { colorOf, type LayerStore } from "./layers.ts";
+import { DETAIL_CHUNK } from "./lib/mapdata.ts";
+import { ago, esc, safeUrl } from "./util.ts";
+
+interface Hit {
+  layer: string;
+  index: number;
+}
+
+const chunks = new Map<string, Promise<Record<string, any>[]>>();
+
+function details(hit: Hit): Promise<Record<string, any>> {
+  const key = `${hit.layer}/${Math.floor(hit.index / DETAIL_CHUNK)}`;
+  let chunk = chunks.get(key);
+  if (!chunk) {
+    chunk = fetch(`data/details/${key}.json`).then((r) => {
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return r.json();
+    });
+    chunk.catch(() => chunks.delete(key));
+    chunks.set(key, chunk);
+  }
+  return chunk.then((c) => c[hit.index % DETAIL_CHUNK] ?? {});
+}
+
+function hitsAt(map: MapLibre, store: LayerStore, e: MapMouseEvent, pad: number): Hit[] {
+  const layers = store.interactive();
+  if (layers.length === 0) return [];
+  const found: MapGeoJSONFeature[] = map.queryRenderedFeatures(
+    [
+      [e.point.x - pad, e.point.y - pad],
+      [e.point.x + pad, e.point.y + pad],
+    ],
+    { layers },
+  );
+  const seen = new Set<string>();
+  const hits: Hit[] = [];
+  for (const f of found) {
+    const hit = { layer: String(f.source), index: Number(f.properties.i) };
+    const key = `${hit.layer}#${hit.index}`;
+    if (!seen.has(key)) hits.push(hit);
+    seen.add(key);
+  }
+  return hits.slice(0, 30);
+}
+
+export function setupPopups(map: MapLibre, store: LayerStore, onOpen: () => void) {
+  const popup = new maplibregl.Popup({ closeButton: true, maxWidth: "340px", className: "eye-popup" });
+
+  function render(hits: Hit[], at: number) {
+    const hit = hits[at];
+    const s = store.byId.get(hit.layer)!;
+    const node = document.createElement("div");
+    const head = `<div class="pop-src" style="--c:${colorOf(s)}">${esc(s.name)}</div>`;
+    const pager =
+      hits.length > 1
+        ? `<div class="pop-pager"><button type="button" data-step="-1" aria-label="Previous">‹</button>
+           <span>${at + 1} of ${hits.length} here</span>
+           <button type="button" data-step="1" aria-label="Next">›</button></div>`
+        : "";
+    node.innerHTML = `${head}<p class="pop-time">Loading details…</p>${pager}`;
+    node.addEventListener("click", (e) => {
+      const step = (e.target as HTMLElement).closest<HTMLElement>("[data-step]")?.dataset.step;
+      if (step) render(hits, (at + Number(step) + hits.length) % hits.length);
+    });
+    popup.setDOMContent(node);
+    details(hit)
+      .then((p) => {
+        const rows = Object.entries((p.extra ?? {}) as Record<string, unknown>)
+          .slice(0, 10)
+          .map(([k, v]) => `<tr><th>${esc(k.replace(/_/g, " "))}</th><td>${esc(v)}</td></tr>`)
+          .join("");
+        const value =
+          p.label != null
+            ? esc(p.label)
+            : p.value != null
+              ? `${esc(p.value)}${s.unit ? ` <small>${esc(s.unit)}</small>` : ""}`
+              : "";
+        const link = safeUrl(p.url);
+        node.innerHTML = `${head}
+          <h3>${esc(p.title ?? "")}</h3>
+          ${value ? `<div class="pop-val">${value}</div>` : ""}
+          ${p.time ? `<div class="pop-time">${esc(ago(String(p.time)))}</div>` : ""}
+          ${rows ? `<table>${rows}</table>` : ""}
+          <div class="pop-links">
+            ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">Details ↗</a>` : ""}
+            <a href="https://github.com/${esc(s.repo)}" target="_blank" rel="noopener">${esc(s.repo)} ↗</a>
+          </div>${pager}`;
+      })
+      .catch(() => {
+        node.innerHTML = `${head}<p class="pop-time">The details could not be loaded.</p>${pager}`;
+      });
+  }
+
+  map.on("click", (e) => {
+    const hits = hitsAt(map, store, e, 5);
+    if (hits.length === 0) return;
+    onOpen();
+    popup.setLngLat(e.lngLat).addTo(map);
+    render(hits, 0);
+  });
+
+  // Hover label: layer name only, so nothing has to be downloaded. Touch devices have no hover.
+  if (!window.matchMedia("(hover: hover)").matches) return;
+  const tip = document.getElementById("tip")!;
+  let last: MapMouseEvent | undefined;
+  let queued = false;
+  map.on("mousemove", (e) => {
+    last = e;
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      if (!last || map.isMoving()) {
+        tip.hidden = true;
+        return;
+      }
+      const hits = hitsAt(map, store, last, 2);
+      map.getCanvas().style.cursor = hits.length > 0 ? "pointer" : "";
+      tip.hidden = hits.length === 0;
+      if (hits.length === 0) return;
+      const s = store.byId.get(hits[0].layer)!;
+      tip.textContent = hits.length > 1 ? `${s.name} +${hits.length - 1}` : s.name;
+      tip.style.setProperty("--c", colorOf(s));
+      tip.style.transform = `translate(${last.originalEvent.clientX + 14}px, ${last.originalEvent.clientY + 12}px)`;
+    });
+  });
+  map.on("mouseout", () => {
+    tip.hidden = true;
+  });
+}

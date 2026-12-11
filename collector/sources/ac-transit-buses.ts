@@ -7,6 +7,7 @@ export default defineSource({
   name: "East Bay buses (AC Transit)",
   repo: "raraspradnya/actransit-reliability",
   category: "transport",
+  theme: "transit",
   description: "Every AC Transit bus around Oakland and Berkeley in the latest snapshot of the live feed.",
   unit: "km/h",
   color: "#3ddc97",

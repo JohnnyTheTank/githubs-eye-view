@@ -19,6 +19,7 @@ export default defineSource({
   name: "Goat auction prices (US)",
   repo: "AgEconTools/sheepgoatprices",
   category: "nature",
+  theme: "environment",
   description: "The latest auction price of a young slaughter goat in a US state.",
   unit: "$ per 100 lb",
   color: "#c9b8ff",

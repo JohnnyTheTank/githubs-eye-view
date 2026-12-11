@@ -49,6 +49,7 @@ export default defineSource({
   name: "Open tech internships",
   repo: "zshah101/Automated-List-Of-Summer-2027-and-Fall-2026-Tech-Internships",
   category: "society",
+  theme: "economy",
   description: "Open software and hardware internships from company job boards, counted by city.",
   unit: "internships",
   color: "#7df9ff",

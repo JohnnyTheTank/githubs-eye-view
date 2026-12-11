@@ -6,6 +6,7 @@ export default defineSource({
   name: "UK temporary airspace notices",
   repo: "yorkirich/Mirror-of-XContest-UK-Airspace-NOTAMs",
   category: "infrastructure",
+  theme: "flights",
   description:
     "A temporary activity in British airspace in force today, such as drones, military exercises, parachuting or firing (NOTAM).",
   unit: "km radius",

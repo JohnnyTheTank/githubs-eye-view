@@ -7,6 +7,7 @@ export default defineSource({
   name: "Airport departures (yesterday)",
   repo: ADSB_DAY_REPO,
   category: "transport",
+  theme: "flights",
   description: "How many airline flights took off from each airport in one day, as seen by ADS-B receivers.",
   unit: "departures",
   color: "#4dd2ff",

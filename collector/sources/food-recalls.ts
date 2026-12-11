@@ -50,6 +50,7 @@ export default defineSource({
   name: "Food recalls and alerts",
   repo: "roebib68/lotwatch",
   category: "society",
+  theme: "health",
   description:
     "Food recalls and safety alerts (EU RASFF, France, US FDA, Canada, UK, Ireland) notified by a country in the past 30 days.",
   unit: "alerts in 30 days",

@@ -19,6 +19,7 @@ export default defineSource({
   name: "Major dams in the Philippines",
   repo: "krystasis/ph-hazards",
   category: "infrastructure",
+  theme: "weather",
   description:
     "Water level of a major Philippine dam compared with its normal high level, from PAGASA's daily reading.",
   unit: "m below normal high water level",

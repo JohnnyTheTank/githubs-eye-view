@@ -5,6 +5,7 @@ export default defineSource({
   name: "Croatian trains per station today",
   repo: "Crynspier/kadvlak",
   category: "transport",
+  theme: "transit",
   description: "Passenger trains scheduled to stop at each Croatian railway station today (HŽ timetable).",
   unit: "trains today",
   color: "#5ee0ff",

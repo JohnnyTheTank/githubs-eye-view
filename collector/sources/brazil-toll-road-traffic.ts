@@ -7,6 +7,7 @@ export default defineSource({
   name: "Brazilian toll road traffic",
   repo: "pricediscoveryblog-ops/br-toll-roads-fin-data",
   category: "transport",
+  theme: "transit",
   description:
     "A privately run Brazilian toll highway, with the paying traffic its operator reported for the latest month.",
   unit: "toll-equivalent vehicles per month",

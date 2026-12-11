@@ -6,6 +6,7 @@ export default defineSource({
   name: "US flu hospital admissions",
   repo: "cdcepi/FluSight-forecast-hub",
   category: "society",
+  theme: "health",
   description: "Weekly new hospital admissions for influenza in each US state.",
   unit: "admissions per 100,000 per week",
   color: "#ffbe0b",

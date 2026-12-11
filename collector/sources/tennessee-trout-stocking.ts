@@ -17,6 +17,7 @@ export default defineSource({
   name: "Trout stocking schedule (Tennessee)",
   repo: "edwardphill/trout-stocker",
   category: "nature",
+  theme: "wildlife",
   description: "A Tennessee water with a trout stocking scheduled in the past two weeks or the next six.",
   unit: "stockings",
   color: "#3fd8ff",

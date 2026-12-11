@@ -13,6 +13,7 @@ export default defineSource({
   name: "Satellites overhead now",
   repo: "netrunner2084/spacetrace-data",
   category: "infrastructure",
+  theme: "space",
   description:
     "Where an active satellite is right now (the point on Earth directly below it), computed from the latest CelesTrak orbital elements; mega-constellations are sampled.",
   unit: "km altitude",

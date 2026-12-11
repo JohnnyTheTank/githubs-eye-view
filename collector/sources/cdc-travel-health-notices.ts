@@ -5,6 +5,7 @@ export default defineSource({
   name: "CDC travel health notices",
   repo: "metacog-osint/cordon",
   category: "society",
+  theme: "health",
   description: "Countries with a current disease notice for travellers from the US CDC.",
   unit: "highest notice level 1–4",
   color: "#06d6a0",

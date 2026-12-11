@@ -23,6 +23,7 @@ export default defineSource({
   name: "Bear sightings (Japan)",
   repo: "nigaoeichiba-ai/sokuhou-collector",
   category: "nature",
+  theme: "wildlife",
   description: "A bear sighting or bear traces reported by a Japanese prefecture in the past 30 days.",
   unit: "bears seen",
   color: "#c8743a",

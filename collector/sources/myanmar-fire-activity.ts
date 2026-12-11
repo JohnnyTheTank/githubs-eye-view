@@ -6,6 +6,7 @@ export default defineSource({
   name: "Unusual fire activity in Myanmar",
   repo: "thesithunyein/mee",
   category: "nature",
+  theme: "hazards",
   description:
     "A Myanmar township with satellite-detected fires this week, compared with its usual level for the season.",
   unit: "fire index over 7 days",

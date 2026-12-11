@@ -5,6 +5,7 @@ export default defineSource({
   name: "Air quality in Kashmir (model)",
   repo: "syedhamidali/aqikashmir",
   category: "nature",
+  theme: "environment",
   description: "Hourly modelled air quality index (Copernicus CAMS) for a town in the Kashmir region.",
   unit: "US AQI",
   color: "#c77dff",

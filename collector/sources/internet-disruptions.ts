@@ -14,6 +14,7 @@ export default defineSource({
   name: "Internet outages & censorship",
   repo: "metacog-osint/blackout",
   category: "infrastructure",
+  theme: "internet",
   description:
     "Countries with an open internet outage or censorship signal right now (IODA, Cloudflare Radar, NetBlocks, OONI), one dot per country.",
   unit: "open signals",

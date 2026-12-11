@@ -6,6 +6,7 @@ export default defineSource({
   name: "River levels in the Kennet catchment (England)",
   repo: "Rosprey/kennet-river-history",
   category: "nature",
+  theme: "weather",
   description:
     "A river gauge in the Kennet and Loddon catchments west of Reading with its latest water level and the change over that day.",
   unit: "m above stage datum",

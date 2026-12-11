@@ -20,6 +20,7 @@ export default defineSource({
   name: "US Virgin Islands coral heat stress & tides",
   repo: "cruciandataworks/usvi-ocean-conditions",
   category: "nature",
+  theme: "weather",
   description:
     "Coral bleaching heat stress (degree heating weeks) around the US Virgin Islands, plus the latest water level at each NOAA tide gauge.",
   unit: "°C-weeks (coral) / m (tide gauges)",

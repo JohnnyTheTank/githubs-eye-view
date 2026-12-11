@@ -31,6 +31,7 @@ export default defineSource({
   name: "Stuttgart citizen reports",
   repo: "mfa/gelbekarten_stuttgart",
   category: "society",
+  theme: "culture",
   description:
     "An issue reported to the City of Stuttgart's 'Gelbe Karte' service in the past week (rubbish, hazards, lights).",
   color: "#ffe14d",

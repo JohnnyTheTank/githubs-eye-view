@@ -7,6 +7,7 @@ export default defineSource({
   name: "Bird hotspots (West London)",
   repo: "ModulaMedia/hammersmith-fulham-bird-board",
   category: "nature",
+  theme: "wildlife",
   description: "A public birding spot in Hammersmith & Fulham with the species recorded there in the past 30 days.",
   unit: "species",
   color: "#7dff6b",

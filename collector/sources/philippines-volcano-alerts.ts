@@ -35,6 +35,7 @@ export default defineSource({
   name: "Volcano alert levels (Philippines)",
   repo: "krystasis/ph-hazards",
   category: "nature",
+  theme: "hazards",
   description:
     "A monitored Philippine volcano with its current PHIVOLCS alert level (0 = normal … 5 = hazardous eruption).",
   unit: "alert level 0–5",

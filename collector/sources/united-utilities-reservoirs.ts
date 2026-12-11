@@ -20,6 +20,7 @@ export default defineSource({
   name: "North West England reservoir stocks",
   repo: "johnmckerrell/united-utilities-water-levels",
   category: "nature",
+  theme: "weather",
   description:
     "How full each United Utilities reservoir group in North West England is, from the latest weekly report.",
   unit: "% full",

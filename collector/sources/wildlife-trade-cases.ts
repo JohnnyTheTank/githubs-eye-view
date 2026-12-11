@@ -9,6 +9,7 @@ export default defineSource({
   name: "Wildlife trafficking busts",
   repo: "tarunv13/ichnic",
   category: "nature",
+  theme: "wildlife",
   description: "A seizure, arrest or court case about illegal wildlife trade reported in the news in the past 45 days.",
   unit: "news sources",
   color: "#ff2e63",

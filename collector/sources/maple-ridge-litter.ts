@@ -5,6 +5,7 @@ export default defineSource({
   name: "Litter picked up (Maple Ridge)",
   repo: "smohrs86/maple-ridge-open-litter-map",
   category: "nature",
+  theme: "environment",
   description: "A spot where citizen scientists photographed litter in Maple Ridge, Canada, this month or last.",
   unit: "items",
   color: "#ffe066",

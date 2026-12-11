@@ -20,6 +20,7 @@ export default defineSource({
   name: "Mount Rainier snowpack",
   repo: "bdgroves/rainier-snowpack",
   category: "nature",
+  theme: "weather",
   description:
     "Latest snow water equivalent at the SNOTEL stations around Mount Rainier, compared with the median for the date.",
   unit: "inches SWE",

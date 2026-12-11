@@ -6,6 +6,7 @@ export default defineSource({
   name: "Influenza A in US wastewater",
   repo: WASTEWATER_REPO,
   category: "society",
+  theme: "health",
   description: "Latest influenza A level in a US sewage treatment plant's wastewater (WastewaterSCAN).",
   unit: "level 1 = not detected … 6 = very high",
   color: "#4cc9f0",

@@ -8,6 +8,7 @@ export default defineSource({
   name: "Shared e-bike and scooter rides in Switzerland",
   repo: "guet19/shared-mobility-weather",
   category: "transport",
+  theme: "transit",
   description:
     "Rides on shared e-bikes and scooters detected yesterday, counted per Swiss municipality (only operators whose vehicles can be followed).",
   unit: "rides in a day",

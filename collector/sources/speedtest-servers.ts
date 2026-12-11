@@ -5,6 +5,7 @@ export default defineSource({
   name: "Speedtest servers",
   repo: "crazyuploader/Speedtest-Servers",
   category: "infrastructure",
+  theme: "internet",
   description: "An Ookla Speedtest server that internet providers' test lists offered in the last two weeks.",
   color: "#00c2ff",
   license: "MIT",

@@ -9,6 +9,7 @@ export default defineSource({
   name: "Measles cases by US county (JHU)",
   repo: "CSSEGISandData/measles_data",
   category: "society",
+  theme: "health",
   description:
     "Lab-confirmed measles cases reported in a US county over the past 12 months, from the Johns Hopkins measles tracker.",
   unit: "cases in 12 months",

@@ -5,6 +5,7 @@ export default defineSource({
   name: "US Congress party split by state",
   repo: "unitedstates/congress-legislators",
   category: "society",
+  theme: "culture",
   description: "How each state's seats in the sitting US Senate and House are divided between the parties.",
   unit: "% of the state's members who are Democrats",
   color: "#4361ee",

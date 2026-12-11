@@ -6,6 +6,7 @@ export default defineSource({
   name: "Weather stations in Sri Lanka",
   repo: "hhumal/metrological-dept-newsite-observations",
   category: "nature",
+  theme: "weather",
   description: "The latest three-hourly report from a weather station of Sri Lanka's Department of Meteorology.",
   unit: "°C",
   color: "#ffb703",

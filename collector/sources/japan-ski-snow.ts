@@ -8,6 +8,7 @@ export default defineSource({
   name: "Snow depth at ski resorts (Japan)",
   repo: "evancho/japan-snow",
   category: "nature",
+  theme: "weather",
   description: "Snow depth at a Japanese ski resort, as reported by the resort or estimated from weather data.",
   unit: "cm",
   color: "#cfe8ff",

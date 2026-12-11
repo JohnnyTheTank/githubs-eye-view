@@ -8,6 +8,7 @@ export default defineSource({
   name: "Rare tropical eagles",
   repo: "LucasEmerickTorrezani/ebird-aguias-de-penacho-dashboard",
   category: "nature",
+  theme: "wildlife",
   description: "A harpy, crested or hawk-eagle reported to eBird in the past 30 days (position blurred to protect it).",
   color: "#ffb347",
   license: "unspecified",

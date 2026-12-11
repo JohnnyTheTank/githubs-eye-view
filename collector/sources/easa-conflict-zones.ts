@@ -5,6 +5,7 @@ export default defineSource({
   name: "Airspace airlines are warned off",
   repo: "metacog-osint/cordon",
   category: "transport",
+  theme: "flights",
   description:
     "A country whose airspace the EU aviation safety agency currently tells airlines to avoid or treat with caution (conflict zone bulletin).",
   unit: "active bulletins",

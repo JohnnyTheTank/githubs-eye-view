@@ -12,6 +12,7 @@ export default defineSource({
   name: "Snow drought (SNOTEL)",
   repo: "ajoros/snowdrought",
   category: "nature",
+  theme: "weather",
   description:
     "Today's snow water equivalent at each SNOTEL station in the western US, as a percentile of the station's own record for this date.",
   unit: "percentile",

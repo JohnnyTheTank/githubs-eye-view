@@ -5,6 +5,7 @@ export default defineSource({
   name: "Rain gauges in Colombia",
   repo: "Estado-X/nino-colombia",
   category: "nature",
+  theme: "weather",
   description: "Rain measured over the past seven days by an automatic station of Colombia's weather service IDEAM.",
   unit: "mm in 7 days",
   color: "#4cc9f0",

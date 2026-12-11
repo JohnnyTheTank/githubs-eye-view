@@ -5,6 +5,7 @@ export default defineSource({
   name: "PizzaExpress restaurants",
   repo: "yayadrian/pizza-express-locations",
   category: "society",
+  theme: "culture",
   description: "An open PizzaExpress restaurant in the UK.",
   color: "#4ea8de",
   license: "MIT",

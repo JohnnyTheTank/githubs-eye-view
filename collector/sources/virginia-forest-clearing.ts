@@ -8,6 +8,7 @@ export default defineSource({
   name: "Forest clearing (Virginia, satellite)",
   repo: "acpatrick/cutline",
   category: "nature",
+  theme: "environment",
   description: "A patch of Virginia forest first seen bare on satellite pictures in the past six months.",
   unit: "acres",
   color: "#ffa94d",

@@ -1,4 +1,5 @@
 import type { Gazetteer } from "./gazetteer.ts";
+import type { Theme } from "./themes.ts";
 
 export type Category = "nature" | "transport" | "infrastructure" | "society";
 
@@ -54,6 +55,8 @@ export interface SourceDef {
   /** owner/repo on GitHub */
   repo: string;
   category: Category;
+  /** Group in the layer panel, see themes.ts. */
+  theme: Theme;
   /** One sentence, English, shown in the sidebar. */
   description: string;
   style?: LayerStyle;

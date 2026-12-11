@@ -6,6 +6,7 @@ export default defineSource({
   name: "Dublin bikes",
   repo: "BadrWaqas/dublin-bikes-analysis",
   category: "transport",
+  theme: "transit",
   description: "Bikes available at each Dublin bikes station in the latest published snapshot.",
   unit: "bikes available",
   color: "#9dff4d",

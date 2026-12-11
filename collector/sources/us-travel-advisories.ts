@@ -5,6 +5,7 @@ export default defineSource({
   name: "US travel advisory levels",
   repo: "metacog-osint/cordon",
   category: "society",
+  theme: "security",
   description: "The US State Department's travel advice per country, from level 1 (normal) to 4 (do not travel).",
   unit: "advisory level 1–4",
   color: "#ffd23f",

@@ -32,6 +32,7 @@ export default defineSource({
   name: "Cargo airline routes",
   repo: OVERHEAD_REPO,
   category: "transport",
+  theme: "flights",
   description:
     "Nonstop routes flown by freight airlines (FedEx, UPS, Cargolux, DHL …) in the past 7 days, as heard by ADS-B receivers.",
   unit: "flights per week",

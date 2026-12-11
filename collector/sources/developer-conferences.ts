@@ -8,6 +8,7 @@ export default defineSource({
   name: "Upcoming developer conferences",
   repo: "scraly/developers-conferences-agenda",
   category: "society",
+  theme: "culture",
   description: "Cities hosting software developer conferences in the next six months.",
   unit: "conferences (6 months)",
   color: "#00f5d4",

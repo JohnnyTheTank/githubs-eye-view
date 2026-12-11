@@ -5,6 +5,7 @@ export default defineSource({
   name: "PM2.5 air quality (California area)",
   repo: "ktla5/ca-air-quality-history",
   category: "nature",
+  theme: "environment",
   description: "Latest PM2.5 air quality index at an AirNow monitoring station in or near California.",
   unit: "US AQI",
   color: "#80ed99",

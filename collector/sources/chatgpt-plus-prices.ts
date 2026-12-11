@@ -5,6 +5,7 @@ export default defineSource({
   name: "ChatGPT Plus price by country",
   repo: "cventuresza-tech/puley-price-index",
   category: "society",
+  theme: "economy",
   description: "Monthly App Store price of a ChatGPT Plus subscription in each country, converted to US dollars.",
   unit: "USD / month",
   color: "#10a37f",

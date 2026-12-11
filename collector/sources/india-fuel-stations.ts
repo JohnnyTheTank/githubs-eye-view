@@ -6,6 +6,7 @@ export default defineSource({
   name: "Fuel stations in India",
   repo: "ForceGT/india-fuel-pumps",
   category: "infrastructure",
+  theme: "economy",
   description: "Number of petrol stations listed by India's oil companies inside a grid cell about 150 km wide.",
   unit: "stations",
   color: "#ff8f5a",

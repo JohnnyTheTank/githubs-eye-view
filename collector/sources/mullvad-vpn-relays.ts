@@ -5,6 +5,7 @@ export default defineSource({
   name: "Mullvad VPN servers",
   repo: "thecatontheceiling/mullvadtracking",
   category: "infrastructure",
+  theme: "internet",
   description: "Active Mullvad VPN servers, counted per city.",
   unit: "servers",
   color: "#ffd166",

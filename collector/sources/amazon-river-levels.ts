@@ -5,6 +5,7 @@ export default defineSource({
   name: "River levels in the Amazon",
   repo: "thiagosfsilva/amazon-hydro-monitor",
   category: "nature",
+  theme: "weather",
   description: "Latest daily water level at a river gauge in the Brazilian Amazon, from the water agency ANA.",
   unit: "m",
   color: "#2dd4bf",

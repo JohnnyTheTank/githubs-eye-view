@@ -5,6 +5,7 @@ export default defineSource({
   name: "Earthquakes worldwide (Sismosfera)",
   repo: "Guillermo-Andreae/sismosfera-open-seismic-data",
   category: "nature",
+  theme: "hazards",
   description:
     "One of the 500 most recent earthquakes worldwide, cross-checked between USGS, EMSC and national networks.",
   unit: "magnitude",

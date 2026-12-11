@@ -6,6 +6,7 @@ export default defineSource({
   name: "Big ships in the San Juan Islands",
   repo: "dsleaf1/Vessel-Traffic",
   category: "transport",
+  theme: "ships",
   description:
     "Last position today of each large cargo ship, tanker or towing tug seen in the shipping lanes off Washington's San Juan Islands.",
   unit: "knots",

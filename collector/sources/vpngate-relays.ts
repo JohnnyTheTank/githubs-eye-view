@@ -5,6 +5,7 @@ export default defineSource({
   name: "VPN Gate volunteer relays",
   repo: "GeorgeXie2333/vpngate-list-mirror",
   category: "infrastructure",
+  theme: "internet",
   description:
     "Free volunteer-run VPN servers listed by VPN Gate (University of Tsukuba) right now, counted per country.",
   unit: "servers",

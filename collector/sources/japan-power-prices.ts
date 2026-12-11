@@ -19,6 +19,7 @@ export default defineSource({
   name: "Japanese electricity prices",
   repo: "aayusharyan/looop-price-warehouse",
   category: "society",
+  theme: "economy",
   description:
     "Retail electricity price for the current half hour in a Japanese grid area on a market-linked household tariff (Looop Smart Time ONE).",
   unit: "¥/kWh",

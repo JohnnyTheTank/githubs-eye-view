@@ -5,6 +5,7 @@ export default defineSource({
   name: "Earthquakes (Italy, INGV)",
   repo: "Fr4m3/terremoti",
   category: "nature",
+  theme: "hazards",
   description: "An earthquake recorded by INGV in and around Italy during the past 48 hours.",
   unit: "magnitude",
   color: "#ff6f91",

@@ -6,6 +6,7 @@ export default defineSource({
   name: "Hydropower reservoirs in Colombia",
   repo: "jsroncancio/embalses-sin",
   category: "infrastructure",
+  theme: "weather",
   description: "Usable water left in a reservoir that feeds Colombia's national power grid.",
   unit: "% of usable volume",
   color: "#00e5c0",

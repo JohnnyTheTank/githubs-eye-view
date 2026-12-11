@@ -8,6 +8,7 @@ export default defineSource({
   name: "Invasive plants (Ann Arbor)",
   repo: "stilesel/InvasiveWatch",
   category: "nature",
+  theme: "wildlife",
   description: "An invasive plant observed in Ann Arbor, Michigan, during the past year.",
   color: "#c6ff00",
   license: "unspecified",

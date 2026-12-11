@@ -6,6 +6,7 @@ export default defineSource({
   name: "US data centres being planned",
   repo: "WattlasIO/us-data-center-data",
   category: "infrastructure",
+  theme: "internet",
   description: "Data-centre campuses announced or under construction in a US state (one dot per state).",
   unit: "pipeline campuses",
   color: "#a98bff",

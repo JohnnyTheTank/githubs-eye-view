@@ -5,6 +5,7 @@ export default defineSource({
   name: "Fuel prices in Indian cities",
   repo: "nitishok/fuel-price-map",
   category: "society",
+  theme: "economy",
   description: "Today's pump price of a litre of petrol in an Indian city.",
   unit: "₹/litre",
   color: "#ff7ac8",

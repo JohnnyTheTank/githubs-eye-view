@@ -17,6 +17,7 @@ export default defineSource({
   name: "Live wildlife cameras",
   repo: "xian-ai-1057/wildglobe",
   category: "nature",
+  theme: "wildlife",
   description: "A public live camera watching wild or sanctuary animals that was streaming at the last check.",
   color: "#00e5ff",
   license: "unspecified",
