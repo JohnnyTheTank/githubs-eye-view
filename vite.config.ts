@@ -2,6 +2,7 @@ import { cpSync, createReadStream, existsSync, mkdirSync, readFileSync, statSync
 import { join, normalize, resolve } from "node:path";
 import { defineConfig, type Plugin } from "vite";
 import { GROUPS } from "./collector/lib/groups.ts";
+import { roundDown } from "./collector/lib/stats.ts";
 import type { Manifest } from "./web/config.ts";
 import { type Catalogue, type LayerEntry, mergeFeatures, planLayers } from "./web/lib/catalogue.ts";
 import { detailChunks, encodeLayer, type Feature } from "./web/lib/mapdata.ts";
@@ -16,6 +17,13 @@ function readFeatures(id: string): Feature[] {
 function plan(): Catalogue {
   const manifest: Manifest = JSON.parse(readFileSync(join(DATA_DIR, "manifest.json"), "utf8"));
   return { generatedAt: manifest.generatedAt, layers: planLayers(manifest, GROUPS) };
+}
+
+/** How many repositories are on the map, for the page title and description; vague before the first collection. */
+function repoCount(): string {
+  if (!existsSync(join(DATA_DIR, "manifest.json"))) return "hundreds of";
+  const layers = plan().layers.filter((l) => l.count > 0);
+  return roundDown(new Set(layers.flatMap((l) => l.sources.map((s) => s.repo))).size);
 }
 
 /** The merged features of one layer, ready to be encoded. */
@@ -76,6 +84,7 @@ function devLayer(id: string) {
 function dataDir(): Plugin {
   return {
     name: "githubs-eye-data",
+    transformIndexHtml: (html) => html.replaceAll("{{repos}}", repoCount()),
     configureServer(server) {
       server.middlewares.use("/data", (req, res, next) => {
         const rel = normalize(decodeURIComponent((req.url ?? "/").split("?")[0])).replace(/^(\.\.[/\\])+/, "");
