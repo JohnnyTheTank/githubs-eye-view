@@ -271,6 +271,12 @@ The sidebar of the [Globe](#globe): search, actions, the [Layers](#layer) on the
 A curated selection of [Layers](#layer) that cuts across [Themes](#theme), with its own button and [Share link](#share-link).
 The first one is the [OSINT](#osint) lens. Listed in `web/lib/lenses.ts` ([ADR 0037](adr/0036-osint-positioning.md)).
 
+### List view
+
+The list of what is in the visible part of the [Globe](#globe), opened with a button in the [Toolbar](#toolbar): the layers
+that are on, each with its nearest [Features](#feature) and a button to fly there and open the popup. It exists because the
+dots on the canvas cannot be reached by keyboard or screen reader. See [List view](features/list-view.md).
+
 ### Manifest
 
 `data/manifest.json`: the list of all [Layers](#layer) with name, repository, category, style, colour, unit, licence,
@@ -489,7 +495,7 @@ The slider under the [Globe](#globe) that shows the layers of a past day from th
 ### Toolbar
 
 The pill at the top right of the [Globe](#globe): [Place search](#place-search), then icon buttons for the
-[Area filter](#area-filter), [Share links](#share-link) and the repository on GitHub, and after a divider the
+[Area filter](#area-filter), the [List view](#list-view), [Share links](#share-link) and the repository on GitHub, and after a divider the
 [UI language](#ui-language) and the [Colour scheme](#colour-scheme). See [UI system](topics/ui-system.md).
 
 ### Toll-equivalent vehicle

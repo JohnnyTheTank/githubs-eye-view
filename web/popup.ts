@@ -54,19 +54,39 @@ function hitsAt(map: MapLibre, store: LayerStore, e: MapMouseEvent, pad: number)
   return hits.slice(0, 30);
 }
 
+/** Where the keyboard focus goes back to when the popup closes; whatever had it before, unless this says otherwise. */
+export type FocusTarget = () => HTMLElement | null | undefined;
+
 export interface Popups {
-  /** Shows one feature's details, as if it had been clicked. */
-  open(at: LngLatLike, layer: string, index: number): void;
+  /** Shows one feature's details, as if it had been clicked. `returnFocus` names where focus goes on closing. */
+  open(at: LngLatLike, layer: string, index: number, returnFocus?: FocusTarget): void;
   close(): void;
+  /** Whether a popup is on the map. */
+  readonly isOpen: boolean;
 }
 
 export function setupPopups(map: MapLibre, store: LayerStore): Popups {
-  const popup = new maplibregl.Popup({ closeButton: true, maxWidth: "340px", className: "eye-popup" });
+  // Focus is moved by hand: the first control MapLibre would pick is replaced when the details arrive.
+  const popup = new maplibregl.Popup({
+    closeButton: true,
+    maxWidth: "340px",
+    className: "eye-popup",
+    focusAfterOpen: false,
+  });
+  /** Where focus goes back to on closing, and whether the popup is being replaced by the next one. */
+  let returnTo: FocusTarget | undefined;
+  let replacing = false;
 
-  function render(hits: Hit[], at: number) {
+  /** `step` is the pager button to keep focus on: paging must not drop a keyboard user back onto the page. */
+  function render(hits: Hit[], at: number, step?: string) {
     const hit = hits[at];
     const s = store.byId.get(hit.layer)!;
     const node = document.createElement("div");
+    // A dialog that is not modal: it is named by the layer, takes focus on opening and gives it back on closing.
+    node.setAttribute("role", "dialog");
+    node.setAttribute("aria-label", layerText(s).name);
+    node.tabIndex = -1;
+    node.className = "pop";
     const head = `<div class="pop-src" style="--c:${colorOf(s)}">${esc(layerText(s).name)}</div>`;
     const merged = s.sources.length > 1;
     const pager =
@@ -78,9 +98,12 @@ export function setupPopups(map: MapLibre, store: LayerStore): Popups {
     node.innerHTML = `${head}<p class="pop-time">${esc(t("popup.loading"))}</p>${pager}`;
     node.addEventListener("click", (e) => {
       const step = (e.target as HTMLElement).closest<HTMLElement>("[data-step]")?.dataset.step;
-      if (step) render(hits, (at + Number(step) + hits.length) % hits.length);
+      if (step) render(hits, (at + Number(step) + hits.length) % hits.length, step);
     });
     popup.setDOMContent(node);
+    closeLabel();
+    if (step) node.querySelector<HTMLElement>(`[data-step="${step}"]`)?.focus({ preventScroll: true });
+    else node.focus({ preventScroll: true });
     details(hit)
       .then((p) => {
         // A merged layer: each feature remembers which of the layer's sources it came from.
@@ -108,19 +131,49 @@ export function setupPopups(map: MapLibre, store: LayerStore): Popups {
             ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">${esc(t("popup.details"))} ↗</a>` : ""}
             <a href="https://github.com/${esc(from.repo)}" target="_blank" rel="noopener">${esc(from.repo)} ↗</a>
           </div>${pager}`;
+        // The pager that had focus was replaced with the details.
+        if (step && document.activeElement === document.body) {
+          node.querySelector<HTMLElement>(`[data-step="${step}"]`)?.focus({ preventScroll: true });
+        }
       })
       .catch(() => {
         node.innerHTML = `${head}<p class="pop-time">${esc(t("popup.failed"))}</p>${pager}`;
       });
   }
 
-  const open = (at: LngLatLike, hits: Hit[]) => {
+  /** MapLibre's close button is named in English. */
+  function closeLabel() {
+    const button = document.querySelector<HTMLElement>(".eye-popup .maplibregl-popup-close-button");
+    button?.setAttribute("aria-label", t("popup.close"));
+  }
+
+  const open = (at: LngLatLike, hits: Hit[], returnFocus?: FocusTarget) => {
+    const before = document.activeElement instanceof HTMLElement ? document.activeElement : undefined;
+    replacing = true;
     popup.setLngLat(at).addTo(map);
+    replacing = false;
+    returnTo = returnFocus ?? (() => before);
     render(hits, 0);
   };
+  popup.on("close", () => {
+    if (replacing) return;
+    const back = returnTo?.();
+    returnTo = undefined;
+    // Focus went with the popup, onto the page: take it back to where it was. A click elsewhere keeps its own focus.
+    const active = document.activeElement;
+    if ((!active || active === document.body) && back?.isConnected) back.focus({ preventScroll: true });
+  });
+  // Escape closes the popup, wherever the focus is on the page. Fields and lists that use Escape keep it for themselves.
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || e.defaultPrevented || !popup.isOpen()) return;
+    popup.remove();
+  });
   const controls: Popups = {
-    open: (at, layer, index) => open(at, [{ layer, index, day: store.dayOf(layer) }]),
+    open: (at, layer, index, returnFocus) => open(at, [{ layer, index, day: store.dayOf(layer) }], returnFocus),
     close: () => void popup.remove(),
+    get isOpen() {
+      return popup.isOpen();
+    },
   };
 
   map.on("click", (e) => {

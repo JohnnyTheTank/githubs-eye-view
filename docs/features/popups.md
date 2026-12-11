@@ -16,4 +16,8 @@ On a [past day](time-slider.md) the popup shows name, value, date and repository
 The text arrives from a [Detail chunk](../GLOSSARY.md#detail-chunk) on the first click. All of it is HTML-escaped because it
 comes from third-party data.
 
+**Keyboard and screen readers:** the popup is a dialog named by its layer. It takes focus when it opens, whether from
+a click or from the [List view](list-view.md); the pager keeps focus; Escape closes it and focus goes back to what
+opened it.
+
 **Code:** `web/popup.ts`.
