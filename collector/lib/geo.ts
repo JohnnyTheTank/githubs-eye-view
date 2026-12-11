@@ -98,6 +98,26 @@ export function roundCoords(coords: unknown, digits = 4): unknown {
   return coords;
 }
 
+/** FNV-1a with a final mix: the same number for the same text in every run, spread evenly. */
+function hash(text: string): number {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 0x01000193);
+  h = Math.imul(h ^ (h >>> 16), 0x85ebca6b);
+  h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35);
+  return (h ^ (h >>> 16)) >>> 0;
+}
+
+/**
+ * At most `max` items, chosen by a hash of their keys, in list order. One item more or less in the list changes at most
+ * one choice, so a daily sample keeps naming the same things (ADR 0032).
+ */
+export function sampleByKey<T>(list: T[], max: number, keyOf: (item: T) => string): T[] {
+  if (list.length <= max) return list;
+  const byHash = list.map((item) => ({ item, at: hash(keyOf(item)) })).sort((a, b) => a.at - b.at);
+  const chosen = new Set(byHash.slice(0, max).map((x) => x.item));
+  return list.filter((item) => chosen.has(item));
+}
+
 /** At most `max` items, taken at even steps through the list (ADR 0024). */
 export function sample<T>(list: T[], max: number): T[] {
   if (list.length <= max) return list;

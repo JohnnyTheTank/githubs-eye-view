@@ -44,6 +44,7 @@ rounded to 4 decimals. Properties follow [Feature properties](../GLOSSARY.md#fea
 | `time`      | string? | ISO 8601 time of the observation                              |
 | `url`       | string? | Link to details                                               |
 | `extra`     | object? | A few raw fields, shown as a table                            |
+| `key`       | string? | [Feature key](../GLOSSARY.md#feature-key), set by the source  |
 | `firstSeen` | string? | [First seen](../GLOSSARY.md#first-seen), set by the collector |
 
 The types are defined in `collector/lib/define.ts` (collector) and `web/config.ts` (browser).

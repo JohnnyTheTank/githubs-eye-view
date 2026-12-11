@@ -1,11 +1,15 @@
 /** Remembers since when each feature has been there, so the map can show what is new (ADR 0028). */
 import type { GeoFeature } from "./define.ts";
 
-/** What makes a feature the same one from one run to the next: its title and its first position. */
-function keyOf(f: GeoFeature): string {
+/**
+ * What a feature can be recognised by in the next run: the key its source gave it, and its title with its first
+ * position.
+ */
+function namesOf(f: GeoFeature): string[] {
   let at: any = f.geometry.coordinates;
   while (Array.isArray(at[0])) at = at[0];
-  return `${f.properties.title}|${at[0]},${at[1]}`;
+  const look = `look:${f.properties.title}|${at[0]},${at[1]}`;
+  return f.properties.key === undefined ? [look] : [`key:${f.properties.key}`, look];
 }
 
 /**
@@ -15,16 +19,19 @@ function keyOf(f: GeoFeature): string {
 export function markFirstSeen(features: GeoFeature[], previous: GeoFeature[] | undefined, now: string): GeoFeature[] {
   const known = new Map<string, string | undefined>();
   for (const f of previous ?? []) {
-    const key = keyOf(f);
     const seen = f.properties.firstSeen;
-    const before = known.get(key);
-    // Several features can share a key: the oldest one counts, and "unknown" is the oldest of all.
-    if (!known.has(key) || seen === undefined || (before !== undefined && seen < before)) known.set(key, seen);
+    for (const name of namesOf(f)) {
+      const before = known.get(name);
+      // Several features can share a name: the oldest one counts, and "unknown" is the oldest of all.
+      if (!known.has(name) || seen === undefined || (before !== undefined && seen < before)) known.set(name, seen);
+    }
   }
+  // A source that has only just started to give keys may sample differently too: nothing is dated that time.
+  const comparable = previous?.some((f) => f.properties.key !== undefined) || !features.some((f) => f.properties.key);
   return features.map((f) => {
     const { firstSeen: _, ...properties } = f.properties;
-    const key = keyOf(f);
-    const firstSeen = !previous ? undefined : known.has(key) ? known.get(key) : now;
+    const name = namesOf(f).find((n) => known.has(n));
+    const firstSeen = name ? known.get(name) : previous && comparable ? now : undefined;
     return { ...f, properties: firstSeen ? { ...properties, firstSeen } : properties };
   });
 }

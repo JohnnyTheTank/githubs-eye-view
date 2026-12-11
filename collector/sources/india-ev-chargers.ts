@@ -1,5 +1,6 @@
 import { parseCsv } from "../lib/csv.ts";
 import { compact, defineSource, num, point } from "../lib/define.ts";
+import { sampleByKey } from "../lib/geo.ts";
 
 /** The full list has 30,000 stations: only fast DC ones are drawn. */
 const MIN_KW = 50;
@@ -19,9 +20,8 @@ export default defineSource({
     const rows = parseCsv(await ctx.text(ctx.raw(this.repo, "main", "data/charging_stations.csv")), ",").filter(
       (r) => (num(r.max_power_kw) ?? 0) >= MIN_KW && (num(r.max_power_kw) ?? 0) <= 500 && (num(r.dc_points) ?? 0) > 0,
     );
-    const step = Math.max(1, rows.length / MAX);
-    const picked: Record<string, string>[] = [];
-    for (let i = 0; i < rows.length && picked.length < MAX; i += step) picked.push(rows[Math.floor(i)]);
+    const keyOf = (r: Record<string, string>) => `${r.lat},${r.lng},${r.operator}`;
+    const picked = sampleByKey(rows, MAX, keyOf);
     return compact(
       picked.map((r) => {
         const kw = num(r.max_power_kw)!;
@@ -30,6 +30,7 @@ export default defineSource({
         // Mainland India and its islands.
         if (lat === undefined || lon === undefined || lat < 6 || lat > 37 || lon < 68 || lon > 98) return undefined;
         return point(lon, lat, {
+          key: keyOf(r),
           title: `${r.operator || "Charger"}, ${r.city || r.district || r.state}`,
           value: kw,
           label: `${kw} kW`,

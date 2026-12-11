@@ -51,6 +51,21 @@ describe("_fuel-grid", () => {
   });
 });
 
+describe("_fuel-grid keys", () => {
+  it("keeps a cell's key when its dot moves and changes its name", () => {
+    const grid = (lon: number, town: string) =>
+      priceGrid(
+        [{ lon, lat: 50, price: 1.5, town, time: "2026-12-11" }],
+        1,
+        (m) => `${m} €`,
+        "https://example.org",
+        (x) => x,
+      )[0];
+    expect(grid(8.1, "A").properties.key).toBe(grid(8.9, "B").properties.key);
+    expect(grid(8.1, "A").properties.key).not.toBe(grid(9.1, "A").properties.key);
+  });
+});
+
 describe("_rki", () => {
   it("knows the 16 states and the Monday of an ISO week", () => {
     expect(Object.keys(GERMAN_STATES)).toHaveLength(16);
