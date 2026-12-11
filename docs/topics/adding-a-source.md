@@ -19,6 +19,8 @@ file in that folder automatically, so there is no registry to edit.
    - `color`: a hex colour that stands out on a dark globe.
    - `style`: `point` (default), `heat`, `line` or `fill` (see [Style](../GLOSSARY.md#style)).
    - `license`: the repo's SPDX id, or `unspecified` when the repo has no licence file.
+   - `cadence`: how often the upstream changes: `daily`, `weekly`, `monthly`, `yearly`, or `static` for a reference list
+     that is right although it never changes (optional; 30 days apply without it, see [Cadence](../GLOSSARY.md#cadence)).
    - `collect(ctx)`: downloads and returns an array of [Features](../GLOSSARY.md#feature).
 4. Run it on its own: `npm run collect -- --only <id>` and check `data/<id>.geojson`: the points must land in the right place.
 5. If a layer for the same kind of thing exists, add the id to its group in `collector/lib/groups.ts`; if a second source

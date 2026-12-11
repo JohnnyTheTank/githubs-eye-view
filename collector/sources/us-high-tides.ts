@@ -10,6 +10,7 @@ export default defineSource({
   unit: "ft",
   color: "#38e1ff",
   license: "unspecified",
+  cadence: "yearly",
   async collect(ctx) {
     const d = await ctx.json(ctx.raw(this.repo, "main", "src/data/stations.json"));
     if (!Array.isArray(d?.stations)) throw new Error("stations.json has no stations array");
