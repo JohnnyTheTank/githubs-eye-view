@@ -50,7 +50,8 @@ Coordinates rounded to about 100 m (3 decimals) so that a dot cannot pin-point a
 
 ### Collection run
 
-One execution of the [Collector](#collector). Every run writes a new [Manifest](#manifest).
+One execution of the [Collector](#collector). Every run writes a new [Manifest](#manifest); a partial run covers only
+some [Sources](#source) and keeps the time of the last full one.
 
 ### Collector
 
@@ -68,7 +69,8 @@ Conflict Zone Information Bulletin: the European aviation safety agency's warnin
 ### Daily workflow
 
 The GitHub Actions workflow `.github/workflows/collect.yml`. It restores the published layers, runs the
-[Collector](#collector), commits the [Manifest](#manifest) and deploys the [Globe](#globe) to GitHub Pages.
+[Collector](#collector), commits the [Manifest](#manifest) and deploys the [Globe](#globe) to GitHub Pages. A push is
+published by the [Deploy workflow](#deploy-workflow) instead.
 
 ### Data center moratorium
 
@@ -87,6 +89,11 @@ The wholesale electricity price fixed one day before delivery, per hour, in €/
 ### Debris hazard zone
 
 An area in which falling rocket stages may land.
+
+### Deploy workflow
+
+The GitHub Actions workflow `.github/workflows/deploy.yml`: publishes a push to `main` with the data already on the site
+and collects only changed and new [Sources](#source) ([ADR 0022](adr/0022-collect-on-schedule-deploy-on-push.md)).
 
 ### Detail chunk
 
@@ -317,6 +324,11 @@ writing. A bare copyright notice ("All rights reserved") is not such a prohibiti
 
 Water height above a gauge's own zero point, not above sea level.
 
+### Run report
+
+The summary of a [Collection run](#collection-run): failed and empty [Sources](#source), shown on the run's page in
+Actions. Sources failing for 3 days also get a GitHub issue.
+
 ### Sanctions programme
 
 The legal list under which the US Treasury places an entry, usually aimed at one country.
@@ -361,7 +373,8 @@ A [Layer](#layer) whose last [Collection run](#collection-run) failed. The previ
 ### Status
 
 Per [Layer](#layer) in the [Manifest](#manifest): `ok` (fresh data this run), `empty` (the source returned nothing, e.g. no
-active shelters) or `error` (the run failed; the layer is [Stale](#stale) if older data exists).
+active shelters) or `error` (the run failed; the layer is [Stale](#stale) if older data exists). For `error` the
+manifest also holds `failingSince`, the start of the current series of failures.
 
 ### Stocking
 

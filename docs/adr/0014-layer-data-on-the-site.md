@@ -13,7 +13,8 @@ hundreds of megabytes a month.
 
 Only the [Manifest](../GLOSSARY.md#manifest) and the [Source catalogue](../sources.md) are committed. Each run of the
 [Daily workflow](../GLOSSARY.md#daily-workflow) first downloads the layers of the published site (`npm run restore`), then
-collects, then deploys. A failing source therefore still keeps its last good data. Every trigger collects, including pushes.
+collects, then deploys. A failing source therefore still keeps its last good data. Pushes no longer collect everything
+([ADR 0022](0022-collect-on-schedule-deploy-on-push.md)).
 
 ## Consequences
 

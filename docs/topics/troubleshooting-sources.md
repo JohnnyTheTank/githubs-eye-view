@@ -1,6 +1,7 @@
 # Troubleshooting sources
 
-1. Look up the layer in `data/manifest.json`: `status`, `error`, `updatedAt`.
+1. Look up the layer in `data/manifest.json`: `status`, `error`, `updatedAt`, `failingSince`. The
+   [Run report](../GLOSSARY.md#run-report) of the latest run lists all failures; a source failing for 3 days has an issue.
 2. Run it alone: `GITHUB_TOKEN=$(gh auth token) npm run collect -- --only <id>`.
 3. Typical causes:
    - **HTTP 404:** the upstream file was renamed or moved. Check the repository tree:

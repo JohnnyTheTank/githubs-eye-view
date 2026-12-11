@@ -62,7 +62,8 @@ git-scraping repos ──raw files──▶ collector (daily GitHub Action) ─�
 2. The [collector](docs/features/collector.md) downloads each one and turns it into uniform GeoJSON. A source that fails
    keeps its last good data.
 3. The [daily workflow](docs/features/daily-workflow.md) commits the [manifest](docs/GLOSSARY.md#manifest) and deploys
-   the [globe](docs/features/globe.md) together with the layer data.
+   the [globe](docs/features/globe.md) together with the layer data. A push publishes new code without collecting
+   everything again.
 
 There is no server and no database.
 
