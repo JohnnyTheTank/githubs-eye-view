@@ -21,7 +21,7 @@ export default defineSource({
     const d = await ctx.json<{ at: string; sites: Site[] }>(ctx.raw(this.repo, "main", "data/live-ev.json"));
     if (!Array.isArray(d.sites)) throw new Error("live-ev.json: no sites array");
     return compact(
-      d.sites.map(([, name, lat, lng, groups]) => {
+      d.sites.map(([carparkId, name, lat, lng, groups]) => {
         let total = 0;
         let free = 0;
         let out = 0;
@@ -37,6 +37,9 @@ export default defineSource({
           if (g[0]) plugs.add(g[0]);
         }
         return point(lng, lat, {
+          // Upstream renames and nudges its sites. Without a car park number, who runs how many connectors within
+          // about 100 m says which site it is.
+          key: carparkId ?? [[...operators].sort().join(), total, lat.toFixed(3), lng.toFixed(3)].join("|"),
           title: name || "EV charging site",
           value: free,
           label: `${free} of ${total} free`,

@@ -31,6 +31,8 @@ export interface FeatureProps {
   time?: string;
   url?: string;
   extra?: Record<string, string | number | boolean | null>;
+  /** What the source knows this feature by, where its title or position can change between runs (ADR 0032). */
+  key?: string;
   /** Set by the collector, never by a source: when the feature first appeared (ADR 0028). */
   firstSeen?: string;
 }

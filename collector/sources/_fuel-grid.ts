@@ -31,13 +31,15 @@ export function priceGrid(
     cells.set(key, list);
   }
   return compact(
-    [...cells.values()].map((list) => {
+    [...cells].map(([cell, list]) => {
       const towns = new Map<string, number>();
       for (const s of list) towns.set(s.town, (towns.get(s.town) ?? 0) + 1);
       const town = [...towns].sort((a, b) => b[1] - a[1])[0][0];
       const mid = round(median(list.map((s) => s.price)));
       const mean = (k: "lon" | "lat") => Math.round((list.reduce((n, s) => n + s[k], 0) / list.length) * 1e4) / 1e4;
       return point(mean("lon"), mean("lat"), {
+        // The dot and its name move with the stations that report; the cell stays.
+        key: cell,
         title: list.length === 1 ? town : `${town} area`,
         value: mid,
         label: label(mid),

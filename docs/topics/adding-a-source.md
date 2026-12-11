@@ -66,7 +66,7 @@ Tools on `ctx` (see `collector/lib/define.ts`):
 | `ctx.gaz`                                          | The [Gazetteer](../GLOSSARY.md#gazetteer): countries, US states and counties, airports, cities, free-text places. |
 
 Helpers: `point()`, `num()`, `pick()`, `compact()` in `collector/lib/define.ts`; `parseCsv()`, `tailCsv()`, `parseNdjson()` in
-`collector/lib/csv.ts`; `mercatorToLonLat()`, `decodePolyline()`, `geohashCenter()`, `packedDegMin()`, `ringCentroid()` in
+`collector/lib/csv.ts`; `mercatorToLonLat()`, `decodePolyline()`, `geohashCenter()`, `packedDegMin()`, `ringCentroid()`, `sampleByKey()` in
 `collector/lib/geo.ts`.
 
 Shared readers (`collector/sources/_*.ts`) are tested in `test/helpers/` with shortened real files in `test/fixtures/`
@@ -78,6 +78,9 @@ and the fake context in `test/fake-context.ts`. Add a test when you add a helper
   features per source ([Feature cap](../GLOSSARY.md#feature-cap)), taken as an
   [Even sample](../GLOSSARY.md#even-sample). If your list is ordered by importance (newest or strongest first), cut it
   to `MAX_FEATURES` yourself.
+- **Same things, same names.** When a title or position can change between runs (grid aggregates, renamed or nudged
+  places), set `key` ([Feature key](../GLOSSARY.md#feature-key)), or [What's new](../features/whats-new.md) shows them as
+  new. If you sample, use `sampleByKey` from `collector/lib/geo.ts` so that the choice stays the same from day to day.
 - **Read through `ctx`.** Build addresses with `ctx.raw()` or `ctx.listDir()`: that is how the collector learns the
   [Upstream date](../GLOSSARY.md#upstream-date). A shared download cache must still call `ctx.raw()` in every source.
 - **No private individuals.** Drop names of people, user handles and exact home addresses. Aggregate when the data is about

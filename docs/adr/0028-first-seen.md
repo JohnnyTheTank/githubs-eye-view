@@ -18,6 +18,6 @@ gives features that were not there a [First seen](../GLOSSARY.md#first-seen) tim
 
 - Works for every source without code of its own.
 - Nothing is new until the second run, and a source added today shows nothing new today.
-- A renamed or moved feature counts as new. A source that rewrites its titles every day looks live and is left out.
+- A renamed or moved feature counts as new (unless its source names it, [ADR 0032](0032-feature-keys.md)). A source that rewrites its titles every day looks live and is left out.
 - A result cut down to the [Feature cap](../GLOSSARY.md#feature-cap) gets no dates: its sample shifts between runs.
 - A live dataset hides real additions, and so does a small one where nearly everything changes at once.

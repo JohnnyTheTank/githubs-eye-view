@@ -23,6 +23,31 @@ describe("first seen", () => {
     expect(seen(result)).toEqual([undefined, earlier, now, now]);
   });
 
+  const keyed = (key: string, title: string, lon: number, firstSeen?: string): GeoFeature => {
+    const f = at(title, lon, firstSeen);
+    return { ...f, properties: { ...f.properties, key } };
+  };
+
+  it("knows a feature by its key when it is renamed and moved", () => {
+    const previous = [keyed("s1", "Old name", 1, earlier), keyed("s2", "Hall", 2)];
+    const result = markFirstSeen(
+      [keyed("s1", "New name", 1.001), keyed("s2", "Hall West", 2), keyed("s3", "Hall", 3)],
+      previous,
+      now,
+    );
+    expect(seen(result)).toEqual([earlier, undefined, now]);
+  });
+
+  it("still knows it by title and position when the key changed", () => {
+    expect(seen(markFirstSeen([keyed("new-id", "Hall", 2)], [keyed("old-id", "Hall", 2)], now))).toEqual([undefined]);
+  });
+
+  it("dates nothing the first time a source gives keys, and keeps the dates it had", () => {
+    const previous = [at("kept", 1, earlier), at("moves", 2)];
+    const result = markFirstSeen([keyed("a", "kept", 1), keyed("b", "moves", 2.5)], previous, now);
+    expect(seen(result)).toEqual([earlier, undefined]);
+  });
+
   it("compares lines by their first position", () => {
     const line = (end: number): GeoFeature => ({
       type: "Feature",

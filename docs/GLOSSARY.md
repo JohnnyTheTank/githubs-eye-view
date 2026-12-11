@@ -134,6 +134,11 @@ One thing on the map: a GeoJSON Feature with a Point, LineString or Polygon geom
 The maximum number of [Features](#feature) kept per [Source](#source): 8 000, as an [Even sample](#even-sample). Keeps the
 page light; see [ADR 0006](adr/0006-feature-cap-and-rounding.md).
 
+### Feature key
+
+What a [Source](#source) knows a [Feature](#feature) by, stored as `key`, where the title or position can change between
+runs: a station id, a grid cell. Used to tell what is [New](#new-feature) ([ADR 0032](adr/0032-feature-keys.md)).
+
 ### Feature properties
 
 The unified property set every [Feature](#feature) carries: `title` (popup heading), `value` (number that drives the marker

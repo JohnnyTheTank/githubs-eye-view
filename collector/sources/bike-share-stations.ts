@@ -1,4 +1,5 @@
 import { compact, defineSource, type GeoFeature, point } from "../lib/define.ts";
+import { sampleByKey } from "../lib/geo.ts";
 
 /**
  * A spread of cities across continents. Each city lives on its own branch `city/<slug>`;
@@ -86,23 +87,20 @@ export default defineSource({
           const t = normalise(f.properties).time;
           return !t || Number.isNaN(Date.parse(t)) || now - Date.parse(t) < MAX_AGE_MS;
         });
-        // Even spread over the list instead of the first N, so big systems still cover the whole city.
-        const step = Math.max(1, feats.length / PER_CITY);
-        const picked: (GeoFeature | undefined)[] = [];
-        for (let i = 0; i < feats.length && picked.length < PER_CITY; i += step) {
-          const f = feats[Math.floor(i)];
+        const keyOf = (f: any) =>
+          `${slug}/${f.properties.station_id ?? f.properties.station_no ?? f.properties.id ?? f.geometry.coordinates}`;
+        // A spread over the whole city instead of the first N, and the same stations from one day to the next.
+        return sampleByKey(feats, PER_CITY, keyOf).map((f) => {
           const st = normalise(f.properties);
-          picked.push(
-            point(f.geometry.coordinates[0], f.geometry.coordinates[1], {
-              title: `${st.name} (${city})`,
-              value: st.bikes,
-              label: st.bikes !== undefined ? `${st.bikes} bike${st.bikes === 1 ? "" : "s"}` : undefined,
-              time: st.time,
-              extra: { city, system, docks_free: st.docks ?? null, capacity: st.capacity ?? null },
-            }),
-          );
-        }
-        return picked;
+          return point(f.geometry.coordinates[0], f.geometry.coordinates[1], {
+            key: keyOf(f),
+            title: `${st.name} (${city})`,
+            value: st.bikes,
+            label: st.bikes !== undefined ? `${st.bikes} bike${st.bikes === 1 ? "" : "s"}` : undefined,
+            time: st.time,
+            extra: { city, system, docks_free: st.docks ?? null, capacity: st.capacity ?? null },
+          });
+        });
       }),
     );
     const ok = results.filter((r) => r.status === "fulfilled");
