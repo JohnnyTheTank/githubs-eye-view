@@ -1,4 +1,4 @@
-import { compact, defineSource, num, point } from "../lib/define.ts";
+import { compact, defineSource, MAX_FEATURES, num, point } from "../lib/define.ts";
 
 /** One station: n = id, a = name, m = brand, o = operator company, d = address, y/x = lat/lon, s = [plug, kW, count][] */
 interface Station {
@@ -35,7 +35,7 @@ export default defineSource({
     // More stations than the feature cap: keep the fastest ones first.
     rows.sort((a, b) => b.maxKw - a.maxKw);
     return compact(
-      rows.map(({ s, maxKw, count, dc }) =>
+      rows.slice(0, MAX_FEATURES).map(({ s, maxKw, count, dc }) =>
         point(s.x, s.y, {
           title: s.a || "Charging station",
           value: maxKw || undefined,

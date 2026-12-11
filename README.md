@@ -133,7 +133,8 @@ More in [Running locally](docs/topics/running-locally.md).
 **How current is it?** The collector reads every repository once a day. How current the data inside is depends on that
 repository.
 
-**Why is a layer empty or marked stale?** Its repository changed its format, moved a file or had nothing to report.
+**Why is a layer empty or marked stale?** Its repository changed its format, moved a file, had nothing to report, or has
+not changed its data for 30 days.
 [Tell us](https://github.com/JohnnyTheTank/githubs-eye-view/issues/new?template=broken-layer.yml).
 
 **Can I rely on it?** No. It is a window on public data, not a source for navigation, safety or money decisions.

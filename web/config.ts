@@ -1,29 +1,8 @@
-import type { Theme } from "../collector/lib/themes.ts";
+import type { Category } from "../collector/lib/define.ts";
 
-export type Category = "nature" | "transport" | "infrastructure" | "society";
-
-export interface ManifestEntry {
-  id: string;
-  name: string;
-  repo: string;
-  category: Category;
-  theme: Theme;
-  description: string;
-  style: "point" | "heat" | "line" | "fill";
-  color?: string;
-  unit?: string;
-  license?: string;
-  count: number;
-  status: "ok" | "empty" | "error";
-  error?: string;
-  updatedAt: string | null;
-  checkedAt: string;
-}
-
-export interface Manifest {
-  generatedAt: string;
-  sources: ManifestEntry[];
-}
+export type { Manifest, ManifestEntry } from "../collector/lib/manifest.ts";
+export { isOutdated, STALE_DAYS } from "../collector/lib/manifest.ts";
+export type { Category };
 
 /** Fallback marker colour per category. */
 export const CATEGORY_COLORS: Record<Category, string> = {

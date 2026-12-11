@@ -97,3 +97,9 @@ export function roundCoords(coords: unknown, digits = 4): unknown {
   if (Array.isArray(coords)) return coords.map((c) => roundCoords(c, digits));
   return coords;
 }
+
+/** At most `max` items, taken at even steps through the list (ADR 0024). */
+export function sample<T>(list: T[], max: number): T[] {
+  if (list.length <= max) return list;
+  return Array.from({ length: max }, (_, i) => list[Math.floor((i * list.length) / max)]);
+}

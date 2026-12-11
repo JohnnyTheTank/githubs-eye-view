@@ -18,11 +18,14 @@
       "unit": "magnitude",
       "license": "unspecified",
       "count": 38,
-      "status": "ok", // ok | empty | error (see Glossary: Status)
+      "status": "ok", // ok | empty | error | held (see Glossary: Status)
       "error": "…", // only when status = error
       "updatedAt": "…", // last run that produced data
       "checkedAt": "…", // last run that tried
-      "failingSince": "…" // only when status = error: start of the series of failures
+      "upstreamAt": "…", // see Glossary: Upstream date; missing when unknown
+      "failingSince": "…", // only when status = error: start of the series of failures
+      "heldSince": "…", // only when status = held
+      "heldCount": 3 // only when status = held: features of the result that was not taken
     }
   ]
 }

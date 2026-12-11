@@ -8,45 +8,24 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import type { GeoFeature, SourceContext, SourceDef } from "./lib/define.ts";
+import { type GeoFeature, MAX_FEATURES, type SourceContext, type SourceDef } from "./lib/define.ts";
 import { fetchBytes, fetchJson, fetchText, listDir, rawUrl } from "./lib/fetch.ts";
 import { Gazetteer } from "./lib/gazetteer.ts";
-import { roundCoords } from "./lib/geo.ts";
+import { roundCoords, sample } from "./lib/geo.ts";
+import type { Manifest, ManifestEntry } from "./lib/manifest.ts";
+import { githubGraphQL, type Reads, upstreamDates } from "./lib/upstream.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SOURCES_DIR = join(ROOT, "collector", "sources");
 const DATA_DIR = join(ROOT, "data");
-const MAX_FEATURES = 8000;
 const CONCURRENCY = 8;
 const SOURCE_TIMEOUT_MS = 180_000;
+/** A source that had this many features and now has less than this share is held back (ADR 0023). */
+const COLLAPSE_MIN = 20;
+const COLLAPSE_SHARE = 0.1;
+const HELD_DAYS = 3;
 
-export interface ManifestEntry {
-  id: string;
-  name: string;
-  repo: string;
-  category: SourceDef["category"];
-  theme: SourceDef["theme"];
-  description: string;
-  style: NonNullable<SourceDef["style"]>;
-  color?: string;
-  unit?: string;
-  license?: string;
-  count: number;
-  status: "ok" | "empty" | "error";
-  error?: string;
-  /** When this source last produced data. */
-  updatedAt: string | null;
-  /** When the collector last tried. */
-  checkedAt: string;
-  /** Start of the current series of failed runs; only when status = error. */
-  failingSince?: string;
-}
-
-export interface Manifest {
-  /** Time of the last run over all sources; a partial run keeps it. */
-  generatedAt: string;
-  sources: ManifestEntry[];
-}
+export type { Manifest, ManifestEntry };
 
 export async function loadSources(): Promise<SourceDef[]> {
   const files = readdirSync(SOURCES_DIR)
@@ -78,8 +57,40 @@ export function failingSince(prev: ManifestEntry | undefined, now: string): stri
   return prev?.status === "error" ? (prev.failingSince ?? prev.checkedAt) : now;
 }
 
-function makeContext(gaz: Gazetteer): SourceContext {
-  return { raw: rawUrl, text: fetchText, json: fetchJson, bytes: fetchBytes, listDir, gaz };
+/**
+ * Since when a collapsed result has been held back, or undefined when the new result is to be taken. An empty
+ * result is not held here: it never overwrites the old file. After HELD_DAYS the smaller result is believed.
+ */
+export function heldSince(prev: ManifestEntry | undefined, count: number, now: string): string | undefined {
+  if (!prev || count === 0 || prev.count < COLLAPSE_MIN || count >= prev.count * COLLAPSE_SHARE) return undefined;
+  const since = prev.status === "held" ? (prev.heldSince ?? now) : now;
+  // Half a day of slack: the daily runs do not start at exactly the same time.
+  return Date.parse(now) - Date.parse(since) < (HELD_DAYS - 0.5) * 86_400_000 ? since : undefined;
+}
+
+/** A context that notes what the source reads, for the upstream date. */
+function makeContext(gaz: Gazetteer, reads: Reads): SourceContext {
+  const raws = new Set<string>();
+  const seen = (url: string) => {
+    if (!raws.has(url)) reads.direct = true;
+    return url;
+  };
+  return {
+    raw(repo, branch, path) {
+      reads.files.push({ repo, branch, path });
+      const url = rawUrl(repo, branch, path);
+      raws.add(url);
+      return url;
+    },
+    text: (url, opts) => fetchText(seen(url), opts),
+    json: (url, opts) => fetchJson(seen(url), opts),
+    bytes: (url, opts) => fetchBytes(seen(url), opts),
+    listDir(repo, branch, dir) {
+      reads.files.push({ repo, branch, path: dir.replace(/^\/|\/$/g, "") });
+      return listDir(repo, branch, dir);
+    },
+    gaz,
+  };
 }
 
 function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
@@ -90,7 +101,7 @@ function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
 }
 
 function clean(features: GeoFeature[]): GeoFeature[] {
-  return features.slice(0, MAX_FEATURES).map((f) => ({
+  return sample(features, MAX_FEATURES).map((f) => ({
     type: "Feature",
     geometry: { ...f.geometry, coordinates: roundCoords(f.geometry.coordinates) } as GeoFeature["geometry"],
     properties: f.properties,
@@ -119,8 +130,12 @@ async function main() {
     console.warn(`unknown ids: ${[...only].filter((id) => !ids.has(id)).join(", ")}`);
   }
 
+  // Sources named with --only were changed or picked on purpose: a smaller result is not held back for them.
+  const onlyList = args.includes("--only") ? (args[args.indexOf("--only") + 1] ?? "") : "";
+  const forced = new Set(onlyList.split(",").filter(Boolean));
+
   const gaz = new Gazetteer();
-  const ctx = makeContext(gaz);
+  const reads = new Map<string, Reads>();
   const results = new Map<string, ManifestEntry>();
   const now = new Date().toISOString();
   const queue = [...todo];
@@ -140,13 +155,29 @@ async function main() {
         unit: def.unit,
         license: def.license,
         checkedAt: now,
+        upstreamAt: prevById.get(def.id)?.upstreamAt,
       } as const;
+      const read: Reads = { files: [], direct: false };
+      reads.set(def.id, read);
       try {
-        const features = clean(await withTimeout(def.collect(ctx), SOURCE_TIMEOUT_MS));
+        const features = clean(await withTimeout(def.collect(makeContext(gaz, read)), SOURCE_TIMEOUT_MS));
+        const prev = prevById.get(def.id);
+        const held = forced.has(def.id) ? undefined : heldSince(prev, features.length, now);
+        if (held) {
+          results.set(def.id, {
+            ...base,
+            count: prev!.count,
+            status: "held",
+            heldSince: held,
+            heldCount: features.length,
+            updatedAt: prev!.updatedAt,
+          });
+          console.log(`! ${def.id.padEnd(40)} ${features.length} instead of ${prev!.count}: keeping the old data`);
+          continue;
+        }
         if (features.length > 0) {
           writeFileSync(join(DATA_DIR, `${def.id}.geojson`), JSON.stringify({ type: "FeatureCollection", features }));
         }
-        const prev = prevById.get(def.id);
         results.set(def.id, {
           ...base,
           count: features.length > 0 ? features.length : (prev?.count ?? 0),
@@ -170,6 +201,14 @@ async function main() {
     }
   }
   await Promise.all(Array.from({ length: CONCURRENCY }, worker));
+
+  const token = process.env.GITHUB_TOKEN ?? process.env.GH_TOKEN;
+  if (token && todo.length > 0) {
+    const asked = todo.map((s) => ({ id: s.id, repo: s.repo, reads: reads.get(s.id)! }));
+    const dates = await upstreamDates(asked, githubGraphQL(token));
+    for (const [id, date] of dates) results.set(id, { ...results.get(id)!, upstreamAt: date });
+    console.log(`Upstream dates for ${dates.size} of ${todo.length} sources.`);
+  }
 
   // Keep entries for sources that still exist but were not part of this run.
   const sources = all.map((s) => results.get(s.id) ?? prevById.get(s.id)).filter((s): s is ManifestEntry => !!s);

@@ -1,5 +1,6 @@
 import { unzipSync } from "fflate";
-import { compact, defineSource, num, point } from "../lib/define.ts";
+import { compact, defineSource, MAX_FEATURES, num, point } from "../lib/define.ts";
+import { sample } from "../lib/geo.ts";
 
 // ---------------------------------------------------------------------------------------------
 // Minimal reader for legacy Excel (.xls, BIFF8 inside a Compound File). It only understands what
@@ -184,8 +185,6 @@ function readFirstSheet(wb: Uint8Array): (string | number | undefined)[][] {
 
 // ---------------------------------------------------------------------------------------------
 
-const MAX = 8000;
-
 export default defineSource({
   id: "spain-fuel-prices",
   name: "Spain fuel prices",
@@ -225,10 +224,8 @@ export default defineSource({
     };
     if (C.lon < 0 || C.lat < 0 || C.diesel < 0) throw new Error(`missing columns in ${header.join(" | ")}`);
     const all = rows.slice(headerRow + 1).filter((r) => r && num(r[C.diesel]) !== undefined);
-    // About 12 000 stations: take an even spread so the cap does not cut off whole provinces.
-    const step = Math.max(1, all.length / MAX);
-    const picked = [];
-    for (let i = 0; i < all.length && picked.length < MAX; i += step) picked.push(all[Math.floor(i)]);
+    // About 12 000 stations: take an even spread before building the features.
+    const picked = sample(all, MAX_FEATURES);
     const s = (v: unknown) => (v === undefined ? "" : String(v).trim());
     return compact(
       picked.map((r) => {

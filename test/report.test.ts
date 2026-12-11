@@ -36,7 +36,7 @@ describe("run summary", () => {
       manifest(entry("a"), broken("b", "2026-12-07T05:00:00Z"), entry("c", { status: "empty" })),
       NOW,
     );
-    expect(text).toContain("1 of 3 sources delivered data, 1 failed, 1 were empty.");
+    expect(text).toContain("1 of 3 sources delivered data, 1 failed, 0 were held back, 1 were empty.");
     expect(text).toContain("| b | owner/repo | 4 | `HTTP 404` |");
     expect(text).toContain("- c (owner/repo)");
   });

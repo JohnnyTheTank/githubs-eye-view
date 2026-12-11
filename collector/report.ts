@@ -9,7 +9,7 @@ import { execFileSync } from "node:child_process";
 import { appendFileSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import type { Manifest, ManifestEntry } from "./run.ts";
+import { isOutdated, type Manifest, type ManifestEntry, STALE_DAYS } from "./lib/manifest.ts";
 
 /** A source gets an issue once it has failed for this long. */
 export const FAILING_DAYS = 3;
@@ -35,11 +35,16 @@ const days = (since: string, now: number) => Math.floor((now - Date.parse(since)
 export function summarise(manifest: Manifest, now: number): string {
   const failed = manifest.sources.filter((s) => s.status === "error");
   const empty = manifest.sources.filter((s) => s.status === "empty");
-  const ok = manifest.sources.length - failed.length - empty.length;
+  const held = manifest.sources.filter((s) => s.status === "held");
+  const stale = manifest.sources
+    .filter((s) => isOutdated(s.upstreamAt, now))
+    .sort((a, b) => a.upstreamAt!.localeCompare(b.upstreamAt!));
+  const ok = manifest.sources.length - failed.length - empty.length - held.length;
   const lines = [
     "## Collection run",
     "",
-    `${ok} of ${manifest.sources.length} sources delivered data, ${failed.length} failed, ${empty.length} were empty.`,
+    `${ok} of ${manifest.sources.length} sources delivered data, ${failed.length} failed, ${held.length} were held back, ${empty.length} were empty.`,
+    `${stale.length} have not changed upstream for ${STALE_DAYS} days.`,
   ];
   if (failed.length > 0) {
     lines.push("", "### Failed", "", "| Source | Repository | Days | Error |", "|---|---|---:|---|");
@@ -47,6 +52,13 @@ export function summarise(manifest: Manifest, now: number): string {
       const age = s.failingSince ? days(s.failingSince, now) : 0;
       lines.push(`| ${s.id} | ${s.repo} | ${age} | \`${quote(s.error).replace(/\|/g, "\\|")}\` |`);
     }
+  }
+  if (held.length > 0) {
+    lines.push("", "### Held back", "", ...held.map((s) => `- ${s.id}: ${s.heldCount} features instead of ${s.count}`));
+  }
+  if (stale.length > 0) {
+    lines.push("", "### Not changed upstream", "", "| Source | Repository | Last change |", "|---|---|---|");
+    for (const s of stale) lines.push(`| ${s.id} | ${s.repo} | ${s.upstreamAt!.slice(0, 10)} |`);
   }
   if (empty.length > 0) lines.push("", "### Empty", "", ...empty.map((s) => `- ${s.id} (${s.repo})`));
   return `${lines.join("\n")}\n`;

@@ -3,6 +3,7 @@
  * Rows are created once and then updated in place, so open descriptions and scroll position survive.
  */
 import { THEMES, type Theme } from "../collector/lib/themes.ts";
+import { isOutdated, STALE_DAYS } from "./config.ts";
 import { colorOf, type LayerStore } from "./layers.ts";
 import type { LayerEntry } from "./lib/catalogue.ts";
 import { ago, esc } from "./util.ts";
@@ -54,8 +55,15 @@ export function setupPanel(sources: LayerEntry[], store: LayerStore, actions: { 
           <a href="https://github.com/${esc(x.repo)}" target="_blank" rel="noopener">${esc(x.repo)} ↗</a>
           ${x.unit ? ` · value: ${esc(x.unit)}` : ""}
           ${x.license ? ` · licence: ${esc(x.license)}` : ""}
-          ${x.updatedAt ? ` · data from ${esc(ago(x.updatedAt))}` : ""}
+          ${
+            x.upstreamAt
+              ? ` · upstream changed ${esc(ago(x.upstreamAt))}`
+              : x.updatedAt
+                ? ` · data from ${esc(ago(x.updatedAt))}`
+                : ""
+          }
           ${x.status === "error" ? " · last update failed, showing older data" : ""}
+          ${x.status === "held" ? " · last update looked incomplete, showing older data" : ""}
         </p>`,
       )
       .join("");
@@ -88,9 +96,12 @@ export function setupPanel(sources: LayerEntry[], store: LayerStore, actions: { 
       li.querySelector("input")!.checked = on;
       const badge = li.querySelector<HTMLElement>(".badge")!;
       const s = store.byId.get(id)!;
-      const stale = s.sources.every((x) => x.status === "error");
+      const stale = s.sources.every(
+        (x) => x.status === "error" || x.status === "held" || isOutdated(x.upstreamAt, Date.now()),
+      );
       const text = store.loading.has(id) ? "loading" : s.count === 0 ? "no data" : stale ? "stale" : "";
       badge.textContent = text;
+      badge.title = text === "stale" ? `No upstream change for ${STALE_DAYS} days, or the last update failed` : "";
       badge.hidden = text === "";
     }
     for (const section of browse.querySelectorAll<HTMLElement>(".theme")) {

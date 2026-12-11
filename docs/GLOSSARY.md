@@ -109,7 +109,8 @@ Gut bacteria counted (MPN per 100 mL) to judge whether beach water is safe.
 
 ### Even sample
 
-Taking every k-th item so a capped [Layer](#layer) still covers the whole area.
+Taking items at even steps through the whole list, so a capped [Layer](#layer) still covers the whole area. Used at the
+[Feature cap](#feature-cap); see [ADR 0024](adr/0024-sample-instead-of-truncate.md).
 
 ### Evidence grade
 
@@ -121,7 +122,8 @@ One thing on the map: a GeoJSON Feature with a Point, LineString or Polygon geom
 
 ### Feature cap
 
-The maximum number of [Features](#feature) kept per [Layer](#layer): 8 000. Keeps the page light; see [ADR 0006](adr/0006-feature-cap-and-rounding.md).
+The maximum number of [Features](#feature) kept per [Source](#source): 8 000, as an [Even sample](#even-sample). Keeps the
+page light; see [ADR 0006](adr/0006-feature-cap-and-rounding.md).
 
 ### Feature properties
 
@@ -326,8 +328,8 @@ Water height above a gauge's own zero point, not above sea level.
 
 ### Run report
 
-The summary of a [Collection run](#collection-run): failed and empty [Sources](#source), shown on the run's page in
-Actions. Sources failing for 3 days also get a GitHub issue.
+The summary of a [Collection run](#collection-run): failed, held back, empty and long unchanged [Sources](#source), shown
+on the run's page in Actions. Sources failing for 3 days also get a GitHub issue.
 
 ### Sanctions programme
 
@@ -350,6 +352,11 @@ holds one. See [Share links](features/sharing.md).
 
 A warning to pilots of dangerous weather in an area.
 
+### Size budget
+
+The largest compressed size the program code and the data of the first view may have, checked by `npm run size`. See
+[Performance](topics/performance.md#size-budget).
+
 ### SNOTEL
 
 The US network of automated snow and weather stations in the western United States.
@@ -366,14 +373,16 @@ One GitHub repository (or one dataset inside it) that the [Collector](#collector
 
 ### Stale
 
-A [Layer](#layer) whose last [Collection run](#collection-run) failed. The previous GeoJSON file stays in place and the
+A [Layer](#layer) that shows old data: its last [Collection run](#collection-run) failed or was held back, or its
+[Upstream date](#upstream-date) is more than 30 days old. After a failure the previous GeoJSON file stays in place and the
 [Manifest](#manifest) keeps the old count and `updatedAt`, so the map still shows the last good data. See
-[ADR 0007](adr/0007-failure-isolation.md).
+[ADR 0007](adr/0007-failure-isolation.md) and [ADR 0025](adr/0025-upstream-date.md).
 
 ### Status
 
 Per [Layer](#layer) in the [Manifest](#manifest): `ok` (fresh data this run), `empty` (the source returned nothing, e.g. no
-active shelters) or `error` (the run failed; the layer is [Stale](#stale) if older data exists). For `error` the
+active shelters), `held` (the result collapsed to under a tenth, so the older data is kept, see
+[ADR 0023](adr/0023-hold-back-collapsed-results.md)) or `error` (the run failed; the layer is [Stale](#stale) if older data exists). For `error` the
 manifest also holds `failingSince`, the start of the current series of failures.
 
 ### Stocking
@@ -416,6 +425,11 @@ A toll-road traffic unit that weights trucks by what they pay.
 ### Travel advisory level
 
 A government's rating from 1 to 4 of the risk of travelling to a country.
+
+### Upstream date
+
+When the files a [Source](#source) reads last changed in its repository, stored as `upstreamAt` in the
+[Manifest](#manifest). Not the time of our [Collection run](#collection-run). See [ADR 0025](adr/0025-upstream-date.md).
 
 ### USDM class
 

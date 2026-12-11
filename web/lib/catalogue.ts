@@ -16,6 +16,7 @@ export interface SourceInfo {
   count: number;
   status: ManifestEntry["status"];
   updatedAt: string | null;
+  upstreamAt?: string | null;
 }
 
 export interface LayerEntry {
@@ -45,6 +46,7 @@ const info = (s: ManifestEntry): SourceInfo => ({
   count: s.count,
   status: s.status,
   updatedAt: s.updatedAt,
+  upstreamAt: s.upstreamAt,
 });
 
 /** The layers in manifest order; a group takes the place of its first listed member. */
