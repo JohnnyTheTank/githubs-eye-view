@@ -9,6 +9,7 @@
 | [Layer pages](layer-pages.md)           | One static, crawlable page per layer, with its sources   |
 | [Place search](place-search.md)         | Find a place by name and fly there                       |
 | [Only what's here](area-filter.md)      | Only what is in the visible part of the map              |
+| [Hotspots](hotspots.md)                 | Places where several themes light up today               |
 | [Popups](popups.md)                     | Click a dot to see what it is and where it comes from    |
 | [Share links](sharing.md)               | Links that open a theme or a set of layers               |
 | [Embed mode](embed.md)                  | The bare map in an iframe on other pages                 |
@@ -16,6 +17,7 @@
 | [Feeds](feeds.md)                       | Atom feeds of what is new, per layer and for OSINT       |
 | [Time slider](time-slider.md)           | Step or play through the last two weeks                  |
 | [Data archive](archive.md)              | Every day's data, and two weeks of it on the site        |
+| [Unusual today](unusual-today.md)       | Layers that stand out from the past two weeks            |
 | [Guided tour](tour.md)                  | Nine stops, on the first visit or by button              |
 | [Colour scheme](colour-scheme.md)       | Automatic, light or dark, from the toolbar               |
 | [Languages](languages.md)               | The interface in eight languages                         |

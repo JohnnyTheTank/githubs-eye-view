@@ -47,7 +47,11 @@ Each ADR records one decision: the context, what we decided and what follows fro
 | [0040](0040-colour-scheme.md)                        | A light colour scheme next to the dark one               | Accepted |
 | [0041](0041-ui-languages.md)                         | The UI in eight languages, without a library             | Accepted |
 | [0042](0042-resizable-panel.md)                      | A panel the visitor can make wider or narrower           | Accepted |
+| [0043](0043-series-per-feature.md)                   | Show a feature's value over the last days in its popup   | Accepted |
+| [0044](0044-unusual-today.md)                        | Unusual today, found at build time with the median       | Accepted |
+| [0045](0045-hotspots.md)                             | Hotspots: where several themes light up on the same day  | Accepted |
 | [0047](0047-static-layer-pages.md)                   | One static page per layer, written at build time         | Accepted |
 | [0048](0048-atom-feeds.md)                           | Atom feeds of what is new, as static files               | Accepted |
 | [0049](0049-end-to-end-smoke-tests.md)               | End-to-end smoke tests in a real browser                 | Accepted |
 | [0050](0050-source-health-issue.md)                  | One issue for the sources that need attention            | Accepted |
+| [0052](0052-parquet-archive.md)                      | Offer the data archive as Parquet                        | Accepted |

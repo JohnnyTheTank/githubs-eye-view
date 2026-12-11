@@ -23,7 +23,9 @@ How the site is kept up to date. Three GitHub Actions workflows share the work
 4. Type-check and test, then commit `data/manifest.json`, `docs/sources.md` and the numbers in `README.md` as
    "data: daily collection" if they changed.
 5. Upload the day's [Data archive](archive.md) to the release of the year (only on `main`; a failure here does not stop
-   the deploy), then `npm run history` downloads the past days.
+   the deploy): the tarball, then the same day as a Parquet file (`npm run parquet`, [ADR 0052](../adr/0052-parquet-archive.md)),
+   whose failure or size over 150 MB is only a warning. The size of both goes to the run's summary. Then `npm run history`
+   downloads the past days.
 6. `npm run build`, `npm run size -- --warn` ([Size budget](../GLOSSARY.md#size-budget)) and deploy to GitHub Pages.
 
 Then the job `health` (only on `main`, after `collect`, in parallel with `deploy`) runs `npm run report -- --issues` and

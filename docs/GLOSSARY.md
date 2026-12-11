@@ -102,8 +102,8 @@ published by the [Deploy workflow](#deploy-workflow) instead.
 
 ### Data archive
 
-One compressed copy of the [Data directory](#data-directory) per day, as an asset of a yearly GitHub release. See
-[Data archive](features/archive.md).
+One compressed copy of the [Data directory](#data-directory) per day, as an asset of a yearly GitHub release, and
+from December 2026 also as a [Parquet archive](#parquet-archive). See [Data archive](features/archive.md).
 
 ### Data center moratorium
 
@@ -265,6 +265,13 @@ A caution, warning or danger notice at a water body because of toxic cyanobacter
 
 A file in `collector/sources/` whose name starts with `_`. It holds code shared by several [Sources](#source) and is not loaded as a source itself.
 
+### Hotspot
+
+A place (a 1° cell of the world) where at least three [themes](#theme) of the [OSINT](#osint) [lens](#lens) have
+[features](#feature) on the same day, such as air-raid alerts, a power outage and GPS jamming. The build ranks them and
+keeps the best 20; the [Layer panel](#layer-panel) lists them. Not to be confused with a [Fire hotspot](#fire-hotspot).
+See [Hotspots](features/hotspots.md) and [ADR 0045](adr/0045-hotspots.md).
+
 ### IODA
 
 Internet Outage Detection and Analysis, which detects internet outages. OONI, a related project, measures internet censorship.
@@ -371,6 +378,12 @@ NOAA's short-term model of where the aurora is likely to be visible.
 
 A cup of water that collects mosquito eggs so that they can be counted.
 
+### Parquet archive
+
+The [Data archive](#data-archive) of one day as one flat table, `data-YYYY-MM-DD.parquet`, next to the tarball in the
+same release, for DuckDB, pandas and the like. See [Data archive](features/archive.md) and
+[ADR 0052](adr/0052-parquet-archive.md).
+
 ### Parallel exchange rate
 
 The black-market or peer-to-peer price of a currency. The gap is its premium in percent over the official central-bank rate.
@@ -425,6 +438,13 @@ The legal list under which the US Treasury places an entry, usually aimed at one
 ### Sargassum
 
 Floating brown seaweed that washes onto beaches.
+
+### Series
+
+The value of one [Feature](#feature) on each of the last days, from the [Data archive](features/archive.md) (the
+`value` of the feature, four significant digits, `null` on a day it was not there). The popup draws it as a line
+([Popups](features/popups.md)). A feature gets one if it was found on at least one past day and its value changed.
+See [ADR 0043](adr/0043-series-per-feature.md).
 
 ### Shadow fleet
 
@@ -538,6 +558,12 @@ The language of the [Globe](#globe)'s own texts: buttons, the [Layer panel](#lay
 [Guided tour](#guided-tour), and the names of [Themes](#theme) and [Merged layers](#merged-layer). The names and
 descriptions of single [Sources](#source) stay as their collectors write them, in English. Each language has a
 _message catalogue_ in `web/i18n/`. See [Languages](features/languages.md).
+
+### Unusual today
+
+The section of the [Layer panel](#layer-panel) that lists the [Layers](#layer) whose feature count, or mean `value`, is a
+clear outlier against the median of the past days of the [Data archive](#data-archive). Found at build time into
+`data/unusual.json`. See [Unusual today](features/unusual-today.md) and [ADR 0044](adr/0044-unusual-today.md).
 
 ### Upstream date
 

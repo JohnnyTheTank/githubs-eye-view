@@ -30,7 +30,7 @@ export function overlaps(box: Area, a: Area): boolean {
 }
 
 /** The bounding box of any nesting of positions. */
-function boxOf(coordinates: unknown): Area | undefined {
+export function boxOf(coordinates: unknown): Area | undefined {
   const box = { w: Infinity, s: Infinity, e: -Infinity, n: -Infinity };
   const walk = (c: unknown) => {
     if (!Array.isArray(c)) return;
