@@ -244,28 +244,31 @@
       </div>
 
       <footer class="foot">
-        <p data-i18n-html="panel.footData">
-          A non-commercial project. Data belongs to the linked repositories and their upstream sources. Basemap ©
-          <a data-slot="openfreemap" href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>,
-          <a data-slot="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>
-          contributors.
-        </p>
-        <p>
-          <a href="https://github.com/JohnnyTheTank/githubs-eye-view" target="_blank" rel="noopener" data-i18n="panel.footSource"
-            >Source code</a
-          >
-          ·
-          <a
-            href="https://github.com/JohnnyTheTank/githubs-eye-view/issues/new/choose"
-            target="_blank"
-            rel="noopener"
-            data-i18n="panel.footReport"
-            >Report or remove data</a
-          >
-          ·
-          <a href="feed/new.xml" data-i18n="panel.footFeed">Atom feed</a>
-          · <span data-i18n="panel.footGithub">Not affiliated with GitHub, Inc.</span>
-        </p>
+        <details>
+          <summary data-i18n="panel.footToggle">About and legal</summary>
+          <p data-i18n-html="panel.footData">
+            A non-commercial project. Data belongs to the linked repositories and their upstream sources. Basemap ©
+            <a data-slot="openfreemap" href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>,
+            <a data-slot="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>
+            contributors.
+          </p>
+          <p>
+            <a href="https://github.com/JohnnyTheTank/githubs-eye-view" target="_blank" rel="noopener" data-i18n="panel.footSource"
+              >Source code</a
+            >
+            ·
+            <a
+              href="https://github.com/JohnnyTheTank/githubs-eye-view/issues/new/choose"
+              target="_blank"
+              rel="noopener"
+              data-i18n="panel.footReport"
+              >Report or remove data</a
+            >
+            ·
+            <a href="feed/new.xml" data-i18n="panel.footFeed">Atom feed</a>
+            · <span data-i18n="panel.footGithub">Not affiliated with GitHub, Inc.</span>
+          </p>
+        </details>
       </footer>
     </aside>
     <!-- Drag to change the panel's width (ADR 0042); web/panel-resize.ts keeps the values in step. -->

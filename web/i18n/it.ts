@@ -49,6 +49,7 @@ export default {
     "panel.themes": "Temi",
     "panel.footData":
       "Progetto senza fini commerciali. I dati appartengono ai repository collegati e alle loro fonti originali. Mappa di base © {openfreemap}, contributori di {osm}.",
+    "panel.footToggle": "Informazioni e note legali",
     "panel.footSource": "Codice sorgente",
     "panel.footReport": "Segnala o rimuovi dati",
     "panel.footFeed": "Feed Atom",

@@ -49,6 +49,7 @@ export default {
     "panel.themes": "Themen",
     "panel.footData":
       "Ein nichtkommerzielles Projekt. Die Daten gehören den verlinkten Repositories und deren Quellen. Karte © {openfreemap}, {osm}-Mitwirkende.",
+    "panel.footToggle": "Über das Projekt und Rechtliches",
     "panel.footSource": "Quellcode",
     "panel.footReport": "Daten melden oder entfernen lassen",
     "panel.footFeed": "Atom-Feed",

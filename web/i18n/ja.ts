@@ -49,6 +49,7 @@ export default {
     "panel.themes": "テーマ",
     "panel.footData":
       "非営利のプロジェクトです。データの権利はリンク先のリポジトリと、その元データの提供元にあります。背景地図 © {openfreemap}、{osm} の貢献者。",
+    "panel.footToggle": "このサイトについて・権利情報",
     "panel.footSource": "ソースコード",
     "panel.footReport": "データの問題報告・削除依頼",
     "panel.footFeed": "Atomフィード",

@@ -890,6 +890,37 @@ a:hover {
 .foot p {
   margin: 4px 0;
 }
+/* Closed at the start: the legal notice and the links open on demand, so the layers keep the room (the notice and
+   "Report or remove data" are one click away). */
+.foot summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 0;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+.foot summary::-webkit-details-marker {
+  display: none;
+}
+.foot summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin: 0 3px 3px 0;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.foot details[open] > summary::after {
+  margin: 3px 3px 0 0;
+  transform: rotate(-135deg);
+}
+.foot summary:hover {
+  color: var(--text);
+}
 .expand {
   position: absolute;
   top: 14px;
@@ -1431,8 +1462,7 @@ a:hover {
     font-size: 17px;
   }
   .tagline,
-  .meta,
-  .foot p:first-child {
+  .meta {
     display: none;
   }
   /* Big enough for a finger. */
@@ -1443,7 +1473,7 @@ a:hover {
   .active-chips button {
     min-height: 34px;
   }
-  /* The links, among them the way to report or remove data, stay reachable. */
+  /* Closed, the footer is one line; open, it shows the notice and the links, among them the way to report or remove data. */
   .foot {
     padding: 4px 14px calc(6px + env(safe-area-inset-bottom));
   }

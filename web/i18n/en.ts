@@ -51,6 +51,7 @@ export const en = {
   "panel.themes": "Themes",
   "panel.footData":
     "A non-commercial project. Data belongs to the linked repositories and their upstream sources. Basemap © {openfreemap}, {osm} contributors.",
+  "panel.footToggle": "About and legal",
   "panel.footSource": "Source code",
   "panel.footReport": "Report or remove data",
   "panel.footFeed": "Atom feed",

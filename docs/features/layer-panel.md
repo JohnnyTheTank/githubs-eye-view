@@ -36,7 +36,9 @@
   mark outliers beyond it. A [Merged layer](../GLOSSARY.md#merged-layer) lists one span per dataset. Heat layers have no
   key.
 - A hidden panel (on phones, at the start) cannot be reached with Tab and is not read out by screen readers.
-- The footer links to the source code and to "Report or remove data" (the issue templates on GitHub).
+- The footer is one line, "About and legal", closed at the start (a native `<details>`: it opens with a click, Enter or Space).
+  Open, it shows the notice (non-commercial, upstream data, basemap credits) and the links to the source code, to "Report or
+  remove data" (the issue templates on GitHub) and to the Atom feed. The map credits stay visible on the map itself.
 - The selection is remembered in `localStorage` and kept in the URL hash ([Share links](sharing.md)).
 - The panel is almost opaque, so that its text stays readable over dense layers.
 - In a window too short for the whole panel, the panel scrolls as a whole; the page itself never scrolls. Otherwise only

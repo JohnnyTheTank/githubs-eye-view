@@ -49,6 +49,7 @@ export default {
     "panel.themes": "Thèmes",
     "panel.footData":
       "Projet non commercial. Les données appartiennent aux dépôts liés et à leurs sources d’origine. Fond de carte © {openfreemap}, contributeurs d’{osm}.",
+    "panel.footToggle": "À propos et mentions légales",
     "panel.footSource": "Code source",
     "panel.footReport": "Signaler ou faire retirer des données",
     "panel.footFeed": "Flux Atom",
