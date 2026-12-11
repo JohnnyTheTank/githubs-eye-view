@@ -33,6 +33,8 @@ export function setupTour(
   const next = find<HTMLButtonElement>("[data-tour=next]");
   /** The visitor's own layers, to be put back at the end; undefined while no tour runs. */
   let before: { layers: string[]; onlyNew: boolean; day?: string } | undefined;
+  /** Where the keyboard focus was before the tour, to go back there. */
+  let focusBefore: HTMLElement | undefined;
   let at = 0;
 
   function go(step: number) {
@@ -58,15 +60,23 @@ export function setupTour(
     store.only(own.layers);
     void store.setDay(own.day);
     store.setOnlyNew(own.onlyNew);
+    // The card's buttons are gone: without this, focus would fall back to the start of the page.
+    (focusBefore?.isConnected ? focusBefore : button).focus({ preventScroll: true });
+    focusBefore = undefined;
   }
 
   function start() {
+    if (!before && document.activeElement instanceof HTMLElement && document.activeElement !== document.body) {
+      focusBefore = document.activeElement;
+    }
     before ??= { layers: [...store.enabled], onlyNew: store.onlyNew, day: store.day };
     void store.setDay(undefined);
     card.hidden = false;
     document.body.classList.add("touring");
     onStart();
     go(0);
+    // Keyboard and screen reader users land in the card, also when the tour starts by itself.
+    next.focus({ preventScroll: true });
     try {
       localStorage.setItem(TOUR_SEEN_KEY, "1");
     } catch {
@@ -74,15 +84,13 @@ export function setupTour(
     }
   }
 
-  button.addEventListener("click", () => {
-    start();
-    next.focus();
-  });
+  button.addEventListener("click", start);
   back.addEventListener("click", () => go(at - 1));
   next.addEventListener("click", () => (at === STEPS.length - 1 ? end() : go(at + 1)));
   find("[data-tour=close]").addEventListener("click", end);
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") end();
+    // Escape in a text field clears that field; it does not end the tour.
+    if (e.key === "Escape" && !(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement)) end();
   });
 
   return {

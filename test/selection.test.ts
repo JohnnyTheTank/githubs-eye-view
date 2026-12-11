@@ -27,6 +27,9 @@ describe("selection in the URL", () => {
     const read = (q: string) => readSelection(new URLSearchParams(q), layers);
     expect(read("view=2/1/1")).toBeNull();
     expect(read("theme=flights")).toEqual(["a", "b"]);
+    // A theme that does not exist names nothing, so the map falls back instead of coming up empty.
+    expect(read("theme=fligths")).toBeNull();
+    expect(read("theme=fligths&layers=c")).toEqual(["c"]);
     expect(read("layers=a,c")).toEqual(["a", "c"]);
     expect(read("layers=none")).toEqual([]);
     expect(read("layers")).toEqual([]);
@@ -70,5 +73,44 @@ describe("a past day", () => {
 
   it("is dropped from the hash with the rest of the selection", () => {
     expect(hashWithSelection("#view=1/2/3&layers=a&day=2026-12-01", "layers=b")).toBe("#view=1/2/3&layers=b");
+  });
+});
+
+describe("a lens", () => {
+  // A catalogue with two layers of the OSINT lens that have data, one without, and one layer outside it.
+  const lensed = [
+    layer("gps-jamming", "flights"),
+    layer("ukraine-war", "security"),
+    layer("tor-network", "internet", 0),
+    layer("bear-sightings", "wildlife"),
+  ];
+  const read = (q: string) => readSelection(new URLSearchParams(q), lensed);
+
+  it("names the layers of the lens that exist", () => {
+    expect(read("lens=osint")).toEqual(["gps-jamming", "ukraine-war", "tor-network"]);
+    expect(read("lens=osnit")).toBeNull();
+    expect(read("lens=constructor")).toBeNull();
+  });
+
+  it("is written when exactly its layers with data are on", () => {
+    expect(selectionParam(new Set(["gps-jamming", "ukraine-war"]), lensed)).toBe("lens=osint");
+    expect(selectionParam(new Set(["gps-jamming"]), lensed)).toBe("theme=flights");
+  });
+
+  it("is dropped from the hash with the rest of the selection", () => {
+    expect(hashWithSelection("#view=1/2/3&lens=osint", "layers=a")).toBe("#view=1/2/3&layers=a");
+  });
+});
+
+describe("an area", () => {
+  it("on its own names every layer with data, next to a list only that list", () => {
+    expect(readSelection(new URLSearchParams("area=11.3,48.2,11.6,48.3"), layers)).toEqual(["a", "b", "c", "merged"]);
+    expect(readSelection(new URLSearchParams("layers=a&area=11.3,48.2,11.6,48.3"), layers)).toEqual(["a"]);
+    // A broken area names nothing.
+    expect(readSelection(new URLSearchParams("area=oops"), layers)).toBeNull();
+  });
+
+  it("is dropped from the hash with the rest of the selection", () => {
+    expect(hashWithSelection("#view=1/2/3&layers=a&area=1,2,3,4", "layers=b")).toBe("#view=1/2/3&layers=b");
   });
 });

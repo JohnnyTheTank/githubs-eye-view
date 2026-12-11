@@ -9,11 +9,22 @@ import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import "./style.css";
 import { styleBasemap } from "./basemap.ts";
 import { FEATURED } from "./config.ts";
+import { type Here, setupHere } from "./here.ts";
 import { LayerStore } from "./layers.ts";
+import { type Area, areaIn, areaParam } from "./lib/area.ts";
 import type { Catalogue, LayerEntry } from "./lib/catalogue.ts";
 import { fullViewUrl, isEmbed } from "./lib/embed.ts";
 import { greetsWithTour, TOUR_SEEN_KEY } from "./lib/first-visit.ts";
-import { dayIn, hashWithSelection, layerIdsFor, onlyNewIn, readSelection, selectionParam } from "./lib/selection.ts";
+import { daysIn } from "./lib/mapdata.ts";
+import {
+  dayIn,
+  hashWithSelection,
+  layerIdsFor,
+  lensLayers,
+  onlyNewIn,
+  readSelection,
+  selectionParam,
+} from "./lib/selection.ts";
 import { setupPanel } from "./panel.ts";
 import { setupPlaceSearch } from "./place-search.ts";
 import { setupPopups } from "./popup.ts";
@@ -117,18 +128,24 @@ spinBtn.addEventListener("click", () => {
   if (!spinning) map.stop();
 });
 map.on("moveend", queueSpin);
-for (const ev of ["mousedown", "touchstart", "wheel"] as const) {
+// Arrow keys and +/- on the focused map move it too: the spin must not take over again afterwards.
+for (const ev of ["mousedown", "touchstart", "wheel", "keydown"] as const) {
   map.getCanvasContainer().addEventListener(ev, () => setSpin(false), { passive: true });
 }
 
 // ---------- panel visibility ----------
 function showPanel(show: boolean) {
   panel.classList.toggle("hidden", !show);
+  // A panel slid out of view must not be reachable with Tab or read out by a screen reader.
+  panel.inert = !show;
   fitPadding();
 }
 document.getElementById("collapse")!.addEventListener("click", () => showPanel(false));
 document.getElementById("expand")!.addEventListener("click", () => showPanel(true));
-if (mobile.matches || embed) panel.classList.add("hidden");
+if (mobile.matches || embed) {
+  panel.classList.add("hidden");
+  panel.inert = true;
+}
 window.addEventListener("resize", fitPadding);
 // The page itself never scrolls; this undoes a scroll the browser makes on its own, e.g. to show a focused element.
 window.addEventListener("scroll", () => window.scrollTo(0, 0));
@@ -166,7 +183,8 @@ function initialLayers(layers: LayerEntry[]): { ids: string[]; fromUrl: boolean 
 /** Writes the selection into the hash, next to the camera, and drops the query of older links. */
 function writeSelection(store: LayerStore, layers: LayerEntry[]) {
   const day = store.day ? `&day=${store.day}` : "";
-  const hash = hashWithSelection(location.hash, `${selectionParam(store.enabled, layers, store.onlyNew)}${day}`);
+  const area = store.area ? `&${areaParam(store.area)}` : "";
+  const hash = hashWithSelection(location.hash, `${selectionParam(store.enabled, layers, store.onlyNew)}${day}${area}`);
   history.replaceState(history.state, "", `${location.pathname}${embed ? "?embed=1" : ""}${hash}`);
 }
 
@@ -174,7 +192,7 @@ function writeSelection(store: LayerStore, layers: LayerEntry[]) {
 async function pastDays(): Promise<string[]> {
   try {
     const res = await fetch("data/history/index.json", { cache: "no-cache" });
-    return res.ok ? (await res.json()).days : [];
+    return res.ok ? daysIn(await res.json()) : [];
   } catch {
     return [];
   }
@@ -193,7 +211,9 @@ async function boot() {
   document.getElementById("updated")!.textContent =
     `${withData.length} layers · ${datasets.length} datasets · collected ${ago(catalogue.generatedAt)}`;
 
+  let here: Here | undefined;
   setupPanel(sources, store, {
+    showEverywhere: () => here?.off(),
     zoomTo(id) {
       setSpin(false);
       if (mobile.matches) showPanel(false);
@@ -215,6 +235,12 @@ async function boot() {
       setSpin(false);
       if (mobile.matches) showPanel(false);
     },
+  });
+  here = setupHere(document.getElementById("here") as HTMLButtonElement, {
+    map,
+    store,
+    layers: sources,
+    onStart: () => setSpin(false),
   });
   setupSurprise(document.getElementById("surprise") as HTMLButtonElement, {
     map,
@@ -243,6 +269,8 @@ async function boot() {
   for (const b of document.querySelectorAll<HTMLButtonElement>("[data-preset]")) {
     b.addEventListener("click", () => {
       const preset = b.dataset.preset;
+      const lens = lensLayers(preset ?? "", sources);
+      if (lens.length > 0) return store.only(lens);
       store.only(preset === "all" ? withData.map((s) => s.id) : preset === "none" ? [] : FEATURED);
     });
   }
@@ -264,13 +292,17 @@ async function boot() {
   // A day that has left the two weeks shows the latest data instead.
   const wanted = initial.fromUrl ? dayIn(urlParams(sources)) : undefined;
   if (wanted && days.includes(wanted)) void store.setDay(wanted);
-  store.set(initial.ids, true);
+  const area = initial.fromUrl ? areaIn(urlParams(sources)) : undefined;
+  if (area) {
+    setSpin(false);
+    store.setArea(area, initial.ids);
+  } else store.set(initial.ids, true);
   writeSelection(store, sources);
   // From now on the URL follows every change, and so does the remembered selection; a shared link is only
   // remembered once the visitor changes it.
-  const stateOf = (ids: string[], onlyNew: boolean, day?: string) =>
-    `${ids.sort().join(",")}${onlyNew ? " new" : ""} ${day ?? ""}`;
-  const state = () => stateOf([...store.enabled], store.onlyNew, store.day);
+  const stateOf = (ids: string[], onlyNew: boolean, day?: string, area?: Area) =>
+    `${ids.sort().join(",")}${onlyNew ? " new" : ""} ${day ?? ""} ${area ? areaParam(area) : ""}`;
+  const state = () => stateOf([...store.enabled], store.onlyNew, store.day, store.area);
   let last = state();
   let shownDay = store.day;
   store.onChange(() => {
@@ -282,8 +314,15 @@ async function boot() {
     if (now === last) return;
     last = now;
     writeSelection(store, sources);
-    // The tour's layers are not the visitor's choice, nor is the view of what is new, nor anything inside an embed.
-    if (!tour.active && !embed && !store.onlyNew) localStorage.setItem(STORAGE_KEY, JSON.stringify([...store.enabled]));
+    // The tour's layers are not the visitor's choice, nor are the views of what is new or of one area, nor anything
+    // inside an embed.
+    if (!tour.active && !embed && !store.onlyNew && !store.area) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...store.enabled]));
+      } catch {
+        // Storage blocked or full: the selection is just not remembered.
+      }
+    }
   });
   // A hash typed into the address bar, or Back and Forward, switches the layers too.
   window.addEventListener("hashchange", () => {
@@ -293,8 +332,10 @@ async function boot() {
     const onlyNew = onlyNewIn(params);
     const wanted = dayIn(params);
     const day = wanted && days.includes(wanted) ? wanted : undefined;
-    if (stateOf([...ids], onlyNew, day) === state()) return;
-    store.only(ids);
+    const area = areaIn(params);
+    if (stateOf([...ids], onlyNew, day, area) === state()) return;
+    if (area) store.setArea(area, ids);
+    else store.only(ids);
     store.setOnlyNew(onlyNew);
     void store.setDay(day);
   });

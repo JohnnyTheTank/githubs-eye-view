@@ -8,7 +8,8 @@ the previous run ([ADR 0032](../adr/0032-feature-keys.md)). A source without key
 
 - Layers with new features show "+N" in the [Layer panel](layer-panel.md).
 - "Show all", the button again, "Highlights", "Everything", "Clear" or a theme's "Show" bring everything back. Switching
-  single layers on and off keeps the filter.
+  single layers on and off keeps the filter. It ends the [Area filter](../GLOSSARY.md#area-filter): what is new is shown
+  everywhere.
 - The link says `new=1` ([Share links](sharing.md)); `#new=1` alone always opens today's news.
 - The view is not remembered as the visitor's selection.
 - The button only appears when something is new.

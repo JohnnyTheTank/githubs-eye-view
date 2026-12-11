@@ -33,6 +33,8 @@ export function setupSurprise(
     if (added !== s.id) added = store.enabled.has(s.id) ? undefined : s.id;
     popups.close();
     store.setOnlyNew(false);
+    // The surprise may be anywhere in the world.
+    if (store.area) store.setArea(undefined);
     await store.show(s.id);
     const spot = store.randomSpot(s.id);
     if (turn !== latest || !spot) return;

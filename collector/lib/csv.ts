@@ -11,9 +11,14 @@ export function parseCsv<T = Record<string, string>>(text: string, delimiter?: s
   return res.data;
 }
 
-/** Returns only the header plus the last `n` lines of a big CSV, so it parses fast. */
+/**
+ * Returns only the header plus the last `n` lines of a big CSV, so it parses fast. Lines are cut at every newline, so
+ * this is only for files without line breaks inside quoted fields.
+ */
 export function tailCsv(text: string, n: number): string {
   const firstNl = text.indexOf("\n");
+  // Only a header (or nothing): there are no lines to take.
+  if (firstNl < 0) return text;
   const header = text.slice(0, firstNl);
   const lines = text
     .slice(firstNl + 1)

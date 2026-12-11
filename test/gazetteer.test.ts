@@ -36,4 +36,22 @@ describe("gazetteer", () => {
     expect(austin?.lat).toBeCloseTo(30.27, 0);
     expect(gaz.place("London, UK")?.lon).toBeCloseTo(-0.13, 0);
   });
+
+  it("tells country codes from US states by the city named", () => {
+    const at = (text: string) => {
+      const p = gaz.place(text) as { name: string; cc?: string; iso2?: string } | undefined;
+      return `${p?.name} ${p?.cc ?? p?.iso2 ?? ""}`.trim();
+    };
+    expect(at("Toronto, CA")).toBe("Toronto CA");
+    expect(at("Berlin, DE")).toBe("Berlin DE");
+    expect(at("Mumbai, IN")).toBe("Mumbai IN");
+    expect(at("Atlanta, Georgia")).toMatch(/^Atlanta US$/);
+    expect(at("Tbilisi, Georgia")).toBe("Tbilisi GE");
+    // American places keep their state.
+    expect(gaz.place("San Jose, CA")?.lon).toBeCloseTo(-121.9, 0);
+    expect(gaz.place("Indianapolis, IN")?.lon).toBeCloseTo(-86.2, 0);
+    expect(gaz.place("Wilmington, DE")?.lon).toBeCloseTo(-75.5, 0);
+    // An unknown town with a two-letter code still lands in the state.
+    expect(gaz.place("Nowheresville, CA")?.name).toBe("California");
+  });
 });

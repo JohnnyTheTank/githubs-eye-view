@@ -13,7 +13,7 @@ rounds held such sources back or removed them. GitHub's Eye View has no commerci
 The project is and stays non-commercial. A source may be used unless its repository or publisher forbids redistribution
 or reuse in writing. A bare copyright notice ("All rights reserved") with no sentence that forbids copying or
 redistribution does not count as such a prohibition. Required attribution is given, and the terms are recorded in the source's licence field. This rule
-does not change the privacy rules ([ADR 0008](0008-no-private-individuals.md)) or the quality bar.
+does not change the privacy rules ([ADR 0008](0008-privacy.md)) or the quality bar.
 
 ## Consequences
 

@@ -3,6 +3,7 @@ import {
   brief,
   DETAIL_CHUNK,
   dataRoot,
+  daysIn,
   decodeLayer,
   detailChunks,
   encodeLayer,
@@ -148,6 +149,13 @@ describe("past days", () => {
     full.properties = { title: "a", label: "3 m", value: 3, _s: 1, url: "https://example.org", extra: { x: 1 } };
     expect(brief([full])[0].properties).toEqual({ title: "a", label: "3 m", value: 3, _s: 1 });
     expect(full.properties.url).toBeDefined();
+  });
+
+  it("are read from the index only when it lists days", () => {
+    expect(daysIn({ days: ["2026-12-10", "2026-12-11"] })).toEqual(["2026-12-10", "2026-12-11"]);
+    expect(daysIn({ days: ["2026-12-10", 3, "../x"] })).toEqual(["2026-12-10"]);
+    expect(daysIn({})).toEqual([]);
+    expect(daysIn(null)).toEqual([]);
   });
 
   it("have their files in a directory of their own", () => {

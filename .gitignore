@@ -9,3 +9,5 @@ dist
 data/*.geojson
 # Past days, downloaded from the daily archives before a build (ADR 0029)
 history/
+# Local Claude Code settings: personal, never part of the repository
+.claude/settings.local.json

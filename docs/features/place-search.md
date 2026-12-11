@@ -8,6 +8,7 @@ the [Globe](../GLOSSARY.md#globe) flies there and stops [spinning](idle-spin.md)
 - The camera fits the place's extent, or goes as close as the kind of place suggests (country, town, street, building).
 - On phones the panel closes after picking, so the map is visible.
 - The view ends up in the link like any other camera move ([Share links](sharing.md)); the search text does not.
+- "◎ Only what's here" under the field then shows everything the site has there ([Only what's here](area-filter.md)).
 - Not shown in [Embed mode](embed.md).
 
 **Data:** [Photon](https://photon.komoot.io) over OpenStreetMap, asked in English. What is typed goes to

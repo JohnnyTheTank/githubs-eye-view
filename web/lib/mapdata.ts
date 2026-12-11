@@ -216,6 +216,14 @@ export function decodeLayer(m: MapFile): { type: "FeatureCollection"; features: 
 /** Where a day's files are; without a day, the latest ones. */
 export const dataRoot = (day?: string) => (day ? `data/history/${day}` : "data");
 
+/** The past days in data/history/index.json; anything else in it is left out. */
+export function daysIn(index: unknown): string[] {
+  const days = (index as { days?: unknown } | null)?.days;
+  return Array.isArray(days)
+    ? days.filter((d): d is string => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d))
+    : [];
+}
+
 /** What popups of past days show: name and value. Everything else would not fit on the site (ADR 0030). */
 export function brief(features: Feature[]): Feature[] {
   const keep = ["title", "label", "value", "_s"];

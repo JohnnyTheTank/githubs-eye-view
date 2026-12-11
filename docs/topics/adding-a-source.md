@@ -83,6 +83,8 @@ and the fake context in `test/fake-context.ts`. Add a test when you add a helper
   new. If you sample, use `sampleByKey` from `collector/lib/geo.ts` so that the choice stays the same from day to day.
 - **Read through `ctx`.** Build addresses with `ctx.raw()` or `ctx.listDir()`: that is how the collector learns the
   [Upstream date](../GLOSSARY.md#upstream-date). A shared download cache must still call `ctx.raw()` in every source.
+- **OSINT lens.** If the source is about airspace, shipping, conflicts, sanctions, the internet or crises, consider adding
+  it (or its merged layer) to the [Lens](../GLOSSARY.md#lens) in `web/lib/lenses.ts`.
 - **No private individuals.** Drop names of people, user handles and exact home addresses. Aggregate when the data is about
   people (see [ADR 0008](../adr/0008-privacy.md)).
 - **Regions become points.** Data per country, state or county is placed at the region's centre with `value` driving the size

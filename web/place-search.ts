@@ -106,11 +106,10 @@ export function setupPlaceSearch(form: HTMLFormElement, { map, onFly }: { map: M
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const q = input.value.trim();
-    if (places.length > 0) go(places[Math.max(active, 0)]);
-    else if (q.length >= MIN_CHARS && q !== asked) {
-      clearTimeout(timer);
-      void search(q);
-    }
+    // A search still waiting for the typing pause is for newer text than the list shows.
+    clearTimeout(timer);
+    if (places.length > 0 && q === asked) go(places[Math.max(active, 0)]);
+    else if (q.length >= MIN_CHARS && q !== asked) void search(q);
   });
   // mousedown, not click: it comes before the field loses focus and the list closes.
   list.addEventListener("mousedown", (e) => {

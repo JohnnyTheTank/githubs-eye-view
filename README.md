@@ -1,6 +1,7 @@
 # GitHub's Eye View
 
-**A "god's eye view" of the world, built from hundreds of GitHub repositories that scrape it every day.**
+**A "god's eye view" of the world for open-source intelligence (OSINT), built from hundreds of GitHub repositories that
+scrape it every day.**
 
 <!-- stats:start -->
 [![Collect and deploy](https://github.com/JohnnyTheTank/githubs-eye-view/actions/workflows/collect.yml/badge.svg)](https://github.com/JohnnyTheTank/githubs-eye-view/actions/workflows/collect.yml)
@@ -13,13 +14,13 @@
 
 **[Open the live map →](https://johnnythetank.github.io/githubs-eye-view/)**
 
-Flight paths, ships, ferries and rocket launches, but also the things nobody maps: bear sightings in Japan, broken
-McDonald's ice-cream machines, GPS jamming, Antarctic icebergs, power outages on four continents, UFO reports, rat
-sightings in New York, air-raid alerts in Ukraine, wastewater pathogens, mosquito eggs in Taiwan, and much more, all on
-one dark globe.
+Airspace closures and GPS jamming, the shadow fleet and ship positions, conflict events, air-raid alerts, sanctions,
+internet shutdowns and power outages, all on one dark globe. And the things nobody maps: bear sightings in Japan, broken
+McDonald's ice-cream machines, Antarctic icebergs, UFO reports and rat sightings in New York.
 
 ## Try these
 
+- 🕵️ [The OSINT lens](https://johnnythetank.github.io/githubs-eye-view/#lens=osint)
 - 🐻 [Bears in Japan](https://johnnythetank.github.io/githubs-eye-view/#view=5/38/139&layers=bear-sightings)
 - 📡 [GPS jamming from Eastern Europe to the Gulf](https://johnnythetank.github.io/githubs-eye-view/#view=4.2/32/45&layers=gps-jamming)
 - 🍦 [Broken McDonald's ice-cream machines](https://johnnythetank.github.io/githubs-eye-view/#layers=mcbroken)
@@ -32,6 +33,15 @@ two weeks. "Share" copies a link to the current view, or the code to [embed it](
 page.
 
 Click a dot to see what it is and which repository it came from. The address bar always holds a link to what you see.
+
+## For OSINT work
+
+- **One lens across all themes:** the [OSINT button](docs/features/layer-panel.md) shows airspace, shipping, conflict,
+  sanctions, internet and outage layers together.
+- **Provenance:** every popup links the repository the data came from.
+- **History:** a [time slider](docs/features/time-slider.md) plays through the last two weeks, and
+  [daily archives](docs/features/archive.md) keep more.
+- **Raw data:** GeoJSON without a key, see [Use the data](#use-the-data).
 
 ## What is on the map
 

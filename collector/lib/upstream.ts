@@ -10,7 +10,10 @@ export interface Reads {
   direct: boolean;
 }
 
-export type GraphQL = (query: string) => Promise<{ data?: Record<string, any> | null }>;
+export type GraphQL = ((query: string) => Promise<{ data?: Record<string, any> | null }>) & {
+  /** Once aborted, no more queries are asked and the dates found so far are returned. */
+  signal?: AbortSignal;
+};
 
 type Lookup = { repo: string; branch?: string; path?: string };
 
@@ -74,6 +77,7 @@ export async function upstreamDates(
         if (date) found.set(key, date);
       });
     } catch (e) {
+      if (graphql.signal?.aborted) return;
       if (batch.length === 1) {
         console.warn(`upstream date unknown for ${batch[0][1].repo}: ${e instanceof Error ? e.message : e}`);
         return;
@@ -88,10 +92,11 @@ export async function upstreamDates(
   const queue = Array.from({ length: Math.ceil(all.length / BATCH) }, (_, i) => all.slice(i * BATCH, (i + 1) * BATCH));
   await Promise.all(
     Array.from({ length: PARALLEL }, async () => {
-      for (let batch = queue.shift(); batch; batch = queue.shift()) await ask(batch);
+      for (let batch = queue.shift(); batch && !graphql.signal?.aborted; batch = queue.shift()) await ask(batch);
     }),
   );
 
+  if (graphql.signal?.aborted) console.warn(`upstream dates stopped early: ${graphql.signal.reason}`);
   const dates = new Map<string, string>();
   for (const s of sources) {
     const date = newest(lookupsFor(s.repo, s.reads).map((l) => found.get(keyOf(l))));
@@ -100,15 +105,18 @@ export async function upstreamDates(
   return dates;
 }
 
-export function githubGraphQL(token: string): GraphQL {
-  return async (query) => {
+/** `signal` bounds all queries together; each one also has its own minute. */
+export function githubGraphQL(token: string, signal?: AbortSignal): GraphQL {
+  const ask = async (query: string) => {
+    const timeout = AbortSignal.timeout(60_000);
     const res = await fetch("https://api.github.com/graphql", {
       method: "POST",
       headers: { authorization: `Bearer ${token}`, "user-agent": "githubs-eye-view-collector" },
       body: JSON.stringify({ query }),
-      signal: AbortSignal.timeout(60_000),
+      signal: signal ? AbortSignal.any([timeout, signal]) : timeout,
     });
     if (!res.ok) throw new Error(`HTTP ${res.status} from the GraphQL API`);
     return (await res.json()) as Awaited<ReturnType<GraphQL>>;
   };
+  return Object.assign(ask, { signal });
 }

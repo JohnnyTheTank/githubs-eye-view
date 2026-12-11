@@ -39,3 +39,6 @@ Each ADR records one decision: the context, what we decided and what follows fro
 | [0032](0032-feature-keys.md)                         | Sources name their features, and daily samples stay put  | Accepted |
 | [0033](0033-repository-settings.md)                  | Pull requests, linear history and pinned actions         | Accepted |
 | [0034](0034-place-search-through-photon.md)          | Place search through Photon                              | Accepted |
+| [0035](0035-collector-safeguards.md)                 | Collector safeguards from the December 2026 audit        | Accepted |
+| [0036](0036-osint-positioning.md)                    | Present the project as OSINT, with a lens across themes  | Accepted |
+| [0037](0037-area-filter.md)                          | Filter by area in the browser, over every layer          | Accepted |
