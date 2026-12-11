@@ -51,6 +51,7 @@ export default {
       "Ein nichtkommerzielles Projekt. Die Daten gehören den verlinkten Repositories und deren Quellen. Karte © {openfreemap}, {osm}-Mitwirkende.",
     "panel.footSource": "Quellcode",
     "panel.footReport": "Daten melden oder entfernen lassen",
+    "panel.footFeed": "Atom-Feed",
     "panel.footGithub": "Kein Angebot von GitHub, Inc.",
     "panel.showLayers": "Ebenen anzeigen",
     "panel.layers": "Ebenen",

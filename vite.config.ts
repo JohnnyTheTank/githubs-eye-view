@@ -10,15 +10,19 @@ import {
 } from "node:fs";
 import { join, normalize, resolve } from "node:path";
 import { defineConfig, type Plugin } from "vite";
+import { buildFeeds, type FeedInput } from "./collector/lib/feed.ts";
 import { GROUPS } from "./collector/lib/groups.ts";
 import { roundDown } from "./collector/lib/stats.ts";
 import type { Manifest } from "./web/config.ts";
 import { type Catalogue, type LayerEntry, mergeFeatures, planLayers } from "./web/lib/catalogue.ts";
+import { LENSES } from "./web/lib/lenses.ts";
 import { brief, detailChunks, encodeLayer, type Feature } from "./web/lib/mapdata.ts";
 
 const DATA_DIR = resolve(import.meta.dirname, "data");
 /** Past days, one directory each, filled by `npm run history`. */
 const HISTORY_DIR = resolve(import.meta.dirname, "history");
+/** The published site, for the links in the Atom feeds (ADR 0048); the same variable as `npm run restore`. */
+const SITE = (process.env.SITE_URL ?? "https://johnnythetank.github.io/githubs-eye-view").replace(/\/$/, "");
 
 function readFeatures(id: string, dir: string): Feature[] {
   const file = join(dir, `${id}.geojson`);
@@ -58,13 +62,24 @@ function countedCatalogue(built: Map<string, { count: number; fresh: number }>):
   return catalogue;
 }
 
-/** Writes data/layers.json, data/map/<layer>.json and data/details/<layer>/<chunk>.json (ADR 0015, 0017). */
-function writeCompact(out: string) {
+/**
+ * Writes data/layers.json, data/map/<layer>.json and data/details/<layer>/<chunk>.json (ADR 0015, 0017), and returns
+ * the new features of every layer for the feeds.
+ */
+function writeCompact(out: string): FeedInput[] {
   mkdirSync(join(out, "map"), { recursive: true });
   const counts = new Map<string, { count: number; fresh: number }>();
+  const news: FeedInput[] = [];
   for (const layer of plan().layers) {
     const { features, size, ranges, fresh } = buildLayer(layer);
     counts.set(layer.id, { count: features.length, fresh: fresh.length });
+    // Only the new features are kept, so 600 layers do not sit in memory at once.
+    news.push({
+      layer,
+      features: fresh.map((i) => features[i]),
+      fresh: fresh.map((_, k) => k),
+      count: features.length,
+    });
     if (features.length === 0) continue;
     writeFileSync(join(out, "map", `${layer.id}.json`), JSON.stringify(encodeLayer(features, size, ranges, fresh)));
     mkdirSync(join(out, "details", layer.id), { recursive: true });
@@ -73,6 +88,16 @@ function writeCompact(out: string) {
     });
   }
   writeFileSync(join(out, "layers.json"), JSON.stringify(countedCatalogue(counts)));
+  return news;
+}
+
+/** Writes feed/new.xml and feed/<layer>.xml next to the data directory (ADR 0048). */
+function writeFeeds(out: string, news: FeedInput[]) {
+  mkdirSync(join(out, "feed"), { recursive: true });
+  const generatedAt = plan().generatedAt;
+  for (const [path, xml] of buildFeeds(news, LENSES.osint.layers, { site: SITE, generatedAt })) {
+    writeFileSync(join(out, path), xml);
+  }
 }
 
 /** The downloaded past days, oldest first. */
@@ -192,9 +217,10 @@ function dataDir(): Plugin {
     },
     closeBundle() {
       if (!existsSync(DATA_DIR)) return;
-      const out = resolve(import.meta.dirname, "dist", "data");
+      const dist = resolve(import.meta.dirname, "dist");
+      const out = join(dist, "data");
       cpSync(DATA_DIR, out, { recursive: true });
-      writeCompact(out);
+      writeFeeds(dist, writeCompact(out));
       writeHistory(out);
     },
   };

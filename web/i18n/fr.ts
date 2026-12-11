@@ -51,6 +51,7 @@ export default {
       "Projet non commercial. Les données appartiennent aux dépôts liés et à leurs sources d’origine. Fond de carte © {openfreemap}, contributeurs d’{osm}.",
     "panel.footSource": "Code source",
     "panel.footReport": "Signaler ou faire retirer des données",
+    "panel.footFeed": "Flux Atom",
     "panel.footGithub": "Non affilié à GitHub, Inc.",
     "panel.showLayers": "Afficher les couches",
     "panel.layers": "Couches",

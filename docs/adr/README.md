@@ -47,3 +47,4 @@ Each ADR records one decision: the context, what we decided and what follows fro
 | [0040](0040-colour-scheme.md)                        | A light colour scheme next to the dark one               | Accepted |
 | [0041](0041-ui-languages.md)                         | The UI in eight languages, without a library             | Accepted |
 | [0042](0042-resizable-panel.md)                      | A panel the visitor can make wider or narrower           | Accepted |
+| [0048](0048-atom-feeds.md)                           | Atom feeds of what is new, as static files               | Accepted |
