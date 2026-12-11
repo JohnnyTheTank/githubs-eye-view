@@ -11,6 +11,8 @@
   unfiltered.
 - **Second row:** "What's new" ([only what is new since yesterday](whats-new.md); rows show how much as "+N"; hidden
   when nothing is new), "Surprise me" and "Tour".
+- **Unusual today:** under the chips, the layers that stand out from the past days ([Unusual today](unusual-today.md));
+  hidden without them.
 - Sharing, the place search and "Only what's here" are in the [Toolbar](../GLOSSARY.md#toolbar), top right.
 - **Only what's here:** while the [Area filter](../GLOSSARY.md#area-filter) is on, a note says so and offers "Show all"
   ([Only what's here](area-filter.md)).
@@ -27,7 +29,7 @@
   unfolds its layers.
 - Each layer: checkbox (the coloured dot), name, "n×" for a [Merged layer](../GLOSSARY.md#merged-layer), feature count
   (on a past day, in What's new and in the Area filter: what the map shows), badges `loading`, `stale` and `no data`, the
-  frame icon to zoom to it, and the `i` icon for description, repository, unit, licence and the [Upstream date](../GLOSSARY.md#upstream-date). A layer is
+  frame icon to zoom to it, and the `i` icon for description, repository, unit, licence, the [Upstream date](../GLOSSARY.md#upstream-date) and a link to the layer's [page](layer-pages.md). A layer is
   badged `stale` when all its sources are [Stale](../GLOSSARY.md#stale).
 - Under `i`, a layer that is on the map shows its size key: the value behind the smallest and the largest dot (areas:
   faintest and strongest). Sizes cover the [Normalised value](../GLOSSARY.md#normalised-value) range, so `≤` and `≥`

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://johnnythetank.github.io/githubs-eye-view/sitemap.xml

@@ -11,6 +11,7 @@ import { paintBasemap, styleBasemap } from "./basemap.ts";
 import { FEATURED } from "./config.ts";
 import { setupFindThing } from "./find-thing.ts";
 import { type Here, setupHere } from "./here.ts";
+import { setupHotspots } from "./hotspots.ts";
 import { fillIcons } from "./icons.ts";
 import { chosenLang, onLang, setupLanguage, startLanguage } from "./language.ts";
 import { LayerStore } from "./layers.ts";
@@ -39,6 +40,7 @@ import { setupShare } from "./share.ts";
 import { setupSurprise } from "./surprise.ts";
 import { setupTimeline } from "./timeline.ts";
 import { setupTour } from "./tour.ts";
+import { setupUnusual } from "./unusual.ts";
 
 const STORAGE_KEY = "githubs-eye:layers:v2";
 const BASEMAP = "https://tiles.openfreemap.org/styles/dark";
@@ -224,6 +226,10 @@ async function boot() {
     },
   });
   const days = await history;
+  // Only a site with past days has anything unusual to show; the section stays hidden until the file has arrived.
+  const unusual = setupUnusual(document.getElementById("unusual")!, store, sources, {
+    zoomTo: (id) => void zoomTo(id),
+  });
   const timeline = setupTimeline(document.getElementById("timeline")!, store, days);
   setupPlaceSearch(document.getElementById("place-search") as HTMLFormElement, {
     map,
@@ -232,6 +238,17 @@ async function boot() {
     },
   });
   here = setupHere(document.getElementById("here") as HTMLButtonElement, { map, store, layers: sources });
+  const hotspots = setupHotspots(
+    document.getElementById("hotspots-toggle") as HTMLButtonElement,
+    document.getElementById("hotspots")!,
+    {
+      map,
+      store,
+      onFly() {
+        if (mobile.matches) showPanel(false);
+      },
+    },
+  );
   setupSurprise(document.getElementById("surprise") as HTMLButtonElement, {
     map,
     store,
@@ -291,13 +308,16 @@ async function boot() {
     // isStyleLoaded() is false while tiles load; the style itself is there once it has loaded once.
     void styleReady.then(() => paintBasemap(map, next));
     store.recolour();
+    void unusual.then((u) => u.retranslate());
   });
   onLang(() => {
     header();
     panelView.retranslate();
     findThing.retranslate();
+    void unusual.then((u) => u.retranslate());
     timeline.retranslate();
     here?.render();
+    hotspots.render();
     tour.retranslate();
     scheme.render();
     // An open popup was written in the language before.

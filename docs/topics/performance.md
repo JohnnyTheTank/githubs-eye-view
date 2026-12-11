@@ -17,9 +17,14 @@ plus the basemap tiles.
 [Past days](../features/time-slider.md) are downloaded only when someone picks one: a day's map files like today's, popup
 files on click. On the site a day takes about 25 MB; GitHub Pages allows 1 GB in all.
 
+The [Series](../GLOSSARY.md#series) for the popups add files per layer: 18 MB (6 MB compressed) for 13 past days in the
+worst case, fetched on a click and only for the clicked chunk of 250 features.
+
 The [Search index](../GLOSSARY.md#search-index) is 22 MB (8 MB compressed) on the site in 512 files. It is part of no
 budget because nothing in it is fetched before someone opens "Find a thing" ([ADR 0046](../adr/0046-feature-search.md)).
 Keep it that way: never fetch it at start, and keep a file below about 100 kB compressed.
+
+[Layer pages](../features/layer-pages.md) add about 2.4 MB (300 pages of 5 kB) and are not part of the size budget below.
 
 ## Size budget
 
