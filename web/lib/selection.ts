@@ -2,11 +2,12 @@
  * The layer selection in the URL, next to MapLibre's camera (`#view=…&theme=flights`), so the address bar always holds
  * a link to what is on screen. See docs/features/sharing.md.
  */
+import { areaIn } from "./area.ts";
 import type { LayerEntry } from "./catalogue.ts";
 import { LENSES } from "./lenses.ts";
 
 /** Hash and query keys that carry a selection. */
-const KEYS = ["lens", "theme", "layers", "new", "day"] as const;
+const KEYS = ["lens", "theme", "layers", "new", "day", "area"] as const;
 
 /** Links and remembered selections may name a source that is now part of a merged layer. */
 export function layerIdsFor(ids: string[], layers: LayerEntry[]): string[] {
@@ -42,8 +43,11 @@ export function readSelection(params: URLSearchParams, layers: LayerEntry[]): st
   const inTheme = theme ? layers.filter((s) => s.theme === theme).map((s) => s.id) : [];
   if (inTheme.length > 0) return inTheme;
   const list = params.get("layers");
-  // `new=1` on its own means every layer that has something new.
-  if (list === null) return onlyNewIn(params) ? layers.filter((s) => s.fresh).map((s) => s.id) : null;
+  // `new=1` on its own means every layer that has something new; `area=…` on its own, every layer with data.
+  if (list === null) {
+    if (onlyNewIn(params)) return layers.filter((s) => s.fresh).map((s) => s.id);
+    return areaIn(params) ? layers.filter((s) => s.count > 0).map((s) => s.id) : null;
+  }
   if (list === "all") return layers.map((s) => s.id);
   if (list === "" || list === "none") return [];
   return layerIdsFor(list.split(","), layers);

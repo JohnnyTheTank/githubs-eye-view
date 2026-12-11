@@ -15,10 +15,11 @@ so copying the URL shares the view. "Share" copies the same link and offers the 
 | `layers=none`       | an empty map                     |
 | `new=1`             | [only what is new](whats-new.md) |
 | `day=2026-12-01`    | [a past day](time-slider.md)     |
+| `area=w,s,e,n`      | [one area](area-filter.md)       |
 
 Example: `#view=5/38/139&layers=bear-sightings`. The shortest form is written: `layers=all` when everything with data
 is on, `lens=…` when exactly a [Lens](../GLOSSARY.md#lens) is, `theme=…` when exactly one theme is, otherwise the list. In [What's new](whats-new.md), `new=1` alone stands for
-every layer with something new. Themes are `flights`, `ships`, `transit`, `space`,
+every layer with something new, and `area=…` alone every layer with data in that area. Themes are `flights`, `ships`, `transit`, `space`,
 `hazards`, `weather`, `wildlife`, `environment`, `energy`, `internet`, `economy`, `health`, `security` and `culture`.
 
 - Older links with `?theme=…` or `?layers=…` in the query still open; the page moves the selection into the hash.

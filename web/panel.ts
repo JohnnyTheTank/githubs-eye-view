@@ -40,7 +40,11 @@ function replaceKeepingFocus(el: HTMLElement, html: string) {
   }
 }
 
-export function setupPanel(sources: LayerEntry[], store: LayerStore, actions: { zoomTo(id: string): void }) {
+export function setupPanel(
+  sources: LayerEntry[],
+  store: LayerStore,
+  actions: { zoomTo(id: string): void; showEverywhere(): void },
+) {
   const browse = document.getElementById("browse")!;
   const activeEl = document.getElementById("active")!;
   const searchEl = document.getElementById("search") as HTMLInputElement;
@@ -148,8 +152,8 @@ export function setupPanel(sources: LayerEntry[], store: LayerStore, actions: { 
       badge.textContent = text;
       badge.title = text === "stale" ? `No upstream change for ${STALE_DAYS} days, or the last update failed` : "";
       badge.hidden = text === "";
-      // On a past day the count is that day's, once the layer has loaded it.
-      const drawn = store.day ? store.loaded.get(id) : undefined;
+      // On a past day, and while filtered, the count is what the map shows, once the layer has loaded it.
+      const drawn = store.day || store.onlyNew || store.area ? store.loaded.get(id) : undefined;
       li.querySelector("[data-count]")!.textContent = (
         drawn?.day === store.day && drawn ? drawn.count : s.count
       ).toLocaleString();
@@ -183,7 +187,9 @@ export function setupPanel(sources: LayerEntry[], store: LayerStore, actions: { 
       : "Nothing on the map yet. Pick a theme below.";
     const note = store.onlyNew
       ? `<p class="new-note">Only what is new since yesterday. <button type="button" data-everything>Show all</button></p>`
-      : "";
+      : store.area
+        ? `<p class="new-note">Only what is in this part of the map. <button type="button" data-everywhere>Show all</button></p>`
+        : "";
     const html = `<p class="active-head">${head}</p>${note}${chips ? `<div class="active-chips">${chips}</div>` : ""}`;
     // Rebuilt only when it changed: this runs every frame while layers load or the days play.
     if (html !== activeHtml) replaceKeepingFocus(activeEl, html);
@@ -243,6 +249,8 @@ export function setupPanel(sources: LayerEntry[], store: LayerStore, actions: { 
       store.only(d.onlyFound.split(",").filter(Boolean));
     } else if (d.everything !== undefined) {
       store.setOnlyNew(false);
+    } else if (d.everywhere !== undefined) {
+      actions.showEverywhere();
     } else if (d.off) {
       store.set([d.off], false);
     } else if (d.zoom) {

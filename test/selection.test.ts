@@ -101,3 +101,16 @@ describe("a lens", () => {
     expect(hashWithSelection("#view=1/2/3&lens=osint", "layers=a")).toBe("#view=1/2/3&layers=a");
   });
 });
+
+describe("an area", () => {
+  it("on its own names every layer with data, next to a list only that list", () => {
+    expect(readSelection(new URLSearchParams("area=11.3,48.2,11.6,48.3"), layers)).toEqual(["a", "b", "c", "merged"]);
+    expect(readSelection(new URLSearchParams("layers=a&area=11.3,48.2,11.6,48.3"), layers)).toEqual(["a"]);
+    // A broken area names nothing.
+    expect(readSelection(new URLSearchParams("area=oops"), layers)).toBeNull();
+  });
+
+  it("is dropped from the hash with the rest of the selection", () => {
+    expect(hashWithSelection("#view=1/2/3&layers=a&area=1,2,3,4", "layers=b")).toBe("#view=1/2/3&layers=b");
+  });
+});

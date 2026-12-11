@@ -9,6 +9,8 @@
   [Lens](../GLOSSARY.md#lens)), "Everything", "Clear", "Spin"
   ([Idle spin](idle-spin.md)), "Share" ([Share links](sharing.md)).
 - **What's new:** [only what is new since yesterday](whats-new.md); rows show how much as "+N".
+- **Only what's here:** while the [Area filter](../GLOSSARY.md#area-filter) is on, a note says so and offers "Show all"
+  ([Only what's here](area-filter.md)).
 - **Take the tour:** starts the [Guided tour](tour.md).
 - **Surprise me:** switches on a random layer, flies to one of its things and opens the popup. The layer goes again with
   the next surprise, so the visitor's own selection stays as it was.
@@ -16,7 +18,8 @@
   layers only the totals are shown. Removing a chip with the keyboard leaves the focus on the next chip.
 - **Themes** ([ADR 0016](../adr/0016-themes-in-the-layer-panel.md)): "Show" replaces the map's layers with the theme;
   clicking the name unfolds its layers.
-- Each layer: checkbox (the coloured dot), name, "n×" for a [Merged layer](../GLOSSARY.md#merged-layer), feature count, badges `loading`, `stale` and `no data`, ⌖ to zoom to it,
+- Each layer: checkbox (the coloured dot), name, "n×" for a [Merged layer](../GLOSSARY.md#merged-layer), feature count
+  (on a past day, in What's new and in the Area filter: what the map shows), badges `loading`, `stale` and `no data`, ⌖ to zoom to it,
   and `i` for description, repository, unit, licence and the [Upstream date](../GLOSSARY.md#upstream-date). A layer is
   badged `stale` when all its sources are [Stale](../GLOSSARY.md#stale).
 - Under `i`, a layer that is on the map shows its size key: the value behind the smallest and the largest dot (areas:

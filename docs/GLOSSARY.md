@@ -7,6 +7,11 @@ pages link here instead of defining terms again. When you introduce a new term, 
 
 Automatic Identification System: radio broadcasts in which ships report position, speed and type.
 
+### Area filter
+
+Showing only what lies in one rectangle of the map, the part on screen when "Only what's here" was pressed: every
+[Layer](#layer) with something there, cut down to it. See [Only what's here](features/area-filter.md).
+
 ### Bale (cotton)
 
 The pressed bundle in which ginned cotton is counted.
@@ -251,7 +256,7 @@ The sidebar of the [Globe](#globe): search, actions, the [Layers](#layer) on the
 ### Lens
 
 A curated selection of [Layers](#layer) that cuts across [Themes](#theme), with its own button and [Share link](#share-link).
-The first one is the [OSINT](#osint) lens. Listed in `web/lib/lenses.ts` ([ADR 0036](adr/0036-osint-positioning.md)).
+The first one is the [OSINT](#osint) lens. Listed in `web/lib/lenses.ts` ([ADR 0037](adr/0036-osint-positioning.md)).
 
 ### Manifest
 
@@ -320,7 +325,7 @@ A server that forwards internet traffic for anyone. The map shows counts per pla
 
 Open-source intelligence: drawing conclusions from information that is publicly available. Here it means public data about
 airspace, shipping, conflicts, sanctions, the internet and crises, never about private individuals
-([ADR 0008](adr/0008-privacy.md), [ADR 0036](adr/0036-osint-positioning.md)).
+([ADR 0008](adr/0008-privacy.md), [ADR 0037](adr/0036-osint-positioning.md)).
 
 ### OVATION
 
