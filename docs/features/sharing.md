@@ -2,7 +2,8 @@
 
 **What:** the address bar always holds a link to what is on screen: the camera and the layers, in the hash
 ([ADR 0019](../adr/0019-selection-in-the-url-hash.md)). It changes with every move and every layer switched on or off,
-so copying the URL shares the view. "Share" copies the same link.
+so copying the URL shares the view. "Share" copies the same link and offers the code to
+[embed](embed.md) the view.
 
 | Hash part           | Opens                  |
 | ------------------- | ---------------------- |
