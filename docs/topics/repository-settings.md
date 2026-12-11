@@ -36,7 +36,7 @@ repository. There is no classic branch protection rule; the ruleset is the prote
 | Secret scanning and push protection | On                                                 |
 | Private vulnerability reporting     | On ([SECURITY.md](../../SECURITY.md))              |
 | Default `GITHUB_TOKEN` permissions  | Read; workflows ask for more themselves            |
-| Actions in workflows                | Pinned to a commit SHA                             |
+| Actions in workflows                | Must be pinned to a commit SHA (enforced)          |
 
 ## Other
 
