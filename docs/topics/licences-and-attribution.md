@@ -29,6 +29,8 @@ Rejected because reuse is not allowed or not clearly granted. Do not add them ag
 | Seoul places and apartment prices (sojw/seoul-nearby, seoul-apt-dashboard) | All rights reserved; processed data may not be redistributed  |
 | Brazil farm exports, US cotton harvest (BMR-Com)                           | All rights reserved; no redistribution without permission     |
 | Rhode Island bird hotspots (RyanPocasset/RIAvianFlux)                      | All rights reserved; derived data may not be reused           |
+| Swiss fast chargers (opendata.swiss, "BY ASK")                          | Commercial use needs the provider's permission             |
+| ESA ionosphere nowcast, Space-Track reentry messages                    | Terms restrict passing the data on                         |
 | Concerts scraped from ticketing sites                                      | The ticketing sites' terms                                    |
 | Russian fuel availability from a bank's map API                            | No stated reuse terms                                         |
 | Australian casual jobs (workopia)                                          | Promotional sample of a commercial job board                  |

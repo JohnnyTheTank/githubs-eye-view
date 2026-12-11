@@ -10,7 +10,7 @@ How the map stays fast with hundreds of layers, and what to watch when changing 
 | "Everything" | 5.2 MB / 1.8 MB            | all [Map files](../GLOSSARY.md#map-file)             |
 | Click        | a few KB                   | one [Detail chunk](../GLOSSARY.md#detail-chunk)      |
 
-Measured on 2026-12-11 with 499 datasets in 282 layers and 234 000 features. Program code adds about 0.45 MB compressed (mostly MapLibre),
+Measured on 2026-12-11 with 515 datasets in 289 layers and 230 000 features. Program code adds about 0.45 MB compressed (mostly MapLibre),
 plus the basemap tiles.
 
 ## Rendering

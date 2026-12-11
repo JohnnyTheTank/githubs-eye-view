@@ -93,7 +93,7 @@ export const GROUPS: Group[] = [
     "transit",
     "#6ab7ff",
     "Vacancies in car parks.",
-    "singapore-car-parks hong-kong-car-parks germany-parking malaga-car-parks rennes-car-parks macau-car-parks",
+    "singapore-car-parks hong-kong-car-parks germany-parking malaga-car-parks rennes-car-parks macau-car-parks taipei-car-parks",
   ),
   g(
     "city-buses",
@@ -109,15 +109,15 @@ export const GROUPS: Group[] = [
     "transit",
     "#ff8c42",
     "Accidents, road works, blockades and closures.",
-    "queensland-traffic france-road-events bolivia-road-conditions california-chp-incidents louisville-traffic-incidents latvia-road-conditions serbia-road-works",
+    "queensland-traffic france-road-events bolivia-road-conditions california-chp-incidents louisville-traffic-incidents latvia-road-conditions serbia-road-works seoul-road-incidents romania-road-events",
   ),
   g(
     "border-waits",
-    "US border waiting times",
+    "Border waiting times",
     "transit",
     "#e6a0ff",
     "Waits for trucks, cars and pedestrians.",
-    "us-border-wait-trucks us-mexico-border-wait-cars",
+    "us-border-wait-trucks us-mexico-border-wait-cars romania-border-waits",
   ),
   // hazards
   g(
@@ -169,7 +169,7 @@ export const GROUPS: Group[] = [
     "weather",
     "#2dd4bf",
     "Water levels at gauges.",
-    "england-river-levels us-river-gauges fukui-river-levels nepal-river-levels kennet-river-levels amazon-river-levels rhine-water-levels dee-mersey-water-levels lake-constance-level great-lakes-water-levels india-river-gauges sri-lanka-river-gauges german-waterway-gauges uruguay-river-levels estonia-river-gauges",
+    "england-river-levels us-river-gauges fukui-river-levels nepal-river-levels kennet-river-levels amazon-river-levels rhine-water-levels dee-mersey-water-levels lake-constance-level great-lakes-water-levels india-river-gauges sri-lanka-river-gauges german-waterway-gauges uruguay-river-levels estonia-river-gauges puerto-rico-lake-levels",
   ),
   g(
     "rain-gauges",
@@ -243,7 +243,7 @@ export const GROUPS: Group[] = [
     "environment",
     "#a7f3d0",
     "Pollution measured or modelled at stations and cities.",
-    "china-air-quality california-air-quality india-pm25-stations kashmir-air-quality sarajevo-air-quality egypt-air-quality fremont-air-quality kazakhstan-air-quality malaysia-air-quality taiwan-air-quality thailand-air-quality vietnam-air-quality serbia-air-quality",
+    "china-air-quality california-air-quality india-pm25-stations kashmir-air-quality sarajevo-air-quality egypt-air-quality fremont-air-quality kazakhstan-air-quality malaysia-air-quality taiwan-air-quality thailand-air-quality vietnam-air-quality serbia-air-quality nyc-street-air-quality",
   ),
   g("pollen", "Pollen", "environment", "#fde047", "Pollen forecasts.", "france-pollen us-pollen-index"),
   g(
@@ -269,7 +269,7 @@ export const GROUPS: Group[] = [
     "energy",
     "#ffb020",
     "Current outages and planned cuts.",
-    "germany-power-outages quebec-power-outages pse-power-outages queensland-power-outages western-australia-outages bchydro-outages essential-energy-outages britain-power-cuts arizona-power-outages rocky-mountain-power-outages entergy-outages milwaukee-power-outages nova-scotia-outages xcel-colorado-outages mauritius-power-cuts ukraine-blackout-schedules cordoba-power-cuts florida-power-outages puerto-rico-power-outages california-power-outages poznan-power-outages serbia-power-cuts",
+    "germany-power-outages quebec-power-outages pse-power-outages queensland-power-outages western-australia-outages bchydro-outages essential-energy-outages britain-power-cuts arizona-power-outages rocky-mountain-power-outages entergy-outages milwaukee-power-outages nova-scotia-outages xcel-colorado-outages mauritius-power-cuts ukraine-blackout-schedules cordoba-power-cuts florida-power-outages puerto-rico-power-outages california-power-outages poznan-power-outages serbia-power-cuts romania-power-cuts",
   ),
   g(
     "ev-charging",
@@ -352,7 +352,7 @@ export const GROUPS: Group[] = [
     "health",
     "#f97316",
     "Dengue in Peru, Sri Lanka and Taiwan.",
-    "peru-dengue sri-lanka-dengue",
+    "peru-dengue sri-lanka-dengue taiwan-dengue",
   ),
   g(
     "emergency-rooms",
@@ -360,7 +360,7 @@ export const GROUPS: Group[] = [
     "health",
     "#f43f5e",
     "Waiting times and occupancy.",
-    "quebec-er-occupancy alberta-er-wait-times taiwan-er-crowding taiwan-dengue",
+    "quebec-er-occupancy alberta-er-wait-times taiwan-er-crowding palermo-er-crowding",
   ),
   g(
     "us-hospital-admissions",
@@ -426,7 +426,7 @@ export const GROUPS: Group[] = [
     "transit",
     "#fca5a5",
     "Fixed speed cameras.",
-    "nordic-speed-cameras singapore-speed-cameras brazil-speed-cameras",
+    "nordic-speed-cameras singapore-speed-cameras brazil-speed-cameras iberia-speed-cameras",
   ),
   g(
     "germany-respiratory-cases",
@@ -483,7 +483,7 @@ export const GROUPS: Group[] = [
     "transit",
     "#e879f9",
     "Metro lifts and escalators out of service.",
-    "nyc-subway-elevator-outages wmata-escalators",
+    "nyc-subway-elevator-outages wmata-escalators lyon-elevator-outages",
   ),
   g(
     "ski-lifts",
@@ -517,5 +517,14 @@ export const GROUPS: Group[] = [
     "#fb923c",
     "Buildings and streets without heating or hot water.",
     "serbia-heating-faults bucharest-heating-faults",
+  ),
+  // seventh round
+  g(
+    "navigation-warnings",
+    "Navigation warnings",
+    "ships",
+    "#38bdf8",
+    "Warnings to ships that are in force.",
+    "russian-arctic-navigation-warnings japan-coast-guard-warnings danish-navigation-warnings",
   ),
 ];
