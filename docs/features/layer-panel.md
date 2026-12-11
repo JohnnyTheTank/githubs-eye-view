@@ -16,5 +16,7 @@
 - The selection is remembered in `localStorage` and kept in the URL hash ([Share links](sharing.md)).
 - In a window too short for the whole panel, the panel scrolls as a whole; the page itself never scrolls.
 - On phones the panel is a sheet over the lower part of the screen and starts closed.
+- The panel can be closed; the "Layers" button that opens it again shows how many layers are on the map, e.g.
+  "17 / 300 Layers".
 
 **Code:** `web/panel.ts`, `web/index.html`, `web/style.css`.

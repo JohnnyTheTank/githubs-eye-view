@@ -468,6 +468,15 @@ a:hover {
   cursor: pointer;
 }
 
+.expand-count {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+.expand-count:empty {
+  display: none;
+}
+
 /* the "Layers" button is only needed while the panel is hidden */
 .panel:not(.hidden) ~ .expand {
   display: none;

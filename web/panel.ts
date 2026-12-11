@@ -24,6 +24,7 @@ export function setupPanel(sources: LayerEntry[], store: LayerStore, actions: { 
   const activeEl = document.getElementById("active")!;
   const searchEl = document.getElementById("search") as HTMLInputElement;
   const resultsEl = document.getElementById("results")!;
+  const expandCount = document.getElementById("expand-count")!;
   const byName = [...sources].sort((a, b) => a.name.localeCompare(b.name));
   const inTheme = new Map<Theme, LayerEntry[]>();
   for (const s of byName) inTheme.set(s.theme, [...(inTheme.get(s.theme) ?? []), s]);
@@ -116,6 +117,8 @@ export function setupPanel(sources: LayerEntry[], store: LayerStore, actions: { 
       ? `<strong>${on.length}</strong> of ${sources.length} layers · <strong>${things.toLocaleString()}</strong> things`
       : "Nothing on the map yet. Pick a theme below.";
     activeEl.innerHTML = `<p class="active-head">${head}</p>${chips ? `<div class="active-chips">${chips}</div>` : ""}`;
+    // the "Layers" button of the closed panel shows the same count
+    expandCount.textContent = `${on.length} / ${sources.length}`;
 
     const bar = document.getElementById("progress")!;
     const { total, done } = store.progress;
