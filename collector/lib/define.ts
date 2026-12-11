@@ -57,6 +57,12 @@ export interface FetchOpts {
   signal?: AbortSignal;
 }
 
+/**
+ * How often the data a source reads is expected to change upstream. Decides when the source counts as stale in the
+ * run report (`collector/lib/health.ts`, ADR 0050). Without it, 30 days apply.
+ */
+export type Cadence = "daily" | "weekly" | "monthly" | "yearly" | "static";
+
 export interface SourceDef {
   /** kebab-case, unique, also the file name in data/ */
   id: string;
@@ -74,6 +80,8 @@ export interface SourceDef {
   /** Short note on what the value means, e.g. "magnitude" or "€/kWh". */
   unit?: string;
   license?: string;
+  /** How often the upstream data changes; set it for reference lists (`static`) and for sources that update daily. */
+  cadence?: Cadence;
   collect(ctx: SourceContext): Promise<GeoFeature[]>;
 }
 

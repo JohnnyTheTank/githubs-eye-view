@@ -8,7 +8,6 @@ on:
 # Only what collecting needs: the job that runs 555 parsers on outside data cannot deploy. The deploy job adds its own.
 permissions:
   contents: write
-  issues: write
   # configure-pages reads the Pages settings.
   pages: read
 
@@ -91,8 +90,30 @@ jobs:
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: dist
-      - name: Issues for sources that keep failing
-        if: github.ref == 'refs/heads/main'
+
+  # One issue for all sources that need attention (ADR 0050). Its own job: only here may the workflow write issues, and
+  # it never holds up the deploy or fails the day.
+  health:
+    needs: collect
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The manifest that the collect job has just committed.
+          ref: ${{ github.ref_name }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      # No install scripts: this job holds a token that can write issues.
+      - run: npm ci --ignore-scripts
+      - name: Update the issue "Sources needing attention"
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
