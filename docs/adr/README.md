@@ -42,3 +42,4 @@ Each ADR records one decision: the context, what we decided and what follows fro
 | [0035](0035-collector-safeguards.md)                 | Collector safeguards from the December 2026 audit        | Accepted |
 | [0036](0036-osint-positioning.md)                    | Present the project as OSINT, with a lens across themes  | Accepted |
 | [0037](0037-area-filter.md)                          | Filter by area in the browser, over every layer          | Accepted |
+| [0038](0038-toolbar-and-no-spin.md)                  | One toolbar top right, and no idle spin                  | Accepted |

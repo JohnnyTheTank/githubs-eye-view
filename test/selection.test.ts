@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { LayerEntry } from "../web/lib/catalogue.ts";
-import { dayIn, hashWithSelection, onlyNewIn, readSelection, selectionParam } from "../web/lib/selection.ts";
+import { dayIn, hashWithSelection, onlyNewIn, readSelection, sameIds, selectionParam } from "../web/lib/selection.ts";
 
 const layer = (id: string, theme: string, count = 1, sources = [id]): LayerEntry =>
   ({ id, theme, count, sources: sources.map((x) => ({ id: x })) }) as unknown as LayerEntry;
@@ -112,5 +112,15 @@ describe("an area", () => {
 
   it("is dropped from the hash with the rest of the selection", () => {
     expect(hashWithSelection("#view=1/2/3&layers=a&area=1,2,3,4", "layers=b")).toBe("#view=1/2/3&layers=b");
+  });
+});
+
+describe("sameIds", () => {
+  it("compares selections as sets", () => {
+    expect(sameIds(new Set(["a", "b"]), ["b", "a"])).toBe(true);
+    expect(sameIds(["a", "a", "b"], ["a", "b"])).toBe(true);
+    expect(sameIds(["a"], ["a", "b"])).toBe(false);
+    expect(sameIds(["a", "c"], ["a", "b"])).toBe(false);
+    expect(sameIds([], [])).toBe(true);
   });
 });

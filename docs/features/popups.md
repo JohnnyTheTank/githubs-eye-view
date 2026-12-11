@@ -14,6 +14,6 @@ download.
 On a [past day](time-slider.md) the popup shows name, value, date and repository only.
 
 The text arrives from a [Detail chunk](../GLOSSARY.md#detail-chunk) on the first click. All of it is HTML-escaped because it
-comes from third-party data. Opening a popup stops the [Idle spin](idle-spin.md).
+comes from third-party data.
 
 **Code:** `web/popup.ts`.
