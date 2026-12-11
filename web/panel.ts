@@ -4,6 +4,7 @@
  */
 import { THEMES, type Theme } from "../collector/lib/themes.ts";
 import { isOutdated, STALE_DAYS } from "./config.ts";
+import { icon } from "./icons.ts";
 import { colorOf, type LayerStore } from "./layers.ts";
 import type { LayerEntry } from "./lib/catalogue.ts";
 import { ago, esc } from "./util.ts";
@@ -67,8 +68,8 @@ export function setupPanel(
           ${s.fresh ? `<span class="fresh" title="New since yesterday">+${s.fresh.toLocaleString()}</span>` : ""}
           <span class="count" data-count>${s.count.toLocaleString()}</span>
         </label>
-        <button type="button" class="mini" data-zoom="${s.id}" title="Zoom to this layer" aria-label="Zoom to ${esc(s.name)}" ${empty ? "disabled" : ""}>⌖</button>
-        <button type="button" class="mini" data-about="${s.id}" title="About this layer" aria-label="About ${esc(s.name)}" aria-expanded="false">i</button>
+        <button type="button" class="btn btn-ghost btn-icon btn-sm" data-zoom="${s.id}" title="Zoom to this layer" aria-label="Zoom to ${esc(s.name)}" ${empty ? "disabled" : ""}>${icon("frame")}</button>
+        <button type="button" class="btn btn-ghost btn-icon btn-sm" data-about="${s.id}" title="About this layer" aria-label="About ${esc(s.name)}" aria-expanded="false">${icon("info")}</button>
       </li>`;
   }
 
@@ -128,7 +129,7 @@ export function setupPanel(
             <span class="theme-name">${THEMES[t].label}</span>
             <span class="theme-count"></span>
           </button>
-          <button type="button" class="theme-show" data-only="${t}" title="Show only this theme" aria-label="Show only ${THEMES[t].label}">Show</button>
+          <button type="button" class="btn btn-sm theme-show" data-only="${t}" title="Show only this theme" aria-label="Show only ${THEMES[t].label}">Show</button>
         </div>
         <ul hidden></ul>
       </section>`,
@@ -183,14 +184,15 @@ export function setupPanel(
             )
             .join("");
     const head = on.length
-      ? `<strong>${on.length}</strong> of ${sources.length} layers · <strong>${things.toLocaleString()}</strong> things`
-      : "Nothing on the map yet. Pick a theme below.";
+      ? `<span><strong>${on.length}</strong> of ${sources.length} layers · <strong>${things.toLocaleString()}</strong> things</span>
+         <button type="button" class="btn btn-ghost btn-sm" data-clear title="Take every layer off the map">${icon("x")}Clear</button>`
+      : "<span>Nothing on the map yet. Pick a theme below.</span>";
     const note = store.onlyNew
       ? `<p class="new-note">Only what is new since yesterday. <button type="button" data-everything>Show all</button></p>`
       : store.area
         ? `<p class="new-note">Only what is in this part of the map. <button type="button" data-everywhere>Show all</button></p>`
         : "";
-    const html = `<p class="active-head">${head}</p>${note}${chips ? `<div class="active-chips">${chips}</div>` : ""}`;
+    const html = `<div class="active-head">${head}</div>${note}${chips ? `<div class="active-chips">${chips}</div>` : ""}`;
     // Rebuilt only when it changed: this runs every frame while layers load or the days play.
     if (html !== activeHtml) replaceKeepingFocus(activeEl, html);
     activeHtml = html;
@@ -215,7 +217,7 @@ export function setupPanel(
     const withData = found.filter((s) => s.count > 0).map((s) => s.id);
     // Without any layer that has data, "Show all" would only switch everything off.
     const showAll = withData.length
-      ? `<button type="button" class="theme-show" data-only-found="${withData.join(",")}">Show all</button>`
+      ? `<button type="button" class="btn btn-sm theme-show" data-only-found="${withData.join(",")}">Show all</button>`
       : "";
     resultsEl.innerHTML = found.length
       ? `<div class="results-head"><span>${found.length} found</span>${showAll}</div>
@@ -251,6 +253,8 @@ export function setupPanel(
       store.setOnlyNew(false);
     } else if (d.everywhere !== undefined) {
       actions.showEverywhere();
+    } else if (d.clear !== undefined) {
+      store.only([]);
     } else if (d.off) {
       store.set([d.off], false);
     } else if (d.zoom) {

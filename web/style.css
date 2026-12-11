@@ -2,9 +2,18 @@
   --bg: #05080e;
   --panel: rgba(10, 15, 25, 0.94);
   --line: rgba(120, 170, 220, 0.14);
+  --line-strong: rgba(120, 170, 220, 0.32);
   --text: #dfe8f5;
   --muted: #8193ab;
   --accent: #39d0ff;
+  --accent-bg: rgba(57, 208, 255, 0.12);
+  --accent-line: rgba(57, 208, 255, 0.5);
+  --star: #ffd34d;
+  --ring: 0 0 0 3px rgba(57, 208, 255, 0.18);
+  /* Control heights (docs/topics/ui-system.md): on the map, in the panel, inside rows. */
+  --h-lg: 36px;
+  --h-md: 32px;
+  --h-sm: 26px;
   --font: "Space Grotesk", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, monospace;
 }
@@ -122,68 +131,182 @@ a:hover {
   font-size: 11px;
 }
 
-.icon-btn {
-  background: none;
+/* ---------- buttons and fields (docs/topics/ui-system.md) ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: var(--h-md);
+  padding: 0 12px;
   border: 1px solid var(--line);
-  color: var(--muted);
-  border-radius: 8px;
-  width: 28px;
-  height: 28px;
-  cursor: pointer;
-  font-size: 16px;
-}
-.icon-btn:hover {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
   color: var(--text);
+  font: inherit;
+  font-family: var(--font);
+  font-size: 12.5px;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s,
+    color 0.15s,
+    box-shadow 0.15s;
+}
+.btn .ico {
+  flex: none;
+}
+.btn:hover:not(:disabled) {
+  border-color: var(--line-strong);
+  text-decoration: none;
+}
+.btn:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--ring);
+}
+.btn[aria-pressed="true"],
+.btn[aria-expanded="true"] {
+  border-color: var(--accent-line);
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+.btn:disabled {
+  color: var(--muted);
+  opacity: 0.55;
+  cursor: default;
+}
+.btn-ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+}
+.btn-ghost:hover:not(:disabled) {
+  border-color: transparent;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text);
+}
+.btn-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #04121c;
+  font-weight: 500;
+}
+.btn-primary:hover:not(:disabled) {
+  border-color: #7fe3ff;
+  background: #7fe3ff;
+}
+.btn-icon {
+  width: var(--h-md);
+  padding: 0;
+}
+.btn-sm {
+  height: var(--h-sm);
+  padding: 0 9px;
+  gap: 4px;
+  font-size: 11.5px;
+}
+.btn-sm.btn-icon {
+  width: var(--h-sm);
+  padding: 0;
+}
+.btn-sm .ico {
+  width: 14px;
+  height: 14px;
+}
+.btn-lg {
+  height: var(--h-lg);
+  padding: 0 14px;
+  font-size: 13px;
+}
+.btn-lg.btn-icon {
+  width: var(--h-lg);
+  padding: 0;
+}
+
+/* A pill field with a leading icon. */
+.field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.field > .ico {
+  position: absolute;
+  left: 12px;
+  /* The input's blur makes a layer of its own, which would cover the icon. */
+  z-index: 1;
+  color: var(--muted);
+  pointer-events: none;
+}
+.field input {
+  width: 100%;
+  height: var(--h-md);
+  padding: 0 14px 0 36px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.field input:focus {
+  border-color: var(--accent);
+  box-shadow: var(--ring);
+}
+.field input::placeholder {
+  color: var(--muted);
+}
+
+/* Tooltips for icon buttons on the map; the panel's icon buttons use title, as the panel clips what sticks out. */
+[data-tip] {
+  position: relative;
+}
+[data-tip]:hover::after,
+[data-tip]:focus-visible::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 5;
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #0d1420;
+  color: var(--text);
+  font-size: 11.5px;
+  font-weight: 400;
+  white-space: nowrap;
+  pointer-events: none;
+}
+/* The share note says it already, and would sit under a tooltip. */
+.toolbar:has(.share-extra:not([hidden])) [data-tip]::after {
+  display: none;
+}
+@media (hover: none) {
+  [data-tip]::after {
+    display: none !important;
+  }
 }
 
 .controls {
   padding: 12px 18px;
   border-bottom: 1px solid var(--line);
 }
-#search {
-  width: 100%;
-  padding: 9px 12px;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.04);
-  color: var(--text);
-  font: inherit;
-  font-size: 13px;
-  outline: none;
-}
-#search:focus {
-  border-color: var(--accent);
-}
 .btn-row {
   display: flex;
-  gap: 5px;
-  margin-top: 10px;
-  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
 }
-.chip {
-  border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.04);
-  color: var(--text);
-  font: inherit;
-  font-size: 12px;
-  padding: 5px 9px;
-  border-radius: 999px;
-  cursor: pointer;
-}
-/* the five actions share one line */
-.btn-row .chip {
+.btn-row .btn {
   flex: 1 1 auto;
-  padding: 5px 6px;
-  white-space: nowrap;
-}
-.chip:hover {
-  border-color: var(--accent);
-}
-#spin[aria-pressed="true"],
-#whats-new[aria-pressed="true"],
-#here[aria-pressed="true"] {
-  border-color: var(--accent);
-  color: var(--accent);
+  padding: 0 8px;
 }
 
 /* ---------- lists ---------- */
@@ -203,6 +326,15 @@ a:hover {
 [hidden] {
   display: none !important;
 }
+/* Read out, not shown. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
 .active {
   padding: 4px 8px 8px;
@@ -210,10 +342,18 @@ a:hover {
   margin-bottom: 6px;
 }
 .active-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: var(--h-sm);
   margin: 2px 0 6px;
   font-family: var(--mono);
   font-size: 11px;
   color: var(--muted);
+}
+.active-head .btn {
+  margin-right: -6px;
 }
 .active-head strong {
   color: var(--text);
@@ -250,6 +390,14 @@ a:hover {
 .active-chip button + button {
   padding: 3px 8px 3px 3px;
   color: var(--muted);
+}
+.active-chip button:hover {
+  color: var(--accent);
+}
+.active-chip button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  border-radius: 999px;
 }
 
 .theme-head,
@@ -299,18 +447,7 @@ a:hover {
   color: var(--muted);
 }
 .theme-show {
-  border: 1px solid var(--line);
-  background: none;
-  color: var(--accent);
-  font: inherit;
-  font-size: 11px;
-  padding: 3px 9px;
   margin-right: 6px;
-  border-radius: 6px;
-  cursor: pointer;
-}
-.theme-show:hover {
-  border-color: var(--accent);
 }
 
 .item {
@@ -370,23 +507,6 @@ a:hover {
 }
 .item.disabled label {
   cursor: default;
-}
-.mini {
-  flex: none;
-  width: 24px;
-  height: 24px;
-  border: none;
-  border-radius: 6px;
-  background: none;
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: 12px;
-  cursor: pointer;
-}
-.mini:hover,
-.mini[aria-expanded="true"] {
-  color: var(--accent);
-  background: rgba(57, 208, 255, 0.1);
 }
 .badge {
   font-family: var(--mono);
@@ -516,12 +636,6 @@ a:hover {
   z-index: 1;
   background: var(--panel);
   backdrop-filter: blur(10px);
-  border: 1px solid var(--line);
-  color: var(--text);
-  font: inherit;
-  padding: 8px 14px;
-  border-radius: 10px;
-  cursor: pointer;
 }
 
 .expand-count {
@@ -573,18 +687,6 @@ a:hover {
   font-size: 13px;
   line-height: 1.5;
 }
-.tour .chip {
-  padding: 6px 16px;
-}
-.tour .chip:disabled {
-  opacity: 0.35;
-  cursor: default;
-}
-.chip.primary {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
 /* ---------- time slider ---------- */
 .timeline {
   position: absolute;
@@ -598,7 +700,7 @@ a:hover {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 6px 16px 6px 8px;
+  padding: 3px 16px 3px 3px;
   background: rgba(10, 15, 25, 0.92);
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -626,15 +728,6 @@ a:hover {
 }
 
 /* ---------- sharing and embed mode ---------- */
-.share-extra {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin: 8px 0 0;
-  font-size: 12px;
-  color: var(--muted);
-}
 .open-full {
   display: none;
 }
@@ -656,7 +749,7 @@ a:hover {
 }
 .embed .panel,
 .embed .panel ~ .expand,
-.embed .corner {
+.embed .toolbar {
   display: none;
 }
 
@@ -737,15 +830,6 @@ a:hover {
   font-size: 11px;
   color: var(--muted);
 }
-.pop-pager button {
-  border: 1px solid var(--line);
-  background: none;
-  color: var(--text);
-  border-radius: 6px;
-  width: 30px;
-  height: 26px;
-  cursor: pointer;
-}
 .pop-links {
   display: flex;
   gap: 12px;
@@ -770,100 +854,146 @@ a:hover {
   color: var(--muted);
 }
 
-/* On phones the panel is a sheet over the lower part of the screen. */
-/* Star button and place search, top right. */
-.corner {
+/* ---------- toolbar, top right: place search, area filter, share, star ---------- */
+.toolbar {
   position: fixed;
   top: calc(14px + env(safe-area-inset-top));
   right: calc(14px + env(safe-area-inset-right));
   z-index: 3;
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 8px;
-}
-
-.star {
-  display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 9px 15px;
+  gap: 2px;
+  padding: 2px;
   background: var(--panel);
   backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--line);
   border-radius: 999px;
-  color: var(--text);
-  font-weight: 500;
-  text-decoration: none;
-  transition: border-color 0.15s;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
 }
-
-.star:hover,
-.star:focus-visible {
-  border-color: #ffd34d;
-  text-decoration: none;
-}
-
-.star-icon {
-  color: #ffd34d;
-  font-size: 17px;
-  line-height: 1;
-}
-
-/* "Only what's here", under the place search. */
-.here {
-  padding: 7px 14px;
-  background: var(--panel);
-  backdrop-filter: blur(10px);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  color: var(--text);
-  font: inherit;
-  font-size: 13px;
-  cursor: pointer;
-}
-.here:hover:not(:disabled),
-.here:focus-visible {
+.toolbar:has(.place-search input:focus) {
   border-color: var(--accent);
+  box-shadow:
+    var(--ring),
+    0 10px 30px rgba(0, 0, 0, 0.35);
 }
-.here:disabled {
-  color: var(--muted);
-  cursor: default;
+.toolbar-sep {
+  width: 1px;
+  height: 18px;
+  margin: 0 4px;
+  background: var(--line-strong);
+}
+.toolbar .btn {
+  height: var(--h-md);
 }
 
+.star .ico {
+  color: var(--star);
+}
+.star:hover:not(:disabled) {
+  background: rgba(255, 211, 77, 0.1);
+}
+
+/* "Only what's here": an icon while idle, with its words once the map has moved away from the filtered area. */
+.here .ico {
+  color: var(--accent);
+}
+.here:disabled .ico {
+  color: var(--muted);
+}
+.here-label,
+.here .here-icon-again,
+.here.again .here-icon-here {
+  display: none;
+}
+.here.again {
+  width: auto;
+  padding: 0 12px 0 9px;
+  color: var(--text);
+}
+.here.again .here-icon-again,
+.here.again .here-label {
+  display: inline;
+}
+
+/* The drop-downs under the toolbar take its whole width. */
 .place-search {
-  position: relative;
-  width: 240px;
+  width: 230px;
   font-size: 13px;
 }
-.place-search input {
-  width: 100%;
-  padding: 9px 15px;
+.place-search .field input {
+  border-color: transparent;
+  background: transparent;
+  padding-right: 34px;
+  appearance: none;
+}
+.place-search .field input:focus {
+  border-color: transparent;
+  box-shadow: none;
+}
+.place-key {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  z-index: 1;
+  transform: translateY(-50%);
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+  pointer-events: none;
+}
+.place-search input:focus ~ .place-key,
+.place-search input:not(:placeholder-shown) ~ .place-key {
+  display: none;
+}
+/* No keyboard, no shortcut. */
+@media (hover: none) {
+  .place-key {
+    display: none;
+  }
+}
+.place-drop,
+.share-extra {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
   background: var(--panel);
   backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--line);
-  border-radius: 999px;
-  color: var(--text);
-  font: inherit;
-  outline: none;
-}
-.place-search input:focus {
-  border-color: var(--accent);
-}
-.place-search input::placeholder {
-  color: var(--muted);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
 .place-drop {
   display: none;
-  margin-top: 6px;
+  left: 0;
   padding: 4px;
-  background: var(--panel);
-  backdrop-filter: blur(10px);
-  border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 14px;
 }
 .place-search.open .place-drop {
   display: block;
+}
+.share-extra {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 4px 4px 4px 12px;
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.share-extra > .ico {
+  color: #3ee6a6;
+}
+.share-extra .btn {
+  margin-left: 6px;
 }
 .place-list [role="option"] {
   display: flex;
@@ -922,9 +1052,11 @@ a:hover {
     display: none;
   }
   /* Big enough for a finger. */
-  .chip,
-  .active-chips button,
-  .theme-show {
+  :root {
+    --h-md: 36px;
+    --h-sm: 34px;
+  }
+  .active-chips button {
     min-height: 34px;
   }
   /* The links, among them the way to report or remove data, stay reachable. */
@@ -934,21 +1066,9 @@ a:hover {
   .controls {
     padding: 8px 12px;
   }
-  /* 16px stops iOS from zooming the page when the field is focused. */
-  #search {
+  /* 16px stops iOS from zooming the page when a field is focused. */
+  .field input {
     font-size: 16px;
-  }
-  .btn-row {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-  }
-  .chip {
-    flex: none;
-    padding: 7px 12px;
-  }
-  .mini {
-    width: 34px;
-    height: 34px;
   }
   .item label {
     padding: 9px 8px;
@@ -957,7 +1077,8 @@ a:hover {
     top: auto;
     bottom: calc(46px + env(safe-area-inset-bottom));
     left: 12px;
-    padding: 11px 18px;
+    height: 42px;
+    padding: 0 18px;
   }
 }
 
@@ -992,35 +1113,15 @@ a:hover {
     display: none;
   }
 
-  .star {
-    padding: 8px 12px;
-  }
-
-  /* One row: the search on the left, the star on the right; "Only what's here" below the search. */
-  .corner {
-    left: calc(14px + env(safe-area-inset-left));
-    flex-direction: row-reverse;
-    align-items: flex-start;
-  }
-  .here {
-    position: absolute;
-    top: calc(100% + 8px);
-    left: 0;
-  }
-  /* The list of places goes over the button. */
-  .place-search {
-    z-index: 1;
-  }
-  .star {
-    flex: none;
+  /* Across the top: the search takes what the three buttons leave. */
+  .toolbar {
+    left: calc(10px + env(safe-area-inset-left));
+    right: calc(10px + env(safe-area-inset-right));
+    top: calc(10px + env(safe-area-inset-top));
   }
   .place-search {
     flex: 1;
     width: auto;
     min-width: 0;
-  }
-
-  .star-long {
-    display: none;
   }
 }

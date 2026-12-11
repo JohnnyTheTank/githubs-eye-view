@@ -1,17 +1,13 @@
 /** The time slider under the globe: pick a past day or play through them (docs/features/time-slider.md). */
+
+import { icon } from "./icons.ts";
 import type { LayerStore } from "./layers.ts";
 import { dayLabel } from "./util.ts";
 
 /** How long a day stays on screen while playing, after it has loaded. */
 const STEP_MS = 1200;
 
-export function setupTimeline(
-  el: HTMLElement,
-  store: LayerStore,
-  days: string[],
-  /** The visitor took the slider in hand. */
-  onUse: () => void,
-) {
+export function setupTimeline(el: HTMLElement, store: LayerStore, days: string[]) {
   const play = el.querySelector<HTMLButtonElement>(".timeline-play")!;
   const range = el.querySelector<HTMLInputElement>("input")!;
   const label = el.querySelector<HTMLElement>(".timeline-date")!;
@@ -32,7 +28,7 @@ export function setupTimeline(
   function setPlaying(on: boolean) {
     playing = on;
     run++;
-    play.textContent = on ? "⏸" : "▶";
+    play.innerHTML = icon(on ? "pause" : "play");
     play.setAttribute("aria-label", on ? "Pause" : "Play the past days");
   }
 
@@ -53,12 +49,10 @@ export function setupTimeline(
   }
 
   play.addEventListener("click", () => {
-    onUse();
     if (playing) setPlaying(false);
     else void start();
   });
   range.addEventListener("input", () => {
-    onUse();
     setPlaying(false);
     void store.setDay(days[Number(range.value)]);
     show();

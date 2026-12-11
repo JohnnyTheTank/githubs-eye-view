@@ -12,4 +12,5 @@
 | [Troubleshooting sources](troubleshooting-sources.md)   | When a layer is stale or empty               |
 | [Demo guide](demo-guide.md)                             | Anyone presenting the map                    |
 | [Performance](performance.md)                           | Anyone changing how the map loads or draws   |
+| [UI system](ui-system.md)                               | Anyone adding or restyling a control         |
 | [Repository settings](repository-settings.md)           | Maintainers                                  |

@@ -5,22 +5,25 @@
 - Header with the number of repositories and the time of the last [Collection run](../GLOSSARY.md#collection-run).
 - **Search** over all layers (name, description, repository, unit, theme; all words must match). "Show all" puts exactly
   the results that have data on the map; without any such result it is not offered.
-- **Actions:** "Highlights" ([Featured layers](../GLOSSARY.md#featured-layers)), "OSINT" (the OSINT
-  [Lens](../GLOSSARY.md#lens)), "Everything", "Clear", "Spin"
-  ([Idle spin](idle-spin.md)), "Share" ([Share links](sharing.md)).
-- **What's new:** [only what is new since yesterday](whats-new.md); rows show how much as "+N".
+- **Presets**, the first row: "Highlights" ([Featured layers](../GLOSSARY.md#featured-layers)), "OSINT" (the OSINT
+  [Lens](../GLOSSARY.md#lens)) and "Everything". A preset is shown pressed while the map holds exactly its layers,
+  unfiltered.
+- **Second row:** "What's new" ([only what is new since yesterday](whats-new.md); rows show how much as "+N"; hidden
+  when nothing is new), "Surprise me" and "Tour".
+- Sharing, the place search and "Only what's here" are in the [Toolbar](../GLOSSARY.md#toolbar), top right.
 - **Only what's here:** while the [Area filter](../GLOSSARY.md#area-filter) is on, a note says so and offers "Show all"
   ([Only what's here](area-filter.md)).
-- **Take the tour:** starts the [Guided tour](tour.md).
+- **Tour:** starts the [Guided tour](tour.md).
 - **Surprise me:** switches on a random layer, flies to one of its things and opens the popup. The layer goes again with
   the next surprise, so the visitor's own selection stays as it was.
-- **On the map:** one chip per layer that is on, in its colour. Click the name to zoom to it, × to remove it. Above 40
+- **On the map:** the status line counts layers and things; with anything on, "Clear" at its end takes every layer off.
+  Under it, one chip per layer that is on, in its colour. Click the name to zoom to it, × to remove it. Above 40
   layers only the totals are shown. Removing a chip with the keyboard leaves the focus on the next chip.
 - **Themes** ([ADR 0016](../adr/0016-themes-in-the-layer-panel.md)): "Show" replaces the map's layers with the theme;
   clicking the name unfolds its layers.
 - Each layer: checkbox (the coloured dot), name, "n×" for a [Merged layer](../GLOSSARY.md#merged-layer), feature count
-  (on a past day, in What's new and in the Area filter: what the map shows), badges `loading`, `stale` and `no data`, ⌖ to zoom to it,
-  and `i` for description, repository, unit, licence and the [Upstream date](../GLOSSARY.md#upstream-date). A layer is
+  (on a past day, in What's new and in the Area filter: what the map shows), badges `loading`, `stale` and `no data`, the
+  frame icon to zoom to it, and the `i` icon for description, repository, unit, licence and the [Upstream date](../GLOSSARY.md#upstream-date). A layer is
   badged `stale` when all its sources are [Stale](../GLOSSARY.md#stale).
 - Under `i`, a layer that is on the map shows its size key: the value behind the smallest and the largest dot (areas:
   faintest and strongest). Sizes cover the [Normalised value](../GLOSSARY.md#normalised-value) range, so `≤` and `≥`
@@ -35,4 +38,5 @@
 - The panel can be closed; the "Layers" button that opens it again shows how many layers are on the map, e.g.
   "17 / 300 Layers".
 
-**Code:** `web/panel.ts`, `web/index.html`, `web/style.css`.
+**Code:** `web/panel.ts`, `web/index.html`, `web/style.css`; buttons and fields follow the
+[UI system](../topics/ui-system.md).

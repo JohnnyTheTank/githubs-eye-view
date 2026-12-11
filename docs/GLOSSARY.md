@@ -221,7 +221,7 @@ Where a well's current level ranks against its own history (0 = lowest ever, 100
 
 ### Guided tour
 
-A fixed series of stops over the [Globe](#globe), started by the "Take the tour" button and by itself on the first visit.
+A fixed series of stops over the [Globe](#globe), started by the "Tour" button and by itself on the first visit.
 See [Guided tour](features/tour.md).
 
 ### H5N1
@@ -341,7 +341,7 @@ The black-market or peer-to-peer price of a currency. The gap is its premium in 
 
 ### Place search
 
-The "Find a place…" field under the star button: asks Photon for places by name and flies the [Globe](#globe) there. See
+The "Find a place…" field in the [Toolbar](#toolbar): asks Photon for places by name and flies the [Globe](#globe) there. See
 [Place search](features/place-search.md).
 
 ### Pollen index
@@ -472,6 +472,12 @@ The subject group a [Source](#source) belongs to in the [Layer panel](#layer-pan
 
 The slider under the [Globe](#globe) that shows the layers of a past day from the [Data archive](#data-archive). See
 [Time slider](features/time-slider.md).
+
+### Toolbar
+
+The pill at the top right of the [Globe](#globe): [Place search](#place-search), then icon buttons for the
+[Area filter](#area-filter), [Share links](#share-link) and the repository on GitHub. See
+[UI system](topics/ui-system.md).
 
 ### Toll-equivalent vehicle
 

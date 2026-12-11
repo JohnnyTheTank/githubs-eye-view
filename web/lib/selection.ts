@@ -82,3 +82,10 @@ export function hashWithSelection(hash: string, param: string): string {
     .filter((p) => p && !KEYS.some((k) => p === k || p.startsWith(`${k}=`)));
   return `#${[...parts, param].join("&")}`;
 }
+
+/** Whether two selections hold the same layers, in any order. */
+export function sameIds(a: Iterable<string>, b: Iterable<string>): boolean {
+  const x = new Set(a);
+  const y = new Set(b);
+  return x.size === y.size && [...x].every((id) => y.has(id));
+}
