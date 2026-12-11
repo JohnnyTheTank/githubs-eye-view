@@ -1,7 +1,7 @@
 # Source catalogue
 
-**What:** more than 100 [Sources](../GLOSSARY.md#source), each a git-scraping repository
-([ADR 0001](../adr/0001-git-scraping-repositories-as-sources.md)), grouped into three [Categories](../GLOSSARY.md#category).
+**What:** hundreds of [Sources](../GLOSSARY.md#source), each a git-scraping repository
+([ADR 0001](../adr/0001-git-scraping-repositories-as-sources.md)), grouped into four [Categories](../GLOSSARY.md#category).
 The full, generated list with repositories and licences is in [sources.md](../sources.md).
 
 **Examples of the "not obvious" data**

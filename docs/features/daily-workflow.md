@@ -11,7 +11,7 @@
 1. `npm ci`
 2. `npm run restore`: download the layers of the published site, so failing sources keep their last good data.
 3. `npm run collect` with `GITHUB_TOKEN`, then `npm run docs:sources`.
-4. Commit `data/manifest.json` and `docs/sources.md` as "data: daily collection" if they changed.
+4. Commit `data/manifest.json`, `docs/sources.md` and the numbers in `README.md` as "data: daily collection" if they changed.
 5. Type-check, test, `npm run build`, upload `dist/` and deploy to GitHub Pages.
 
 **Permissions:** `contents: write` (commit the manifest), `pages: write` and `id-token: write` (deploy).
