@@ -109,7 +109,7 @@ export const GROUPS: Group[] = [
     "transit",
     "#ff8c42",
     "Accidents, road works, blockades and closures.",
-    "queensland-traffic france-road-events bolivia-road-conditions california-chp-incidents louisville-traffic-incidents latvia-road-conditions serbia-road-works seoul-road-incidents romania-road-events colorado-road-alerts utah-idaho-road-events",
+    "queensland-traffic france-road-events bolivia-road-conditions california-chp-incidents louisville-traffic-incidents latvia-road-conditions serbia-road-works seoul-road-incidents romania-road-events colorado-road-alerts utah-idaho-road-events stlouis-road-works tainan-traffic-accidents",
   ),
   g(
     "border-waits",
@@ -169,7 +169,7 @@ export const GROUPS: Group[] = [
     "weather",
     "#2dd4bf",
     "Water levels at gauges.",
-    "england-river-levels us-river-gauges fukui-river-levels nepal-river-levels kennet-river-levels amazon-river-levels rhine-water-levels dee-mersey-water-levels lake-constance-level great-lakes-water-levels india-river-gauges sri-lanka-river-gauges german-waterway-gauges uruguay-river-levels estonia-river-gauges puerto-rico-lake-levels sarawak-river-levels poland-river-gauges thailand-river-levels assam-river-gauges",
+    "england-river-levels us-river-gauges fukui-river-levels nepal-river-levels kennet-river-levels amazon-river-levels rhine-water-levels dee-mersey-water-levels lake-constance-level great-lakes-water-levels india-river-gauges sri-lanka-river-gauges german-waterway-gauges uruguay-river-levels estonia-river-gauges puerto-rico-lake-levels sarawak-river-levels poland-river-gauges thailand-river-levels assam-river-gauges parana-river-gauges sierra-nevada-streamflow",
   ),
   g(
     "rain-gauges",
@@ -177,7 +177,7 @@ export const GROUPS: Group[] = [
     "weather",
     "#818cf8",
     "Measured rain and temperature.",
-    "colombia-rain-stations nepal-rain-gauges sri-lanka-rain-gauges sri-lanka-weather taiwan-rain-gauges taiwan-weather-stations singapore-air-temperature nbri-rain-gauges chile-weather-stations thailand-weather-stations japan-temperatures croatia-weather-stations metar-weather-stations utah-road-weather spain-weather-stations",
+    "colombia-rain-stations nepal-rain-gauges sri-lanka-rain-gauges sri-lanka-weather taiwan-rain-gauges taiwan-weather-stations singapore-air-temperature nbri-rain-gauges chile-weather-stations thailand-weather-stations japan-temperatures croatia-weather-stations metar-weather-stations utah-road-weather spain-weather-stations thailand-rainfall",
   ),
   g(
     "tide-gauges",
@@ -185,7 +185,7 @@ export const GROUPS: Group[] = [
     "weather",
     "#22d3ee",
     "Tide gauges and next high tides.",
-    "japan-tide-gauges ireland-tides us-high-tides",
+    "japan-tide-gauges ireland-tides us-high-tides puget-sound-water-levels",
   ),
   g(
     "snow",
@@ -243,7 +243,7 @@ export const GROUPS: Group[] = [
     "environment",
     "#a7f3d0",
     "Pollution measured or modelled at stations and cities.",
-    "china-air-quality california-air-quality india-pm25-stations kashmir-air-quality sarajevo-air-quality egypt-air-quality fremont-air-quality kazakhstan-air-quality malaysia-air-quality taiwan-air-quality thailand-air-quality vietnam-air-quality serbia-air-quality nyc-street-air-quality croatia-air-quality korea-air-quality",
+    "china-air-quality california-air-quality india-pm25-stations kashmir-air-quality sarajevo-air-quality egypt-air-quality fremont-air-quality kazakhstan-air-quality malaysia-air-quality taiwan-air-quality thailand-air-quality vietnam-air-quality serbia-air-quality nyc-street-air-quality croatia-air-quality korea-air-quality amazonas-air-sensors",
   ),
   g("pollen", "Pollen", "environment", "#fde047", "Pollen forecasts.", "france-pollen us-pollen-index"),
   g(
@@ -269,7 +269,7 @@ export const GROUPS: Group[] = [
     "energy",
     "#ffb020",
     "Current outages and planned cuts.",
-    "germany-power-outages quebec-power-outages pse-power-outages queensland-power-outages western-australia-outages bchydro-outages essential-energy-outages britain-power-cuts arizona-power-outages rocky-mountain-power-outages entergy-outages milwaukee-power-outages nova-scotia-outages xcel-colorado-outages mauritius-power-cuts ukraine-blackout-schedules cordoba-power-cuts florida-power-outages puerto-rico-power-outages california-power-outages poznan-power-outages serbia-power-cuts romania-power-cuts ukpn-power-cuts dte-power-outages chattanooga-power-outages austin-power-outages",
+    "germany-power-outages quebec-power-outages pse-power-outages queensland-power-outages western-australia-outages bchydro-outages essential-energy-outages britain-power-cuts arizona-power-outages rocky-mountain-power-outages entergy-outages milwaukee-power-outages nova-scotia-outages xcel-colorado-outages mauritius-power-cuts ukraine-blackout-schedules cordoba-power-cuts florida-power-outages puerto-rico-power-outages california-power-outages poznan-power-outages serbia-power-cuts romania-power-cuts ukpn-power-cuts dte-power-outages chattanooga-power-outages austin-power-outages us-county-power-outages",
   ),
   g(
     "ev-charging",
@@ -384,8 +384,8 @@ export const GROUPS: Group[] = [
     "Government travel warnings",
     "security",
     "#f87171",
-    "US advisory levels and Japanese embassy alerts.",
-    "us-travel-advisories japan-embassy-safety-alerts",
+    "Travel advice of the US, UK, Dutch and Canadian governments and Japanese embassy alerts.",
+    "us-travel-advisories japan-embassy-safety-alerts netherlands-travel-advice canada-travel-advice uk-travel-advice",
   ),
   g(
     "ukraine-war",
