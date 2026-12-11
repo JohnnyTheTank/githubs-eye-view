@@ -50,4 +50,7 @@ export const FEATURED: string[] = [
   "internet-disruptions",
   "aida-cruise-ships",
   "bike-share-stations",
+  "flown-flight-tracks",
+  "world-cargo-ships",
+  "world-passenger-ships",
 ];

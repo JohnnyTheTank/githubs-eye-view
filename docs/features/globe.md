@@ -19,3 +19,5 @@
 - Layers load lazily ([ADR 0012](../adr/0012-lazy-layer-loading.md)).
 
 **Code:** `web/main.ts`, `web/style.css`, `web/config.ts`.
+
+**Lines:** layers with many lines (route networks) are drawn thinner and more transparent so that points stay visible.

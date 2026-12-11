@@ -3,9 +3,29 @@
 This file is the **single source of truth** for the words used in GitHub's Eye. Code comments, ADRs, feature pages and topic
 pages link here instead of defining terms again. When you introduce a new term, add it here first (alphabetical order).
 
+### AIS
+
+Automatic Identification System: radio broadcasts in which ships report position, speed and type.
+
+### Bale (cotton)
+
+The pressed bundle in which ginned cotton is counted.
+
 ### Bidding zone
 
 An electricity market area with one wholesale price (for example DE_LU, IT_NORD, DK1).
+
+### Blackout schedule
+
+The published hours in which a grid operator will cut power to a group of customers.
+
+### Blocked domain
+
+A website that measurements show to be blocked in a country.
+
+### Bus bunching
+
+Vehicles of one line arriving together, followed by a long gap.
 
 ### Category
 
@@ -17,6 +37,10 @@ and accent colours of the [Layer panel](#layer-panel).
 ### CBP port of entry
 
 A US Customs and Border Protection border crossing. Commercial lanes are the ones trucks use.
+
+### Chokepoint
+
+A strait or canal that much of world shipping has to pass through.
 
 ### Coarsened coordinates
 
@@ -31,10 +55,22 @@ One execution of the [Collector](#collector). Every run writes a new [Manifest](
 The Node.js program in `collector/run.ts` that runs every [Source](#source), cleans the result and writes the
 [Data directory](#data-directory). It runs daily in the [Daily workflow](#daily-workflow) and locally with `npm run collect`.
 
+### Cross-border electricity flow
+
+Power imported from or exported to a neighbouring country.
+
+### CZIB
+
+Conflict Zone Information Bulletin: the European aviation safety agency's warning to airlines about airspace over a conflict.
+
 ### Daily workflow
 
 The GitHub Actions workflow `.github/workflows/collect.yml`. It restores the published layers, runs the
 [Collector](#collector), commits the [Manifest](#manifest) and deploys the [Globe](#globe) to GitHub Pages.
+
+### Data center moratorium
+
+A local pause on approving new data centres.
 
 ### Data directory
 
@@ -45,6 +81,10 @@ published site ([ADR 0014](adr/0014-layer-data-on-the-site.md)).
 ### Day-ahead price
 
 The wholesale electricity price fixed one day before delivery, per hour, in €/MWh, for a [Bidding zone](#bidding-zone).
+
+### Debris hazard zone
+
+An area in which falling rocket stages may land.
 
 ### DHW
 
@@ -84,6 +124,18 @@ The [Layers](#layer) switched on for first-time visitors and by the "Highlights"
 
 An earthquake that people reported feeling (BMKG: "gempa dirasakan"), as opposed to every recorded event.
 
+### FIR
+
+Flight Information Region: a block of airspace managed by one air traffic authority.
+
+### Fire hotspot
+
+A heat source detected by satellite. It is not necessarily a wildfire.
+
+### Fire radiative power
+
+The heat output of a [Fire hotspot](#fire-hotspot) in megawatts.
+
 ### Flood warning level
 
 The Environment Agency's three notices from lowest to highest: flood alert, flood warning, severe flood warning.
@@ -102,6 +154,10 @@ General Bikeshare Feed Specification, the standard feed format for bike-share st
 
 GDELT's average sentiment score of news articles; negative values mean gloomier coverage.
 
+### Geo3x3
+
+A compact code for a map cell, used for the gauge positions in Fukui.
+
 ### Git scraping
 
 The practice of running a scheduled job (usually a GitHub Action) that downloads a data feed and commits it to a git
@@ -116,9 +172,17 @@ The web app in `web/`: a MapLibre GL map in globe projection on a dark basemap, 
 
 A 0.5° grid cell in which aircraft reported degraded GPS accuracy (gpsjam.org method).
 
+### Great-circle route
+
+The shortest path between two points on the globe. Used to draw flights as curved lines.
+
 ### Groundwater percentile
 
 Where a well's current level ranks against its own history (0 = lowest ever, 100 = highest).
+
+### H5N1
+
+The bird flu strain tracked in wild birds and poultry.
 
 ### HAB advisory
 
@@ -150,14 +214,58 @@ The sidebar of the [Globe](#globe): [Categories](#category), a checkbox per [Lay
 `data/manifest.json`: the list of all [Layers](#layer) with name, repository, category, style, colour, unit, licence,
 feature count, [Status](#status) and timestamps. The [Globe](#globe) reads it first.
 
+### MAX pass
+
+A flat-rate pass of the French railway for young people and seniors with a limited number of seats per train.
+
+### MMSI
+
+The nine-digit radio identifier of a vessel, used in [AIS](#ais).
+
+### Modelled value
+
+A figure computed by a weather or air model rather than measured at the point.
+
+### Natura 2000
+
+The European Union's network of protected nature sites.
+
+### NAVAREA warning
+
+An official notice to ships about a hazard or activity in a sea area.
+
+### Normal high water level
+
+The highest level a dam is meant to hold in normal operation.
+
 ### Normalised value
 
 `_v`, a number between 0 and 1 the [Globe](#globe) computes per [Layer](#layer) from `value` (2nd to 98th percentile), so
 marker sizes are comparable across layers with very different units.
 
+### Nostr relay
+
+A public server that passes on messages of the Nostr social network.
+
+### NOTAM
+
+Notice to Air Missions: an official notice to pilots about a temporary hazard, closure or change.
+
 ### NWS flood category
 
 The action, minor, moderate or major flood stage of a US river gauge.
+
+### Open proxy
+
+A server that forwards internet traffic for anyone. The map shows counts per place only, never addresses.
+
+### OVATION
+
+NOAA's short-term model of where the aurora is likely to be visible.
+
+### Ovitrap
+
+A cup of water that collects mosquito eggs so that they can be counted.
 
 ### Parallel exchange rate
 
@@ -166,6 +274,14 @@ The black-market or peer-to-peer price of a currency. The gap is its premium in 
 ### Pollen index
 
 France: 1 (very low) to 6 (extremely high) per commune, published by the regional air-quality agencies.
+
+### Port call
+
+One arrival of a ship at a port.
+
+### Port of entry
+
+An official border crossing where travellers are inspected.
 
 ### Raw URL
 
@@ -180,6 +296,22 @@ region. Its `value` drives the size.
 ### River stage
 
 Water height above a gauge's own zero point, not above sea level.
+
+### Sanctions programme
+
+The legal list under which the US Treasury places an entry, usually aimed at one country.
+
+### Sargassum
+
+Floating brown seaweed that washes onto beaches.
+
+### Shadow fleet
+
+Tankers used to move sanctioned oil.
+
+### SIGMET
+
+A warning to pilots of dangerous weather in an area.
 
 ### SNOTEL
 
@@ -206,6 +338,18 @@ A [Layer](#layer) whose last [Collection run](#collection-run) failed. The previ
 Per [Layer](#layer) in the [Manifest](#manifest): `ok` (fresh data this run), `empty` (the source returned nothing, e.g. no
 active shelters) or `error` (the run failed; the layer is [Stale](#stale) if older data exists).
 
+### Stocking
+
+Releasing hatchery-raised fish into a lake or river.
+
+### Storage rate
+
+How full a reservoir is, as a percentage of its capacity.
+
+### Stretcher occupancy
+
+Patients on emergency-room stretchers as a share of the available stretchers. It can exceed 100 %.
+
 ### Style
 
 How a [Layer](#layer) is drawn: `point` (glowing circles sized by [Normalised value](#normalised-value)), `heat` (heatmap for
@@ -219,6 +363,18 @@ The spot on Earth directly below a satellite at a given moment. This is where sa
 
 Snow water equivalent: the depth of water the snowpack would make if melted.
 
+### TFR
+
+Temporary Flight Restriction: US airspace that is closed or restricted for a limited time.
+
+### Toll-equivalent vehicle
+
+A toll-road traffic unit that weights trucks by what they pay.
+
+### Travel advisory level
+
+A government's rating from 1 to 4 of the risk of travelling to a country.
+
 ### USDM class
 
 US Drought Monitor class from D0 (abnormally dry) to D4 (exceptional drought).
@@ -231,6 +387,18 @@ PHIVOLCS scale from 0 (normal) to 5 (hazardous eruption).
 
 A US mass-layoff or closure notice that the WARN Act requires employers to file with the state.
 
+### Warning zone
+
+An area for which an agency issues one alert level.
+
+### Wastewater viral load
+
+The amount of virus genetic material measured in sewage, a sign of how widespread infections are.
+
 ### WastewaterSCAN level
 
 The category from 0 ("not calculated") to 6 ("very high") that the WastewaterSCAN dashboard gives each pathogen at a sewage plant.
+
+### ZEPA
+
+The Spanish name for a European Union bird protection area.

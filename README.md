@@ -1,24 +1,25 @@
 # GitHub's Eye
 
-**A "god's eye view" of the world, built from 100+ GitHub repositories that scrape it every day.**
+**A "god's eye view" of the world, built from more than 250 GitHub repositories that scrape it every day.**
 
-Not planes and ships, but the things nobody maps: bear sightings in Japan, broken McDonald's ice-cream machines, GPS
-jamming, Antarctic icebergs, whale sightings, power outages on four continents, Cloudflare data centres, UFO reports, rat
-sightings in New York, air-raid alerts in Ukraine, wastewater pathogens, Netflix number ones per country, and much more,
-all on one dark 3D globe.
+Flight paths, ships, ferries and rocket launches, but also the things nobody maps: bear sightings in Japan, broken
+McDonald's ice-cream machines, GPS jamming, Antarctic icebergs, power outages on four continents, UFO reports, rat
+sightings in New York, air-raid alerts in Ukraine, wastewater pathogens, mosquito eggs in Taiwan, and much more, all on
+one dark 3D globe.
 
 **Live map:** https://johnnythetank.github.io/githubs-eye/
 
 ## How it works
 
 ```
-100+ git-scraping repos ──raw files──▶ collector (daily GitHub Action) ──GeoJSON──▶ data/ ──▶ MapLibre globe on GitHub Pages
+git-scraping repos ──raw files──▶ collector (daily GitHub Action) ──GeoJSON──▶ MapLibre globe on GitHub Pages
 ```
 
-1. Every [source](docs/GLOSSARY.md#source) is a public repository that commits fresh data at least daily
+1. Every [source](docs/GLOSSARY.md#source) is a dataset in a public repository that keeps it fresh
    ([git scraping](docs/GLOSSARY.md#git-scraping)).
-2. The [collector](docs/features/collector.md) downloads each one, turns it into uniform GeoJSON and writes `data/`.
-3. The [daily workflow](docs/features/daily-workflow.md) commits the data and deploys the [globe](docs/features/globe.md).
+2. The [collector](docs/features/collector.md) downloads each one and turns it into uniform GeoJSON.
+3. The [daily workflow](docs/features/daily-workflow.md) commits the [manifest](docs/GLOSSARY.md#manifest) and deploys the
+   [globe](docs/features/globe.md) together with the layer data.
 
 The full list of sources, with repositories and licences, is in **[docs/sources.md](docs/sources.md)**.
 
@@ -26,7 +27,7 @@ The full list of sources, with repositories and licences, is in **[docs/sources.
 
 ```bash
 npm install
-GITHUB_TOKEN=$(gh auth token) npm run collect
+npm run restore   # current data from the live site (or: GITHUB_TOKEN=$(gh auth token) npm run collect)
 npm run dev
 ```
 

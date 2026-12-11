@@ -137,6 +137,7 @@ async function addLayer(s: ManifestEntry) {
     loaded.set(s.id, fc.features.length);
     const color = colorOf(s);
     const dense = fc.features.length > 1500;
+    const manyLines = fc.features.length > 300;
 
     if (s.style === "heat") {
       map.addLayer({
@@ -192,8 +193,17 @@ async function addLayer(s: ManifestEntry) {
         layout: { "line-cap": "round", "line-join": "round" },
         paint: {
           "line-color": color,
-          "line-width": ["interpolate", ["linear"], ["zoom"], 1, 1.2, 8, 3],
-          "line-opacity": 0.85,
+          // Route networks have hundreds of lines: draw them thin and faint so the points stay visible.
+          "line-width": [
+            "interpolate",
+            ["linear"],
+            ["zoom"],
+            1,
+            dense ? 0.5 : manyLines ? 0.6 : 1.2,
+            8,
+            manyLines ? 1.8 : 3,
+          ],
+          "line-opacity": manyLines ? 0.35 : 0.85,
         },
       });
     if (s.style !== "heat") {
