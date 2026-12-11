@@ -8,6 +8,7 @@ so copying the URL shares the view. "Share" copies the same link and offers the 
 | Hash part           | Opens                            |
 | ------------------- | -------------------------------- |
 | `view=zoom/lat/lon` | the camera                       |
+| `lens=osint`        | the layers of a lens             |
 | `theme=flights`     | every layer of a theme           |
 | `layers=id1,id2`    | exactly these layers             |
 | `layers=all`        | everything                       |
@@ -16,7 +17,7 @@ so copying the URL shares the view. "Share" copies the same link and offers the 
 | `day=2026-12-01`    | [a past day](time-slider.md)     |
 
 Example: `#view=5/38/139&layers=bear-sightings`. The shortest form is written: `layers=all` when everything with data
-is on, `theme=…` when exactly one theme is, otherwise the list. In [What's new](whats-new.md), `new=1` alone stands for
+is on, `lens=…` when exactly a [Lens](../GLOSSARY.md#lens) is, `theme=…` when exactly one theme is, otherwise the list. In [What's new](whats-new.md), `new=1` alone stands for
 every layer with something new. Themes are `flights`, `ships`, `transit`, `space`,
 `hazards`, `weather`, `wildlife`, `environment`, `energy`, `internet`, `economy`, `health`, `security` and `culture`.
 
@@ -24,8 +25,9 @@ every layer with something new. Themes are `flights`, `ships`, `transit`, `space
 - Editing the hash by hand, or Back and Forward, switches the layers.
 - Opening a shared link does not overwrite the visitor's remembered selection until they change the layers.
 - Old source ids of a [Merged layer](../GLOSSARY.md#merged-layer) are mapped to the merged layer.
-- A theme that does not exist (a typo) names no selection: the page opens as without a link, with the remembered
+- A lens or theme that does not exist (a typo) names no selection: the page opens as without a link, with the remembered
   selection or the highlights.
+- A lens link opens the lens as it is today, so layers added to it later show up in old links.
 
 **Code:** `web/lib/selection.ts` (reading and writing the selection), `web/main.ts` (`initialLayers`,
 `writeSelection`).

@@ -18,16 +18,16 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /** Headline laid over the link preview, which is seen without any surrounding text. */
 const OVERLAY = `
-  document.querySelectorAll(".star, .panel, .expand, .maplibregl-ctrl-bottom-right .maplibregl-ctrl-group")
+  document.querySelectorAll(".star, .place-search, .panel, .expand, .maplibregl-ctrl-bottom-right .maplibregl-ctrl-group")
     .forEach((el) => { el.style.display = "none"; });
   const box = document.createElement("div");
   box.style.cssText = "position:fixed;left:64px;top:0;bottom:0;width:470px;display:flex;flex-direction:column;"
     + "justify-content:center;z-index:10;font-family:'Space Grotesk',sans-serif;color:#dfe8f5";
   box.innerHTML = "<div style='font-size:58px;font-weight:700;line-height:1.05'>GitHub's<br>Eye View</div>"
-    + "<div style='font-size:25px;line-height:1.35;margin-top:22px;color:#8193ab'>The world as seen by "
+    + "<div style='font-size:25px;line-height:1.35;margin-top:22px;color:#8193ab'>Open-source intelligence from "
     + "<span style='color:#39d0ff'>"
     + Math.floor(Number(document.getElementById("repo-count").textContent) / 10) * 10
-    + "+ GitHub repositories</span> that scrape it every day.</div>";
+    + "+ GitHub repositories</span> that scrape the world every day.</div>";
   document.body.append(box);
 `;
 
