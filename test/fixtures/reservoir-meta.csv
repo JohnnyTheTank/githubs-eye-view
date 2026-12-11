@@ -1,0 +1,5 @@
+reservoir_id,reservoir_name,reservoir_name_en,country,admin_unit,river,basin,lat,lon,capacity_total (million m^3),storage_capacity (million m^3),usable_capacity (million m^3),dead_storage (million m^3),avg_year_inflow (million m^3/year),source_type,province,rid_office,project_name,source_agency,source_url,last_updated
+200102,เขื่อนสิริกิติ์,,Thailand,เหนือ,,,17.7656,100.5646,10508.0,9510.0,6660.0,2850.0,5696.58,large,,,,RID,https://app.rid.go.th/reservoir/,2026-12-10
+200101,เขื่อนภูมิพล,,Thailand,เหนือ,,,17.247,98.971,13462.0,13462.0,9662.0,3800.0,5690.74,large,,,,RID,https://app.rid.go.th/reservoir/,2026-12-10
+100104,เขื่อนแม่กวงอุดมธารา,,Thailand,เหนือ,,,18.92348,99.121978,295.0,263.0,249.0,14.0,193.26,large,,,,RID,https://app.rid.go.th/reservoir/,2026-12-10
+100107,เขื่อนแควน้อยบำรุงแดน,,Thailand,เหนือ,,,17.023,100.327,1080.0,939.0,896.0,43.0,1490.69,large,,,,RID,https://app.rid.go.th/reservoir/,2026-12-10

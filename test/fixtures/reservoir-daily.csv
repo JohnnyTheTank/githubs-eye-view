@@ -1,0 +1,5 @@
+reservoir_id,reservoir_name,date,source_type,storage_current (million m^3),storage_pct_current (%),storage_prev_year_same_day (million m^3),storage_pct_prev_year_same_day (%),storage_jan1_current_year (million m^3),storage_jan1_prev_year (million m^3),inflow_daily (million m^3/day),inflow_ytd (million m^3),outflow_daily (million m^3/day),outflow_ytd (million m^3),usable_water_current (million m^3)
+200102,เขื่อนสิริกิติ์,2026-12-10,large,7089.0,75.0,9253.28,97.0,8814.75,8391.26,5.97,5516.64,30.01,7028.43,
+200101,เขื่อนภูมิพล,2026-12-10,large,9413.28,70.0,13272.49,99.0,12936.11,10285.31,2.63,5607.36,25.0,8652.79,
+100104,เขื่อนแม่กวงอุดมธารา,2026-12-10,large,183.97,70.0,257.46,98.0,257.55,212.05,0.19,155.78,0.09,227.78,
+100107,เขื่อนแควน้อยบำรุงแดน,2026-12-10,large,864.41,92.0,914.56,97.0,833.05,781.4,0.98,1052.31,3.02,971.7,

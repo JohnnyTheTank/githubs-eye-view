@@ -1,0 +1,110 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "generator": "scripts/build_data.py",
+    "source": {
+      "provider": "WastewaterSCAN (Stanford University, Emory University, and Verily)",
+      "dataset": "WastewaterSCAN public dashboard measurements",
+      "source_url": "https://storage.googleapis.com/wastewater-dev-data/json",
+      "dashboard_url": "https://data.wastewaterscan.org/",
+      "endpoint_status": "Undocumented. These are the public storage objects the WastewaterSCAN dashboard itself reads; they are not a published API and may change without notice.",
+      "license": "CC BY-NC 4.0 (per https://data.wastewaterscan.org/about/)",
+      "attribution": "These data were collected as part of the WastewaterSCAN / SCAN project, a partnership between Stanford University, Emory University, and Verily funded philanthropically through a gift to Stanford University.",
+      "update_frequency": "Upstream refreshes daily; this dataset rebuilds daily.",
+      "latest_sample_date": "2026-12-08",
+      "notes": [
+        "Raw concentrations and PMMoV-normalized values are published as separate measurements and are never combined on one axis.",
+        "Assays are grouped into public pathogen series using the publisher's own targets.json 'public' field.",
+        "This project is an independent visualization and is not affiliated with or endorsed by WastewaterSCAN."
+      ]
+    },
+    "epoch": "2020-07-16",
+    "first_sample_date": "2020-07-16",
+    "latest_sample_date": "2026-12-08",
+    "complete_through": "2026-12-04",
+    "measurements": {
+      "raw": {
+        "key": "raw",
+        "label": "Concentration",
+        "unit": "copies/g dry weight",
+        "short_unit": "copies/g",
+        "source_field": "gc_g_dry_weight",
+        "description": "Pathogen gene copies per gram of dry wastewater solids, as reported by WastewaterSCAN."
+      },
+      "norm": {
+        "key": "norm",
+        "label": "Normalized to PMMoV",
+        "unit": "copies per million PMMoV copies",
+        "short_unit": "per M PMMoV",
+        "source_field": "gc_g_dry_weight_pmmov",
+        "description": "Concentration divided by pepper mild mottle virus (PMMoV), a fecal-strength control, multiplied by 1,000,000. This is the measure WastewaterSCAN uses for comparison between sites, because it adjusts for how dilute each sample is."
+      }
+    },
+    "categories": ["not calculated", "not detected", "very low", "low", "medium", "high", "very high"],
+    "pathogen_groups": ["Respiratory", "Gastrointestinal", "Other", "Control"],
+    "counts": {
+      "sites": 193,
+      "pathogens": 31,
+      "observations": 1593680
+    },
+    "retention_days": null,
+    "retention_note": "Full upstream history."
+  },
+  "sites": [
+    {
+      "id": "0015ba22",
+      "name": "Village Creek Water Reclamation Facility",
+      "plant": "Village Creek, Birmingham, AL",
+      "city": "Birmingham",
+      "state": "Alabama",
+      "pop": 200000,
+      "lat": 33.5266,
+      "lon": -86.8982
+    },
+    {
+      "id": "02ccdda4",
+      "name": "Salina Wastewater Treatment Plant",
+      "plant": "Salina, KS",
+      "city": "Salina",
+      "state": "Kansas",
+      "pop": 47000,
+      "lat": 38.8528,
+      "lon": -97.5686
+    },
+    {
+      "id": "02d242e0",
+      "name": "[Union City Basin] - Raymond A. Boege Alvarado WWTP",
+      "plant": "Union City, CA",
+      "city": "Union City",
+      "state": "California",
+      "pop": 68150,
+      "lat": 37.5933,
+      "lon": -122.0895
+    }
+  ],
+  "series": {
+    "0015ba22": {
+      "SC2_N": {
+        "d": [2330, 2331, 2335],
+        "v": [53500, 25610, 5277],
+        "p": [424.8, 40.25, 26.65],
+        "c": [5, 5, 5]
+      }
+    },
+    "02ccdda4": {
+      "SC2_N": {
+        "d": [2330, 2332, 2335],
+        "v": [154400, 121500, 242300],
+        "p": [384.7, 188.4, 384.5],
+        "c": [5, 5, 5]
+      }
+    },
+    "02d242e0": {
+      "SC2_N": {
+        "d": [1435, 1440, 1442],
+        "v": [536000, 197700, 786700],
+        "p": [1143, 427.5, 2034]
+      }
+    }
+  }
+}
