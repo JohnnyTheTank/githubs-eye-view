@@ -20,8 +20,10 @@ How the site is kept up to date. Three GitHub Actions workflows share the work
 3. `npm run report`: the [Run report](../GLOSSARY.md#run-report) on the run's page in Actions.
 4. Type-check and test, then commit `data/manifest.json`, `docs/sources.md` and the numbers in `README.md` as
    "data: daily collection" if they changed.
-5. `npm run build`, `npm run size -- --warn` ([Size budget](../GLOSSARY.md#size-budget)) and deploy to GitHub Pages.
-6. `npm run report -- --issues`: open an issue "Source failing: `<id>`" (label `source-failing`) for a source that has
+5. Upload the day's [Data archive](archive.md) to the release of the year (only on `main`; a failure here does not stop
+   the deploy), then `npm run history` downloads the past days.
+6. `npm run build`, `npm run size -- --warn` ([Size budget](../GLOSSARY.md#size-budget)) and deploy to GitHub Pages.
+7. `npm run report -- --issues`: open an issue "Source failing: `<id>`" (label `source-failing`) for a source that has
    failed for 3 days, at most 10 new ones per run; close it when the source delivers again or is removed.
 
 ## Deploy (`deploy.yml`)
@@ -33,11 +35,12 @@ A push publishes new code with the data that is already on the site; nothing is 
    network never empties the map.
 3. Collects only the sources whose file changed in the push and sources the manifest does not know yet. A change in a
    [Helper file](../GLOSSARY.md#helper-file) or in `collector/lib/` takes effect with the next daily run.
-4. Builds, checks the [Size budget](../GLOSSARY.md#size-budget) of the data with a warning, and deploys.
+4. Downloads the past days (`npm run history`), builds, checks the [Size budget](../GLOSSARY.md#size-budget) of the data
+   with a warning, and deploys.
 
 If the published site itself is broken or gone, run "Collect and deploy" by hand: it rebuilds everything.
 
-**Permissions:** `collect.yml` has `contents: write` (commit), `issues: write` (failure issues), `pages: write` and
+**Permissions:** `collect.yml` has `contents: write` (commit, archive release), `issues: write` (failure issues), `pages: write` and
 `id-token: write` (deploy); `deploy.yml` only reads the repository and deploys.
 
 **Dependencies:** Dependabot proposes npm and Actions updates every week (`.github/dependabot.yml`).

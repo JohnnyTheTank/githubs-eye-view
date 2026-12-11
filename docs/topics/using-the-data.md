@@ -20,7 +20,8 @@ The fields are described in the [Data model](data-model.md).
 
 ## What to expect
 
-- The files are replaced once a day, and for new or changed sources with a release ([Daily workflow](../features/daily-workflow.md)). There is no history.
+- The files are replaced once a day, and for new or changed sources with a release ([Daily workflow](../features/daily-workflow.md)). Older days are in the
+  [Data archive](../features/archive.md).
 - A source that failed or was held back keeps its last good file; its manifest entry says so.
 - `upstreamAt` in the manifest says when the repository's data last changed.
 - Ids and formats can change without notice, and a source can disappear.

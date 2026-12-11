@@ -30,7 +30,8 @@ this map or its data commercially has to clear the rights themselves.
 
 Publishers and people concerned can ask for data to be removed with a
 [removal request](https://github.com/JohnnyTheTank/githubs-eye-view/issues/new?template=remove-data.yml). Issues are
-public, so the request should not contain personal data. Also reachable through the "Report or remove data" link in the
+public, so the request should not contain personal data. A removal also covers the [Data archive](../features/archive.md):
+the maintainer replaces the affected daily files or deletes them. Also reachable through the "Report or remove data" link in the
 [Layer panel](../features/layer-panel.md).
 
 ## Sources we do not use
