@@ -38,6 +38,8 @@ dataset names and descriptions that change with every round of sources.
 
 - A new text in the interface needs an entry in all eight catalogues, and so does a new theme or merged layer. The test
   fails until they exist. [Adding a source](../topics/adding-a-source.md) says so.
-- The translations were written with Claude. A native speaker should look over each one, Japanese and Chinese first.
+- The translations were written with Claude, and later rewritten to read idiomatically rather than word for word, with
+  one form of address per language (German _du_). The rules are in [Languages](../features/languages.md). A native
+  speaker should look over each one, Japanese and Chinese first.
 - Japanese and Chinese fall back to the system's fonts: Space Grotesk has no glyphs for them, and bundling CJK fonts
   would multiply the page weight.
