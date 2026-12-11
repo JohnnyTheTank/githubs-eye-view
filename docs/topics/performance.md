@@ -16,6 +16,8 @@ plus the basemap tiles.
 [Past days](../features/time-slider.md) are downloaded only when someone picks one: a day's map files like today's, popup
 files on click. On the site a day takes about 25 MB; GitHub Pages allows 1 GB in all.
 
+[Layer pages](../features/layer-pages.md) add about 2.4 MB (300 pages of 5 kB) and are not part of the size budget below.
+
 ## Size budget
 
 `npm run size` (after `npm run build`) compares gzip sizes with fixed [budgets](../GLOSSARY.md#size-budget) in
