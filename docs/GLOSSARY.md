@@ -307,6 +307,12 @@ An official border crossing where travellers are inspected.
 A [Feature](#feature) placed at the centre of a country, state, county or district because the source only reports data per
 region. Its `value` drives the size.
 
+### Reuse policy
+
+The project is non-commercial and uses data unless its repository or publisher forbids redistribution or reuse in
+writing. A bare copyright notice ("All rights reserved") is not such a prohibition. See
+[ADR 0018](adr/0018-use-unless-forbidden-in-writing.md).
+
 ### River stage
 
 Water height above a gauge's own zero point, not above sea level.

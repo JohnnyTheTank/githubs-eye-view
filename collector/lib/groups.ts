@@ -169,7 +169,7 @@ export const GROUPS: Group[] = [
     "weather",
     "#2dd4bf",
     "Water levels at gauges.",
-    "england-river-levels us-river-gauges fukui-river-levels nepal-river-levels kennet-river-levels amazon-river-levels rhine-water-levels dee-mersey-water-levels lake-constance-level great-lakes-water-levels india-river-gauges sri-lanka-river-gauges german-waterway-gauges uruguay-river-levels estonia-river-gauges puerto-rico-lake-levels sarawak-river-levels poland-river-gauges",
+    "england-river-levels us-river-gauges fukui-river-levels nepal-river-levels kennet-river-levels amazon-river-levels rhine-water-levels dee-mersey-water-levels lake-constance-level great-lakes-water-levels india-river-gauges sri-lanka-river-gauges german-waterway-gauges uruguay-river-levels estonia-river-gauges puerto-rico-lake-levels sarawak-river-levels poland-river-gauges thailand-river-levels",
   ),
   g(
     "rain-gauges",
@@ -177,7 +177,7 @@ export const GROUPS: Group[] = [
     "weather",
     "#818cf8",
     "Measured rain and temperature.",
-    "colombia-rain-stations nepal-rain-gauges sri-lanka-rain-gauges sri-lanka-weather taiwan-rain-gauges taiwan-weather-stations singapore-air-temperature nbri-rain-gauges chile-weather-stations thailand-weather-stations japan-temperatures",
+    "colombia-rain-stations nepal-rain-gauges sri-lanka-rain-gauges sri-lanka-weather taiwan-rain-gauges taiwan-weather-stations singapore-air-temperature nbri-rain-gauges chile-weather-stations thailand-weather-stations japan-temperatures croatia-weather-stations",
   ),
   g(
     "tide-gauges",
@@ -243,7 +243,7 @@ export const GROUPS: Group[] = [
     "environment",
     "#a7f3d0",
     "Pollution measured or modelled at stations and cities.",
-    "china-air-quality california-air-quality india-pm25-stations kashmir-air-quality sarajevo-air-quality egypt-air-quality fremont-air-quality kazakhstan-air-quality malaysia-air-quality taiwan-air-quality thailand-air-quality vietnam-air-quality serbia-air-quality nyc-street-air-quality",
+    "china-air-quality california-air-quality india-pm25-stations kashmir-air-quality sarajevo-air-quality egypt-air-quality fremont-air-quality kazakhstan-air-quality malaysia-air-quality taiwan-air-quality thailand-air-quality vietnam-air-quality serbia-air-quality nyc-street-air-quality croatia-air-quality",
   ),
   g("pollen", "Pollen", "environment", "#fde047", "Pollen forecasts.", "france-pollen us-pollen-index"),
   g(
@@ -277,7 +277,7 @@ export const GROUPS: Group[] = [
     "energy",
     "#4ade80",
     "Charging stations, their power, prices and free plugs.",
-    "turkiye-ev-chargers us-dc-fast-charger-prices singapore-ev-chargers tesla-supercharger-prices chile-ev-chargers czech-ev-chargers india-ev-chargers switzerland-fast-chargers",
+    "turkiye-ev-chargers us-dc-fast-charger-prices singapore-ev-chargers tesla-supercharger-prices chile-ev-chargers czech-ev-chargers india-ev-chargers switzerland-fast-chargers sicily-ev-chargers trento-ev-chargers vietnam-ev-chargers",
   ),
   g(
     "electricity-prices",
@@ -525,6 +525,6 @@ export const GROUPS: Group[] = [
     "ships",
     "#38bdf8",
     "Warnings to ships that are in force.",
-    "russian-arctic-navigation-warnings japan-coast-guard-warnings danish-navigation-warnings",
+    "russian-arctic-navigation-warnings japan-coast-guard-warnings danish-navigation-warnings coastal-navigation-warnings",
   ),
 ];

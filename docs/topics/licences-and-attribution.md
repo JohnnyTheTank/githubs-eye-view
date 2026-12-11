@@ -33,6 +33,11 @@ this map or its data commercially has to clear the rights themselves.
 | parkrun events                                                             | parkrun's terms forbid reuse of its data                                      |
 | PeeringDB data centres and exchange points                                 | Acceptable use policy: no reproduction without permission                     |
 | TeleGeography submarine cables                                             | "Access to the underlying databases remains restricted to paying subscribers" |
+| Middle East strike maps (ISW)                                              | "You may not use this geodata without the written consent of ISW"             |
+| UK canal notices (Canal & River Trust)                                     | Website terms bar copying and distributing site content                       |
+| Spanish duty pharmacies (CGCOF)                                            | Reproduction and distribution need prior written permission                   |
+| Turkish fuel prices (Petrol Ofisi)                                         | Copying beyond personal use is forbidden                                      |
+| Greek duty pharmacies (vrisko.gr)                                          | Terms forbid copying and redistribution                                       |
 | Concerts scraped from ticketing sites                                      | The ticketing sites' terms forbid it                                          |
 | ESA ionosphere nowcast, Space-Track reentry messages                       | Terms restrict passing the data on                                            |
 | Australian casual jobs (workopia)                                          | Quality: promotional sample of a commercial job board                         |
