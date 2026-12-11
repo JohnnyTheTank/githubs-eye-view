@@ -1,5 +1,6 @@
 /** The place search under the star button (docs/features/place-search.md, ADR 0034). */
 import type { Map as MapLibre } from "maplibre-gl";
+import { t } from "./lib/i18n.ts";
 import { type Place, parsePhoton, photonUrl } from "./lib/places.ts";
 import { esc, isTypingTarget } from "./util.ts";
 
@@ -48,20 +49,20 @@ export function setupPlaceSearch(form: HTMLFormElement, { map, onFly }: { map: M
     running?.abort();
     running = new AbortController();
     asked = q;
-    show("Searching…");
+    show(t("place.searching"));
     try {
       const res = await fetch(photonUrl(q), { signal: running.signal });
       if (!res.ok) throw new Error(String(res.status));
       places = parsePhoton(await res.json());
       active = -1;
       render();
-      show(places.length ? "" : "No places found");
+      show(places.length ? "" : t("place.none"));
     } catch (e) {
       if ((e as Error).name === "AbortError") return;
       asked = "";
       places = [];
       render();
-      show("Search is unavailable right now");
+      show(t("place.unavailable"));
     }
   }
 

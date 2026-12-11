@@ -2,7 +2,7 @@
 
 import { icon } from "./icons.ts";
 import type { LayerStore } from "./layers.ts";
-import { dayLabel } from "./util.ts";
+import { fmtDay, t } from "./lib/i18n.ts";
 
 /** How long a day stays on screen while playing, after it has loaded. */
 const STEP_MS = 1200;
@@ -21,7 +21,7 @@ export function setupTimeline(el: HTMLElement, store: LayerStore, days: string[]
   function show() {
     const at = store.day ? days.indexOf(store.day) : days.length;
     range.value = String(at);
-    label.textContent = store.day ? dayLabel(store.day) : "Latest";
+    label.textContent = store.day ? fmtDay(store.day) : t("time.latest");
     range.setAttribute("aria-valuetext", label.textContent);
   }
 
@@ -29,7 +29,7 @@ export function setupTimeline(el: HTMLElement, store: LayerStore, days: string[]
     playing = on;
     run++;
     play.innerHTML = icon(on ? "pause" : "play");
-    play.setAttribute("aria-label", on ? "Pause" : "Play the past days");
+    play.setAttribute("aria-label", t(on ? "time.pause" : "time.play"));
   }
 
   async function start() {
@@ -61,5 +61,12 @@ export function setupTimeline(el: HTMLElement, store: LayerStore, days: string[]
   setPlaying(false);
   show();
 
-  return { stop: () => setPlaying(false) };
+  return {
+    stop: () => setPlaying(false),
+    /** Labels again in the language now in force. */
+    retranslate() {
+      play.setAttribute("aria-label", t(playing ? "time.pause" : "time.play"));
+      show();
+    },
+  };
 }

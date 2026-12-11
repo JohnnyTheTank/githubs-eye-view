@@ -7,11 +7,23 @@ of `web/style.css`; icons in `web/icons.ts`.
 
 | Token                                      | Use                                                |
 | ------------------------------------------ | -------------------------------------------------- |
+| `--bg`, `--map-glow`                       | page and the glow behind the globe                 |
+| `--panel`, `--tip-bg`, `--attrib-bg`       | panel, toolbar, cards and popups; tooltips; credit |
+| `--text`, `--muted`                        | text, secondary text                               |
 | `--line`, `--line-strong`                  | resting and hovered borders                        |
+| `--tint`, `--tint-strong`                  | resting buttons and hovered rows; hovered ghosts   |
 | `--accent`, `--accent-bg`, `--accent-line` | pressed state, focus, links                        |
+| `--accent-hover`, `--on-accent`            | the primary button, hovered, and its text          |
+| `--accent-glow`                            | the pulsing eye in the brand row                   |
+| `--good`                                   | "new since yesterday" and "Link copied"            |
 | `--ring`                                   | focus ring around buttons and fields               |
-| `--star`                                   | the GitHub star only                               |
+| `--star`, `--star-bg`                      | the GitHub star only                               |
+| `--shadow`, `--shadow-strong`              | floating controls; panel, cards and popups         |
+| `--scrollbar`, `--ctrl-icon`               | scrollbars; filter on MapLibre's control icons     |
 | `--h-lg` 36, `--h-md` 32, `--h-sm` 26 px   | map controls, panel controls, controls inside rows |
+
+Every colour is a token, with a dark value in `:root` and a light one under `:root[data-scheme="light"]`
+([Colour scheme](../features/colour-scheme.md), [ADR 0040](../adr/0040-colour-scheme.md)). A new colour needs both.
 
 On phones `--h-md` and `--h-sm` grow to 36 and 34 px, so everything is big enough for a finger, and fields use 16 px
 text so iOS does not zoom.
@@ -41,3 +53,14 @@ the focus ring.
 Line icons on a 24-px grid with a 2-px stroke, drawn for this project, so they need no attribution. Static markup asks
 for one with `<span data-icon="name"></span>` (filled at start by `fillIcons`); templates call `icon("name")`. Buttons
 use no emoji; the theme list keeps its emoji, which are content.
+
+## Texts
+
+Every text a visitor reads goes through `t("key")` ([Languages](../features/languages.md),
+[ADR 0041](../adr/0041-ui-languages.md)): add the key to `web/i18n/en.ts` and to every other catalogue. Static
+markup marks its texts instead:
+
+- `data-i18n="key"` replaces the element's text. Put it on a `<span>` next to an icon, not on the button.
+- `data-i18n-attr="aria-label=key,placeholder=key"` sets attributes.
+- `data-i18n-html="key"` keeps child elements marked `data-slot="name"` (links, a live count) and puts them where the
+  text has `{name}`.

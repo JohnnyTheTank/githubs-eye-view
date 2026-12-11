@@ -10,6 +10,9 @@
 - Share offers "Copy embed code" with this snippet for the current view.
 - The panel and the [Toolbar](../GLOSSARY.md#toolbar) (place search, area filter, share, star) are hidden; popups work. A link in the corner opens the same view in a full page.
 - Plain scrolling scrolls the surrounding page (zoom with Ctrl or two fingers).
+- `&scheme=light` or `&scheme=dark` fixes the [Colour scheme](colour-scheme.md), `&lang=de` (or another code) the
+  [UI language](languages.md); without them the embed follows the visitor's system and browser. "Copy embed code"
+  adds both when the visitor chose them in the toolbar.
 - Without layers in the address it shows the [Featured layers](../GLOSSARY.md#featured-layers). The visitor's remembered
   selection is neither read nor changed.
 

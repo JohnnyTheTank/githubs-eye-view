@@ -3,6 +3,7 @@ import type { Map as MapLibre } from "maplibre-gl";
 import type { LayerStore } from "./layers.ts";
 import type { Area } from "./lib/area.ts";
 import type { LayerEntry } from "./lib/catalogue.ts";
+import { t } from "./lib/i18n.ts";
 
 /** Further out, the visible part of the globe is no rectangle worth filtering by. */
 export const MIN_ZOOM = 4;
@@ -12,6 +13,8 @@ export interface Here {
   off(): void;
   /** Filters every layer with data to an area, by default the visible one, as the button does. */
   on(area?: Area): void;
+  /** Labels again in the language now in force. */
+  render(): void;
 }
 
 /** The part of the map the visitor sees: the canvas without the panel's padding, in degrees. */
@@ -61,16 +64,12 @@ export function setupHere(
     button.setAttribute("aria-pressed", String(!!store.area && !again));
     button.disabled = !store.area && !close;
     button.classList.toggle("again", again);
-    label.textContent = again ? "Search this area" : "Only what's here";
+    label.textContent = t(again ? "here.again" : "here.label");
     // Idle, the button is an icon: its name and tooltip say what it does.
     button.setAttribute("aria-label", label.textContent);
-    button.dataset.tip = button.disabled
-      ? "Zoom in closer to filter by area"
-      : store.area && !again
-        ? "Show everything again"
-        : again
-          ? "Filter by the part of the map on screen now"
-          : "Only what's here";
+    button.dataset.tip = t(
+      button.disabled ? "here.tipZoom" : store.area && !again ? "here.tipOff" : again ? "here.tipAgain" : "here.label",
+    );
   }
 
   function off() {
@@ -98,5 +97,5 @@ export function setupHere(
     render();
   });
   render();
-  return { off, on };
+  return { off, on, render };
 }

@@ -68,6 +68,13 @@ some [Sources](#source) and keeps the time of the last full one.
 The Node.js program in `collector/run.ts` that runs every [Source](#source), cleans the result and writes the
 [Data directory](#data-directory). It runs daily in the [Daily workflow](#daily-workflow) and locally with `npm run collect`.
 
+### Colour scheme
+
+Light or dark: the colours of the [Globe](#globe), its basemap and its controls. The visitor picks automatic
+(follow the system), light or dark with the button in the [Toolbar](#toolbar); an [Embed](#embed-mode) can name one
+with `?scheme=`. Not to be confused with a [Theme](#theme), which is a subject group of layers. See
+[Colour scheme](features/colour-scheme.md).
+
 ### Cross-border electricity flow
 
 Power imported from or exported to a neighbouring country.
@@ -210,7 +217,8 @@ is a git-scraping repository.
 
 ### Globe
 
-The web app in `web/`: a MapLibre GL map in globe projection on a dark basemap, with the [Layer panel](#layer-panel).
+The web app in `web/`: a MapLibre GL map in globe projection on a recoloured basemap, dark or light by the
+[Colour scheme](#colour-scheme), with the [Layer panel](#layer-panel).
 
 ### GPS jamming square
 
@@ -471,7 +479,7 @@ Temporary Flight Restriction: US airspace that is closed or restricted for a lim
 
 ### Theme
 
-The subject group a [Source](#source) belongs to in the [Layer panel](#layer-panel), such as flights, wildlife or prices. Listed in `collector/lib/themes.ts`. Not to be confused with the documentation topics in `docs/topics/`, or with a [Lens](#lens), which cuts across themes.
+The subject group a [Source](#source) belongs to in the [Layer panel](#layer-panel), such as flights, wildlife or prices. Listed in `collector/lib/themes.ts`. Not to be confused with the documentation topics in `docs/topics/`, with a [Lens](#lens), which cuts across themes, or with the [Colour scheme](#colour-scheme).
 
 ### Time slider
 
@@ -481,8 +489,8 @@ The slider under the [Globe](#globe) that shows the layers of a past day from th
 ### Toolbar
 
 The pill at the top right of the [Globe](#globe): [Place search](#place-search), then icon buttons for the
-[Area filter](#area-filter), [Share links](#share-link) and the repository on GitHub. See
-[UI system](topics/ui-system.md).
+[Area filter](#area-filter), [Share links](#share-link) and the repository on GitHub, and after a divider the
+[UI language](#ui-language) and the [Colour scheme](#colour-scheme). See [UI system](topics/ui-system.md).
 
 ### Toll-equivalent vehicle
 
@@ -491,6 +499,13 @@ A toll-road traffic unit that weights trucks by what they pay.
 ### Travel advisory level
 
 A government's rating from 1 to 4 of the risk of travelling to a country.
+
+### UI language
+
+The language of the [Globe](#globe)'s own texts: buttons, the [Layer panel](#layer-panel), popups, the
+[Guided tour](#guided-tour), and the names of [Themes](#theme) and [Merged layers](#merged-layer). The names and
+descriptions of single [Sources](#source) stay as their collectors write them, in English. Each language has a
+_message catalogue_ in `web/i18n/`. See [Languages](features/languages.md).
 
 ### Upstream date
 

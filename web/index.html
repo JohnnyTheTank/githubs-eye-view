@@ -19,6 +19,20 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="A dark globe covered in glowing dots and flight paths" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="color-scheme" content="dark light" />
+    <!-- The colour scheme before the first paint, so a light page never flashes dark (ADR 0040). Mirrors web/lib/scheme.ts. -->
+    <script>
+      (() => {
+        let scheme = "dark";
+        try {
+          const query = new URLSearchParams(location.search).get("scheme");
+          const choice = query === "light" || query === "dark" ? query : localStorage.getItem("githubs-eye:scheme");
+          const light = choice === "light" || (choice !== "dark" && matchMedia("(prefers-color-scheme: light)").matches);
+          scheme = light ? "light" : "dark";
+        } catch {}
+        document.documentElement.dataset.scheme = scheme;
+      })();
+    </script>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='44' fill='%230b0f17' stroke='%2339d0ff' stroke-width='6'/><circle cx='50' cy='50' r='16' fill='%2339d0ff'/></svg>" />
   </head>
   <body>
@@ -26,14 +40,15 @@
     <div id="progress" class="progress" hidden></div>
     <div id="tip" class="tip" hidden></div>
 
-    <div class="toolbar" role="toolbar" aria-label="Map tools">
-      <form id="place-search" class="place-search" aria-label="Place search" autocomplete="off">
+    <div class="toolbar" role="toolbar" aria-label="Map tools" data-i18n-attr="aria-label=toolbar.label">
+      <form id="place-search" class="place-search" aria-label="Place search" data-i18n-attr="aria-label=place.label" autocomplete="off">
         <div class="field">
           <span data-icon="search"></span>
           <input
             type="search"
             placeholder="Find a place…"
             aria-label="Search for a place"
+            data-i18n-attr="placeholder=place.placeholder,aria-label=place.input"
             role="combobox"
             aria-autocomplete="list"
             aria-controls="place-list"
@@ -44,11 +59,11 @@
           <kbd class="place-key" aria-hidden="true">/</kbd>
         </div>
         <div class="place-drop">
-          <div id="place-list" class="place-list" role="listbox" aria-label="Places"></div>
+          <div id="place-list" class="place-list" role="listbox" aria-label="Places" data-i18n-attr="aria-label=place.list"></div>
           <p class="place-status" role="status" hidden></p>
-          <p class="place-credit">
-            Places by <a href="https://photon.komoot.io" target="_blank" rel="noopener">Photon</a> ·
-            <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
+          <p class="place-credit" data-i18n-html="place.credit">
+            Places by <a data-slot="photon" href="https://photon.komoot.io" target="_blank" rel="noopener">Photon</a> ·
+            <a data-slot="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
           </p>
         </div>
       </form>
@@ -60,7 +75,7 @@
         <span class="here-icon-again" data-icon="refresh"></span>
         <span class="here-label">Only what's here</span>
       </button>
-      <button type="button" id="share" class="btn btn-ghost btn-icon" aria-label="Share this view" data-tip="Share this view">
+      <button type="button" id="share" class="btn btn-ghost btn-icon" aria-label="Share this view" data-tip="Share this view" data-i18n-attr="aria-label=share.tip,data-tip=share.tip">
         <span data-icon="share"></span>
       </button>
       <a
@@ -69,95 +84,133 @@
         target="_blank"
         rel="noopener"
         data-tip="Star on GitHub"
+        data-i18n-attr="data-tip=star.tip"
       >
         <span data-icon="star-fill"></span>
-        <span class="sr-only">Open the repository on GitHub and give it a star</span>
+        <span class="sr-only" data-i18n="star.label">Open the repository on GitHub and give it a star</span>
       </a>
 
+      <span class="toolbar-sep" aria-hidden="true"></span>
+
+      <div class="lang">
+        <button
+          type="button"
+          id="lang"
+          class="btn btn-ghost lang-btn"
+          aria-haspopup="listbox"
+          aria-expanded="false"
+          aria-controls="lang-list"
+          aria-label="Language"
+          data-tip="Language"
+          data-i18n-attr="aria-label=lang.label,data-tip=lang.label"
+        >
+          <span data-icon="languages"></span><span class="lang-code">EN</span>
+        </button>
+        <div id="lang-list" class="lang-list" role="listbox" aria-label="Language" data-i18n-attr="aria-label=lang.label" tabindex="-1" hidden></div>
+      </div>
+      <button type="button" id="scheme" class="btn btn-ghost btn-icon" aria-label="Colour scheme" data-tip="Colour scheme">
+        <span data-icon="contrast"></span>
+      </button>
+
       <p id="share-extra" class="share-extra" role="status" hidden>
-        <span data-icon="check"></span> Link copied
-        <button type="button" id="embed-code" class="btn btn-sm">Copy embed code</button>
+        <span data-icon="check"></span> <span data-i18n="share.copied">Link copied</span>
+        <button type="button" id="embed-code" class="btn btn-sm" data-i18n="share.embed">Copy embed code</button>
       </p>
     </div>
 
-    <a id="open-full" class="open-full" href="./" target="_blank" rel="noopener">GitHub's Eye View ↗</a>
+    <a id="open-full" class="open-full" href="./" target="_blank" rel="noopener" data-i18n="embed.open">GitHub's Eye View ↗</a>
 
     <aside id="panel" class="panel">
       <header class="brand">
         <div class="brand-row">
           <span class="eye" aria-hidden="true"></span>
           <h1>GitHub's&nbsp;Eye View</h1>
-          <button type="button" id="collapse" class="btn btn-ghost btn-icon btn-sm" title="Hide panel" aria-label="Hide panel"><span data-icon="chevron-left"></span></button>
+          <button type="button" id="collapse" class="btn btn-ghost btn-icon btn-sm" title="Hide panel" aria-label="Hide panel" data-i18n-attr="title=panel.hide,aria-label=panel.hide"><span data-icon="chevron-left"></span></button>
         </div>
-        <p class="tagline">
-          Open-source intelligence from <strong id="repo-count">{{repos}}</strong> GitHub repositories that scrape the
-          world every day.
+        <p class="tagline" data-i18n-html="panel.tagline">
+          Open-source intelligence from <strong data-slot="count" id="repo-count">{{repos}}</strong> GitHub repositories
+          that scrape the world every day.
         </p>
-        <p class="meta" id="updated">Loading…</p>
+        <p class="meta" id="updated" data-i18n="panel.loading">Loading…</p>
       </header>
 
       <div class="controls">
         <label class="field">
           <span data-icon="search"></span>
-          <input id="search" type="search" aria-label="Search layers" placeholder="Search layers: jamming, outage, bears…" autocomplete="off" />
+          <input
+            id="search"
+            type="search"
+            aria-label="Search layers"
+            placeholder="Search layers: jamming, outage, bears…"
+            data-i18n-attr="aria-label=panel.searchLabel,placeholder=panel.searchPlaceholder"
+            autocomplete="off"
+          />
         </label>
         <div class="btn-row">
-          <button type="button" data-preset="featured" class="btn" aria-pressed="false"><span data-icon="star"></span>Highlights</button>
-          <button type="button" data-preset="osint" class="btn" aria-pressed="false"><span data-icon="eye"></span>OSINT</button>
-          <button type="button" data-preset="all" class="btn" aria-pressed="false"><span data-icon="globe"></span>Everything</button>
+          <button type="button" data-preset="featured" class="btn" aria-pressed="false"><span data-icon="star"></span><span data-i18n="panel.highlights">Highlights</span></button>
+          <button type="button" data-preset="osint" class="btn" aria-pressed="false"><span data-icon="eye"></span><span data-i18n="panel.osint">OSINT</span></button>
+          <button type="button" data-preset="all" class="btn" aria-pressed="false"><span data-icon="globe"></span><span data-i18n="panel.everything">Everything</span></button>
         </div>
         <div class="btn-row">
-          <button type="button" id="whats-new" class="btn" aria-pressed="false" hidden><span data-icon="sparkles"></span>What's new</button>
-          <button type="button" id="surprise" class="btn"><span data-icon="dice"></span>Surprise me</button>
-          <button type="button" id="tour" class="btn" title="Take the guided tour"><span data-icon="route"></span>Tour</button>
+          <button type="button" id="whats-new" class="btn" aria-pressed="false" hidden><span data-icon="sparkles"></span><span data-i18n="panel.whatsNew">What's new</span></button>
+          <button type="button" id="surprise" class="btn"><span data-icon="dice"></span><span data-i18n="panel.surprise">Surprise me</span></button>
+          <button type="button" id="tour" class="btn" title="Take the guided tour" data-i18n-attr="title=panel.tourTip"><span data-icon="route"></span><span data-i18n="panel.tour">Tour</span></button>
         </div>
       </div>
 
       <div class="scroll">
         <div id="active" class="active"></div>
         <div id="results" hidden></div>
-        <nav id="browse" aria-label="Themes"></nav>
+        <nav id="browse" aria-label="Themes" data-i18n-attr="aria-label=panel.themes"></nav>
       </div>
 
       <footer class="foot">
-        <p>
+        <p data-i18n-html="panel.footData">
           A non-commercial project. Data belongs to the linked repositories and their upstream sources. Basemap ©
-          <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>,
-          <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.
+          <a data-slot="openfreemap" href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>,
+          <a data-slot="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>
+          contributors.
         </p>
         <p>
-          <a href="https://github.com/JohnnyTheTank/githubs-eye-view" target="_blank" rel="noopener">Source code</a> ·
-          <a href="https://github.com/JohnnyTheTank/githubs-eye-view/issues/new/choose" target="_blank" rel="noopener"
+          <a href="https://github.com/JohnnyTheTank/githubs-eye-view" target="_blank" rel="noopener" data-i18n="panel.footSource"
+            >Source code</a
+          >
+          ·
+          <a
+            href="https://github.com/JohnnyTheTank/githubs-eye-view/issues/new/choose"
+            target="_blank"
+            rel="noopener"
+            data-i18n="panel.footReport"
             >Report or remove data</a
           >
-          · Not affiliated with GitHub, Inc.
+          · <span data-i18n="panel.footGithub">Not affiliated with GitHub, Inc.</span>
         </p>
       </footer>
     </aside>
 
-    <section id="timeline" class="timeline" aria-label="Past days" hidden>
+    <section id="timeline" class="timeline" aria-label="Past days" data-i18n-attr="aria-label=time.label" hidden>
       <button type="button" class="timeline-play btn btn-ghost btn-icon"></button>
-      <input type="range" min="0" step="1" aria-label="Day" />
+      <input type="range" min="0" step="1" aria-label="Day" data-i18n-attr="aria-label=time.day" />
       <span class="timeline-date"></span>
     </section>
 
-    <section id="tour-card" class="tour" aria-label="Guided tour" hidden>
+    <section id="tour-card" class="tour" aria-label="Guided tour" data-i18n-attr="aria-label=tour.label" hidden>
       <div class="tour-head">
         <span class="tour-count"></span>
-        <button type="button" data-tour="close" class="btn btn-ghost btn-icon btn-sm" title="End the tour" aria-label="End the tour"><span data-icon="x"></span></button>
+        <button type="button" data-tour="close" class="btn btn-ghost btn-icon btn-sm" title="End the tour" aria-label="End the tour" data-i18n-attr="title=tour.end,aria-label=tour.end"><span data-icon="x"></span></button>
       </div>
       <div aria-live="polite">
-        <h2>Guided tour</h2>
+        <h2 data-i18n="tour.title">Guided tour</h2>
         <p class="tour-text"></p>
       </div>
       <div class="tour-nav">
-        <button type="button" data-tour="back" class="btn">Back</button>
+        <button type="button" data-tour="back" class="btn" data-i18n="tour.back">Back</button>
         <button type="button" data-tour="next" class="btn btn-primary">Next</button>
       </div>
     </section>
 
-    <button type="button" id="expand" class="btn btn-lg expand" title="Show layers">
-      <span data-icon="layers"></span><span id="expand-count" class="expand-count"></span> Layers
+    <button type="button" id="expand" class="btn btn-lg expand" title="Show layers" data-i18n-attr="title=panel.showLayers">
+      <span data-icon="layers"></span><span id="expand-count" class="expand-count"></span> <span data-i18n="panel.layers">Layers</span>
     </button>
 
     <script type="module" src="./main.ts"></script>
