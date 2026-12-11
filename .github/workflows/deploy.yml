@@ -45,6 +45,8 @@ jobs:
             | sed -n 's|^collector/sources/\([^_/][^/]*\)\.ts$|\1|p' | paste -sd, -) || true
           npm run collect -- --only "$changed" --new
       - run: npm run build
+      # Data grows by itself, so an overrun warns instead of holding back the daily update.
+      - run: npm run size -- --warn
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
