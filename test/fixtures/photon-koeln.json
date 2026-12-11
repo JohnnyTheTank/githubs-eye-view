@@ -1,0 +1,94 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [6.959974, 50.938361]
+      },
+      "properties": {
+        "name": "Cologne",
+        "osm_key": "place",
+        "osm_value": "city",
+        "type": "city",
+        "state": "North Rhine-Westphalia",
+        "country": "Germany",
+        "countrycode": "DE",
+        "extent": [6.7725303, 51.0849743, 7.162028, 50.8304399]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [21.9312439, 53.4109383]
+      },
+      "properties": {
+        "name": "Kolno",
+        "osm_key": "place",
+        "osm_value": "town",
+        "type": "city",
+        "county": "Kolno County",
+        "state": "Podlachian Voivodeship",
+        "country": "Poland",
+        "countrycode": "PL",
+        "extent": [21.8803909, 53.4373199, 21.991886, 53.3663477]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [21.9360834, 53.4016867]
+      },
+      "properties": {
+        "name": "Kolno",
+        "osm_key": "boundary",
+        "osm_value": "administrative",
+        "type": "other",
+        "city": "Kolno",
+        "county": "Kolno County",
+        "state": "Podlachian Voivodeship",
+        "country": "Poland",
+        "countrycode": "PL",
+        "extent": [21.8803909, 53.4373199, 21.991886, 53.3663477]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [18.7419444, 50.1788889]
+      },
+      "properties": {
+        "name": "Kolonia Nowe",
+        "osm_key": "place",
+        "osm_value": "hamlet",
+        "type": "district",
+        "city": "Ornontowice",
+        "county": "Mikołów County",
+        "state": "Silesian Voivodeship",
+        "country": "Poland",
+        "countrycode": "PL"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [16.35976, 53.35478]
+      },
+      "properties": {
+        "name": "Kolno",
+        "osm_key": "place",
+        "osm_value": "village",
+        "type": "city",
+        "county": "Wałcz County",
+        "state": "West Pomeranian Voivodeship",
+        "country": "Poland",
+        "countrycode": "PL"
+      }
+    }
+  ]
+}

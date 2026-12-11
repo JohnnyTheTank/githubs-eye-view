@@ -26,9 +26,10 @@ one dark globe.
 - 🧊 [Antarctic icebergs](https://johnnythetank.github.io/githubs-eye-view/#view=2/-70/0&layers=antarctic-icebergs)
 - 🚢 [Everything at sea](https://johnnythetank.github.io/githubs-eye-view/#theme=ships)
 
-A first visit starts with a short tour. On the map, "What's new" shows only what appeared since yesterday, "Surprise me"
-flies to something random and a slider plays through the last two weeks. "Share" copies a link to the current view, or
-the code to [embed it](docs/features/embed.md) in your own page.
+A first visit starts with a short tour. "Find a place…" flies to any town, street or sight. On the map, "What's new"
+shows only what appeared since yesterday, "Surprise me" flies to something random and a slider plays through the last
+two weeks. "Share" copies a link to the current view, or the code to [embed it](docs/features/embed.md) in your own
+page.
 
 Click a dot to see what it is and which repository it came from. The address bar always holds a link to what you see.
 
@@ -131,6 +132,8 @@ More in [Running locally](docs/topics/running-locally.md).
 - Data is used unless its repository or publisher forbids it in writing
   ([ADR 0018](docs/adr/0018-use-unless-forbidden-in-writing.md)). Many repositories name no licence; those are shown
   with attribution.
+- The place search sends what you type to [Photon](https://photon.komoot.io) (OpenStreetMap data); nothing else leaves
+  the page apart from map tiles ([ADR 0033](docs/adr/0033-place-search-through-photon.md)).
 - **Want something gone?** [Open a removal request](https://github.com/JohnnyTheTank/githubs-eye-view/issues/new?template=remove-data.yml)
   (public, so please without personal data).
 

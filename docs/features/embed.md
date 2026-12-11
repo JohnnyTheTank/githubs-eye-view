@@ -8,7 +8,7 @@
 ```
 
 - "Share" offers "Copy embed code" with this snippet for the current view.
-- The panel and the star button are hidden; popups work. A link in the corner opens the same view in a full page.
+- The panel, the star button and the [Place search](place-search.md) are hidden; popups work. A link in the corner opens the same view in a full page.
 - The globe does not spin, and plain scrolling scrolls the surrounding page (zoom with Ctrl or two fingers).
 - Without layers in the address it shows the [Featured layers](../GLOSSARY.md#featured-layers). The visitor's remembered
   selection is neither read nor changed.
