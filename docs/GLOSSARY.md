@@ -260,6 +260,13 @@ A caution, warning or danger notice at a water body because of toxic cyanobacter
 
 A file in `collector/sources/` whose name starts with `_`. It holds code shared by several [Sources](#source) and is not loaded as a source itself.
 
+### Hotspot
+
+A place (a 1° cell of the world) where at least three [themes](#theme) of the [OSINT](#osint) [lens](#lens) have
+[features](#feature) on the same day, such as air-raid alerts, a power outage and GPS jamming. The build ranks them and
+keeps the best 20; the [Layer panel](#layer-panel) lists them. Not to be confused with a [Fire hotspot](#fire-hotspot).
+See [Hotspots](features/hotspots.md) and [ADR 0045](adr/0045-hotspots.md).
+
 ### IODA
 
 Internet Outage Detection and Analysis, which detects internet outages. OONI, a related project, measures internet censorship.

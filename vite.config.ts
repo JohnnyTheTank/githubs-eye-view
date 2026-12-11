@@ -15,6 +15,7 @@ import { GROUPS } from "./collector/lib/groups.ts";
 import { roundDown } from "./collector/lib/stats.ts";
 import type { Manifest } from "./web/config.ts";
 import { type Catalogue, type LayerEntry, mergeFeatures, planLayers } from "./web/lib/catalogue.ts";
+import { findHotspots, type HotspotFile, placeName, pointsOf, withoutCentres } from "./web/lib/hotspots.ts";
 import {
   colourTokens,
   layerPath,
@@ -26,6 +27,7 @@ import {
 } from "./web/lib/layer-page.ts";
 import { LENSES } from "./web/lib/lenses.ts";
 import { brief, detailChunks, encodeLayer, type Feature } from "./web/lib/mapdata.ts";
+import { lensLayers } from "./web/lib/selection.ts";
 
 const DATA_DIR = resolve(import.meta.dirname, "data");
 /** Past days, one directory each, filled by `npm run history`. */
@@ -71,6 +73,34 @@ function countedCatalogue(built: Map<string, { count: number; fresh: number }>):
   return catalogue;
 }
 
+const GAZETTEER_DIR = resolve(import.meta.dirname, "collector", "gazetteer", "data");
+/** Cities this big name a hotspot (docs/features/hotspots.md). */
+const PLACE_MIN_POPULATION = 50_000;
+
+/**
+ * The hotspots of the day (ADR 0045): places where several themes of the OSINT lens light up at once. `read` gives
+ * the features of a layer, so the build and the development server each use what they have at hand.
+ */
+function hotspotsOf(catalogue: Catalogue, read: (layer: LayerEntry) => Feature[]): HotspotFile {
+  const gazetteer = <T>(name: string): T => JSON.parse(readFileSync(join(GAZETTEER_DIR, name), "utf8"));
+  const countries = gazetteer<{ iso2: string; name: string; lon: number; lat: number }[]>("countries.json");
+  const centres = countries.map((c): [number, number] => [c.lon, c.lat]);
+  const inLens = new Set(lensLayers("osint", catalogue.layers));
+  const layers = catalogue.layers
+    .filter((l) => l.count > 0 && inLens.has(l.id))
+    .map((l) => ({ id: l.id, theme: l.theme, points: withoutCentres(pointsOf(read(l)), centres) }));
+  const hotspots = findHotspots(layers);
+  if (hotspots.length === 0) return { generatedAt: catalogue.generatedAt, hotspots };
+  const countryName = new Map(countries.map((c) => [c.iso2, c.name]));
+  const cities = gazetteer<[string, string, string, string, number, number, number][]>("cities.json")
+    .filter((c) => c[6] >= PLACE_MIN_POPULATION)
+    .map(([name, , cc, , lat, lon, pop]) => ({ name, country: countryName.get(cc) ?? cc, lat, lon, pop }));
+  return {
+    generatedAt: catalogue.generatedAt,
+    hotspots: hotspots.map((h) => ({ ...h, place: placeName(h.lon, h.lat, cities) })),
+  };
+}
+
 /**
  * Writes data/layers.json, data/map/<layer>.json and data/details/<layer>/<chunk>.json (ADR 0015, 0017). Returns the
  * new features of every layer for the feeds, the catalogue as written and the camera that frames each layer, for the
@@ -102,6 +132,7 @@ function writeCompact(out: string) {
   }
   const catalogue = countedCatalogue(counts);
   writeFileSync(join(out, "layers.json"), JSON.stringify(catalogue));
+  writeFileSync(join(out, "hotspots.json"), JSON.stringify(hotspotsOf(catalogue, (l) => buildLayer(l).features)));
   return { catalogue, views, news };
 }
 
@@ -235,6 +266,8 @@ function dataDir(): Plugin {
           res.end(JSON.stringify(body));
         };
         if (/^[/\\]?layers\.json$/.test(rel)) return send(devCatalogue());
+        if (/^[/\\]?hotspots\.json$/.test(rel))
+          return send(hotspotsOf(devCatalogue(), (l) => devLayer(l.id)!.features));
         if (/^[/\\]?history[/\\]index\.json$/.test(rel)) return send({ days: historyDays() });
         const compact =
           /^[/\\]?(?:history[/\\](\d{4}-\d{2}-\d{2})[/\\])?(map|details)[/\\]([a-z0-9-]+)(?:[/\\](\d+))?\.json$/.exec(
