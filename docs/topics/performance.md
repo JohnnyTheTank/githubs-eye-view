@@ -19,6 +19,8 @@ files on click. On the site a day takes about 25 MB; GitHub Pages allows 1 GB in
 The [Series](../GLOSSARY.md#series) for the popups add files per layer: 18 MB (6 MB compressed) for 13 past days in the
 worst case, fetched on a click and only for the clicked chunk of 250 features.
 
+[Layer pages](../features/layer-pages.md) add about 2.4 MB (300 pages of 5 kB) and are not part of the size budget below.
+
 ## Size budget
 
 `npm run size` (after `npm run build`) compares gzip sizes with fixed [budgets](../GLOSSARY.md#size-budget) in

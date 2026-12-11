@@ -48,3 +48,5 @@ Each ADR records one decision: the context, what we decided and what follows fro
 | [0041](0041-ui-languages.md)                         | The UI in eight languages, without a library             | Accepted |
 | [0042](0042-resizable-panel.md)                      | A panel the visitor can make wider or narrower           | Accepted |
 | [0043](0043-series-per-feature.md)                   | Show a feature's value over the last days in its popup   | Accepted |
+| [0047](0047-static-layer-pages.md)                   | One static page per layer, written at build time         | Accepted |
+| [0048](0048-atom-feeds.md)                           | Atom feeds of what is new, as static files               | Accepted |
