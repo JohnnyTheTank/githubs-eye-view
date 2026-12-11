@@ -170,7 +170,8 @@ async function main() {
       const read: Reads = { files: [], direct: false };
       reads.set(def.id, read);
       try {
-        const features = clean(await withTimeout(def.collect(makeContext(gaz, read)), SOURCE_TIMEOUT_MS));
+        const collected = await withTimeout(def.collect(makeContext(gaz, read)), SOURCE_TIMEOUT_MS);
+        const features = clean(collected);
         const prev = prevById.get(def.id);
         const held = forced.has(def.id) ? undefined : heldSince(prev, features.length, now);
         if (held) {
@@ -187,7 +188,9 @@ async function main() {
         }
         if (features.length > 0) {
           const file = join(DATA_DIR, `${def.id}.geojson`);
-          const dated = markFirstSeen(features, previousFeatures(file), now);
+          // A capped result is a different sample on every change, so nothing in it can be called new.
+          const previous = collected.length > MAX_FEATURES ? undefined : previousFeatures(file);
+          const dated = markFirstSeen(features, previous, now);
           writeFileSync(file, JSON.stringify({ type: "FeatureCollection", features: dated }));
         }
         results.set(def.id, {
