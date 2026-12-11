@@ -22,7 +22,8 @@
     "docs:sources": "tsx collector/docs-sources.ts",
     "restore": "tsx collector/restore.ts",
     "report": "tsx collector/report.ts",
-    "screenshots": "tsx scripts/screenshots.ts"
+    "screenshots": "tsx scripts/screenshots.ts",
+    "size": "tsx scripts/size-budget.ts"
   },
   "dependencies": {
     "@fontsource/jetbrains-mono": "^5.3.1",

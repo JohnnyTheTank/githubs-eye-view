@@ -6,12 +6,25 @@ How the map stays fast with hundreds of layers, and what to watch when changing 
 
 | Moment       | Data (parsed / compressed) | What                                                 |
 | ------------ | -------------------------- | ---------------------------------------------------- |
-| First view   | 0.6 MB / about 0.15 MB     | [Manifest](../GLOSSARY.md#manifest) and start layers |
+| First view   | 0.6 MB / about 0.22 MB     | [Manifest](../GLOSSARY.md#manifest) and start layers |
 | "Everything" | 5.6 MB / 1.9 MB            | all [Map files](../GLOSSARY.md#map-file)             |
 | Click        | a few KB                   | one [Detail chunk](../GLOSSARY.md#detail-chunk)      |
 
-Measured on 2026-12-11 with 538 datasets in 299 layers and 246 000 features. Program code adds about 0.45 MB compressed (mostly MapLibre),
+Measured on 2026-12-11 with 538 datasets in 299 layers and 246 000 features. Program code adds about 0.49 MB compressed (mostly MapLibre),
 plus the basemap tiles.
+
+## Size budget
+
+`npm run size` (after `npm run build`) compares gzip sizes with fixed [budgets](../GLOSSARY.md#size-budget) in
+`scripts/size-budget.ts`, about 15 % above what was measured on 2026-12-11:
+
+| What                                                                                                     | Measured | Budget | Over budget                            |
+| -------------------------------------------------------------------------------------------------------- | -------- | ------ | -------------------------------------- |
+| Program code: all JavaScript and CSS (fonts are fetched only as needed)                                  | 485 kB   | 560 kB | the pull request check fails           |
+| First view data: the layer catalogue and the [Map files](../GLOSSARY.md#map-file) of the featured layers | 221 kB   | 255 kB | a warning on the daily and deploy runs |
+
+Data grows by itself, so it warns instead of holding back the daily update. Raise a budget only together with the reason
+in the commit message.
 
 ## Rendering
 
