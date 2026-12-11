@@ -428,6 +428,13 @@ The legal list under which the US Treasury places an entry, usually aimed at one
 
 Floating brown seaweed that washes onto beaches.
 
+### Series
+
+The value of one [Feature](#feature) on each of the last days, from the [Data archive](features/archive.md) (the
+`value` of the feature, four significant digits, `null` on a day it was not there). The popup draws it as a line
+([Popups](features/popups.md)). A feature gets one if it was found on at least one past day and its value changed.
+See [ADR 0043](adr/0043-series-per-feature.md).
+
 ### Shadow fleet
 
 Tankers used to move sanctioned oil.

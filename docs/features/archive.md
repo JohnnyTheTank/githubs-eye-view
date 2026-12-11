@@ -9,5 +9,8 @@
   today's layers and merge rules; their popups hold name and value only. The [Time slider](time-slider.md) shows them.
 - The archive starts with the first daily run that has this feature; nothing older exists.
 
+- **Series:** from the same days the build derives, per feature, its value over the last days
+  (`data/series/`), shown in [Popups](popups.md) ([ADR 0043](../adr/0043-series-per-feature.md)).
+
 **Code:** `.github/workflows/collect.yml` (upload), `collector/history.ts` (download, `npm run history`),
 `vite.config.ts` (`writeHistory`).

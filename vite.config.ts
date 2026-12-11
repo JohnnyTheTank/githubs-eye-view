@@ -29,6 +29,7 @@ import {
 import { LENSES } from "./web/lib/lenses.ts";
 import { brief, detailChunks, encodeLayer, type Feature } from "./web/lib/mapdata.ts";
 import { lensLayers } from "./web/lib/selection.ts";
+import { type SeriesChunk, type SeriesIndex, seriesChunks } from "./web/lib/series.ts";
 
 const DATA_DIR = resolve(import.meta.dirname, "data");
 /** Past days, one directory each, filled by `npm run history`. */
@@ -244,6 +245,39 @@ function devUnusual() {
   return file;
 }
 
+/** The latest day, which comes last in a series: the day of the current data. */
+function latestDay(): string {
+  const manifest: Manifest = JSON.parse(readFileSync(join(DATA_DIR, "manifest.json"), "utf8"));
+  return manifest.generatedAt.slice(0, 10);
+}
+
+/**
+ * The value of each feature of a layer over the past days, in the chunks of its detail files (ADR 0043). Features
+ * are recognised by key, or by title and position, as for "first seen".
+ */
+function layerSeries(layer: LayerEntry, today = buildLayer(layer).features): Map<number, SeriesChunk> {
+  const days = historyDays();
+  if (days.length === 0 || today.length === 0) return new Map();
+  const past = days.map((day) => buildLayer(layer, join(HISTORY_DIR, day)).features);
+  return seriesChunks(today, past, [...days, latestDay()]);
+}
+
+/** Writes data/series/index.json and data/series/<layer>/<chunk>.json for the layers that changed over the past days. */
+function writeSeries(out: string) {
+  const index: SeriesIndex = {};
+  for (const layer of plan().layers) {
+    for (const [n, chunk] of layerSeries(layer)) {
+      const dir = join(out, "series", layer.id);
+      mkdirSync(dir, { recursive: true });
+      writeFileSync(join(dir, `${n}.json`), JSON.stringify(chunk));
+      index[layer.id] = [...(index[layer.id] ?? []), n];
+    }
+  }
+  mkdirSync(join(out, "series"), { recursive: true });
+  // Written even without series, so the site answers the question instead of a 404.
+  writeFileSync(join(out, "series", "index.json"), JSON.stringify(index));
+}
+
 /** Development only: one merged layer at a time, kept until the next collection run. */
 const cache = new Map<string, ReturnType<typeof buildLayer>>();
 let cachedFor = 0;
@@ -271,6 +305,33 @@ function devCatalogue(): Catalogue {
     return [l.id, { count: built.features.length, fresh: built.fresh.length }] as const;
   });
   return countedCatalogue(new Map(counts));
+}
+
+/** Development only: the series of one layer, kept until the next collection run. */
+const seriesCache = new Map<string, Map<number, SeriesChunk>>();
+let seriesFor = 0;
+function devSeries(id: string): Map<number, SeriesChunk> {
+  const written = statSync(join(DATA_DIR, "manifest.json")).mtimeMs;
+  if (written !== seriesFor) seriesCache.clear();
+  seriesFor = written;
+  let found = seriesCache.get(id);
+  if (!found) {
+    const layer = plan().layers.find((l) => l.id === id);
+    const built = layer && devLayer(id);
+    found = layer && built ? layerSeries(layer, built.features) : new Map();
+    seriesCache.set(id, found);
+  }
+  return found;
+}
+
+/** Development only: which chunks have series. The first call reads every layer of every past day. */
+function devSeriesIndex(): SeriesIndex {
+  const index: SeriesIndex = {};
+  for (const layer of plan().layers) {
+    const chunks = [...devSeries(layer.id).keys()];
+    if (chunks.length > 0) index[layer.id] = chunks;
+  }
+  return index;
 }
 
 /**
@@ -310,6 +371,12 @@ function dataDir(): Plugin {
         if (/^[/\\]?hotspots\.json$/.test(rel))
           return send(hotspotsOf(devCatalogue(), (l) => devLayer(l.id)!.features));
         if (/^[/\\]?history[/\\]index\.json$/.test(rel)) return send({ days: historyDays() });
+        if (/^[/\\]?series[/\\]index\.json$/.test(rel)) return send(devSeriesIndex());
+        const series = /^[/\\]?series[/\\]([a-z0-9-]+)[/\\](\d+)\.json$/.exec(rel);
+        if (series) {
+          const chunk = devSeries(series[1]).get(Number(series[2]));
+          return chunk ? send(chunk) : next();
+        }
         if (/^[/\\]?unusual\.json$/.test(rel)) return send(devUnusual());
         const compact =
           /^[/\\]?(?:history[/\\](\d{4}-\d{2}-\d{2})[/\\])?(map|details)[/\\]([a-z0-9-]+)(?:[/\\](\d+))?\.json$/.exec(
@@ -340,6 +407,7 @@ function dataDir(): Plugin {
       const built = writeCompact(out);
       writeFeeds(dist, built.news);
       writeUnusual(out, built.summaries, writeHistory(out));
+      writeSeries(out);
       writeLayerPages(dist, fonts, built);
     },
   };
