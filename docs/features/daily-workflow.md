@@ -40,7 +40,11 @@ A push publishes new code with the data that is already on the site; nothing is 
 
 If the published site itself is broken or gone, run "Collect and deploy" by hand: it rebuilds everything.
 
-**Permissions:** `collect.yml` has `contents: write` (commit, archive release), `issues: write` (failure issues), `pages: write` and
-`id-token: write` (deploy); `deploy.yml` only reads the repository and deploys.
+**Permissions:** `collect.yml` has `contents: write` (commit, archive release), `issues: write` (failure issues) and
+`pages: read` (`configure-pages`). Only its `deploy` job gets `pages: write` and `id-token: write`, so the job that runs
+the sources cannot publish anything. `deploy.yml` reads the repository and the Pages settings; again only its `deploy`
+job may write. Both `deploy` jobs stop after 15 minutes, so a hung deploy does not hold up the next run. `ci.yml` cancels
+its run for a pull request when a newer push arrives.
 
-**Dependencies:** Dependabot proposes npm and Actions updates every week (`.github/dependabot.yml`).
+**Dependencies:** Dependabot proposes npm and Actions updates every week (`.github/dependabot.yml`), npm releases
+only once they are 5 days old. `@types/node` stays on the major version of the Node the workflows run.

@@ -184,7 +184,7 @@ export class Gazetteer {
    * City by name (population ≥ 15 000). With `cc` (ISO2) the match is restricted to that country,
    * with `admin1` (GeoNames admin1 code, e.g. US state abbreviation) further narrowed. Largest wins.
    */
-  city(name: string | undefined | null, cc?: string, admin1?: string): City | undefined {
+  city(name: string | undefined | null, cc?: string, admin1?: string, strict = false): City | undefined {
     if (!name) return undefined;
     // GeoNames calls it "New York City"; everybody else writes "New York".
     const key = norm(name) === "new york" ? "new york city" : norm(name);
@@ -194,6 +194,8 @@ export class Gazetteer {
     if (admin1) {
       const hit = inCountry.find((c) => c.admin1 === admin1);
       if (hit) return hit;
+      // Strict: a city of that name in another state is not the one meant.
+      if (strict) return undefined;
     }
     return inCountry[0];
   }
@@ -212,12 +214,18 @@ export class Gazetteer {
     const first = parts[0];
     const rest = parts.slice(1).join(" ");
     if (rest) {
-      const st = this.usState(parts[1]);
-      if (st && parts[1].length <= 2) return this.city(first, "US", st.abbr) ?? st;
+      // "CA", "DE", "IN" and "Georgia" are US states and countries: the one that has a city of that name wins.
+      const region = parts[1];
+      const st = this.usState(region);
+      const inState = st && this.city(first, "US", st.abbr, true);
+      if (inState) return inState;
       const co = this.country(parts[parts.length - 1]);
-      if (co) return this.city(first, co.iso2) ?? co;
-      const st2 = this.usState(parts[1]);
-      if (st2) return this.city(first, "US", st2.abbr) ?? st2;
+      const inCountry = co && this.city(first, co.iso2);
+      if (inCountry) return inCountry;
+      // Without a known city, a two-letter code is taken as a US state, as most such listings are American.
+      if (st && region.length <= 2) return st;
+      if (co) return co;
+      if (st) return st;
     }
     return this.city(first) ?? this.country(first) ?? this.usState(first);
   }

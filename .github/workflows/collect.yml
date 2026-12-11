@@ -5,11 +5,12 @@ on:
     - cron: "0 5 * * *"
   workflow_dispatch:
 
+# Only what collecting needs: the job that runs 555 parsers on outside data cannot deploy. The deploy job adds its own.
 permissions:
   contents: write
-  pages: write
-  id-token: write
   issues: write
+  # configure-pages reads the Pages settings.
+  pages: read
 
 # Shared with deploy.yml: one run at a time touches the site. "max" keeps every waiting run.
 concurrency:
@@ -88,6 +89,10 @@ jobs:
   deploy:
     needs: collect
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
