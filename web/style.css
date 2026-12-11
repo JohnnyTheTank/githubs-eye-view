@@ -974,8 +974,19 @@ a:hover {
     padding: 8px 12px;
   }
 
+  /* One row: the search on the left, the star on the right. */
+  .corner {
+    left: calc(14px + env(safe-area-inset-left));
+    flex-direction: row-reverse;
+    align-items: flex-start;
+  }
+  .star {
+    flex: none;
+  }
   .place-search {
-    width: min(240px, calc(100vw - 28px));
+    flex: 1;
+    width: auto;
+    min-width: 0;
   }
 
   .star-long {
