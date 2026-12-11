@@ -161,7 +161,7 @@ export const GROUPS: Group[] = [
     "weather",
     "#38bdf8",
     "How full reservoirs are.",
-    "spain-reservoirs japan-dams kerala-dams taiwan-reservoirs philippines-dams colombia-reservoirs brazil-city-reservoirs united-utilities-reservoirs sbc-reservoirs brazil-reservoirs thailand-reservoirs andhra-reservoirs selangor-reservoirs izmir-reservoirs us-lake-levels",
+    "spain-reservoirs japan-dams kerala-dams taiwan-reservoirs philippines-dams colombia-reservoirs brazil-city-reservoirs united-utilities-reservoirs sbc-reservoirs brazil-reservoirs izmir-reservoirs us-lake-levels",
   ),
   g(
     "river-levels",
@@ -169,7 +169,7 @@ export const GROUPS: Group[] = [
     "weather",
     "#2dd4bf",
     "Water levels at gauges.",
-    "england-river-levels us-river-gauges fukui-river-levels nepal-river-levels kennet-river-levels amazon-river-levels rhine-water-levels dee-mersey-water-levels lake-constance-level great-lakes-water-levels sarawak-river-levels india-river-gauges sri-lanka-river-gauges german-waterway-gauges",
+    "england-river-levels us-river-gauges fukui-river-levels nepal-river-levels kennet-river-levels amazon-river-levels rhine-water-levels dee-mersey-water-levels lake-constance-level great-lakes-water-levels india-river-gauges sri-lanka-river-gauges german-waterway-gauges",
   ),
   g(
     "rain-gauges",
