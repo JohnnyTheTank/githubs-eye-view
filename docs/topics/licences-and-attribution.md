@@ -20,15 +20,18 @@
 
 Rejected because reuse is not allowed or not clearly granted. Do not add them again without permission.
 
-| Data                                                                   | Why                                                           |
-| ---------------------------------------------------------------------- | ------------------------------------------------------------- |
-| parkrun events                                                         | No licence; parkrun restricts reuse of its data               |
-| TeleGeography submarine cables                                         | TeleGeography licenses this data commercially                 |
-| PeeringDB data centres and exchange points                             | PeeringDB's acceptable use policy limits bulk republication   |
-| Thai, Selangor, Sarawak, Andhra reservoirs (global-reservoir-scrapers) | The repository says they must not (or not yet) be republished |
-| Concerts scraped from ticketing sites                                  | The ticketing sites' terms                                    |
-| Russian fuel availability from a bank's map API                        | No stated reuse terms                                         |
-| Australian casual jobs (workopia)                                      | Promotional sample of a commercial job board                  |
-| Maps of where people are stopped or detained                           | Privacy and safety                                            |
+| Data                                                                       | Why                                                           |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| parkrun events                                                             | No licence; parkrun restricts reuse of its data               |
+| TeleGeography submarine cables                                             | TeleGeography licenses this data commercially                 |
+| PeeringDB data centres and exchange points                                 | PeeringDB's acceptable use policy limits bulk republication   |
+| Thai, Selangor, Sarawak, Andhra reservoirs (global-reservoir-scrapers)     | The repository says they must not (or not yet) be republished |
+| Seoul places and apartment prices (sojw/seoul-nearby, seoul-apt-dashboard) | All rights reserved; processed data may not be redistributed  |
+| Brazil farm exports, US cotton harvest (BMR-Com)                           | All rights reserved; no redistribution without permission     |
+| Rhode Island bird hotspots (RyanPocasset/RIAvianFlux)                      | All rights reserved; derived data may not be reused           |
+| Concerts scraped from ticketing sites                                      | The ticketing sites' terms                                    |
+| Russian fuel availability from a bank's map API                            | No stated reuse terms                                         |
+| Australian casual jobs (workopia)                                          | Promotional sample of a commercial job board                  |
+| Maps of where people are stopped or detained                               | Privacy and safety                                            |
 
 Repositories without a licence file ("unspecified") have not been checked one by one against their original owners' terms.

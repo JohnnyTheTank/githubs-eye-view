@@ -213,14 +213,6 @@ export const GROUPS: Group[] = [
     "nyc-rare-birds neotropical-eagles california-brown-pelicans",
   ),
   g(
-    "bird-hotspots",
-    "Birding hotspots",
-    "wildlife",
-    "#fb7185",
-    "Places with many bird species.",
-    "rhode-island-bird-hotspots london-bird-hotspots",
-  ),
-  g(
     "bird-flu",
     "Bird flu (H5N1)",
     "wildlife",
@@ -458,7 +450,7 @@ export const GROUPS: Group[] = [
     "health",
     "#fb7185",
     "Public defibrillators (AEDs), as single devices or counted per small grid square.",
-    "seoul-defibrillators hong-kong-defibrillators switzerland-defibrillators slovenia-defibrillators jersey-defibrillators",
+    "hong-kong-defibrillators switzerland-defibrillators slovenia-defibrillators jersey-defibrillators",
   ),
   g(
     "cinema-screenings",
@@ -508,14 +500,6 @@ export const GROUPS: Group[] = [
     "#f87171",
     "Christmas markets of this season.",
     "berlin-christmas-markets vienna-christmas-markets rhine-ruhr-christmas-markets",
-  ),
-  g(
-    "public-toilets",
-    "Public toilets",
-    "culture",
-    "#93c5fd",
-    "Toilets open to everyone.",
-    "seoul-public-toilets jersey-public-toilets",
   ),
   // sixth round
   g(
