@@ -31,8 +31,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Strict on schedule: a day without update is better than layers lost to a network error (ADR 0035).
+      # A run by hand stays lenient, to rebuild a site that is broken or gone.
       - name: Restore the published data
-        run: npm run restore -- --manifest
+        run: npm run restore -- --manifest ${{ github.event_name == 'schedule' && '--strict' || '' }}
       - name: Collect all sources
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -15,7 +15,8 @@ How the site is kept up to date. Three GitHub Actions workflows share the work
 ## Collect and deploy (`collect.yml`)
 
 1. `npm run restore -- --manifest`: download the published manifest and layers, so failing sources keep their last good
-   data.
+   data. On schedule with `--strict`: if the published data cannot be downloaded, the day's run stops and the site keeps
+   yesterday's data ([ADR 0035](../adr/0035-collector-safeguards.md)).
 2. `npm run collect` with `GITHUB_TOKEN`, then `npm run docs:sources`.
 3. `npm run report`: the [Run report](../GLOSSARY.md#run-report) on the run's page in Actions.
 4. Type-check and test, then commit `data/manifest.json`, `docs/sources.md` and the numbers in `README.md` as
