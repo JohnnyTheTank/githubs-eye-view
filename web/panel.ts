@@ -41,7 +41,7 @@ export function setupPanel(sources: LayerEntry[], store: LayerStore, actions: { 
           ${s.sources.length > 1 ? `<span class="parts" title="Merged from ${s.sources.length} datasets">${s.sources.length}×</span>` : ""}
           <span class="badge" hidden></span>
           ${s.fresh ? `<span class="fresh" title="New since yesterday">+${s.fresh.toLocaleString()}</span>` : ""}
-          <span class="count">${s.count.toLocaleString()}</span>
+          <span class="count" data-count>${s.count.toLocaleString()}</span>
         </label>
         <button type="button" class="mini" data-zoom="${s.id}" title="Zoom to this layer" aria-label="Zoom to ${esc(s.name)}" ${empty ? "disabled" : ""}>⌖</button>
         <button type="button" class="mini" data-about="${s.id}" title="About this layer" aria-label="About ${esc(s.name)}" aria-expanded="false">i</button>
@@ -126,6 +126,11 @@ export function setupPanel(sources: LayerEntry[], store: LayerStore, actions: { 
       badge.textContent = text;
       badge.title = text === "stale" ? `No upstream change for ${STALE_DAYS} days, or the last update failed` : "";
       badge.hidden = text === "";
+      // On a past day the count is that day's, once the layer has loaded it.
+      const drawn = store.day ? store.loaded.get(id) : undefined;
+      li.querySelector("[data-count]")!.textContent = (
+        drawn?.day === store.day && drawn ? drawn.count : s.count
+      ).toLocaleString();
     }
     for (const section of browse.querySelectorAll<HTMLElement>(".theme")) {
       const list = inTheme.get(section.dataset.theme as Theme)!;
@@ -176,10 +181,13 @@ export function setupPanel(sources: LayerEntry[], store: LayerStore, actions: { 
       return;
     }
     const found = byName.filter((s) => matches(s, q));
-    const hidden = found.filter((s) => s.count > 0).map((s) => s.id);
+    const withData = found.filter((s) => s.count > 0).map((s) => s.id);
+    // Without any layer that has data, "Show all" would only switch everything off.
+    const showAll = withData.length
+      ? `<button type="button" class="theme-show" data-only-found="${withData.join(",")}">Show all</button>`
+      : "";
     resultsEl.innerHTML = found.length
-      ? `<div class="results-head"><span>${found.length} found</span>
-           <button type="button" class="theme-show" data-only-found="${hidden.join(",")}">Show all</button></div>
+      ? `<div class="results-head"><span>${found.length} found</span>${showAll}</div>
          <ul>${found.map(row).join("")}</ul>`
       : `<p class="empty">No layer matches “${esc(q)}”.</p>`;
     update();
@@ -207,7 +215,7 @@ export function setupPanel(sources: LayerEntry[], store: LayerStore, actions: { 
     } else if (d.only) {
       store.only(inTheme.get(d.only as Theme)!.map((s) => s.id));
     } else if (d.onlyFound !== undefined) {
-      store.only(d.onlyFound.split(","));
+      store.only(d.onlyFound.split(",").filter(Boolean));
     } else if (d.everything !== undefined) {
       store.setOnlyNew(false);
     } else if (d.off) {

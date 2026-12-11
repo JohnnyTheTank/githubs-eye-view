@@ -24,6 +24,8 @@ every layer with something new. Themes are `flights`, `ships`, `transit`, `space
 - Editing the hash by hand, or Back and Forward, switches the layers.
 - Opening a shared link does not overwrite the visitor's remembered selection until they change the layers.
 - Old source ids of a [Merged layer](../GLOSSARY.md#merged-layer) are mapped to the merged layer.
+- A theme that does not exist (a typo) names no selection: the page opens as without a link, with the remembered
+  selection or the highlights.
 
 **Code:** `web/lib/selection.ts` (reading and writing the selection), `web/main.ts` (`initialLayers`,
 `writeSelection`).

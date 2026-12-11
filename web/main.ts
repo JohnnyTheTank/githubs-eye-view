@@ -13,6 +13,7 @@ import { LayerStore } from "./layers.ts";
 import type { Catalogue, LayerEntry } from "./lib/catalogue.ts";
 import { fullViewUrl, isEmbed } from "./lib/embed.ts";
 import { greetsWithTour, TOUR_SEEN_KEY } from "./lib/first-visit.ts";
+import { daysIn } from "./lib/mapdata.ts";
 import { dayIn, hashWithSelection, layerIdsFor, onlyNewIn, readSelection, selectionParam } from "./lib/selection.ts";
 import { setupPanel } from "./panel.ts";
 import { setupPlaceSearch } from "./place-search.ts";
@@ -174,7 +175,7 @@ function writeSelection(store: LayerStore, layers: LayerEntry[]) {
 async function pastDays(): Promise<string[]> {
   try {
     const res = await fetch("data/history/index.json", { cache: "no-cache" });
-    return res.ok ? (await res.json()).days : [];
+    return res.ok ? daysIn(await res.json()) : [];
   } catch {
     return [];
   }
@@ -283,7 +284,13 @@ async function boot() {
     last = now;
     writeSelection(store, sources);
     // The tour's layers are not the visitor's choice, nor is the view of what is new, nor anything inside an embed.
-    if (!tour.active && !embed && !store.onlyNew) localStorage.setItem(STORAGE_KEY, JSON.stringify([...store.enabled]));
+    if (!tour.active && !embed && !store.onlyNew) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...store.enabled]));
+      } catch {
+        // Storage blocked or full: the selection is just not remembered.
+      }
+    }
   });
   // A hash typed into the address bar, or Back and Forward, switches the layers too.
   window.addEventListener("hashchange", () => {
