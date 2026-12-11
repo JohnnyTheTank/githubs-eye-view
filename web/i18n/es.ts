@@ -51,6 +51,7 @@ export default {
       "Proyecto no comercial. Los datos pertenecen a los repositorios enlazados y a sus fuentes originales. Mapa base © {openfreemap}, colaboradores de {osm}.",
     "panel.footSource": "Código fuente",
     "panel.footReport": "Notificar o retirar datos",
+    "panel.footFeed": "Feed Atom",
     "panel.footGithub": "Sin vinculación con GitHub, Inc.",
     "panel.showLayers": "Mostrar capas",
     "panel.layers": "Capas",

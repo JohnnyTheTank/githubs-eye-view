@@ -18,6 +18,11 @@ curl -s https://johnnythetank.github.io/githubs-eye-view/data/usgs-earthquakes.g
 
 The fields are described in the [Data model](data-model.md).
 
+## Feeds
+
+What is new, as Atom: `https://johnnythetank.github.io/githubs-eye-view/feed/new.xml` for the OSINT layers and
+`feed/<layer id>.xml` for one layer. Subscribe in any feed reader. See [Feeds](../features/feeds.md).
+
 ## What to expect
 
 - The files are replaced once a day, and for new or changed sources with a release ([Daily workflow](../features/daily-workflow.md)). Older days are in the

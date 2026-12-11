@@ -53,6 +53,7 @@ export const en = {
     "A non-commercial project. Data belongs to the linked repositories and their upstream sources. Basemap © {openfreemap}, {osm} contributors.",
   "panel.footSource": "Source code",
   "panel.footReport": "Report or remove data",
+  "panel.footFeed": "Atom feed",
   "panel.footGithub": "Not affiliated with GitHub, Inc.",
   "panel.showLayers": "Show layers",
   "panel.layers": "Layers",

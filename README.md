@@ -53,6 +53,8 @@ Click a dot to see what it is and which repository it came from. The address bar
   sanctions, internet and outage layers together.
 - **One area across all layers:** [Only what's here](docs/features/area-filter.md) filters every layer to the visible
   part of the map; the link keeps the area.
+- **Feeds:** [Atom feeds](docs/features/feeds.md) of what is new, for the OSINT layers (`feed/new.xml`) and for every
+  layer (`feed/<layer>.xml`), for any feed reader.
 - **Provenance:** every popup links the repository the data came from.
 - **History:** a [time slider](docs/features/time-slider.md) plays through the last two weeks, and
   [daily archives](docs/features/archive.md) keep more.

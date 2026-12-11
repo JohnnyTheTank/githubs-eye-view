@@ -17,6 +17,11 @@ Automatic Identification System: radio broadcasts in which ships report position
 Showing only what lies in one rectangle of the map, the part on screen when "Only what's here" was pressed: every
 [Layer](#layer) with something there, cut down to it. See [Only what's here](features/area-filter.md).
 
+### Atom feed
+
+A static XML file that a feed reader can subscribe to: `feed/<layer>.xml` lists what is [New](#new-feature) on one
+[Layer](#layer), `feed/new.xml` what is new across the layers of the OSINT [Lens](#lens). See [Feeds](features/feeds.md).
+
 ### Bale (cotton)
 
 The pressed bundle in which ginned cotton is counted.

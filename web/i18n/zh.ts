@@ -49,6 +49,7 @@ export default {
     "panel.footData": "非商业项目。数据归所链接的各仓库及其上游来源所有。底图 © {openfreemap}、{osm} 贡献者。",
     "panel.footSource": "源代码",
     "panel.footReport": "反馈问题或申请删除数据",
+    "panel.footFeed": "Atom 订阅",
     "panel.footGithub": "与 GitHub, Inc. 无隶属关系。",
     "panel.showLayers": "显示图层",
     "panel.layers": "图层",
