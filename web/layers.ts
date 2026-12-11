@@ -141,6 +141,11 @@ export class LayerStore {
       this.pump();
       this.notify();
     }
+    return this.idle();
+  }
+
+  /** Resolves once nothing is loading any more. */
+  idle(): Promise<void> {
     if (this.active === 0 && this.queue.length === 0) return Promise.resolve();
     return new Promise((resolve) => this.idlers.push(resolve));
   }

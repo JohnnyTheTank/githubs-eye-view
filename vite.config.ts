@@ -140,6 +140,15 @@ function devCatalogue(): Catalogue {
 }
 
 /**
+ * Chrome's origin trial for WebMCP (ADR 0039): its token, registered for the site's origin, comes from the build's
+ * environment. Without one the agent tools still work where WebMCP is switched on by flag or extension.
+ */
+function originTrial(): string {
+  const token = process.env.WEBMCP_OT_TOKEN?.trim();
+  return token && /^[A-Za-z0-9+/=]+$/.test(token) ? `<meta http-equiv="origin-trial" content="${token}">\n` : "";
+}
+
+/**
  * Serves ./data at /data during development and copies it into dist/data on build,
  * so the collector output never has to live inside web/. The compact files the browser
  * uses are derived from the GeoJSON here: on request in development, as files on build.
@@ -147,7 +156,8 @@ function devCatalogue(): Catalogue {
 function dataDir(): Plugin {
   return {
     name: "githubs-eye-data",
-    transformIndexHtml: (html) => html.replaceAll("{{repos}}", repoCount()),
+    transformIndexHtml: (html) =>
+      html.replaceAll("{{repos}}", repoCount()).replace("</head>", `${originTrial()}</head>`),
     configureServer(server) {
       server.middlewares.use("/data", (req, res, next) => {
         const rel = normalize(decodeURIComponent((req.url ?? "/").split("?")[0])).replace(/^(\.\.[/\\])+/, "");

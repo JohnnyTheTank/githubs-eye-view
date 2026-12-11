@@ -75,6 +75,9 @@ jobs:
       - name: Fetch the past days
         run: npm run history
       - run: npm run build
+        env:
+          # Chrome's WebMCP origin trial (ADR 0039); empty when the repository variable is not set.
+          WEBMCP_OT_TOKEN: ${{ vars.WEBMCP_OT_TOKEN }}
       # Data grows by itself, so an overrun warns instead of holding back the daily update.
       - run: npm run size -- --warn
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
