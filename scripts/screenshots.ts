@@ -18,7 +18,7 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /** Headline laid over the link preview, which is seen without any surrounding text. */
 const OVERLAY = `
-  document.querySelectorAll(".star, .place-search, .panel, .expand, .maplibregl-ctrl-bottom-right .maplibregl-ctrl-group")
+  document.querySelectorAll(".toolbar, .panel, .expand, .maplibregl-ctrl-bottom-right .maplibregl-ctrl-group")
     .forEach((el) => { el.style.display = "none"; });
   const box = document.createElement("div");
   box.style.cssText = "position:fixed;left:64px;top:0;bottom:0;width:470px;display:flex;flex-direction:column;"
