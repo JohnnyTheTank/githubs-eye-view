@@ -21,6 +21,8 @@ export interface MapFile {
   ln?: [number, number, number[][]][];
   /** Polygons: [feature index, size, polygons of delta-encoded rings]. */
   pg?: [number, number, number[][][]][];
+  /** Indexes of the features that are new since yesterday. */
+  new?: number[];
   /** What the sizes stand for, one entry per source of the layer (a plain layer has one). */
   r?: (Range | null)[];
 }
@@ -131,6 +133,7 @@ export function encodeLayer(
   features: Feature[],
   size: number[] = sizes(features),
   ranges: (Range | null)[] = [sizeRange(features)],
+  fresh: number[] = [],
 ): MapFile {
   const c: number[] = [];
   const v: number[] = [];
@@ -159,6 +162,7 @@ export function encodeLayer(
   if (ln.length > 0) out.ln = ln;
   if (pg.length > 0) out.pg = pg;
   if (ranges.some((r) => r)) out.r = ranges;
+  if (fresh.length > 0) out.new = fresh;
   return out;
 }
 
@@ -182,11 +186,16 @@ export function randomSpot(
   return { at: [first[0] / SCALE, first[1] / SCALE], index };
 }
 
-/** Back to GeoJSON. Each feature carries `_v` (size 0..1) and `i` (index into the detail chunks). */
+/** Back to GeoJSON. Each feature carries `_v` (size 0..1), `i` (index into the detail chunks) and `n` when new. */
 export function decodeLayer(m: MapFile): { type: "FeatureCollection"; features: Feature[] } {
   const features: Feature[] = [];
+  const fresh = new Set(m.new);
   const add = (type: string, coordinates: unknown, i: number, v: number) =>
-    features.push({ type: "Feature", geometry: { type, coordinates }, properties: { _v: v / 100, i } });
+    features.push({
+      type: "Feature",
+      geometry: { type, coordinates },
+      properties: { _v: v / 100, i, ...(fresh.has(i) && { n: 1 }) },
+    });
   if (m.pt) {
     const { c, v, i } = m.pt;
     for (let k = 0; k * 2 < c.length; k++) {
