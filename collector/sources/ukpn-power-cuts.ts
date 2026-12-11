@@ -48,7 +48,7 @@ export default defineSource({
         return point(c.lng, c.lat, {
           title: `${planned ? "Planned power cut" : "Power cut"}${postcodes[0] ? ` near ${postcodes[0]}` : ""}`,
           value: customers,
-          label: customers ? `${customers} customers` : undefined,
+          label: customers ? `${customers} customer${customers === 1 ? "" : "s"}` : undefined,
           time: i.CreationDateTime ? london(i.CreationDateTime) : undefined,
           key: i.IncidentReference,
           extra: {

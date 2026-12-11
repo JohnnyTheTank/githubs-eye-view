@@ -10,7 +10,8 @@
 - **Share-alike and copyleft data:** some repositories publish under ODbL, AGPL or GPL (see the
   [Source catalogue](../sources.md)). Flight tracks derive from adsb.lol history (ODbL).
 - **Data under its publishers' own terms:** Australian fuel prices come from the state fuel price schemes, whose terms
-  govern reuse. Volcano positions in the raised-alert layer come from the Smithsonian Global Volcanism Program
+  govern reuse. The Spanish station readings are from AEMET, which asks to be named as the source; the layer's
+  description does so. Volcano positions in the raised-alert layer come from the Smithsonian Global Volcanism Program
   (_Volcanoes of the World_, v. 5.4.1, doi:10.5479/si.GVP.VOTW5-2026.5.4).
 - **AI-compiled data:** the conflict event layers for the Middle East and Sudan are compiled with AI help from news
   reports. Each event keeps its status label (confirmed, disputed, one side's claim, unverified) and a link to its first

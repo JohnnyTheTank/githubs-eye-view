@@ -109,7 +109,7 @@ export const GROUPS: Group[] = [
     "transit",
     "#ff8c42",
     "Accidents, road works, blockades and closures.",
-    "queensland-traffic france-road-events bolivia-road-conditions california-chp-incidents louisville-traffic-incidents latvia-road-conditions serbia-road-works seoul-road-incidents romania-road-events",
+    "queensland-traffic france-road-events bolivia-road-conditions california-chp-incidents louisville-traffic-incidents latvia-road-conditions serbia-road-works seoul-road-incidents romania-road-events colorado-road-alerts utah-idaho-road-events",
   ),
   g(
     "border-waits",
@@ -126,7 +126,7 @@ export const GROUPS: Group[] = [
     "hazards",
     "#ff6b3d",
     "Recent earthquakes from national and global agencies.",
-    "chile-earthquakes italy-earthquakes peru-earthquakes indonesia-felt-earthquakes phivolcs-earthquakes yellowstone-earthquakes turkiye-earthquakes spain-earthquakes taiwan-earthquakes usgs-earthquakes sismosfera-earthquakes myanmar-earthquakes",
+    "chile-earthquakes italy-earthquakes peru-earthquakes indonesia-felt-earthquakes phivolcs-earthquakes yellowstone-earthquakes turkiye-earthquakes spain-earthquakes taiwan-earthquakes usgs-earthquakes sismosfera-earthquakes myanmar-earthquakes venezuela-earthquakes japan-earthquakes",
     { km: 60, minutes: 3 },
   ),
   g(
@@ -135,7 +135,7 @@ export const GROUPS: Group[] = [
     "hazards",
     "#ff3b1f",
     "Heat sources seen from space.",
-    "mekong-fire-hotspots colombia-fire-hotspots myanmar-fire-activity riau-fire-hotspots spain-france-satellite-fires global-fire-hotspots",
+    "mekong-fire-hotspots colombia-fire-hotspots myanmar-fire-activity riau-fire-hotspots spain-france-satellite-fires global-fire-hotspots brazil-goes-hotspots",
     { km: 3, minutes: 90 },
   ),
   g(
@@ -177,7 +177,7 @@ export const GROUPS: Group[] = [
     "weather",
     "#818cf8",
     "Measured rain and temperature.",
-    "colombia-rain-stations nepal-rain-gauges sri-lanka-rain-gauges sri-lanka-weather taiwan-rain-gauges taiwan-weather-stations singapore-air-temperature nbri-rain-gauges chile-weather-stations thailand-weather-stations japan-temperatures croatia-weather-stations metar-weather-stations",
+    "colombia-rain-stations nepal-rain-gauges sri-lanka-rain-gauges sri-lanka-weather taiwan-rain-gauges taiwan-weather-stations singapore-air-temperature nbri-rain-gauges chile-weather-stations thailand-weather-stations japan-temperatures croatia-weather-stations metar-weather-stations utah-road-weather spain-weather-stations",
   ),
   g(
     "tide-gauges",
@@ -243,7 +243,7 @@ export const GROUPS: Group[] = [
     "environment",
     "#a7f3d0",
     "Pollution measured or modelled at stations and cities.",
-    "china-air-quality california-air-quality india-pm25-stations kashmir-air-quality sarajevo-air-quality egypt-air-quality fremont-air-quality kazakhstan-air-quality malaysia-air-quality taiwan-air-quality thailand-air-quality vietnam-air-quality serbia-air-quality nyc-street-air-quality croatia-air-quality",
+    "china-air-quality california-air-quality india-pm25-stations kashmir-air-quality sarajevo-air-quality egypt-air-quality fremont-air-quality kazakhstan-air-quality malaysia-air-quality taiwan-air-quality thailand-air-quality vietnam-air-quality serbia-air-quality nyc-street-air-quality croatia-air-quality korea-air-quality",
   ),
   g("pollen", "Pollen", "environment", "#fde047", "Pollen forecasts.", "france-pollen us-pollen-index"),
   g(
@@ -269,7 +269,7 @@ export const GROUPS: Group[] = [
     "energy",
     "#ffb020",
     "Current outages and planned cuts.",
-    "germany-power-outages quebec-power-outages pse-power-outages queensland-power-outages western-australia-outages bchydro-outages essential-energy-outages britain-power-cuts arizona-power-outages rocky-mountain-power-outages entergy-outages milwaukee-power-outages nova-scotia-outages xcel-colorado-outages mauritius-power-cuts ukraine-blackout-schedules cordoba-power-cuts florida-power-outages puerto-rico-power-outages california-power-outages poznan-power-outages serbia-power-cuts romania-power-cuts ukpn-power-cuts",
+    "germany-power-outages quebec-power-outages pse-power-outages queensland-power-outages western-australia-outages bchydro-outages essential-energy-outages britain-power-cuts arizona-power-outages rocky-mountain-power-outages entergy-outages milwaukee-power-outages nova-scotia-outages xcel-colorado-outages mauritius-power-cuts ukraine-blackout-schedules cordoba-power-cuts florida-power-outages puerto-rico-power-outages california-power-outages poznan-power-outages serbia-power-cuts romania-power-cuts ukpn-power-cuts dte-power-outages chattanooga-power-outages austin-power-outages",
   ),
   g(
     "ev-charging",
@@ -429,6 +429,14 @@ export const GROUPS: Group[] = [
     "taiwan-fatal-crashes toronto-serious-collisions",
   ),
   g(
+    "road-cameras",
+    "Road cameras",
+    "transit",
+    "#7de2d1",
+    "Public traffic cameras along roads.",
+    "us-road-cameras hong-kong-traffic-cameras colorado-road-cameras",
+  ),
+  g(
     "speed-cameras",
     "Speed cameras",
     "transit",
@@ -466,7 +474,7 @@ export const GROUPS: Group[] = [
     "culture",
     "#d8b4fe",
     "Films showing in the coming days.",
-    "london-cinema-screenings tokyo-cinema-screenings taipei-cinema-screenings",
+    "london-cinema-screenings tokyo-cinema-screenings taipei-cinema-screenings heartland-cinema-screenings portland-cinema-screenings",
   ),
   g(
     "groundwater",

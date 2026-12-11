@@ -74,8 +74,24 @@ export async function listDir(
   const items = await fetchJson<{ name: string; path: string; size: number; type: string }[]>(url, {
     headers: githubHeaders(),
   });
-  return items
-    .filter((i) => i.type === "file")
-    .map(({ name, path, size }) => ({ name, path, size }))
-    .sort((a, b) => a.name.localeCompare(b.name));
+  // The contents API stops at 1000 entries without saying so, which would cut off the newest dated files.
+  const files =
+    items.length < CONTENTS_LIMIT
+      ? items.filter((i) => i.type === "file").map(({ name, path, size }) => ({ name, path, size }))
+      : await listTree(repo, branch, dir);
+  return files.sort((a, b) => a.name.localeCompare(b.name));
+}
+
+const CONTENTS_LIMIT = 1000;
+
+/** The same listing through the trees API, which has no such limit for one folder. */
+async function listTree(repo: string, branch: string, dir: string) {
+  const folder = dir.replace(/^\/|\/$/g, "");
+  const url = `https://api.github.com/repos/${repo}/git/trees/${branch}:${folder}`;
+  const { tree } = await fetchJson<{ tree: { path: string; type: string; size?: number }[] }>(url, {
+    headers: githubHeaders(),
+  });
+  return tree
+    .filter((i) => i.type === "blob")
+    .map((i) => ({ name: i.path, path: folder ? `${folder}/${i.path}` : i.path, size: i.size ?? 0 }));
 }
