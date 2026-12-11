@@ -43,6 +43,8 @@ More in [Running locally](docs/topics/running-locally.md). To add a dataset, see
 
 ## Credits and licence
 
+GitHub's Eye is a non-commercial project.
+
 Code: MIT. Layer data belongs to the linked repositories and their upstream publishers. Gazetteer data from
 mledoze/countries (ODbL), US Census Bureau, OurAirports and GeoNames (CC BY 4.0). Basemap © OpenFreeMap, OpenMapTiles,
 OpenStreetMap contributors. Details in [Licences and attribution](docs/topics/licences-and-attribution.md).

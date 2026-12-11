@@ -161,7 +161,7 @@ export const GROUPS: Group[] = [
     "weather",
     "#38bdf8",
     "How full reservoirs are.",
-    "spain-reservoirs japan-dams kerala-dams taiwan-reservoirs philippines-dams colombia-reservoirs brazil-city-reservoirs united-utilities-reservoirs sbc-reservoirs brazil-reservoirs izmir-reservoirs us-lake-levels morocco-dams mauritius-reservoirs",
+    "spain-reservoirs japan-dams kerala-dams taiwan-reservoirs philippines-dams colombia-reservoirs brazil-city-reservoirs united-utilities-reservoirs sbc-reservoirs brazil-reservoirs izmir-reservoirs us-lake-levels morocco-dams mauritius-reservoirs andhra-reservoirs selangor-reservoirs thailand-reservoirs",
   ),
   g(
     "river-levels",
@@ -169,7 +169,7 @@ export const GROUPS: Group[] = [
     "weather",
     "#2dd4bf",
     "Water levels at gauges.",
-    "england-river-levels us-river-gauges fukui-river-levels nepal-river-levels kennet-river-levels amazon-river-levels rhine-water-levels dee-mersey-water-levels lake-constance-level great-lakes-water-levels india-river-gauges sri-lanka-river-gauges german-waterway-gauges uruguay-river-levels estonia-river-gauges puerto-rico-lake-levels",
+    "england-river-levels us-river-gauges fukui-river-levels nepal-river-levels kennet-river-levels amazon-river-levels rhine-water-levels dee-mersey-water-levels lake-constance-level great-lakes-water-levels india-river-gauges sri-lanka-river-gauges german-waterway-gauges uruguay-river-levels estonia-river-gauges puerto-rico-lake-levels sarawak-river-levels poland-river-gauges",
   ),
   g(
     "rain-gauges",
@@ -277,7 +277,7 @@ export const GROUPS: Group[] = [
     "energy",
     "#4ade80",
     "Charging stations, their power, prices and free plugs.",
-    "turkiye-ev-chargers us-dc-fast-charger-prices singapore-ev-chargers tesla-supercharger-prices chile-ev-chargers czech-ev-chargers india-ev-chargers",
+    "turkiye-ev-chargers us-dc-fast-charger-prices singapore-ev-chargers tesla-supercharger-prices chile-ev-chargers czech-ev-chargers india-ev-chargers switzerland-fast-chargers",
   ),
   g(
     "electricity-prices",
