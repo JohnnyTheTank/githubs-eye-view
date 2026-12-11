@@ -18,9 +18,11 @@
   the next surprise, so the visitor's own selection stays as it was.
 - **On the map:** the status line counts layers and things; with anything on, "Clear" at its end takes every layer off.
   Under it, one chip per layer that is on, in its colour. Click the name to zoom to it, × to remove it. Above 40
-  layers only the totals are shown. Removing a chip with the keyboard leaves the focus on the next chip.
+  layers only the totals are shown. Removing a chip with the keyboard leaves the focus on the next chip. The chips take
+  the height the theme list leaves free; only in a short panel do they scroll on their own, keeping at least four rows.
 - **Themes** ([ADR 0016](../adr/0016-themes-in-the-layer-panel.md)): "Show" replaces the map's layers with the theme;
-  clicking the name unfolds its layers.
+  once every layer of the theme is on, the button reads "Hide" and takes just that theme off. Clicking the name
+  unfolds its layers.
 - Each layer: checkbox (the coloured dot), name, "n×" for a [Merged layer](../GLOSSARY.md#merged-layer), feature count
   (on a past day, in What's new and in the Area filter: what the map shows), badges `loading`, `stale` and `no data`, the
   frame icon to zoom to it, and the `i` icon for description, repository, unit, licence and the [Upstream date](../GLOSSARY.md#upstream-date). A layer is
