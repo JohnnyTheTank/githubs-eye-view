@@ -5,6 +5,7 @@ import {
   detailChunks,
   encodeLayer,
   type Feature,
+  randomSpot,
   simplify,
   sizeRange,
   sizes,
@@ -111,5 +112,30 @@ describe("size range", () => {
     expect(sizeRange(points(3, 3))).toBeNull();
     expect(sizeRange([feature("Point", [1, 1])])).toBeNull();
     expect(encodeLayer(points(3, 3)).r).toBeUndefined();
+  });
+});
+
+describe("random spot", () => {
+  const file = encodeLayer([
+    feature("LineString", [
+      [10, 20],
+      [11, 21],
+    ]),
+    feature("Point", [1, 2]),
+    feature("Polygon", [
+      [
+        [30, 40],
+        [31, 40],
+        [31, 41],
+        [30, 40],
+      ],
+    ]),
+  ]);
+
+  it("finds points, lines and areas with their feature index", () => {
+    expect(randomSpot(file, () => 0)).toEqual({ at: [1, 2], index: 1 });
+    expect(randomSpot(file, () => 0.5)).toEqual({ at: [10, 20], index: 0 });
+    expect(randomSpot(file, () => 0.99)).toEqual({ at: [30, 40], index: 2 });
+    expect(randomSpot({ n: 0 })).toBeNull();
   });
 });

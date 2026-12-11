@@ -14,6 +14,7 @@ import type { Catalogue, LayerEntry } from "./lib/catalogue.ts";
 import { hashWithSelection, layerIdsFor, readSelection, selectionParam } from "./lib/selection.ts";
 import { setupPanel } from "./panel.ts";
 import { setupPopups } from "./popup.ts";
+import { setupSurprise } from "./surprise.ts";
 import { ago } from "./util.ts";
 
 const STORAGE_KEY = "githubs-eye:layers:v2";
@@ -165,7 +166,17 @@ async function boot() {
       });
     },
   });
-  setupPopups(map, store, () => setSpin(false));
+  const popups = setupPopups(map, store, () => setSpin(false));
+  setupSurprise(document.getElementById("surprise") as HTMLButtonElement, {
+    map,
+    store,
+    popups,
+    layers: sources,
+    onFly() {
+      setSpin(false);
+      if (mobile.matches) showPanel(false);
+    },
+  });
 
   for (const b of document.querySelectorAll<HTMLButtonElement>("[data-preset]")) {
     b.addEventListener("click", () => {

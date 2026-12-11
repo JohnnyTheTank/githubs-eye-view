@@ -1,6 +1,6 @@
 /** Hover label and click popup. Details are downloaded only when someone asks for them. */
 
-import type { MapGeoJSONFeature, Map as MapLibre, MapMouseEvent } from "maplibre-gl";
+import type { LngLatLike, MapGeoJSONFeature, Map as MapLibre, MapMouseEvent } from "maplibre-gl";
 import * as maplibregl from "maplibre-gl";
 import { colorOf, type LayerStore } from "./layers.ts";
 import { DETAIL_CHUNK } from "./lib/mapdata.ts";
@@ -48,7 +48,13 @@ function hitsAt(map: MapLibre, store: LayerStore, e: MapMouseEvent, pad: number)
   return hits.slice(0, 30);
 }
 
-export function setupPopups(map: MapLibre, store: LayerStore, onOpen: () => void) {
+export interface Popups {
+  /** Shows one feature's details, as if it had been clicked. */
+  open(at: LngLatLike, layer: string, index: number): void;
+  close(): void;
+}
+
+export function setupPopups(map: MapLibre, store: LayerStore, onOpen: () => void): Popups {
   const popup = new maplibregl.Popup({ closeButton: true, maxWidth: "340px", className: "eye-popup" });
 
   function render(hits: Hit[], at: number) {
@@ -100,16 +106,23 @@ export function setupPopups(map: MapLibre, store: LayerStore, onOpen: () => void
       });
   }
 
+  const open = (at: LngLatLike, hits: Hit[]) => {
+    onOpen();
+    popup.setLngLat(at).addTo(map);
+    render(hits, 0);
+  };
+  const controls: Popups = {
+    open: (at, layer, index) => open(at, [{ layer, index }]),
+    close: () => void popup.remove(),
+  };
+
   map.on("click", (e) => {
     const hits = hitsAt(map, store, e, 5);
-    if (hits.length === 0) return;
-    onOpen();
-    popup.setLngLat(e.lngLat).addTo(map);
-    render(hits, 0);
+    if (hits.length > 0) open(e.lngLat, hits);
   });
 
   // Hover label: layer name only, so nothing has to be downloaded. Touch devices have no hover.
-  if (!window.matchMedia("(hover: hover)").matches) return;
+  if (!window.matchMedia("(hover: hover)").matches) return controls;
   const tip = document.getElementById("tip")!;
   let last: MapMouseEvent | undefined;
   let queued = false;
@@ -136,4 +149,5 @@ export function setupPopups(map: MapLibre, store: LayerStore, onOpen: () => void
   map.on("mouseout", () => {
     tip.hidden = true;
   });
+  return controls;
 }
