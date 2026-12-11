@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { LayerEntry } from "../web/lib/catalogue.ts";
-import { hashWithSelection, onlyNewIn, readSelection, selectionParam } from "../web/lib/selection.ts";
+import { dayIn, hashWithSelection, onlyNewIn, readSelection, selectionParam } from "../web/lib/selection.ts";
 
 const layer = (id: string, theme: string, count = 1, sources = [id]): LayerEntry =>
   ({ id, theme, count, sources: sources.map((x) => ({ id: x })) }) as unknown as LayerEntry;
@@ -58,5 +58,17 @@ describe("only what is new", () => {
 
   it("is dropped from the hash with the rest of the selection", () => {
     expect(hashWithSelection("#view=1/2/3&layers=a&new=1", "theme=ships")).toBe("#view=1/2/3&theme=ships");
+  });
+});
+
+describe("a past day", () => {
+  it("is read from the link when it looks like a date", () => {
+    expect(dayIn(new URLSearchParams("layers=a&day=2026-12-01"))).toBe("2026-12-01");
+    expect(dayIn(new URLSearchParams("day=../secret"))).toBeUndefined();
+    expect(dayIn(new URLSearchParams("layers=a"))).toBeUndefined();
+  });
+
+  it("is dropped from the hash with the rest of the selection", () => {
+    expect(hashWithSelection("#view=1/2/3&layers=a&day=2026-12-01", "layers=b")).toBe("#view=1/2/3&layers=b");
   });
 });

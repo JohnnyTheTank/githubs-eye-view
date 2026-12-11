@@ -31,7 +31,7 @@ export function setupTour(
   const back = find<HTMLButtonElement>("[data-tour=back]");
   const next = find<HTMLButtonElement>("[data-tour=next]");
   /** The visitor's own layers, to be put back at the end; undefined while no tour runs. */
-  let before: { layers: string[]; onlyNew: boolean } | undefined;
+  let before: { layers: string[]; onlyNew: boolean; day?: string } | undefined;
   let at = 0;
 
   function go(step: number) {
@@ -55,11 +55,13 @@ export function setupTour(
     document.body.classList.remove("touring");
     popups.close();
     store.only(own.layers);
+    void store.setDay(own.day);
     store.setOnlyNew(own.onlyNew);
   }
 
   button.addEventListener("click", () => {
-    before ??= { layers: [...store.enabled], onlyNew: store.onlyNew };
+    before ??= { layers: [...store.enabled], onlyNew: store.onlyNew, day: store.day };
+    void store.setDay(undefined);
     card.hidden = false;
     document.body.classList.add("touring");
     onStart();

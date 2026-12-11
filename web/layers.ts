@@ -195,7 +195,9 @@ export class LayerStore {
       else this.draw(s, file);
     } catch (e) {
       console.warn(`could not load ${id}`, e);
-      this.remove(id);
+      // A layer already on the map stays chosen; it just shows nothing until it can be loaded.
+      if (this.loaded.has(id) && this.enabled.has(id)) this.update(s, { n: 0 });
+      else this.remove(id);
     }
   }
 

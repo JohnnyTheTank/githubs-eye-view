@@ -5,7 +5,7 @@
 import type { LayerEntry } from "./catalogue.ts";
 
 /** Hash and query keys that carry a selection. */
-const KEYS = ["theme", "layers", "new"] as const;
+const KEYS = ["theme", "layers", "new", "day"] as const;
 
 /** Links and remembered selections may name a source that is now part of a merged layer. */
 export function layerIdsFor(ids: string[], layers: LayerEntry[]): string[] {
@@ -16,6 +16,12 @@ export function layerIdsFor(ids: string[], layers: LayerEntry[]): string[] {
 /** Whether the link asks for new features only. */
 export function onlyNewIn(params: URLSearchParams): boolean {
   return params.get("new") === "1";
+}
+
+/** The past day a link asks for, if any. */
+export function dayIn(params: URLSearchParams): string | undefined {
+  const day = params.get("day");
+  return day && /^\d{4}-\d{2}-\d{2}$/.test(day) ? day : undefined;
 }
 
 /** The selection a set of URL parameters names, or null when it names none. */

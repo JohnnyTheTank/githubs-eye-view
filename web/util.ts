@@ -22,3 +22,8 @@ export function safeUrl(u: unknown): string | undefined {
     return undefined;
   }
 }
+
+/** "3 Dec" for 2026-12-03. */
+export function dayLabel(day: string): string {
+  return new Date(`${day}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+}

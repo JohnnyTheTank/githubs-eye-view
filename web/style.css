@@ -584,6 +584,46 @@ a:hover {
   color: var(--accent);
 }
 
+/* ---------- time slider ---------- */
+.timeline {
+  position: absolute;
+  /* Between the panel and the map controls. */
+  left: 390px;
+  right: 56px;
+  bottom: 34px;
+  z-index: 2;
+  max-width: 520px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 16px 6px 8px;
+  background: rgba(10, 15, 25, 0.92);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+.timeline[hidden] {
+  display: none;
+}
+.panel.hidden ~ .timeline {
+  left: 200px;
+}
+.timeline input {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--accent);
+}
+.timeline-date {
+  min-width: 4.5em;
+  font-family: var(--mono);
+  font-size: 12px;
+  text-align: right;
+}
+.embed .timeline,
+.touring .timeline {
+  display: none;
+}
+
 /* ---------- sharing and embed mode ---------- */
 .share-extra {
   display: flex;
@@ -835,6 +875,16 @@ a:hover {
 }
 
 @media (max-width: 700px) {
+  .timeline,
+  .panel.hidden ~ .timeline {
+    left: 10px;
+    right: 56px;
+    bottom: calc(92px + env(safe-area-inset-bottom));
+  }
+  /* The open panel covers the place of the slider. */
+  .panel:not(.hidden) ~ .timeline {
+    display: none;
+  }
   .tour {
     left: 10px;
     right: 10px;

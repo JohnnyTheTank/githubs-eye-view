@@ -12,11 +12,12 @@ import { FEATURED } from "./config.ts";
 import { LayerStore } from "./layers.ts";
 import type { Catalogue, LayerEntry } from "./lib/catalogue.ts";
 import { fullViewUrl, isEmbed } from "./lib/embed.ts";
-import { hashWithSelection, layerIdsFor, onlyNewIn, readSelection, selectionParam } from "./lib/selection.ts";
+import { dayIn, hashWithSelection, layerIdsFor, onlyNewIn, readSelection, selectionParam } from "./lib/selection.ts";
 import { setupPanel } from "./panel.ts";
 import { setupPopups } from "./popup.ts";
 import { setupShare } from "./share.ts";
 import { setupSurprise } from "./surprise.ts";
+import { setupTimeline } from "./timeline.ts";
 import { setupTour } from "./tour.ts";
 import { ago } from "./util.ts";
 
@@ -160,11 +161,23 @@ function initialLayers(layers: LayerEntry[]): { ids: string[]; fromUrl: boolean 
 
 /** Writes the selection into the hash, next to the camera, and drops the query of older links. */
 function writeSelection(store: LayerStore, layers: LayerEntry[]) {
-  const hash = hashWithSelection(location.hash, selectionParam(store.enabled, layers, store.onlyNew));
+  const day = store.day ? `&day=${store.day}` : "";
+  const hash = hashWithSelection(location.hash, `${selectionParam(store.enabled, layers, store.onlyNew)}${day}`);
   history.replaceState(history.state, "", `${location.pathname}${embed ? "?embed=1" : ""}${hash}`);
 }
 
+/** The past days the site has; none on a site without an archive yet. */
+async function pastDays(): Promise<string[]> {
+  try {
+    const res = await fetch("data/history/index.json", { cache: "no-cache" });
+    return res.ok ? (await res.json()).days : [];
+  } catch {
+    return [];
+  }
+}
+
 async function boot() {
+  const history = pastDays();
   const res = await fetch("data/layers.json", { cache: "no-cache" });
   const catalogue: Catalogue = await res.json();
   const sources = catalogue.layers;
@@ -190,6 +203,8 @@ async function boot() {
     },
   });
   const popups = setupPopups(map, store, () => setSpin(false));
+  const days = await history;
+  const timeline = setupTimeline(document.getElementById("timeline")!, store, days, () => setSpin(false));
   setupSurprise(document.getElementById("surprise") as HTMLButtonElement, {
     map,
     store,
@@ -208,6 +223,7 @@ async function boot() {
     layers: sources,
     narrow: () => mobile.matches,
     onStart() {
+      timeline.stop();
       setSpin(false);
       if (mobile.matches) showPanel(false);
     },
@@ -234,13 +250,22 @@ async function boot() {
 
   const initial = initialLayers(sources);
   store.setOnlyNew(initial.fromUrl && onlyNewIn(urlParams(sources)));
+  // A day that has left the two weeks shows the latest data instead.
+  const wanted = initial.fromUrl ? dayIn(urlParams(sources)) : undefined;
+  if (wanted && days.includes(wanted)) void store.setDay(wanted);
   store.set(initial.ids, true);
   writeSelection(store, sources);
   // From now on the URL follows every change, and so does the remembered selection; a shared link is only
   // remembered once the visitor changes it.
-  const state = () => `${[...store.enabled].sort().join(",")}${store.onlyNew ? " new" : ""}`;
+  const stateOf = (ids: string[], onlyNew: boolean, day?: string) =>
+    `${ids.sort().join(",")}${onlyNew ? " new" : ""} ${day ?? ""}`;
+  const state = () => stateOf([...store.enabled], store.onlyNew, store.day);
   let last = state();
+  let shownDay = store.day;
   store.onChange(() => {
+    // An open popup belongs to the day it was opened on.
+    if (store.day !== shownDay) popups.close();
+    shownDay = store.day;
     whatsNew.setAttribute("aria-pressed", String(store.onlyNew));
     const now = state();
     if (now === last) return;
@@ -255,9 +280,12 @@ async function boot() {
     const ids = readSelection(params, sources);
     if (!ids) return;
     const onlyNew = onlyNewIn(params);
-    if (`${ids.slice().sort().join(",")}${onlyNew ? " new" : ""}` === state()) return;
+    const wanted = dayIn(params);
+    const day = wanted && days.includes(wanted) ? wanted : undefined;
+    if (stateOf([...ids], onlyNew, day) === state()) return;
     store.only(ids);
     store.setOnlyNew(onlyNew);
+    void store.setDay(day);
   });
   queueSpin();
 }

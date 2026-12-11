@@ -3,21 +3,23 @@
 import type { LngLatLike, MapGeoJSONFeature, Map as MapLibre, MapMouseEvent } from "maplibre-gl";
 import * as maplibregl from "maplibre-gl";
 import { colorOf, type LayerStore } from "./layers.ts";
-import { DETAIL_CHUNK } from "./lib/mapdata.ts";
-import { ago, esc, safeUrl } from "./util.ts";
+import { DETAIL_CHUNK, dataRoot } from "./lib/mapdata.ts";
+import { ago, dayLabel, esc, safeUrl } from "./util.ts";
 
 interface Hit {
   layer: string;
   index: number;
+  /** The past day that was on the map when this was picked. */
+  day?: string;
 }
 
 const chunks = new Map<string, Promise<Record<string, any>[]>>();
 
 function details(hit: Hit): Promise<Record<string, any>> {
-  const key = `${hit.layer}/${Math.floor(hit.index / DETAIL_CHUNK)}`;
+  const key = `${dataRoot(hit.day)}/details/${hit.layer}/${Math.floor(hit.index / DETAIL_CHUNK)}.json`;
   let chunk = chunks.get(key);
   if (!chunk) {
-    chunk = fetch(`data/details/${key}.json`).then((r) => {
+    chunk = fetch(key).then((r) => {
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return r.json();
     });
@@ -40,7 +42,7 @@ function hitsAt(map: MapLibre, store: LayerStore, e: MapMouseEvent, pad: number)
   const seen = new Set<string>();
   const hits: Hit[] = [];
   for (const f of found) {
-    const hit = { layer: String(f.source), index: Number(f.properties.i) };
+    const hit = { layer: String(f.source), index: Number(f.properties.i), day: store.day };
     const key = `${hit.layer}#${hit.index}`;
     if (!seen.has(key)) hits.push(hit);
     seen.add(key);
@@ -95,6 +97,7 @@ export function setupPopups(map: MapLibre, store: LayerStore, onOpen: () => void
           ${value ? `<div class="pop-val">${value}</div>` : ""}
           ${merged ? `<div class="pop-time">${esc(from.name)}</div>` : ""}
           ${p.time ? `<div class="pop-time">${esc(ago(String(p.time)))}</div>` : ""}
+          ${hit.day ? `<div class="pop-time">as of ${esc(dayLabel(hit.day))}</div>` : ""}
           ${rows ? `<table>${rows}</table>` : ""}
           <div class="pop-links">
             ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">Details ↗</a>` : ""}
@@ -112,7 +115,7 @@ export function setupPopups(map: MapLibre, store: LayerStore, onOpen: () => void
     render(hits, 0);
   };
   const controls: Popups = {
-    open: (at, layer, index) => open(at, [{ layer, index }]),
+    open: (at, layer, index) => open(at, [{ layer, index, day: store.day }]),
     close: () => void popup.remove(),
   };
 
