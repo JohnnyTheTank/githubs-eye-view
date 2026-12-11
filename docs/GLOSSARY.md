@@ -507,6 +507,12 @@ The language of the [Globe](#globe)'s own texts: buttons, the [Layer panel](#lay
 descriptions of single [Sources](#source) stay as their collectors write them, in English. Each language has a
 _message catalogue_ in `web/i18n/`. See [Languages](features/languages.md).
 
+### Unusual today
+
+The section of the [Layer panel](#layer-panel) that lists the [Layers](#layer) whose feature count, or mean `value`, is a
+clear outlier against the median of the past days of the [Data archive](#data-archive). Found at build time into
+`data/unusual.json`. See [Unusual today](features/unusual-today.md) and [ADR 0044](adr/0044-unusual-today.md).
+
 ### Upstream date
 
 When the files a [Source](#source) reads last changed in its repository, stored as `upstreamAt` in the

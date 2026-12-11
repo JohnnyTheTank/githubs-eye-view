@@ -104,6 +104,15 @@ export const en = {
   "time.latest": "Latest",
   "time.play": "Play the past days",
   "time.pause": "Pause",
+  // unusual today
+  "unusual.title": "Unusual today",
+  "unusual.tip": "Compared with the last {days} days",
+  "unusual.countUp": "{factor}× as many things as usual",
+  "unusual.countDown": "Only {percent} of the usual number of things",
+  "unusual.valueUp": "Values {factor}× higher than usual",
+  "unusual.valueDown": "Values only {percent} of the usual",
+  "unusual.detail": "{today} today, usually {typical}",
+  "unusual.show": "Show {name} on the map",
   // tour
   "tour.label": "Guided tour",
   "tour.title": "Guided tour",

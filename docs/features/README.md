@@ -14,6 +14,7 @@
 | [What's new](whats-new.md)              | Only what appeared since yesterday                       |
 | [Time slider](time-slider.md)           | Step or play through the last two weeks                  |
 | [Data archive](archive.md)              | Every day's data, and two weeks of it on the site        |
+| [Unusual today](unusual-today.md)       | Layers that stand out from the past two weeks            |
 | [Guided tour](tour.md)                  | Nine stops, on the first visit or by button              |
 | [Colour scheme](colour-scheme.md)       | Automatic, light or dark, from the toolbar               |
 | [Languages](languages.md)               | The interface in eight languages                         |
