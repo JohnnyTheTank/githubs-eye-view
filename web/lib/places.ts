@@ -1,4 +1,4 @@
-/** Place search through Photon (ADR 0033): the request, and what comes back as list entries. */
+/** Place search through Photon (ADR 0034): the request, and what comes back as list entries. */
 
 export const PHOTON = "https://photon.komoot.io/api/";
 

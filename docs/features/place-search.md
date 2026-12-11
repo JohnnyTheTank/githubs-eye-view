@@ -11,6 +11,6 @@ the [Globe](../GLOSSARY.md#globe) flies there and stops [spinning](idle-spin.md)
 - Not shown in [Embed mode](embed.md).
 
 **Data:** [Photon](https://photon.komoot.io) over OpenStreetMap, asked in English. What is typed goes to
-photon.komoot.io ([ADR 0033](../adr/0033-place-search-through-photon.md)); the list credits Photon and OpenStreetMap.
+photon.komoot.io ([ADR 0034](../adr/0034-place-search-through-photon.md)); the list credits Photon and OpenStreetMap.
 
 **Code:** `web/place-search.ts` (field and list), `web/lib/places.ts` (request and answer).

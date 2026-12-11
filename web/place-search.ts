@@ -1,4 +1,4 @@
-/** The place search under the star button (docs/features/place-search.md, ADR 0033). */
+/** The place search under the star button (docs/features/place-search.md, ADR 0034). */
 import type { Map as MapLibre } from "maplibre-gl";
 import { type Place, parsePhoton, photonUrl } from "./lib/places.ts";
 import { esc } from "./util.ts";

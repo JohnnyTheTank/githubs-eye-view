@@ -133,7 +133,7 @@ More in [Running locally](docs/topics/running-locally.md).
   ([ADR 0018](docs/adr/0018-use-unless-forbidden-in-writing.md)). Many repositories name no licence; those are shown
   with attribution.
 - The place search sends what you type to [Photon](https://photon.komoot.io) (OpenStreetMap data); nothing else leaves
-  the page apart from map tiles ([ADR 0033](docs/adr/0033-place-search-through-photon.md)).
+  the page apart from map tiles ([ADR 0034](docs/adr/0034-place-search-through-photon.md)).
 - **Want something gone?** [Open a removal request](https://github.com/JohnnyTheTank/githubs-eye-view/issues/new?template=remove-data.yml)
   (public, so please without personal data).
 
@@ -158,6 +158,7 @@ GitHub, Inc.**
 - [Features](docs/features/README.md)
 - [Topics](docs/topics/README.md), including [performance](docs/topics/performance.md)
 - [Contributing](CONTRIBUTING.md)
+- [Security policy](SECURITY.md)
 
 ## Credits and licence
 
