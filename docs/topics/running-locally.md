@@ -1,0 +1,21 @@
+# Running locally
+
+Requirements: Node 22+, npm, optionally the GitHub CLI (`gh`) for a token.
+
+```bash
+npm install
+GITHUB_TOKEN=$(gh auth token) npm run collect   # fills data/ (takes a few minutes)
+npm run dev                                       # http://localhost:5173
+```
+
+Other commands:
+
+| Command                          | What it does                                              |
+| -------------------------------- | --------------------------------------------------------- |
+| `npm run collect -- --only <id>` | Runs one source                                           |
+| `npm run docs:sources`           | Regenerates [docs/sources.md](../sources.md)              |
+| `npm run gazetteer`              | Rebuilds the [Gazetteer](../GLOSSARY.md#gazetteer) tables |
+| `npm test`                       | Unit tests (Vitest)                                       |
+| `npm run typecheck`              | TypeScript check                                          |
+| `npm run lint`                   | Biome                                                     |
+| `npm run build`                  | Production build into `dist/` (includes `data/`)          |

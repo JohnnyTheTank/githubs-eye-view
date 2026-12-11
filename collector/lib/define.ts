@@ -1,0 +1,117 @@
+import type { Gazetteer } from "./gazetteer.ts";
+
+export type Category = "nature" | "infrastructure" | "society";
+
+/** How the web app draws a layer. */
+export type LayerStyle = "point" | "heat" | "line" | "fill";
+
+export interface GeoFeature {
+  type: "Feature";
+  geometry:
+    | { type: "Point"; coordinates: [number, number] }
+    | { type: "LineString"; coordinates: [number, number][] }
+    | { type: "MultiLineString"; coordinates: [number, number][][] }
+    | { type: "Polygon"; coordinates: [number, number][][] }
+    | { type: "MultiPolygon"; coordinates: [number, number][][][] };
+  properties: FeatureProps;
+}
+
+/**
+ * Unified properties. `title` is shown as the popup heading. `value` (number) drives the
+ * marker size; `label` is a short text version of it. Everything in `extra` is listed in the popup.
+ */
+export interface FeatureProps {
+  title: string;
+  value?: number;
+  label?: string;
+  time?: string;
+  url?: string;
+  extra?: Record<string, string | number | boolean | null>;
+}
+
+export interface SourceContext {
+  /** https://raw.githubusercontent.com/{repo}/{branch}/{path} */
+  raw(repo: string, branch: string, path: string): string;
+  text(url: string, opts?: FetchOpts): Promise<string>;
+  json<T = any>(url: string, opts?: FetchOpts): Promise<T>;
+  bytes(url: string, opts?: FetchOpts): Promise<Uint8Array>;
+  /** Lists a directory of a repo via the GitHub contents API (names sorted ascending). */
+  listDir(repo: string, branch: string, dir: string): Promise<{ name: string; path: string; size: number }[]>;
+  gaz: Gazetteer;
+}
+
+export interface FetchOpts {
+  /** Abort when the body is larger than this (bytes). Default 80 MB. */
+  maxBytes?: number;
+  timeoutMs?: number;
+  headers?: Record<string, string>;
+}
+
+export interface SourceDef {
+  /** kebab-case, unique, also the file name in data/ */
+  id: string;
+  name: string;
+  /** owner/repo on GitHub */
+  repo: string;
+  category: Category;
+  /** One sentence, English, shown in the sidebar. */
+  description: string;
+  style?: LayerStyle;
+  /** Hex colour; picked from the category palette when omitted. */
+  color?: string;
+  /** Short note on what the value means, e.g. "magnitude" or "€/kWh". */
+  unit?: string;
+  license?: string;
+  collect(ctx: SourceContext): Promise<GeoFeature[]>;
+}
+
+export function defineSource(def: SourceDef): SourceDef {
+  return def;
+}
+
+export function isNum(n: unknown): n is number {
+  return typeof n === "number" && Number.isFinite(n);
+}
+
+/** Parses numbers like "12,5", " 3.4 ", 7. Returns undefined for anything else. */
+export function num(v: unknown): number | undefined {
+  if (isNum(v)) return v;
+  if (typeof v !== "string") return undefined;
+  const s = v.trim().replace(",", ".");
+  if (s === "") return undefined;
+  const n = Number(s);
+  return Number.isFinite(n) ? n : undefined;
+}
+
+export function validLonLat(lon: unknown, lat: unknown): [number, number] | undefined {
+  const x = num(lon);
+  const y = num(lat);
+  if (x === undefined || y === undefined) return undefined;
+  if (x < -180 || x > 180 || y < -90 || y > 90) return undefined;
+  if (x === 0 && y === 0) return undefined;
+  return [x, y];
+}
+
+/** Point feature; returns undefined when the coordinates are invalid. */
+export function point(lon: unknown, lat: unknown, props: FeatureProps): GeoFeature | undefined {
+  const c = validLonLat(lon, lat);
+  if (!c) return undefined;
+  return { type: "Feature", geometry: { type: "Point", coordinates: c }, properties: props };
+}
+
+/** Removes undefined entries (from point()) so sources can `.map(...)` and pass the result straight back. */
+export function compact<T>(xs: (T | undefined | null)[]): T[] {
+  return xs.filter((x): x is T => x != null);
+}
+
+/** Picks primitive fields from a record for the popup, skipping empty and very long values. */
+export function pick(obj: Record<string, unknown>, keys: string[]): Record<string, string | number | boolean | null> {
+  const out: Record<string, string | number | boolean | null> = {};
+  for (const k of keys) {
+    const v = obj[k];
+    if (v === undefined || v === null || v === "") continue;
+    if (typeof v === "string") out[k] = v.length > 200 ? `${v.slice(0, 197)}…` : v;
+    else if (typeof v === "number" || typeof v === "boolean") out[k] = v;
+  }
+  return out;
+}

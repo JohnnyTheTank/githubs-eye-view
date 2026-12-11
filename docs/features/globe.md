@@ -1,0 +1,21 @@
+# Globe
+
+**What:** the web app (`web/`): a MapLibre GL map in globe projection on the OpenFreeMap dark basemap with an atmosphere
+([ADR 0003](../adr/0003-maplibre-globe-and-openfreemap.md)).
+
+**Rendering per [Style](../GLOSSARY.md#style)**
+
+- `point`: a blurred halo and a solid core. Size grows with zoom and with the [Normalised value](../GLOSSARY.md#normalised-value).
+  Layers with more than 1 500 points use smaller, fainter dots.
+- `heat`: heatmap in the layer colour, fading to white at the densest spots.
+- `line`: rounded lines in the layer colour (LineStrings in any layer are drawn this way).
+- `fill`: translucent polygons with an outline; opacity grows with the value.
+
+**Details**
+
+- The basemap's non-place labels are hidden and place labels dimmed so the data stands out.
+- The camera is kept in the URL (`#view=zoom/lat/lon`), so links reproduce the view.
+- Map padding keeps the globe centred in the space next to the [Layer panel](layer-panel.md).
+- Layers load lazily ([ADR 0012](../adr/0012-lazy-layer-loading.md)).
+
+**Code:** `web/main.ts`, `web/style.css`, `web/config.ts`.

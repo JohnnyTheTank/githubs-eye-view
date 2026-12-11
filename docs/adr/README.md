@@ -1,0 +1,20 @@
+# Architecture Decision Records
+
+Each ADR records one decision: the context, what we decided and what follows from it. Terms are defined in the
+[Glossary](../GLOSSARY.md). New decisions get the next number; superseded ADRs stay and link to their successor.
+
+| #                                                    | Decision                                                 | Status   |
+| ---------------------------------------------------- | -------------------------------------------------------- | -------- |
+| [0001](0001-git-scraping-repositories-as-sources.md) | Use git-scraping repositories on GitHub as data sources  | Accepted |
+| [0002](0002-daily-collection-in-github-actions.md)   | Collect daily in GitHub Actions and commit the result    | Accepted |
+| [0003](0003-maplibre-globe-and-openfreemap.md)       | MapLibre GL globe with the OpenFreeMap dark basemap      | Accepted |
+| [0004](0004-one-file-per-source.md)                  | One TypeScript file per source, discovered automatically | Accepted |
+| [0005](0005-gazetteer-from-open-datasets.md)         | Build our own gazetteer from open datasets               | Accepted |
+| [0006](0006-feature-cap-and-rounding.md)             | Cap features per layer and round coordinates             | Accepted |
+| [0007](0007-failure-isolation.md)                    | Isolate failures per source and keep stale data          | Accepted |
+| [0008](0008-privacy.md)                              | No private individuals on the map                        | Accepted |
+| [0009](0009-github-pages-hosting.md)                 | Host on GitHub Pages                                     | Accepted |
+| [0010](0010-stack.md)                                | TypeScript, Vite, Vitest and Biome                       | Accepted |
+| [0011](0011-regions-as-points.md)                    | Show region-level data as region points                  | Accepted |
+| [0012](0012-lazy-layer-loading.md)                   | Load layers lazily in the browser                        | Accepted |
+| [0013](0013-leave-out-implausible-data.md)           | Leave out data that looks implausible                    | Accepted |

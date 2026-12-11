@@ -1,0 +1,81 @@
+import type { FetchOpts } from "./define.ts";
+
+const UA = "githubs-eye-collector (+https://github.com/JohnnyTheTank/githubs-eye)";
+
+export function rawUrl(repo: string, branch: string, path: string): string {
+  const p = path.split("/").map(encodeURIComponent).join("/");
+  return `https://raw.githubusercontent.com/${repo}/${branch}/${p}`;
+}
+
+async function fetchWithRetry(url: string, opts: FetchOpts = {}, attempts = 3): Promise<Response> {
+  let lastErr: unknown;
+  for (let i = 0; i < attempts; i++) {
+    try {
+      const res = await fetch(url, {
+        headers: { "user-agent": UA, ...opts.headers },
+        signal: AbortSignal.timeout(opts.timeoutMs ?? 60_000),
+      });
+      if (res.ok) return res;
+      // 4xx other than 429 will not get better on retry.
+      if (res.status !== 429 && res.status < 500) throw new HttpError(url, res.status);
+      lastErr = new HttpError(url, res.status);
+    } catch (e) {
+      if (e instanceof HttpError && e.status !== 429 && e.status < 500) throw e;
+      lastErr = e;
+    }
+    await new Promise((r) => setTimeout(r, 1000 * 2 ** i));
+  }
+  throw lastErr;
+}
+
+export class HttpError extends Error {
+  constructor(
+    public url: string,
+    public status: number,
+  ) {
+    super(`HTTP ${status} for ${url}`);
+  }
+}
+
+export async function fetchBytes(url: string, opts: FetchOpts = {}): Promise<Uint8Array> {
+  const res = await fetchWithRetry(url, opts);
+  const max = opts.maxBytes ?? 80 * 1024 * 1024;
+  const len = Number(res.headers.get("content-length") ?? 0);
+  if (len > max) throw new Error(`${url} is ${len} bytes, over the ${max} limit`);
+  const buf = new Uint8Array(await res.arrayBuffer());
+  if (buf.byteLength > max) throw new Error(`${url} is ${buf.byteLength} bytes, over the ${max} limit`);
+  return buf;
+}
+
+export async function fetchText(url: string, opts: FetchOpts = {}): Promise<string> {
+  return new TextDecoder().decode(await fetchBytes(url, opts));
+}
+
+export async function fetchJson<T = any>(url: string, opts: FetchOpts = {}): Promise<T> {
+  const text = await fetchText(url, opts);
+  // Some files start with a UTF-8 BOM.
+  return JSON.parse(text.replace(/^﻿/, "")) as T;
+}
+
+function githubHeaders(): Record<string, string> {
+  const token = process.env.GITHUB_TOKEN ?? process.env.GH_TOKEN;
+  return {
+    accept: "application/vnd.github+json",
+    ...(token ? { authorization: `Bearer ${token}` } : {}),
+  };
+}
+
+export async function listDir(
+  repo: string,
+  branch: string,
+  dir: string,
+): Promise<{ name: string; path: string; size: number }[]> {
+  const url = `https://api.github.com/repos/${repo}/contents/${dir.replace(/^\/|\/$/g, "")}?ref=${branch}`;
+  const items = await fetchJson<{ name: string; path: string; size: number; type: string }[]>(url, {
+    headers: githubHeaders(),
+  });
+  return items
+    .filter((i) => i.type === "file")
+    .map(({ name, path, size }) => ({ name, path, size }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+}

@@ -1,0 +1,16 @@
+# Licences and attribution
+
+- **Code** in this repository: MIT (see `LICENSE`).
+- **Layer data** belongs to the source repositories and their upstream publishers. Each layer links to its repository in
+  the [Layer panel](../features/layer-panel.md) and in popups; the [Source catalogue](../sources.md) lists each repository's
+  licence as reported by GitHub. "unspecified" means the repository has no licence file: we show its data with attribution
+  and remove it on request.
+- **Non-commercial data:** the wastewater layers use WastewaterSCAN data, published under CC BY-NC 4.0. Do not use them
+  commercially.
+- **Share-alike and copyleft data:** some repositories publish under ODbL or AGPL (see the [Source catalogue](../sources.md)).
+- **Gazetteer:** countries from [mledoze/countries](https://github.com/mledoze/countries) (ODbL 1.0); US counties from the
+  US Census Bureau Gazetteer (public domain); airports from [OurAirports](https://ourairports.com/data/) (public domain);
+  cities from [GeoNames](https://www.geonames.org/) (CC BY 4.0).
+- **Basemap:** [OpenFreeMap](https://openfreemap.org), © [OpenMapTiles](https://www.openmaptiles.org/),
+  © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors. Shown in the map's attribution control.
+- **Name:** "GitHub's Eye" is an independent project and is not affiliated with or endorsed by GitHub, Inc.

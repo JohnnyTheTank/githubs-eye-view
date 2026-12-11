@@ -1,0 +1,40 @@
+{
+  "name": "githubs-eye",
+  "version": "0.1.0",
+  "private": true,
+  "description": "GitHub's Eye: a world map of 100+ daily-updated open-data repositories on GitHub. Not affiliated with GitHub.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Jonathan Hornung",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "collect": "tsx collector/run.ts",
+    "gazetteer": "tsx collector/gazetteer/build.ts",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "test": "vitest run",
+    "docs:sources": "tsx collector/docs-sources.ts"
+  },
+  "dependencies": {
+    "maplibre-gl": "^6.22.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "@types/node": "^26.6.12",
+    "@types/papaparse": "^5.5.2",
+    "fast-xml-parser": "^5.12.1",
+    "fflate": "^0.8.2",
+    "papaparse": "^5.7.1",
+    "satellite.js": "^7.2.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

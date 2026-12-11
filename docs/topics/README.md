@@ -1,0 +1,10 @@
+# Topics
+
+| Topic                                                   | For whom                                   |
+| ------------------------------------------------------- | ------------------------------------------ |
+| [Adding a source](adding-a-source.md)                   | Anyone adding a dataset                    |
+| [Data model](data-model.md)                             | Anyone reading `data/` or writing a source |
+| [Geocoding](geocoding.md)                               | Sources that only have names or codes      |
+| [Licences and attribution](licences-and-attribution.md) | Anyone publishing or reusing the map       |
+| [Running locally](running-locally.md)                   | Developers                                 |
+| [Troubleshooting sources](troubleshooting-sources.md)   | When a layer is stale or empty             |

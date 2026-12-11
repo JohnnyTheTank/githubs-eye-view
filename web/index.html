@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GitHub's Eye: the world through 100+ open-data repositories</title>
+    <meta
+      name="description"
+      content="A live globe of more than a hundred GitHub repositories that scrape the world every day: bears in Japan, broken ice-cream machines, GPS jamming, icebergs, power outages and more."
+    />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='44' fill='%230b0f17' stroke='%2339d0ff' stroke-width='6'/><circle cx='50' cy='50' r='16' fill='%2339d0ff'/></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="map"></div>
+
+    <aside id="panel" class="panel">
+      <header class="brand">
+        <div class="brand-row">
+          <span class="eye" aria-hidden="true"></span>
+          <h1>GitHub's&nbsp;Eye</h1>
+          <button type="button" id="collapse" class="icon-btn" title="Hide panel" aria-label="Hide panel">‹</button>
+        </div>
+        <p class="tagline">
+          The world as seen by <strong id="repo-count">100+</strong> GitHub repositories that scrape it every day.
+        </p>
+        <p class="meta" id="updated">Loading…</p>
+      </header>
+
+      <div class="controls">
+        <input id="search" type="search" placeholder="Filter layers: bears, outage, price…" autocomplete="off" />
+        <div class="btn-row">
+          <button type="button" data-preset="featured" class="chip">Highlights</button>
+          <button type="button" data-preset="all" class="chip">All</button>
+          <button type="button" data-preset="none" class="chip">None</button>
+          <button type="button" id="spin" class="chip" aria-pressed="true">Spin ⟳</button>
+        </div>
+      </div>
+
+      <div id="categories" class="categories"></div>
+
+      <footer class="foot">
+        <p id="stats" class="stats"></p>
+        <p>
+          Data belongs to the linked repositories and their upstream sources. Basemap ©
+          <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>,
+          <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.
+        </p>
+        <p>
+          <a href="https://github.com/JohnnyTheTank/githubs-eye" target="_blank" rel="noopener">Source code</a> ·
+          Not affiliated with GitHub, Inc.
+        </p>
+      </footer>
+    </aside>
+
+    <button type="button" id="expand" class="expand" title="Show layers" aria-label="Show layers">☰ Layers</button>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

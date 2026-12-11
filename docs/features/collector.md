@@ -1,0 +1,23 @@
+# Collector
+
+**What:** `collector/run.ts` runs every [Source](../GLOSSARY.md#source), cleans the [Features](../GLOSSARY.md#feature) and
+writes the [Data directory](../GLOSSARY.md#data-directory).
+
+**How it works**
+
+1. Loads every `collector/sources/*.ts` ([ADR 0004](../adr/0004-one-file-per-source.md)) and checks that ids are unique and
+   match file names.
+2. Runs 8 sources at a time, each with a 180 s timeout, and passes them a context with download helpers and the
+   [Gazetteer](../GLOSSARY.md#gazetteer).
+3. Applies the [Feature cap](../GLOSSARY.md#feature-cap) and rounds coordinates ([ADR 0006](../adr/0006-feature-cap-and-rounding.md)).
+4. Writes `data/<id>.geojson` when there is data, and always writes `data/manifest.json` with each layer's
+   [Status](../GLOSSARY.md#status). Failures keep the old file ([ADR 0007](../adr/0007-failure-isolation.md)).
+
+**Commands**
+
+- `npm run collect`: all sources.
+- `npm run collect -- --only a,b`: selected sources; the other manifest entries are kept.
+- Set `GITHUB_TOKEN` (for example `GITHUB_TOKEN=$(gh auth token)`) so sources that list folders through the GitHub API are
+  not rate-limited.
+
+**Code:** `collector/run.ts`, `collector/lib/`.
