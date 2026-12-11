@@ -1,6 +1,6 @@
 # Only what's here
 
-**What:** "◎ Only what's here" under "Find a place…" shows everything the site has in the part of the map on screen,
+**What:** "Only what's here", the crosshair button in the [Toolbar](../GLOSSARY.md#toolbar), shows everything the site has in the part of the map on screen,
 and nothing else: the [Area filter](../GLOSSARY.md#area-filter) ([ADR 0037](../adr/0037-area-filter.md)). Search for
 Dachau, press the button, and every layer with something around Dachau is on, cut down to it.
 
@@ -9,7 +9,8 @@ Dachau, press the button, and every layer with something around Dachau is on, cu
   loads as much as "Everything", a press after that mostly asks the browser cache.
 - Points count when they lie inside, lines and areas when their extent reaches in; those are drawn whole.
 - Only below zoom 4 the button is greyed out: further out, the visible part of the globe is no rectangle.
-- The area stays fixed. After the map moves the button reads "↻ Search this area" and filters again by the new view.
+- While idle the button is an icon with a tooltip; pressed, it is tinted. The area stays fixed: after the map moves, the
+  button widens to read "Search this area" (also on phones) and filters again by the new view.
 - The button again, unmoved, or "Show all" in the panel brings back the layers that were on before the first press.
 - Switching single layers on keeps the filter: they show only what is in the area, if anything.
 - "Highlights", "Everything", "Clear", a [Lens](../GLOSSARY.md#lens), a theme's "Show", [What's new](whats-new.md), "Surprise me" and the
@@ -18,7 +19,7 @@ Dachau, press the button, and every layer with something around Dachau is on, cu
 - The link says `area=west,south,east,north` ([Share links](sharing.md)); `#area=…` alone opens everything in that
   area. A link opens with the button pressed, also on a screen of another shape.
 - The view is not remembered as the visitor's selection.
-- On phones the button sits under the place search. Not shown in [Embed mode](embed.md).
+- Not shown in [Embed mode](embed.md).
 
 **Code:** `web/lib/area.ts` (what lies in an area, the URL part), `web/here.ts` (button and visible area),
 `web/layers.ts` (`setArea`, filter), `web/panel.ts` (note and counts), `web/main.ts` (link).

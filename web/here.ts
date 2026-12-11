@@ -35,11 +35,12 @@ function visibleArea(map: MapLibre): Area {
 
 export function setupHere(
   button: HTMLButtonElement,
-  { map, store, layers, onStart }: { map: MapLibre; store: LayerStore; layers: LayerEntry[]; onStart: () => void },
+  { map, store, layers }: { map: MapLibre; store: LayerStore; layers: LayerEntry[] },
 ): Here {
   const withData = layers.filter((s) => s.count > 0).map((s) => s.id);
   /** The layers on before the first filter; undefined when the filter came from a link. */
   let before: string[] | undefined;
+  const label = button.querySelector(".here-label")!;
 
   /** The camera when the filter was set: a link's area fits another screen than this one, so the area itself won't do. */
   const camera = () =>
@@ -57,12 +58,17 @@ export function setupHere(
     const again = moved();
     button.setAttribute("aria-pressed", String(!!store.area && !again));
     button.disabled = !store.area && !close;
-    button.textContent = again ? "↻ Search this area" : "◎ Only what's here";
-    button.title = button.disabled
+    button.classList.toggle("again", again);
+    label.textContent = again ? "Search this area" : "Only what's here";
+    // Idle, the button is an icon: its name and tooltip say what it does.
+    button.setAttribute("aria-label", label.textContent);
+    button.dataset.tip = button.disabled
       ? "Zoom in closer to filter by area"
       : store.area && !again
         ? "Show everything again"
-        : "Show only what lies in the visible part of the map";
+        : again
+          ? "Filter by the part of the map on screen now"
+          : "Only what's here";
   }
 
   function off() {
@@ -75,7 +81,6 @@ export function setupHere(
   button.addEventListener("click", () => {
     if (store.area && !moved()) return off();
     if (map.getZoom() < MIN_ZOOM) return;
-    onStart();
     before ??= [...store.enabled];
     store.setArea(visibleArea(map), withData);
   });

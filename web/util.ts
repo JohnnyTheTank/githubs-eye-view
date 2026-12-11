@@ -27,3 +27,14 @@ export function safeUrl(u: unknown): string | undefined {
 export function dayLabel(day: string): string {
   return new Date(`${day}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 }
+
+/** Input types that take no text, so a page-wide shortcut still works while one is focused. */
+const NOT_TEXT = ["button", "checkbox", "color", "file", "radio", "range", "reset", "submit"];
+
+/** Whether a key event's target takes the key as text, so a page-wide shortcut must leave it alone. */
+export function isTypingTarget(target: EventTarget | null): boolean {
+  const el = target as Partial<HTMLInputElement> | null;
+  if (!el) return false;
+  if (el.isContentEditable || el.tagName === "TEXTAREA" || el.tagName === "SELECT") return true;
+  return el.tagName === "INPUT" && !NOT_TEXT.includes(el.type ?? "");
+}

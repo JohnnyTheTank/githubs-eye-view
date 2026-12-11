@@ -26,35 +26,23 @@
     <div id="progress" class="progress" hidden></div>
     <div id="tip" class="tip" hidden></div>
 
-    <div class="corner">
-      <a
-        class="star"
-        href="https://github.com/JohnnyTheTank/githubs-eye-view"
-        target="_blank"
-        rel="noopener"
-        title="Open the repository on GitHub and give it a star"
-      >
-        <span class="star-icon" aria-hidden="true">★</span>
-        <span>Star<span class="star-long"> on GitHub</span></span>
-        <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true">
-          <path
-            fill="currentColor"
-            d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"
-          />
-        </svg>
-      </a>
-
+    <div class="toolbar" role="toolbar" aria-label="Map tools">
       <form id="place-search" class="place-search" aria-label="Place search" autocomplete="off">
-        <input
-          type="search"
-          placeholder="Find a place…"
-          aria-label="Search for a place"
-          role="combobox"
-          aria-autocomplete="list"
-          aria-controls="place-list"
-          aria-expanded="false"
-          enterkeyhint="search"
-        />
+        <div class="field">
+          <span data-icon="search"></span>
+          <input
+            type="search"
+            placeholder="Find a place…"
+            aria-label="Search for a place"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-controls="place-list"
+            aria-expanded="false"
+            enterkeyhint="search"
+            aria-keyshortcuts="/"
+          />
+          <kbd class="place-key" aria-hidden="true">/</kbd>
+        </div>
         <div class="place-drop">
           <div id="place-list" class="place-list" role="listbox" aria-label="Places"></div>
           <p class="place-status" role="status" hidden></p>
@@ -65,7 +53,31 @@
         </div>
       </form>
 
-      <button type="button" id="here" class="here" aria-pressed="false">◎ Only what's here</button>
+      <span class="toolbar-sep" aria-hidden="true"></span>
+
+      <button type="button" id="here" class="btn btn-ghost btn-icon here" aria-pressed="false" aria-label="Only what's here">
+        <span class="here-icon-here" data-icon="crosshair"></span>
+        <span class="here-icon-again" data-icon="refresh"></span>
+        <span class="here-label">Only what's here</span>
+      </button>
+      <button type="button" id="share" class="btn btn-ghost btn-icon" aria-label="Share this view" data-tip="Share this view">
+        <span data-icon="share"></span>
+      </button>
+      <a
+        class="btn btn-ghost btn-icon star"
+        href="https://github.com/JohnnyTheTank/githubs-eye-view"
+        target="_blank"
+        rel="noopener"
+        data-tip="Star on GitHub"
+      >
+        <span data-icon="star-fill"></span>
+        <span class="sr-only">Open the repository on GitHub and give it a star</span>
+      </a>
+
+      <p id="share-extra" class="share-extra" role="status" hidden>
+        <span data-icon="check"></span> Link copied
+        <button type="button" id="embed-code" class="btn btn-sm">Copy embed code</button>
+      </p>
     </div>
 
     <a id="open-full" class="open-full" href="./" target="_blank" rel="noopener">GitHub's Eye View ↗</a>
@@ -75,7 +87,7 @@
         <div class="brand-row">
           <span class="eye" aria-hidden="true"></span>
           <h1>GitHub's&nbsp;Eye View</h1>
-          <button type="button" id="collapse" class="icon-btn" title="Hide panel" aria-label="Hide panel">‹</button>
+          <button type="button" id="collapse" class="btn btn-ghost btn-icon btn-sm" title="Hide panel" aria-label="Hide panel"><span data-icon="chevron-left"></span></button>
         </div>
         <p class="tagline">
           Open-source intelligence from <strong id="repo-count">{{repos}}</strong> GitHub repositories that scrape the
@@ -85,23 +97,20 @@
       </header>
 
       <div class="controls">
-        <input id="search" type="search" aria-label="Search layers" placeholder="Search layers: jamming, outage, bears…" autocomplete="off" />
+        <label class="field">
+          <span data-icon="search"></span>
+          <input id="search" type="search" aria-label="Search layers" placeholder="Search layers: jamming, outage, bears…" autocomplete="off" />
+        </label>
         <div class="btn-row">
-          <button type="button" data-preset="featured" class="chip">Highlights</button>
-          <button type="button" data-preset="osint" class="chip">OSINT</button>
-          <button type="button" data-preset="all" class="chip">Everything</button>
-          <button type="button" data-preset="none" class="chip">Clear</button>
-          <button type="button" id="spin" class="chip" aria-pressed="true">Spin ⟳</button>
-          <button type="button" id="share" class="chip">Share</button>
+          <button type="button" data-preset="featured" class="btn" aria-pressed="false"><span data-icon="star"></span>Highlights</button>
+          <button type="button" data-preset="osint" class="btn" aria-pressed="false"><span data-icon="eye"></span>OSINT</button>
+          <button type="button" data-preset="all" class="btn" aria-pressed="false"><span data-icon="globe"></span>Everything</button>
         </div>
         <div class="btn-row">
-          <button type="button" id="whats-new" class="chip" aria-pressed="false" hidden>✨ What's new</button>
-          <button type="button" id="surprise" class="chip">🎲 Surprise me</button>
-          <button type="button" id="tour" class="chip">Take the tour</button>
+          <button type="button" id="whats-new" class="btn" aria-pressed="false" hidden><span data-icon="sparkles"></span>What's new</button>
+          <button type="button" id="surprise" class="btn"><span data-icon="dice"></span>Surprise me</button>
+          <button type="button" id="tour" class="btn" title="Take the guided tour"><span data-icon="route"></span>Tour</button>
         </div>
-        <p id="share-extra" class="share-extra" hidden>
-          Link copied. <button type="button" id="embed-code" class="chip">Copy embed code</button>
-        </p>
       </div>
 
       <div class="scroll">
@@ -127,7 +136,7 @@
     </aside>
 
     <section id="timeline" class="timeline" aria-label="Past days" hidden>
-      <button type="button" class="timeline-play icon-btn"></button>
+      <button type="button" class="timeline-play btn btn-ghost btn-icon"></button>
       <input type="range" min="0" step="1" aria-label="Day" />
       <span class="timeline-date"></span>
     </section>
@@ -135,20 +144,20 @@
     <section id="tour-card" class="tour" aria-label="Guided tour" hidden>
       <div class="tour-head">
         <span class="tour-count"></span>
-        <button type="button" data-tour="close" class="icon-btn" title="End the tour" aria-label="End the tour">×</button>
+        <button type="button" data-tour="close" class="btn btn-ghost btn-icon btn-sm" title="End the tour" aria-label="End the tour"><span data-icon="x"></span></button>
       </div>
       <div aria-live="polite">
         <h2>Guided tour</h2>
         <p class="tour-text"></p>
       </div>
       <div class="tour-nav">
-        <button type="button" data-tour="back" class="chip">Back</button>
-        <button type="button" data-tour="next" class="chip primary">Next</button>
+        <button type="button" data-tour="back" class="btn">Back</button>
+        <button type="button" data-tour="next" class="btn btn-primary">Next</button>
       </div>
     </section>
 
-    <button type="button" id="expand" class="expand" title="Show layers">
-      ☰ <span id="expand-count" class="expand-count"></span> Layers
+    <button type="button" id="expand" class="btn btn-lg expand" title="Show layers">
+      <span data-icon="layers"></span><span id="expand-count" class="expand-count"></span> Layers
     </button>
 
     <script type="module" src="./main.ts"></script>
