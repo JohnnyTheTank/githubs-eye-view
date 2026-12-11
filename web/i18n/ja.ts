@@ -95,6 +95,8 @@ export default {
     "popup.failed": "詳細を読み込めませんでした。",
     "popup.asOf": "{day}時点",
     "popup.details": "詳細",
+    "popup.trend": "過去{days}日間",
+    "popup.trendRange": "最小 {min}、最大 {max}",
     "time.label": "過去数日",
     "time.day": "日付",
     "time.latest": "最新",

@@ -95,6 +95,8 @@ export default {
     "popup.failed": "Não foi possível carregar os detalhes.",
     "popup.asOf": "situação em {day}",
     "popup.details": "Detalhes",
+    "popup.trend": "Últimos {days} dias",
+    "popup.trendRange": "mín. {min}, máx. {max}",
     "time.label": "Dias anteriores",
     "time.day": "Dia",
     "time.latest": "Atual",

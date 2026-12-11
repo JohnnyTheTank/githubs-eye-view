@@ -915,6 +915,30 @@ a:hover {
   color: var(--muted);
   margin-top: 2px;
 }
+.pop-trend {
+  margin: 6px 0 0;
+}
+.pop-trend svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.pop-trend path {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.pop-trend circle {
+  fill: var(--c);
+}
+.pop-trend figcaption {
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--muted);
+}
 .eye-popup table {
   margin-top: 8px;
   border-collapse: collapse;

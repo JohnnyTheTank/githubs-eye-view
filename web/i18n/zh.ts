@@ -93,6 +93,8 @@ export default {
     "popup.failed": "详情加载失败。",
     "popup.asOf": "截至{day}",
     "popup.details": "详情",
+    "popup.trend": "最近{days}天",
+    "popup.trendRange": "最低 {min}，最高 {max}",
     "time.label": "过去几天",
     "time.day": "日期",
     "time.latest": "最新",

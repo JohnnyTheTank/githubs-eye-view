@@ -62,4 +62,7 @@ Derived from the GeoJSON at build time ([ADR 0015](../adr/0015-compact-map-files
 - `data/history/index.json` (`days`, oldest first), `data/history/<day>/map/<id>.json` and
   `data/history/<day>/details/<id>/<n>.json` (`title`, `label`, `value`, `_s` only): past days
   ([Time slider](../features/time-slider.md)).
+- `data/series/index.json` (layer id → numbers of the chunks that have series) and `data/series/<id>/<n>.json`
+  ([Series](../GLOSSARY.md#series)): `d` the days, oldest first with the latest data last, and `s` per feature of the
+  chunk (index into the layer) one value per day, `null` where the feature was not there. Types in `web/lib/series.ts`.
 - `data/details/<id>/<n>.json` ([Detail chunk](../GLOSSARY.md#detail-chunk)): the properties of features `250·n` and up.

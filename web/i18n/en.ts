@@ -98,6 +98,8 @@ export const en = {
   "popup.failed": "The details could not be loaded.",
   "popup.asOf": "as of {day}",
   "popup.details": "Details",
+  "popup.trend": "Last {days} days",
+  "popup.trendRange": "low {min}, high {max}",
   // time slider
   "time.label": "Past days",
   "time.day": "Day",
