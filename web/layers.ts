@@ -22,6 +22,8 @@ export interface Drawn {
   shape?: "dots" | "areas";
   ranges?: (Range | null)[];
   file: MapFile;
+  /** The day `file` belongs to; while another day loads, the map still shows this one. */
+  day: string | undefined;
 }
 
 export class LayerStore {
@@ -41,6 +43,8 @@ export class LayerStore {
   private waiting = new Map<string, (() => void)[]>();
   private listeners: (() => void)[] = [];
   private notifyQueued = false;
+  /** The style layers that react to the pointer, kept between draws: the hover test asks every frame. */
+  private pointerLayers: string[] | undefined;
 
   constructor(
     private map: MapLibre,
@@ -153,9 +157,13 @@ export class LayerStore {
     }
     this.undraw(id);
     this.loaded.delete(id);
+    // Whoever waited for it to be drawn learns that it will not be: there is nothing to zoom to.
+    for (const resolve of this.waiting.get(id) ?? []) resolve();
+    this.waiting.delete(id);
   }
 
   private undraw(id: string) {
+    this.pointerLayers = undefined;
     for (const s of SUFFIXES) if (this.map.getLayer(`${id}::${s}`)) this.map.removeLayer(`${id}::${s}`);
     if (this.map.getSource(id)) this.map.removeSource(id);
   }
@@ -184,38 +192,42 @@ export class LayerStore {
     const s = this.byId.get(id)!;
     const day = this.day;
     try {
-      const [res] = await Promise.all([fetch(`${dataRoot(day)}/map/${id}.json`), this.styleReady]);
+      // Revalidated like layers.json, so map file and popup details come from the same build.
+      const [res] = await Promise.all([
+        fetch(`${dataRoot(day)}/map/${id}.json`, { cache: "no-cache" }),
+        this.styleReady,
+      ]);
       // A past day lacks the layers that had no data then.
       if (!res.ok && !(day && res.status === 404)) throw new Error(`HTTP ${res.status}`);
       const file: MapFile = res.ok ? await res.json() : { n: 0 };
       if (!this.enabled.has(id)) return;
       // Another day was picked while this one was loading.
       if (day !== this.day) return await this.load(id);
-      if (this.map.getSource(id)) this.update(s, file);
-      else this.draw(s, file);
+      if (this.map.getSource(id)) this.update(s, file, day);
+      else this.draw(s, file, day);
     } catch (e) {
       console.warn(`could not load ${id}`, e);
       // A layer already on the map stays chosen; it just shows nothing until it can be loaded.
-      if (this.loaded.has(id) && this.enabled.has(id)) this.update(s, { n: 0 });
+      if (this.loaded.has(id) && this.enabled.has(id)) this.update(s, { n: 0 }, day);
       else this.remove(id);
     }
   }
 
   /** Swaps the data of a layer on the map; redraws it when the other day has other kinds of geometry. */
-  private update(s: LayerEntry, file: MapFile) {
+  private update(s: LayerEntry, file: MapFile, day: string | undefined) {
     const kinds = (f: MapFile) => `${!!f.pt} ${!!f.ln} ${!!f.pg}`;
     if (kinds(file) !== kinds(this.loaded.get(s.id)!.file)) {
       this.undraw(s.id);
-      this.draw(s, file);
+      this.draw(s, file, day);
       return;
     }
     this.map.getSource<GeoJSONSource>(s.id)!.setData(this.dataFor(file) as any);
-    this.loaded.set(s.id, this.describe(s, file));
+    this.loaded.set(s.id, this.describe(s, file, day));
   }
 
-  private describe(s: LayerEntry, file: MapFile): Drawn {
+  private describe(s: LayerEntry, file: MapFile, day: string | undefined): Drawn {
     const shape = s.style === "heat" ? undefined : file.pt ? "dots" : file.pg ? "areas" : undefined;
-    return { count: this.countOf(file), bounds: boundsOf(file), shape, ranges: file.r, file };
+    return { count: this.countOf(file), bounds: boundsOf(file), shape, ranges: file.r, file, day };
   }
 
   private updateHalos() {
@@ -226,10 +238,11 @@ export class LayerStore {
     }
   }
 
-  private draw(s: LayerEntry, file: MapFile) {
+  private draw(s: LayerEntry, file: MapFile, day: string | undefined) {
+    this.pointerLayers = undefined;
     const map = this.map;
     map.addSource(s.id, { type: "geojson", data: this.dataFor(file) as any });
-    this.loaded.set(s.id, this.describe(s, file));
+    this.loaded.set(s.id, this.describe(s, file, day));
     const color = colorOf(s);
     const dense = file.n > 1500;
     const manyLines = (file.ln?.length ?? 0) > 300;
@@ -335,6 +348,11 @@ export class LayerStore {
     }
   }
 
+  /** The day whose data a layer on the map shows: not always `day`, while another day is loading. */
+  dayOf(id: string): string | undefined {
+    return this.loaded.get(id)?.day ?? this.day;
+  }
+
   /** A random feature of a layer that is on the map. */
   randomSpot(id: string) {
     const drawn = this.loaded.get(id);
@@ -343,9 +361,10 @@ export class LayerStore {
 
   /** Layer ids that react to the pointer. */
   interactive(): string[] {
-    return [...this.loaded.keys()].flatMap((id) =>
+    this.pointerLayers ??= [...this.loaded.keys()].flatMap((id) =>
       [`${id}::core`, `${id}::line`, `${id}::fill`].filter((l) => this.map.getLayer(l)),
     );
+    return this.pointerLayers;
   }
 }
 

@@ -27,7 +27,9 @@ export function dayIn(params: URLSearchParams): string | undefined {
 /** The selection a set of URL parameters names, or null when it names none. */
 export function readSelection(params: URLSearchParams, layers: LayerEntry[]): string[] | null {
   const theme = params.get("theme");
-  if (theme) return layers.filter((s) => s.theme === theme).map((s) => s.id);
+  // An unknown theme (a typo, a theme that was renamed) names nothing, rather than an empty map.
+  const inTheme = theme ? layers.filter((s) => s.theme === theme).map((s) => s.id) : [];
+  if (inTheme.length > 0) return inTheme;
   const list = params.get("layers");
   // `new=1` on its own means every layer that has something new.
   if (list === null) return onlyNewIn(params) ? layers.filter((s) => s.fresh).map((s) => s.id) : null;

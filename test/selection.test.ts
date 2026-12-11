@@ -27,6 +27,9 @@ describe("selection in the URL", () => {
     const read = (q: string) => readSelection(new URLSearchParams(q), layers);
     expect(read("view=2/1/1")).toBeNull();
     expect(read("theme=flights")).toEqual(["a", "b"]);
+    // A theme that does not exist names nothing, so the map falls back instead of coming up empty.
+    expect(read("theme=fligths")).toBeNull();
+    expect(read("theme=fligths&layers=c")).toEqual(["c"]);
     expect(read("layers=a,c")).toEqual(["a", "c"]);
     expect(read("layers=none")).toEqual([]);
     expect(read("layers")).toEqual([]);

@@ -5,7 +5,7 @@
 - **Download:** the [releases](https://github.com/JohnnyTheTank/githubs-eye-view/releases) `archive-2026`, `archive-2027`,
   … hold one `data-YYYY-MM-DD.tar.gz` per day, with the manifest and every source's GeoJSON.
 - **On the site:** the last 13 days before the current one, as [Map files](../GLOSSARY.md#map-file):
-  `data/history/index.json` lists the days, `data/history/<day>/map/<layer>.json` holds a layer as it was. They use
+  `data/history/index.json` lists the days (an empty list while there are none), `data/history/<day>/map/<layer>.json` holds a layer as it was. They use
   today's layers and merge rules; their popups hold name and value only. The [Time slider](time-slider.md) shows them.
 - The archive starts with the first daily run that has this feature; nothing older exists.
 

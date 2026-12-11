@@ -89,6 +89,9 @@ function historyDays(): string[] {
  */
 function writeHistory(out: string) {
   const days = historyDays();
+  // Written even without past days, so the site answers the question instead of a 404.
+  mkdirSync(join(out, "history"), { recursive: true });
+  writeFileSync(join(out, "history", "index.json"), JSON.stringify({ days }));
   if (days.length === 0) return;
   const { layers } = plan();
   for (const day of days) {
@@ -105,7 +108,6 @@ function writeHistory(out: string) {
       });
     }
   }
-  writeFileSync(join(out, "history", "index.json"), JSON.stringify({ days }));
 }
 
 /** Development only: one merged layer at a time, kept until the next collection run. */

@@ -20,6 +20,26 @@ export function matches(s: LayerEntry, q: string): boolean {
     .every((w) => hay.includes(w));
 }
 
+/**
+ * Replaces the content of `el`, and keeps the keyboard focus on the button that does the same thing afterwards. When
+ * that button is gone (its chip was removed), focus goes to the next chip's button of the same kind, else to `el`.
+ */
+function replaceKeepingFocus(el: HTMLElement, html: string) {
+  const focused = el.contains(document.activeElement) ? (document.activeElement as HTMLElement) : undefined;
+  const kind = focused?.dataset.off !== undefined ? "off" : focused?.dataset.zoom !== undefined ? "zoom" : undefined;
+  const all = kind ? [...el.querySelectorAll<HTMLElement>(`[data-${kind}]`)] : [];
+  const at = focused ? all.indexOf(focused) : -1;
+  el.innerHTML = html;
+  if (!focused) return;
+  const same = kind ? [...el.querySelectorAll<HTMLElement>(`[data-${kind}]`)] : [];
+  const target = same.find((b) => b.dataset[kind!] === focused.dataset[kind!]) ?? same[Math.min(at, same.length - 1)];
+  if (target) target.focus({ preventScroll: true });
+  else {
+    el.tabIndex = -1;
+    el.focus({ preventScroll: true });
+  }
+}
+
 export function setupPanel(sources: LayerEntry[], store: LayerStore, actions: { zoomTo(id: string): void }) {
   const browse = document.getElementById("browse")!;
   const activeEl = document.getElementById("active")!;
@@ -41,7 +61,7 @@ export function setupPanel(sources: LayerEntry[], store: LayerStore, actions: { 
           ${s.sources.length > 1 ? `<span class="parts" title="Merged from ${s.sources.length} datasets">${s.sources.length}×</span>` : ""}
           <span class="badge" hidden></span>
           ${s.fresh ? `<span class="fresh" title="New since yesterday">+${s.fresh.toLocaleString()}</span>` : ""}
-          <span class="count">${s.count.toLocaleString()}</span>
+          <span class="count" data-count>${s.count.toLocaleString()}</span>
         </label>
         <button type="button" class="mini" data-zoom="${s.id}" title="Zoom to this layer" aria-label="Zoom to ${esc(s.name)}" ${empty ? "disabled" : ""}>⌖</button>
         <button type="button" class="mini" data-about="${s.id}" title="About this layer" aria-label="About ${esc(s.name)}" aria-expanded="false">i</button>
@@ -104,12 +124,14 @@ export function setupPanel(sources: LayerEntry[], store: LayerStore, actions: { 
             <span class="theme-name">${THEMES[t].label}</span>
             <span class="theme-count"></span>
           </button>
-          <button type="button" class="theme-show" data-only="${t}" title="Show only this theme">Show</button>
+          <button type="button" class="theme-show" data-only="${t}" title="Show only this theme" aria-label="Show only ${THEMES[t].label}">Show</button>
         </div>
         <ul hidden></ul>
       </section>`,
     )
     .join("");
+
+  let activeHtml = "";
 
   function update() {
     for (const li of document.querySelectorAll<HTMLElement>("[data-row]")) {
@@ -126,6 +148,11 @@ export function setupPanel(sources: LayerEntry[], store: LayerStore, actions: { 
       badge.textContent = text;
       badge.title = text === "stale" ? `No upstream change for ${STALE_DAYS} days, or the last update failed` : "";
       badge.hidden = text === "";
+      // On a past day the count is that day's, once the layer has loaded it.
+      const drawn = store.day ? store.loaded.get(id) : undefined;
+      li.querySelector("[data-count]")!.textContent = (
+        drawn?.day === store.day && drawn ? drawn.count : s.count
+      ).toLocaleString();
     }
     for (const section of browse.querySelectorAll<HTMLElement>(".theme")) {
       const list = inTheme.get(section.dataset.theme as Theme)!;
@@ -157,7 +184,10 @@ export function setupPanel(sources: LayerEntry[], store: LayerStore, actions: { 
     const note = store.onlyNew
       ? `<p class="new-note">Only what is new since yesterday. <button type="button" data-everything>Show all</button></p>`
       : "";
-    activeEl.innerHTML = `<p class="active-head">${head}</p>${note}${chips ? `<div class="active-chips">${chips}</div>` : ""}`;
+    const html = `<p class="active-head">${head}</p>${note}${chips ? `<div class="active-chips">${chips}</div>` : ""}`;
+    // Rebuilt only when it changed: this runs every frame while layers load or the days play.
+    if (html !== activeHtml) replaceKeepingFocus(activeEl, html);
+    activeHtml = html;
     // the "Layers" button of the closed panel shows the same count
     expandCount.textContent = `${on.length} / ${sources.length}`;
 
@@ -176,10 +206,13 @@ export function setupPanel(sources: LayerEntry[], store: LayerStore, actions: { 
       return;
     }
     const found = byName.filter((s) => matches(s, q));
-    const hidden = found.filter((s) => s.count > 0).map((s) => s.id);
+    const withData = found.filter((s) => s.count > 0).map((s) => s.id);
+    // Without any layer that has data, "Show all" would only switch everything off.
+    const showAll = withData.length
+      ? `<button type="button" class="theme-show" data-only-found="${withData.join(",")}">Show all</button>`
+      : "";
     resultsEl.innerHTML = found.length
-      ? `<div class="results-head"><span>${found.length} found</span>
-           <button type="button" class="theme-show" data-only-found="${hidden.join(",")}">Show all</button></div>
+      ? `<div class="results-head"><span>${found.length} found</span>${showAll}</div>
          <ul>${found.map(row).join("")}</ul>`
       : `<p class="empty">No layer matches “${esc(q)}”.</p>`;
     update();
@@ -207,7 +240,7 @@ export function setupPanel(sources: LayerEntry[], store: LayerStore, actions: { 
     } else if (d.only) {
       store.only(inTheme.get(d.only as Theme)!.map((s) => s.id));
     } else if (d.onlyFound !== undefined) {
-      store.only(d.onlyFound.split(","));
+      store.only(d.onlyFound.split(",").filter(Boolean));
     } else if (d.everything !== undefined) {
       store.setOnlyNew(false);
     } else if (d.off) {

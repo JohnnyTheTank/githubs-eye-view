@@ -19,7 +19,7 @@ function details(hit: Hit): Promise<Record<string, any>> {
   const key = `${dataRoot(hit.day)}/details/${hit.layer}/${Math.floor(hit.index / DETAIL_CHUNK)}.json`;
   let chunk = chunks.get(key);
   if (!chunk) {
-    chunk = fetch(key).then((r) => {
+    chunk = fetch(key, { cache: "no-cache" }).then((r) => {
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return r.json();
     });
@@ -42,7 +42,8 @@ function hitsAt(map: MapLibre, store: LayerStore, e: MapMouseEvent, pad: number)
   const seen = new Set<string>();
   const hits: Hit[] = [];
   for (const f of found) {
-    const hit = { layer: String(f.source), index: Number(f.properties.i), day: store.day };
+    const layer = String(f.source);
+    const hit = { layer, index: Number(f.properties.i), day: store.dayOf(layer) };
     const key = `${hit.layer}#${hit.index}`;
     if (!seen.has(key)) hits.push(hit);
     seen.add(key);
@@ -115,7 +116,7 @@ export function setupPopups(map: MapLibre, store: LayerStore, onOpen: () => void
     render(hits, 0);
   };
   const controls: Popups = {
-    open: (at, layer, index) => open(at, [{ layer, index, day: store.day }]),
+    open: (at, layer, index) => open(at, [{ layer, index, day: store.dayOf(layer) }]),
     close: () => void popup.remove(),
   };
 

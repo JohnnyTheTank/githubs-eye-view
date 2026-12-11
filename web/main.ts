@@ -13,6 +13,7 @@ import { LayerStore } from "./layers.ts";
 import type { Catalogue, LayerEntry } from "./lib/catalogue.ts";
 import { fullViewUrl, isEmbed } from "./lib/embed.ts";
 import { greetsWithTour, TOUR_SEEN_KEY } from "./lib/first-visit.ts";
+import { daysIn } from "./lib/mapdata.ts";
 import { dayIn, hashWithSelection, layerIdsFor, onlyNewIn, readSelection, selectionParam } from "./lib/selection.ts";
 import { setupPanel } from "./panel.ts";
 import { setupPlaceSearch } from "./place-search.ts";
@@ -117,18 +118,24 @@ spinBtn.addEventListener("click", () => {
   if (!spinning) map.stop();
 });
 map.on("moveend", queueSpin);
-for (const ev of ["mousedown", "touchstart", "wheel"] as const) {
+// Arrow keys and +/- on the focused map move it too: the spin must not take over again afterwards.
+for (const ev of ["mousedown", "touchstart", "wheel", "keydown"] as const) {
   map.getCanvasContainer().addEventListener(ev, () => setSpin(false), { passive: true });
 }
 
 // ---------- panel visibility ----------
 function showPanel(show: boolean) {
   panel.classList.toggle("hidden", !show);
+  // A panel slid out of view must not be reachable with Tab or read out by a screen reader.
+  panel.inert = !show;
   fitPadding();
 }
 document.getElementById("collapse")!.addEventListener("click", () => showPanel(false));
 document.getElementById("expand")!.addEventListener("click", () => showPanel(true));
-if (mobile.matches || embed) panel.classList.add("hidden");
+if (mobile.matches || embed) {
+  panel.classList.add("hidden");
+  panel.inert = true;
+}
 window.addEventListener("resize", fitPadding);
 // The page itself never scrolls; this undoes a scroll the browser makes on its own, e.g. to show a focused element.
 window.addEventListener("scroll", () => window.scrollTo(0, 0));
@@ -174,7 +181,7 @@ function writeSelection(store: LayerStore, layers: LayerEntry[]) {
 async function pastDays(): Promise<string[]> {
   try {
     const res = await fetch("data/history/index.json", { cache: "no-cache" });
-    return res.ok ? (await res.json()).days : [];
+    return res.ok ? daysIn(await res.json()) : [];
   } catch {
     return [];
   }
@@ -283,7 +290,13 @@ async function boot() {
     last = now;
     writeSelection(store, sources);
     // The tour's layers are not the visitor's choice, nor is the view of what is new, nor anything inside an embed.
-    if (!tour.active && !embed && !store.onlyNew) localStorage.setItem(STORAGE_KEY, JSON.stringify([...store.enabled]));
+    if (!tour.active && !embed && !store.onlyNew) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...store.enabled]));
+      } catch {
+        // Storage blocked or full: the selection is just not remembered.
+      }
+    }
   });
   // A hash typed into the address bar, or Back and Forward, switches the layers too.
   window.addEventListener("hashchange", () => {
