@@ -1,0 +1,33 @@
+name: Suggest a source
+description: A public repository with fresh data that belongs on the map
+title: "Source: "
+labels: [enhancement]
+body:
+  - type: input
+    id: repo
+    attributes:
+      label: Repository
+      placeholder: owner/repo
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: What is one dot?
+      description: What the data shows, which file holds it and how it names places (coordinates, country, city …).
+    validations:
+      required: true
+  - type: input
+    id: licence
+    attributes:
+      label: Licence or terms
+      description: Of the repository and of the original publisher, if you know them.
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Checks
+      options:
+        - label: The data was updated in the last 14 days.
+          required: true
+        - label: It does not put private individuals on a map.
+          required: true
