@@ -14,7 +14,8 @@
 **Details**
 
 - The basemap is recoloured (`web/basemap.ts`): land lighter than the ocean, brighter country borders. The original
-  dark style draws both nearly black. Non-place labels are hidden and place labels dimmed so the data stands out.
+  dark style draws both nearly black. Non-place labels are hidden so the data stands out; place names are light
+  blue-grey with a dark outline and slightly enlarged, so they stay readable on the lighter land.
 - The camera is kept in the URL (`#view=zoom/lat/lon`), so links reproduce the view.
 - Map padding keeps the globe centred in the space next to the [Layer panel](layer-panel.md).
 - Layers load lazily from compact map files ([ADR 0012](../adr/0012-lazy-layer-loading.md),
