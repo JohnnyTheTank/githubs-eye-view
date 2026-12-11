@@ -61,6 +61,11 @@ export function failingSince(prev: ManifestEntry | undefined, now: string): stri
   return prev?.status === "error" ? (prev.failingSince ?? prev.checkedAt) : now;
 }
 
+/** When the series of empty runs that includes this one began (ADR 0050). */
+export function emptySince(prev: ManifestEntry | undefined, now: string): string {
+  return prev?.status === "empty" ? (prev.emptySince ?? prev.checkedAt) : now;
+}
+
 /**
  * Since when a collapsed result has been held back, or undefined when the new result is to be taken. An empty
  * result is not held here: it never overwrites the old file. After HELD_DAYS the smaller result is believed.
@@ -195,6 +200,7 @@ async function main() {
         color: def.color,
         unit: def.unit,
         license: def.license,
+        cadence: def.cadence,
         checkedAt: now,
         upstreamAt: prevById.get(def.id)?.upstreamAt,
       } as const;
@@ -228,6 +234,7 @@ async function main() {
           ...base,
           count: features.length > 0 ? features.length : (prev?.count ?? 0),
           status: features.length > 0 ? "ok" : "empty",
+          emptySince: features.length > 0 ? undefined : emptySince(prev, now),
           updatedAt: features.length > 0 ? now : (prev?.updatedAt ?? null),
         });
         console.log(`✓ ${def.id.padEnd(40)} ${String(features.length).padStart(6)}  ${Date.now() - started} ms`);

@@ -10,6 +10,7 @@ export default defineSource({
   description: "A public toilet on the island of Jersey.",
   color: "#48cae4",
   license: "unspecified",
+  cadence: "static",
   async collect(ctx) {
     const rows = parseCsv(await ctx.text(ctx.raw(this.repo, "master", "data/toilets/toilets.csv")));
     if (rows.length < 20 || !("latitude" in rows[0]) || !("facilities" in rows[0]))

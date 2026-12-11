@@ -2,7 +2,7 @@
  * The manifest (data/manifest.json): one entry per source. Shared by the collector, the build and the
  * web app, so it must stay free of DOM and Node APIs.
  */
-import type { Category, LayerStyle } from "./define.ts";
+import type { Cadence, Category, LayerStyle } from "./define.ts";
 import type { Theme } from "./themes.ts";
 
 export interface ManifestEntry {
@@ -16,6 +16,8 @@ export interface ManifestEntry {
   color?: string;
   unit?: string;
   license?: string;
+  /** How often the source's upstream changes, when it says so (ADR 0050). */
+  cadence?: Cadence;
   count: number;
   status: "ok" | "empty" | "error" | "held";
   error?: string;
@@ -27,6 +29,8 @@ export interface ManifestEntry {
   upstreamAt?: string | null;
   /** Start of the current series of failed runs; only when status = error. */
   failingSince?: string;
+  /** Start of the current series of empty runs; only when status = empty (ADR 0050). */
+  emptySince?: string;
   /** Since when a collapsed result is held back, and how many features it had; only when status = held. */
   heldSince?: string;
   heldCount?: number;
