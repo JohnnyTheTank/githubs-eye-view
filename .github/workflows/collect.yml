@@ -72,6 +72,13 @@ jobs:
             --title "Data archive ${day%%-*}" \
             --notes "The map's data, one archive per day. The data belongs to the repositories and publishers named in the catalogue (docs/sources.md); their licences apply."
           gh release upload "$tag" "$RUNNER_TEMP/data-$day.tar.gz" --clobber
+          # The same day as one Parquet table (ADR 0052). Whatever goes wrong here is a warning: the tarball is up.
+          if npm run parquet -- --day "$day" --out "$RUNNER_TEMP/data-$day.parquet" --max-mb 150 \
+            && gh release upload "$tag" "$RUNNER_TEMP/data-$day.parquet" --clobber; then
+            echo "Archive of $day: $(du -h "$RUNNER_TEMP/data-$day.tar.gz" | cut -f1) tar.gz, $(du -h "$RUNNER_TEMP/data-$day.parquet" | cut -f1) parquet" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning title=Parquet archive::data-$day.parquet could not be written or uploaded"
+          fi
       - name: Fetch the past days
         run: npm run history
       - run: npm run build
