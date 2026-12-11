@@ -161,7 +161,7 @@ export const GROUPS: Group[] = [
     "weather",
     "#38bdf8",
     "How full reservoirs are.",
-    "spain-reservoirs japan-dams kerala-dams taiwan-reservoirs philippines-dams colombia-reservoirs brazil-city-reservoirs united-utilities-reservoirs sbc-reservoirs brazil-reservoirs izmir-reservoirs us-lake-levels morocco-dams mauritius-reservoirs andhra-reservoirs selangor-reservoirs thailand-reservoirs",
+    "spain-reservoirs japan-dams kerala-dams taiwan-reservoirs philippines-dams colombia-reservoirs brazil-city-reservoirs united-utilities-reservoirs sbc-reservoirs brazil-reservoirs izmir-reservoirs us-lake-levels morocco-dams mauritius-reservoirs andhra-reservoirs selangor-reservoirs thailand-reservoirs south-africa-reservoirs zimbabwe-reservoirs sri-lanka-reservoirs more-reservoirs",
   ),
   g(
     "river-levels",
