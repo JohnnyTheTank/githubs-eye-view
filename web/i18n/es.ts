@@ -311,8 +311,8 @@ export default {
     "rail-disruptions": ["Incidencias ferroviarias", "Incidencias y obras en las vías."],
     "station-delays": ["Retrasos de trenes por estación", "Cuánto se retrasan los trenes en cada estación."],
     "elevator-outages": [
-      "Ascensores y escaleras mecánicas averiados",
-      "Ascensores y escaleras mecánicas del metro fuera de servicio.",
+      "Ascensores y escaleras mecánicas fuera de servicio",
+      "Ascensores y escaleras mecánicas del metro notificados como fuera de servicio, por avería, obras o huelga.",
     ],
     "ski-lifts": ["Remontes abiertos", "Cuántos remontes tiene en marcha cada estación de esquí."],
     "christmas-markets": ["Mercados navideños", "Mercados navideños de esta temporada."],

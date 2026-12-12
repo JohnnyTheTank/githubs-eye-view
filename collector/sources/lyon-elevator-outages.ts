@@ -59,22 +59,51 @@ interface Outage {
   date_maj: string;
 }
 
+const isOutage = (r: Partial<Outage> | null): r is Outage =>
+  typeof r?.code_station === "number" &&
+  typeof r.nom_station === "string" &&
+  (r.type_equipement === "ASCENSEUR" || r.type_equipement === "ESCALIER") &&
+  !Number.isNaN(Date.parse(r.debut_indispo ?? "")) &&
+  !Number.isNaN(Date.parse(r.date_maj ?? ""));
+
+/** Station code → name from stations.toml: the `nom` of each `[stations.<code>]` section. */
+function stationNames(toml: string): Map<number, string> {
+  const names = new Map<number, string>();
+  let code: number | undefined;
+  for (const line of toml.split("\n")) {
+    if (line.startsWith("[")) {
+      const section = /^\[stations\.(\d+)\]/.exec(line);
+      code = section ? Number(section[1]) : undefined;
+    }
+    const name = /^nom\s*=\s*"([^"]+)"/.exec(line)?.[1];
+    if (code !== undefined && name) names.set(code, name);
+  }
+  return names;
+}
+
 export default defineSource({
   id: "lyon-elevator-outages",
-  name: "Broken lifts and escalators in Lyon",
+  name: "Lifts and escalators out of service in Lyon",
   repo: "LeMyst/ascenseurs-lyon",
   category: "transport",
   theme: "transit",
-  description: "A Lyon metro, funicular or tram station with a lift or escalator out of service.",
+  description:
+    "A Lyon metro, funicular or tram station with a lift or escalator the operator reports as out of service, including those closed while a line or station is (strikes, works).",
   unit: "units out of service",
   color: "#e879f9",
-  license: "Licence Mobilités",
+  license:
+    'Licence Mobilités; contains information from the "Alerte accessibilité du réseau des Transports en Commun Lyonnais" database (SYTRAL Mobilités, data.grandlyon.com)',
   async collect(ctx) {
-    // SYTRAL Mobilités, "Alerte accessibilité" from data.grandlyon.com, published under the Licence Mobilités.
+    // The operator's raw feed, not a list of breakdowns: when a line or station closes, all its lifts and escalators
+    // are in it. The file is internal to the repository's own collector, so its fields are checked before use.
+    // It is not updated between midnight and 8 am in Lyon.
     const rows = await ctx.json<Outage[]>(ctx.raw(this.repo, "main", "data/dernier_releve.json"));
     if (!Array.isArray(rows) || !rows.length) throw new Error("dernier_releve.json: no outages");
+    if (!rows.every(isOutage)) throw new Error("dernier_releve.json: unexpected fields");
     const updated = Math.max(...rows.map((r) => Date.parse(r.date_maj)));
     if (!(Date.now() - updated < 3 * 86_400_000)) throw new Error("dernier_releve.json is stale");
+    // The feed uses some commercial names; stations.toml has the proper ones, but not for every station.
+    const names = stationNames(await ctx.text(ctx.raw(this.repo, "main", "data/stations.toml")));
     const byStation = new Map<number, Outage[]>();
     for (const r of rows) {
       // Announced works that have not started yet are not outages.
@@ -88,10 +117,11 @@ export default defineSource({
         const lifts = list.filter((r) => r.type_equipement === "ASCENSEUR").length;
         const escalators = list.length - lifts;
         return point(at[0], at[1], {
-          title: list[0].nom_station,
+          title: names.get(code) ?? list[0].nom_station,
           value: list.length,
           label: `${list.length} out of service`,
           time: new Date(updated).toISOString(),
+          url: "https://data.grandlyon.com/portail/fr/jeux-de-donnees/alerte-accessibilite-reseau-transports-commun-lyonnais/info",
           extra: { lifts, escalators, first_since: list.map((r) => r.debut_indispo.slice(0, 10)).sort()[0] },
         });
       }),

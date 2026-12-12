@@ -21,7 +21,8 @@ export default defineSource({
   style: "heat",
   unit: "antenna sites",
   color: "#c77dff",
-  license: "AGPL-3.0",
+  license:
+    "OFCOM open government data (attribution required), source: Federal Office of Communications OFCOM; scripts AGPL-3.0",
   async collect(ctx) {
     const base = "ofcom/mobile-stations";
     const meta = await ctx.json(ctx.raw(this.repo, "main", `${base}/metadata.json`));

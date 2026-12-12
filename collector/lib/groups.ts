@@ -527,10 +527,10 @@ export const GROUPS: Group[] = [
   ),
   g(
     "elevator-outages",
-    "Broken lifts and escalators",
+    "Lifts and escalators out of service",
     "transit",
     "#e879f9",
-    "Metro lifts and escalators out of service.",
+    "Metro lifts and escalators reported as out of service, whether broken or closed for works or a strike.",
     "nyc-subway-elevator-outages wmata-escalators lyon-elevator-outages",
   ),
   g(

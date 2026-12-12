@@ -14,6 +14,7 @@ import { punSites } from "../../collector/sources/_pun-chargers.ts";
 import { weeklyStateCases } from "../../collector/sources/_rki-cases.ts";
 import { venueWeek } from "../../collector/sources/_venue-shows.ts";
 import { WASTEWATER_REPO, wastewaterLevels } from "../../collector/sources/_wastewaterscan.ts";
+import lyonElevators from "../../collector/sources/lyon-elevator-outages.ts";
 import { fakeContext, fixture } from "../fake-context.ts";
 
 // The fixtures were cut on this day; several helpers reject or skip old data.
@@ -210,5 +211,44 @@ describe("_venue-shows", () => {
     expect(out).toHaveLength(1);
     expect(out[0].properties).toMatchObject({ title: "A", value: 2, extra: { films: 1 } });
     expect(() => venueWeek(venues, [], Date.now())).toThrow(/nothing on/);
+  });
+});
+
+describe("lyon-elevator-outages", () => {
+  const row = (code: number, name: string, type = "ASCENSEUR", start = "2026-12-10T00:00+01:00") => ({
+    code_station: code,
+    nom_station: name,
+    type_equipement: type,
+    equipement: "accès",
+    debut_indispo: start,
+    date_maj: "2026-12-11T12:00+01:00",
+  });
+  const ctx = (rows: unknown) =>
+    fakeContext({
+      "LeMyst/ascenseurs-lyon/data/dernier_releve.json": JSON.stringify(rows),
+      "LeMyst/ascenseurs-lyon/data/stations.toml":
+        '[lignes.A]\nnom = "Métro A"\n\n[stations.48]\nnom = "Stade de Gerland"\nlignes = ["B"]\n\n[stations.48.quais]\n',
+    });
+
+  it("takes the station name from stations.toml, else from the feed", async () => {
+    const out = await lyonElevators.collect(
+      ctx([
+        row(48, "Stade de Gerland Le LOU"),
+        row(48, "Stade de Gerland Le LOU", "ESCALIER"),
+        row(17, "Cusset"),
+        row(18, "Flachet", "ASCENSEUR", "2026-12-20T00:00+01:00"),
+      ]),
+    );
+    expect(out.map((f) => [f.properties.title, f.properties.value])).toEqual([
+      ["Stade de Gerland", 2],
+      ["Cusset", 1],
+    ]);
+    expect(out[0].properties.extra).toMatchObject({ lifts: 1, escalators: 1 });
+  });
+
+  it("reports changed fields instead of guessing", async () => {
+    const { code_station: _, ...renamed } = row(17, "Cusset");
+    await expect(lyonElevators.collect(ctx([renamed]))).rejects.toThrow(/unexpected fields/);
+    await expect(lyonElevators.collect(ctx([row(17, "Cusset", "LIFT")]))).rejects.toThrow(/unexpected fields/);
   });
 });

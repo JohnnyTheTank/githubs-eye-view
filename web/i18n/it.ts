@@ -308,7 +308,10 @@ export default {
     groundwater: ["Livelli delle acque sotterranee", "Livelli dell'acqua nei pozzi."],
     "rail-disruptions": ["Disagi ferroviari", "Guasti, interruzioni e lavori sulla rete ferroviaria."],
     "station-delays": ["Ritardi dei treni per stazione", "Quanto sono in ritardo i treni in ogni stazione."],
-    "elevator-outages": ["Ascensori e scale mobili guasti", "Ascensori e scale mobili della metro fuori servizio."],
+    "elevator-outages": [
+      "Ascensori e scale mobili fuori servizio",
+      "Ascensori e scale mobili della metro segnalati fuori servizio, per guasto, lavori o sciopero.",
+    ],
     "ski-lifts": ["Impianti di risalita aperti", "Quanti impianti sono in funzione nelle località sciistiche."],
     "christmas-markets": ["Mercatini di Natale", "Mercatini di Natale di questa stagione."],
     "water-cuts": ["Interruzioni idriche", "Dove l'acqua del rubinetto è sospesa o lo sarà a breve."],

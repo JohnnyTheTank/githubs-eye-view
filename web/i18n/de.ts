@@ -306,8 +306,8 @@ export default {
     "rail-disruptions": ["Bahnstörungen", "Störungen und Bauarbeiten auf der Schiene."],
     "station-delays": ["Zugverspätungen je Bahnhof", "Wie viel Verspätung die Züge an jedem Bahnhof haben."],
     "elevator-outages": [
-      "Defekte Aufzüge und Rolltreppen",
-      "Aufzüge und Rolltreppen der U-Bahn, die außer Betrieb sind.",
+      "Aufzüge und Rolltreppen außer Betrieb",
+      "Aufzüge und Rolltreppen der U-Bahn, die als außer Betrieb gemeldet sind: defekt oder wegen Bauarbeiten oder Streik gesperrt.",
     ],
     "ski-lifts": ["Geöffnete Skilifte", "Wie viele Lifte in den Skigebieten laufen."],
     "christmas-markets": ["Weihnachtsmärkte", "Weihnachtsmärkte in dieser Saison."],
