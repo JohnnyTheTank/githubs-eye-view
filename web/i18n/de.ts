@@ -160,7 +160,7 @@ export default {
     "tour.back": "Zurück",
     "tour.next": "Weiter",
     "tour.done": "Fertig",
-    "tour.1.title": "Was GitHub über die Welt weiß",
+    "tour.1.title": "Die Welt in GitHub-Daten",
     "tour.1.text":
       "Alles auf diesem Globus stammt aus öffentlichen GitHub-Repositories, die laufend frische Daten zusammentragen – von OSINT bis hin zu kuriosen Alltagsdaten. Ein kurzer Überblick in neun Schritten.",
     "tour.2.title": "In der Luft",
