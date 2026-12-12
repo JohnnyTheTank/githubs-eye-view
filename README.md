@@ -5,9 +5,9 @@ scrape it every day.**
 
 <!-- stats:start -->
 [![Collect and deploy](https://github.com/JohnnyTheTank/githubs-eye-view/actions/workflows/collect.yml/badge.svg)](https://github.com/JohnnyTheTank/githubs-eye-view/actions/workflows/collect.yml)
-![331 layers](https://img.shields.io/badge/layers-331-39d0ff)
-![630 datasets](https://img.shields.io/badge/datasets-630-39d0ff)
-![563 repositories](https://img.shields.io/badge/repositories-563-39d0ff)
+![330 layers](https://img.shields.io/badge/layers-330-39d0ff)
+![629 datasets](https://img.shields.io/badge/datasets-629-39d0ff)
+![562 repositories](https://img.shields.io/badge/repositories-562-39d0ff)
 <!-- stats:end -->
 
 <a href="https://johnnythetank.github.io/githubs-eye-view/">
@@ -85,7 +85,7 @@ marked as untrusted. For now this needs Chrome 149 or later with WebMCP switched
 | 💶 Prices, money & jobs | 27 | Fuel prices, Job openings |
 | 🩺 Health | 29 | Pharmacies on night duty, COVID in wastewater |
 | 🛡️ Conflict & safety | 17 | Ukraine air-raid alerts (7 days), Government travel warnings |
-| 🛸 City life & oddities | 45 | UFO sighting reports, Broken McDonald's ice-cream machines |
+| 🛸 City life & oddities | 44 | UFO sighting reports, Broken McDonald's ice-cream machines |
 <!-- themes:end -->
 
 Every layer with its repository and licence: **[source catalogue](docs/sources.md)**.
