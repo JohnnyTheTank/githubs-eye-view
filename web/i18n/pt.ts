@@ -305,8 +305,8 @@ export default {
     "rail-disruptions": ["Interrupções nas ferrovias", "Interrupções e obras na rede ferroviária."],
     "station-delays": ["Atrasos de trens por estação", "Quanto os trens atrasam em cada estação."],
     "elevator-outages": [
-      "Elevadores e escadas rolantes quebrados",
-      "Elevadores e escadas rolantes do metrô fora de serviço.",
+      "Elevadores e escadas rolantes fora de serviço",
+      "Elevadores e escadas rolantes do metrô informados como fora de serviço, por defeito, obras ou greve.",
     ],
     "ski-lifts": ["Teleféricos de esqui abertos", "Quantos teleféricos cada estação de esqui tem em operação."],
     "christmas-markets": ["Feiras de Natal", "Feiras de Natal deste ano."],

@@ -17,6 +17,11 @@
   govern reuse. The Spanish station readings are from AEMET, which asks to be named as the source; the layer's
   description does so. Volcano positions in the raised-alert layer come from the Smithsonian Global Volcanism Program
   (_Volcanoes of the World_, v. 5.4.1, doi:10.5479/si.GVP.VOTW5-2026.5.4).
+- **Lyon lifts and escalators:** contains information from the _Alerte accessibilité du réseau des Transports en Commun
+  Lyonnais_ database (SYTRAL Mobilités, [data.grandlyon.com](https://data.grandlyon.com/portail/fr/jeux-de-donnees/alerte-accessibilite-reseau-transports-commun-lyonnais/info)),
+  available under the [Licence Mobilités](https://data.grandlyon.com/portail/fr/assets/licences/Licence_mobilit%C3%A9s_V_02_2021.pdf).
+- **Swiss mobile phone antennas:** open government data of the Federal Office of Communications OFCOM, free to use when
+  the source is given. The AGPL-3.0 of the repository covers its scripts, not the data.
 - **AI-compiled data:** the conflict event layers for the Middle East and Sudan are compiled with AI help from news
   reports. Each event keeps its status label (confirmed, disputed, one side's claim, unverified) and a link to its first
   source; the free-text captions are left out because they can name victims. The layer of floods and droughts in Brazil is compiled the same way: only the kind of

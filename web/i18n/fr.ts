@@ -307,8 +307,8 @@ export default {
     "rail-disruptions": ["Perturbations ferroviaires", "Incidents et travaux sur le réseau ferré."],
     "station-delays": ["Retards des trains par gare", "Le retard des trains dans chaque gare."],
     "elevator-outages": [
-      "Ascenseurs et escalators en panne",
-      "Ascenseurs et escaliers mécaniques du métro hors service.",
+      "Ascenseurs et escalators hors service",
+      "Ascenseurs et escaliers mécaniques du métro signalés hors service, en panne ou fermés pour travaux ou grève.",
     ],
     "ski-lifts": ["Remontées mécaniques ouvertes", "Nombre de remontées en service dans chaque station."],
     "christmas-markets": ["Marchés de Noël", "Les marchés de Noël de la saison."],
