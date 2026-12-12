@@ -59,7 +59,7 @@ export default defineSource({
   unit: "km",
   style: "line",
   color: "#c77dff",
-  license: "MIT",
+  license: "ODbL 1.0, contains information from adsb.lol; code MIT",
   async collect(ctx) {
     const { date, pairs } = await airlinePairs(ctx, LONG_HAUL);
     return (

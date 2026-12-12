@@ -10,7 +10,7 @@ export default defineSource({
   description: "Latest modelled hourly air quality index for a major city in Egypt.",
   unit: "US AQI",
   color: "#e9c46a",
-  license: "MIT",
+  license: "CC BY 4.0, weather and air quality data by Open-Meteo.com; code MIT",
   async collect(ctx) {
     const rows = parseCsv(await ctx.text(ctx.raw(this.repo, "main", "docs/data/mart_latest_city.csv")));
     if (!rows.length || !("us_aqi" in rows[0])) throw new Error("unexpected CSV header");

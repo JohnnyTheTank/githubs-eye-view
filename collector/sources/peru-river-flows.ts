@@ -10,7 +10,8 @@ export default defineSource({
     "Latest flow at river gauges of the Piura, Chira and Tumbes basins, with the weather service's alert level.",
   unit: "m³/s",
   color: "#38e8ff",
-  license: "MIT",
+  license:
+    "CC BY 4.0, credit: Observatorio Río Piura, con datos de SENAMHI y del PECHP; primary data under each institution's terms; code MIT",
   async collect(ctx) {
     const d = await ctx.json(ctx.raw(this.repo, "main", "data/latest.json"));
     if (!Array.isArray(d.stations)) throw new Error("latest.json has no stations");

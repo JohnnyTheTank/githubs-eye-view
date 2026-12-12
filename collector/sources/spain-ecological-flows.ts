@@ -13,7 +13,8 @@ export default defineSource({
   description: "Latest daily river flow at a Spanish gauge as a share of the legal ecological minimum for the month.",
   unit: "% of legal minimum",
   color: "#2ee6d6",
-  license: "MIT",
+  license:
+    "CC BY 4.0 (compiled data), sources: SAIH/SIRA of the Júcar, Guadiana, Cantábrico and Guadalquivir river basin authorities (attribution required); code MIT",
   async collect(ctx) {
     const file = (path: string) => ctx.text(ctx.raw(REPO, "main", path));
     const stations = parseCsv(await file("data/stations.csv"), ",");

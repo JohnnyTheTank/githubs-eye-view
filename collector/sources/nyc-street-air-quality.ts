@@ -10,7 +10,8 @@ export default defineSource({
   description: "Fine particle pollution in the latest hour at a street-side monitor of the NYC health department.",
   unit: "µg/m³ PM2.5",
   color: "#a7f3d0",
-  license: "GPL-3.0",
+  license:
+    "Citation required: New York City Department of Health and Mental Hygiene and Queens College, New York City Community Air Survey, Real-time PM2.5 Monitor Data; repository GPL-3.0",
   async collect(ctx) {
     // One CSV per month; early on the 1st the current month does not exist yet.
     const file = async (d: Date) =>

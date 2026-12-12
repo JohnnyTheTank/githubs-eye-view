@@ -10,7 +10,7 @@ export default defineSource({
     "A country whose airspace the EU aviation safety agency currently tells airlines to avoid or treat with caution (conflict zone bulletin).",
   unit: "active bulletins",
   color: "#ff3b6b",
-  license: "AGPL-3.0",
+  license: "Reuse with acknowledgement, source: European Union Aviation Safety Agency (EASA); code AGPL-3.0",
   async collect(ctx) {
     const d = await ctx.json(ctx.raw(this.repo, "main", "data/czibs.json"));
     if (!Array.isArray(d.bulletins)) throw new Error("czibs.json: no bulletins");

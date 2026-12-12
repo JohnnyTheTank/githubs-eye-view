@@ -12,7 +12,8 @@ export default defineSource({
   description: "Fires attended by the fire brigade of Alagoas, Brazil, in the past 30 days, counted per municipality.",
   unit: "fires (30 days)",
   color: "#ff7b00",
-  license: "GPL-3.0",
+  license:
+    "ODbL 1.0, source: Corpo de Bombeiros Militar de Alagoas (CBMAL), geocoding © OpenStreetMap contributors; code GPL-3.0",
   async collect(ctx) {
     const rows = parseCsv(await ctx.text(ctx.raw(this.repo, "main", "data/cbmal_fire_incidents.csv")), ",").filter(
       (r) => /^\d{4}-\d{2}-\d{2}$/.test(r.data),

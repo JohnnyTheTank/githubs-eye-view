@@ -35,7 +35,7 @@ export default defineSource({
   description: "Dengue cases confirmed in a Taiwanese county this year, caught locally or abroad.",
   unit: "cases this year",
   color: "#f97316",
-  license: "MIT",
+  license: "CC BY compatible, Data source: Taiwan Centers for Disease Control; code MIT",
   async collect(ctx) {
     const year = new Date(Date.now() - 14 * 86_400_000).getUTCFullYear();
     const sum = await ctx.json(ctx.raw(this.repo, "master", `docs/daily/${year}/sum.json`));

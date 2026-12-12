@@ -16,7 +16,8 @@ export default defineSource({
   description: "A Hong Kong leisure venue with public sports courses that still have places to book.",
   unit: "places free",
   color: "#b8f200",
-  license: "AGPL-3.0",
+  license:
+    "Hong Kong Government open data (attribution required), source: Leisure and Cultural Services Department of the HKSAR via data.gov.hk; code AGPL-3.0",
   async collect(ctx) {
     const [courses, venues] = await Promise.all([
       ctx.json<any[]>(ctx.raw(this.repo, BRANCH, "data/smartplay_activities.json")),

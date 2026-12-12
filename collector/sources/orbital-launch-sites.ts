@@ -40,7 +40,7 @@ export default defineSource({
   description: "How many rockets have tried to reach orbit from a launch site since January 2025.",
   unit: "launch attempts since 2025",
   color: "#ff5fa2",
-  license: "MIT",
+  license: "CC BY 4.0, credit: Jackson Pope (LEO Launch Cost & Cadence Index) and Jonathan McDowell / GCAT; code MIT",
   async collect(ctx) {
     const launches = await ctx.json<Record<string, string>[]>(ctx.raw(this.repo, "main", "data/launches.json"));
     const sites = new Map<string, Record<string, string>[]>();

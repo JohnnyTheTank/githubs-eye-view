@@ -11,7 +11,8 @@ export default defineSource({
   description: "An earthquake that people in Indonesia felt during the past week, as reported by the BMKG agency.",
   unit: "magnitude",
   color: "#ff4d6d",
-  license: "MIT",
+  license:
+    "Data owned by BMKG (attribution required), source: BMKG, Indonesia's meteorology, climatology and geophysics agency; code MIT",
   async collect(ctx) {
     const d = await ctx.json<any[]>(ctx.raw(this.repo, "main", "earthquakes/bmkg_earthquakes_felt.json"));
     if (!Array.isArray(d)) throw new Error("bmkg_earthquakes_felt.json is not an array");

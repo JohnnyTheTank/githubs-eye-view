@@ -13,7 +13,7 @@ export default defineSource({
   description: "A seizure, arrest or court case about illegal wildlife trade reported in the news in the past 45 days.",
   unit: "news sources",
   color: "#ff2e63",
-  license: "MIT",
+  license: "CC BY 4.0, credit: Ichnic (tarunv13/ichnic); code MIT",
   async collect(ctx) {
     const fc = await ctx.json(ctx.raw(this.repo, "main", "web/data/cases.geojson"));
     if (!Array.isArray(fc?.features)) throw new Error("cases.geojson: not a FeatureCollection");

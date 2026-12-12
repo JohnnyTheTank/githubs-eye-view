@@ -9,7 +9,8 @@ export default defineSource({
   description: "Safety e-mails Japanese embassies sent to their citizens in each country in the past two weeks.",
   unit: "alerts (14 days)",
   color: "#ff8fab",
-  license: "AGPL-3.0",
+  license:
+    "Government of Japan Standard Terms of Use 2.0 (CC BY 4.0 compatible), source: 外務省 海外安全情報オープンデータ (Ministry of Foreign Affairs of Japan), edited by Cordon; code AGPL-3.0",
   async collect(ctx) {
     const d = await ctx.json(ctx.raw(this.repo, "main", "data/japan.json"));
     const all = Object.values<any>(d?.notices ?? {});

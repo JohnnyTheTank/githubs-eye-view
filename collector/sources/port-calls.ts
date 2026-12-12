@@ -23,7 +23,7 @@ export default defineSource({
   description: "Cargo ships and tankers calling at major container ports on the latest reported day (IMF PortWatch).",
   unit: "port calls per day",
   color: "#e86bff",
-  license: "MIT",
+  license: "Data under its source's terms (citation required), source: IMF PortWatch; code MIT",
   async collect(ctx) {
     const rows = parseCsv(await ctx.text(ctx.raw(this.repo, "main", "data/clean/portwatch_ports.csv")), ",");
     const latest = new Map<string, Record<string, string>>();

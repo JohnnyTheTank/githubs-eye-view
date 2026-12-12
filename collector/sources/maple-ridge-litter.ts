@@ -9,7 +9,7 @@ export default defineSource({
   description: "A spot where citizen scientists photographed litter in Maple Ridge, Canada, this month or last.",
   unit: "items",
   color: "#ffe066",
-  license: "MIT",
+  license: "ODbL 1.0, © OpenLitterMap & Contributors; code MIT",
   async collect(ctx) {
     const index = await ctx.json<{ months?: { key: string; file: string }[] }>(
       ctx.raw(this.repo, "main", "data/index.json"),

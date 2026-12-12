@@ -37,7 +37,8 @@ const lines: string[] = [
     (manifest
       ? ` Feature counts and status from the collection run of ${manifest.generatedAt.slice(0, 16).replace("T", " ")} UTC.`
       : ""),
-  'Licences are as reported by GitHub; "unspecified" means the repository has no licence file (see',
+  "The licence column gives the terms and credit the repository states for its data, then the repository's own licence. A",
+  'bare licence is the one of the repository; "unspecified" means it has no licence file (see',
   "[Licences and attribution](topics/licences-and-attribution.md)).",
   "",
 ];

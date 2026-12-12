@@ -23,7 +23,7 @@ export default defineSource({
   description: "Latest hourly fine-particle level measured by a monitoring station in the Sarajevo valley.",
   unit: "µg/m³ PM2.5 or PM10",
   color: "#f4a261",
-  license: "MIT",
+  license: "Measurements under the terms of their source: FHMZ BiH (Federal Hydrometeorological Institute); code MIT",
   async collect(ctx) {
     const now = new Date();
     const month = (back: number) =>

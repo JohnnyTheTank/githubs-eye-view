@@ -13,7 +13,8 @@ export default defineSource({
     "A country where the share of news about protests in the past week is at least 1.5 times what is usual for it (GDELT counts), at the position the publisher gives.",
   unit: "articles in 7 days",
   color: "#ff5ecb",
-  license: "AGPL-3.0",
+  license:
+    "Free use with citation: this product uses data from the GDELT Project, https://www.gdeltproject.org/; code AGPL-3.0",
   async collect(ctx) {
     const state = await ctx.json(ctx.raw(this.repo, "main", "history/state.json"));
     if (!state.open || typeof state.open !== "object") throw new Error("state.json has no open items");

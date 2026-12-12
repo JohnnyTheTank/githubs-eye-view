@@ -13,7 +13,7 @@ export default defineSource({
   description: "Weekly new hospital admissions for RSV (a respiratory virus) in each US state.",
   unit: "admissions per 100,000 per week",
   color: "#ff9e7a",
-  license: "Apache-2.0",
+  license: "US public domain, CC0-1.0 worldwide, source: CDC; code Apache-2.0",
   async collect(ctx) {
     // One folder per reporting Saturday; try the newest possible first (none are written in summer).
     const saturday = new Date();

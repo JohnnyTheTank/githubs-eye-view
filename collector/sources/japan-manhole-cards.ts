@@ -9,7 +9,8 @@ export default defineSource({
   description: "A place in Japan that gives away collectible cards showing a local manhole cover design.",
   unit: "card designs",
   color: "#b08968",
-  license: "MIT",
+  license:
+    "Card and facility data belongs to its rights holders and is not covered by the repository's licence; code MIT",
   async collect(ctx) {
     const cards = await ctx.json<any[]>(ctx.raw(this.repo, "main", "data/locations.json"));
     if (!Array.isArray(cards) || cards.length < 500 || !("cardName" in cards[0]))

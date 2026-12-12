@@ -17,7 +17,8 @@ export default defineSource({
     "A protected bird area in Spain that energy or building projects in recent official gazette notices touch.",
   unit: "notices",
   color: "#f78fff",
-  license: "MIT",
+  license:
+    "Data under its publishers' terms, sources: European Environment Agency (Natura 2000), Boletín Oficial del Estado (BOE), IGN (CC BY 4.0) and others; code MIT",
   async collect(ctx) {
     const d = await ctx.json<{ generated?: string; sites?: Site[] }>(ctx.raw(this.repo, "main", "docs/datos/hub.json"));
     if (!Array.isArray(d.sites) || !d.sites[0]?.n) throw new Error("hub.json: unexpected format");

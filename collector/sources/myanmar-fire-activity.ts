@@ -11,7 +11,7 @@ export default defineSource({
     "A Myanmar township with satellite-detected fires this week, compared with its usual level for the season.",
   unit: "fire index over 7 days",
   color: "#f94144",
-  license: "MIT",
+  license: "NASA FIRMS (LANCE/ESDIS), open, credit requested; boundaries geoBoundaries (CC BY 4.0); code MIT",
   async collect(ctx) {
     const [areas, shapes, meta] = await Promise.all([
       ctx.json(ctx.raw(this.repo, "main", "web/public/data/areas.json")),

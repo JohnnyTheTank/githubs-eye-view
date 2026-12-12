@@ -10,7 +10,7 @@ export default defineSource({
   description: "Number of running Tor relays hosted in each country, and how many of them are exit nodes.",
   unit: "relays",
   color: "#b45cff",
-  license: "MIT",
+  license: "CC0, source: the Tor Project (credit requested); code MIT",
   async collect(ctx) {
     const rows = parseCsv(await ctx.text(ctx.raw(this.repo, "master", "tor_relays.csv")));
     if (!rows.length || !("country" in rows[0])) throw new Error("unexpected tor_relays.csv");

@@ -11,7 +11,8 @@ export default defineSource({
   unit: "m above the gauge's zero",
   color: "#5ad1ff",
   // The code is MIT; the Uruguayan government data is published under odc-uy (README).
-  license: "MIT",
+  license:
+    "Data under its sources' licences (attribution required): DINAGUA and INUMET (odc-uy); UTE, SOHMA, Prefectura Naval / INA, ANA and Salto Grande (no licence stated); code MIT",
   async collect(ctx) {
     const d = await ctx.json(ctx.raw(this.repo, "main", "web/public/data/estado_actual.json"));
     if (!Array.isArray(d.estaciones)) throw new Error("estado_actual.json: no stations");

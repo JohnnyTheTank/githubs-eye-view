@@ -11,7 +11,7 @@ export default defineSource({
   unit: "% aircraft affected",
   style: "fill",
   color: "#ff2e88",
-  license: "MIT",
+  license: "ODbL 1.0, derived from adsb.lol data; code MIT",
   async collect(ctx) {
     const d = await ctx.json(ctx.raw(this.repo, "main", "data/latest.json"));
     if (!Array.isArray(d.squares)) throw new Error("latest.json: no squares");

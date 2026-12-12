@@ -8,7 +8,7 @@ export default defineSource({
   theme: "environment",
   description: "A mine or mining district whose output one of the world's large mining companies reports.",
   color: "#e0a458",
-  license: "MIT",
+  license: "Data from public company reports, provided for research and educational use; code MIT",
   cadence: "static",
   async collect(ctx) {
     const mines = await ctx.json(ctx.raw(this.repo, "main", "data/mines-coordinates.json"));

@@ -10,7 +10,8 @@ export default defineSource({
     "A US nuclear power plant and the share of full power its reactors reported to the regulator this morning.",
   unit: "% of full power",
   color: "#d4ff3a",
-  license: "AGPL-3.0",
+  license:
+    "US Government work (public domain, credit appreciated), source: US Nuclear Regulatory Commission; positions FEMA; code AGPL-3.0",
   async collect(ctx) {
     const [status, places] = await Promise.all([
       ctx.json(ctx.raw(this.repo, "main", "data/nrc_status.json")),

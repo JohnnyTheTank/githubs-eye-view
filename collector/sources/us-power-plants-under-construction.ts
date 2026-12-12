@@ -28,7 +28,7 @@ export default defineSource({
   description: "A power plant or battery in the United States with at least one unit under construction or in testing.",
   unit: "megawatts being added",
   color: "#7affd4",
-  license: "MIT",
+  license: "US public domain, source: US Energy Information Administration, Form EIA-860M; code MIT",
   async collect(ctx) {
     // The EIA rows are US government work; the repo's grid-operator queues have their own terms and are not used.
     const rows = parseCsv(await ctx.text(ctx.raw(this.repo, "main", "data/latest/eia860m.csv")));

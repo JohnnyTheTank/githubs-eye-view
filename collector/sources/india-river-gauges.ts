@@ -26,7 +26,8 @@ export default defineSource({
     "A river telemetry station in southern or central India with the water level it last reported, in metres.",
   unit: "m",
   color: "#2dd4bf",
-  license: "MIT",
+  license:
+    "Data under its providers' terms, source: NWDP / National Water Informatics Centre and Central Water Commission, India; code MIT",
   async collect(ctx) {
     const data = await ctx.json<{ observations: Observation[] }>(ctx.raw(REPO, "main", "data/water-observations.json"));
     const cutoff = new Date(Date.now() - 10 * 86_400_000).toISOString();

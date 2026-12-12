@@ -9,7 +9,7 @@ export default defineSource({
   description:
     "An incident, closure, restriction or roadwork on a Colorado highway, from the state transport department.",
   color: "#ff9f1c",
-  license: "MIT",
+  license: "Data under its provider's terms, source: Colorado Department of Transportation (CDOT), COtrip; code MIT",
   async collect(ctx) {
     const fc = await ctx.json(ctx.raw(this.repo, "main", "public/data/cdot-alerts.geojson"));
     if (!Array.isArray(fc.features)) throw new Error("cdot-alerts.geojson: no features");

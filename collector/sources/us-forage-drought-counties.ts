@@ -11,7 +11,8 @@ export default defineSource({
     "A US county where drought has qualified livestock producers for federal forage payments in this programme year.",
   unit: "months of payment",
   color: "#e9a23b",
-  license: "MIT",
+  license:
+    "CC0-1.0 (processed) and US public domain (raw), credit: USDA Farm Service Agency, curated by R. Kyle Bocinsky, Montana Climate Office; code MIT",
   async collect(ctx) {
     const rows = parseCsv(await ctx.text(ctx.raw(this.repo, "main", "fsa-lfp-eligibility-web.csv")), ",");
     if (!rows[0] || !("Payment Factor" in rows[0]) || !("Program Year" in rows[0])) {

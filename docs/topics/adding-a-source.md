@@ -18,7 +18,10 @@ file in that folder automatically, so there is no registry to edit.
    - `unit`: what `value` measures (optional).
    - `color`: a hex colour that stands out on a dark globe.
    - `style`: `point` (default), `heat`, `line` or `fill` (see [Style](../GLOSSARY.md#style)).
-   - `license`: the repo's SPDX id, or `unspecified` when the repo has no licence file.
+   - `license`: the terms of the **data**, not just the repo's licence file. Read the README and any data licence or
+     notice: where they state terms or a credit for the data, put those first and the repo's licence second, e.g.
+     `"CC BY 4.0, source: …; code MIT"`. If nothing is said about the data, use the repo's SPDX id, or `unspecified` when
+     the repo has no licence file. Don't guess terms. See [Licences and attribution](licences-and-attribution.md).
    - `cadence`: how often the upstream changes: `daily`, `weekly`, `monthly`, `yearly`, or `static` for a reference list
      that is right although it never changes (optional; 30 days apply without it, see [Cadence](../GLOSSARY.md#cadence)).
    - `collect(ctx)`: downloads and returns an array of [Features](../GLOSSARY.md#feature).

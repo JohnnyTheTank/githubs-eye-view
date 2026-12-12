@@ -11,7 +11,8 @@ export default defineSource({
     "A public charging site for electric cars in Trento with the number of plugs free right now (national platform PUN).",
   unit: "free charging points",
   color: "#86ff3d",
-  license: "WTFPL",
+  license:
+    "Treated as CC BY 4.0 (AgID's reading; the publisher declares no licence), source: GSE — Piattaforma Unica Nazionale (PUN); code WTFPL",
   collect(ctx) {
     return punSites(ctx, this.repo);
   },

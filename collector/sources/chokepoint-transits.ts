@@ -23,7 +23,7 @@ export default defineSource({
     "Ships that passed each major strait or canal on the latest reported day (IMF PortWatch, from AIS), with the weekly average.",
   unit: "ships per day",
   color: "#ff7a00",
-  license: "MIT",
+  license: "Data under its source's terms (citation required), source: IMF PortWatch; code MIT",
   async collect(ctx) {
     const rows = parseCsv(await ctx.text(ctx.raw(this.repo, "main", "data/clean/portwatch_straits.csv")), ",");
     const by = new Map<string, Record<string, string>[]>();

@@ -10,7 +10,8 @@ export default defineSource({
   theme: "hazards",
   description: "A disaster for which the EU's Copernicus service was asked to map the damage from satellites.",
   color: "#6c8cff",
-  license: "AGPL-3.0",
+  license:
+    "Free and open (attribution required), source: Copernicus Emergency Management Service, © European Union; code AGPL-3.0",
   async collect(ctx) {
     const d = await ctx.json(ctx.raw(this.repo, "main", "data/cems.json"));
     if (!Array.isArray(d?.records)) throw new Error("cems.json: no records");

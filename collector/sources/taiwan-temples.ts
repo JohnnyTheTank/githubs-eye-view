@@ -11,7 +11,7 @@ export default defineSource({
   description: "Registered temples in a Taiwanese township, counted from the Interior Ministry's register.",
   unit: "temples",
   color: "#ffbe0b",
-  license: "MIT",
+  license: "CC BY, source: Ministry of the Interior, Taiwan (religion.moi.gov.tw); code MIT",
   async collect(ctx) {
     const files = (await ctx.listDir(this.repo, BRANCH, "data/poi")).filter((f) => f.name.endsWith(".json"));
     if (files.length < 20) throw new Error("data/poi: county files missing");

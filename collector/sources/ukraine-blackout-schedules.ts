@@ -41,7 +41,8 @@ export default defineSource({
     "Average hours without power that today's published rolling-blackout schedule gives a Ukrainian region (one dot per region).",
   unit: "hours without power today",
   color: "#4dd2ff",
-  license: "MIT",
+  license:
+    "Schedules from public sources: YASNO, DTEK, the regional power companies and bezsvitla.com.ua (link required); code MIT",
   async collect(ctx) {
     const index = await ctx.json(ctx.raw(this.repo, "main", "data/v1/index.json"));
     if (!Array.isArray(index.regions)) throw new Error("index.json: no regions");

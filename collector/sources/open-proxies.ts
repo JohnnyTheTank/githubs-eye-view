@@ -10,7 +10,8 @@ export default defineSource({
     "Publicly reachable HTTP and SOCKS proxies that passed the latest check, counted per city of their exit address.",
   unit: "proxies",
   color: "#7cfc98",
-  license: "MIT",
+  license:
+    "Proxy list MIT; locations CC BY-SA 4.0: this product includes GeoLite Data created by MaxMind, available from https://www.maxmind.com",
   async collect(ctx) {
     const list = await ctx.json<any[]>(ctx.raw(this.repo, "main", "proxies.json"));
     if (!Array.isArray(list) || !list.length) throw new Error("proxies.json: empty");

@@ -9,7 +9,8 @@ export default defineSource({
   description: "Countries with a current disease notice for travellers from the US CDC.",
   unit: "highest notice level 1–4",
   color: "#06d6a0",
-  license: "AGPL-3.0",
+  license:
+    "US public domain, Source: CDC (wwwnc.cdc.gov/travel/notices, free of charge; no endorsement); code AGPL-3.0",
   async collect(ctx) {
     const d = await ctx.json(ctx.raw(this.repo, "main", "data/cdc.json"));
     const notices = Object.values<any>(d?.notices ?? {});

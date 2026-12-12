@@ -10,7 +10,8 @@ export default defineSource({
   description: "How full the stretchers are in each emergency room in Québec, hour by hour.",
   unit: "% stretcher occupancy",
   color: "#4cc9f0",
-  license: "MIT",
+  license:
+    "MSSS open data (attribution required), source: Ministère de la Santé et des Services sociaux (MSSS), Console des urgences; code MIT",
   async collect(ctx) {
     const [fac, hourly] = await Promise.all(
       ["data/facilities.csv", "data/er-hourly.csv"].map((f) => ctx.text(ctx.raw(this.repo, "main", f))),

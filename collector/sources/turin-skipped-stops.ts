@@ -9,7 +9,8 @@ export default defineSource({
   description: "A bus or tram stop around Turin that is currently suspended or bypassed by a detour.",
   unit: "lines affected",
   color: "#ff6fae",
-  license: "Apache-2.0",
+  license:
+    "GTT open data (attribution required, non-commercial use only under GTT's licence), source: GTT S.p.A. – Gruppo Torinese Trasporti; © OpenStreetMap contributors (ODbL); code Apache-2.0",
   async collect(ctx) {
     const base = (path: string) => ctx.raw(this.repo, "gh-pages", `v1/${path}`);
     const index = await ctx.json(base("indice.json"));

@@ -10,7 +10,7 @@ export default defineSource({
     "A district-heating substation in Bucharest that is currently delivering weak heating or none at all (hot water included).",
   unit: "severity (1 reduced, 2 stopped)",
   color: "#ff5e57",
-  license: "MIT",
+  license: "Public information published by CMTEB / Termoenergetica SA (cmteb.ro); code MIT",
   async collect(ctx) {
     // An hourly copy of the heating company's live map page; the points sit in two inline JSON arrays.
     const html = await ctx.text(ctx.raw(this.repo, "main", "data/harta.html"));

@@ -11,7 +11,7 @@ export default defineSource({
   description: "Every London cinema and venue showing films, sized by its screenings in the coming week.",
   unit: "screenings (7 days)",
   color: "#f15bb5",
-  license: "MIT",
+  license: "No licence granted for the data (internal build file of clusterflick.com); code MIT",
   async collect(ctx) {
     // The data ships as an asset of the daily GitHub release.
     const d = await ctx.json(`https://github.com/${this.repo}/releases/latest/download/combined-data.json`);

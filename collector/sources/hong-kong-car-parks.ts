@@ -9,7 +9,8 @@ export default defineSource({
   description: "Free private-car spaces in car parks across Hong Kong, from the government's open parking feed.",
   unit: "free spaces",
   color: "#ff8ad8",
-  license: "MIT",
+  license:
+    "Hong Kong Government open data (attribution required), source: Government of the HKSAR via data.gov.hk; code MIT",
   async collect(ctx) {
     const d = await ctx.json(ctx.raw(this.repo, "main", "docs/data/carparks.json"));
     if (!d.parks) throw new Error("carparks.json: no parks");

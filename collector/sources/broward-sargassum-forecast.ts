@@ -16,7 +16,8 @@ export default defineSource({
   description: "Tomorrow's chance that sargassum seaweed piles up on a beach in Broward County, Florida.",
   unit: "%",
   color: "#b5a642",
-  license: "MIT",
+  license:
+    "Data under its sources' terms: FIU Sargassum Watch, NOAA AOML / USF Optical Oceanography Lab, E.U. Copernicus Marine Service Information, Open-Meteo.com; code MIT",
   async collect(ctx) {
     const files = (await ctx.listDir(this.repo, "main", "outputs/forecasts")).filter((f) =>
       /^\d{4}-\d{2}-\d{2}\.json$/.test(f.name),

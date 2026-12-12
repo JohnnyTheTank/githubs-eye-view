@@ -10,7 +10,7 @@ export default defineSource({
     "Free volunteer-run VPN servers listed by VPN Gate (University of Tsukuba) right now, counted per country.",
   unit: "servers",
   color: "#2ee6d6",
-  license: "MIT",
+  license: "Data belongs to the VPN Gate Academic Experiment and its participating operators; code MIT",
   async collect(ctx) {
     const latest = await ctx.json(ctx.raw(this.repo, "main", "latest.json"));
     if (!(Date.now() - Date.parse(latest.fetched_at) < 14 * 86_400_000)) throw new Error("vpngate mirror is stale");

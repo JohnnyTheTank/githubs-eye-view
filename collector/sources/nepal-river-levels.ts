@@ -11,7 +11,8 @@ export default defineSource({
   description: "Latest water level at a river gauge of Nepal's hydrology department, compared with its warning level.",
   unit: "0 = below warning, 1 = warning, 2 = danger",
   color: "#34e4ea",
-  license: "MIT",
+  license:
+    "Data belongs to the Department of Hydrology and Meteorology (DHM), Government of Nepal, via the BIPAD portal; code MIT",
   async collect(ctx) {
     const d = await ctx.json(ctx.raw(this.repo, "main", "public/data/latest.json"));
     if (!Array.isArray(d?.rivers)) throw new Error("latest.json has no rivers array");

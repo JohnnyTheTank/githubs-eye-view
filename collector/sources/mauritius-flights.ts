@@ -13,7 +13,7 @@ export default defineSource({
   unit: "flights in the week",
   style: "line",
   color: "#ffe14d",
-  license: "MIT",
+  license: "Flight data belongs to the airport, republished from its public board; code MIT",
   async collect(ctx) {
     const index = await ctx.json(ctx.raw(this.repo, "main", "data/days/index.json"));
     if (!Array.isArray(index.days)) throw new Error("index.json: no days");

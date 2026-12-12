@@ -46,7 +46,8 @@ export default defineSource({
     "Sales of a Tamil Nadu district's state-run liquor shops on the latest published day, estimated from shelf stock.",
   unit: "rupees sold per day",
   color: "#e0a3ff",
-  license: "MIT",
+  license:
+    "Public government data, credit: TASMAC, TNGIS and MoSPI (publishers) and TASMAC Ledger by Reclaim Chennai (collection); code MIT",
   async collect(ctx) {
     const text = await ctx.text(ctx.raw(this.repo, "main", "opendata/sales/daily_district.csv"));
     const rows = parseCsv(tailCsv(text, 600));

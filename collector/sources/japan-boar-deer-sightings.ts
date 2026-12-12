@@ -13,7 +13,8 @@ export default defineSource({
   description: "A wild boar, deer or monkey reported to a Japanese prefecture in the latest two months of data.",
   unit: "animals",
   color: "#d9a066",
-  license: "MIT",
+  license:
+    "CC BY, sources: 秋田県 (Akita), 柏崎市 (Kashiwazaki), 白石市 (Shiroishi), processed by japan-wildlife-sightings; code MIT",
   async collect(ctx) {
     const rows = parseCsv(await ctx.text(ctx.raw(this.repo, "main", "data/sightings.csv")), ",");
     if (!rows[0]?.species || !("occurred_at" in rows[0])) throw new Error("sightings.csv: unexpected columns");

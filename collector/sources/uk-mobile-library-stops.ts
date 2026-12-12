@@ -39,7 +39,7 @@ export default defineSource({
   description: "A public stop where a UK mobile library van is due in the next seven days, and when.",
   unit: "minutes the van stays",
   color: "#ff8fab",
-  license: "MIT",
+  license: "Adapted from council publications under the Open Government Licence v3.0 where applicable; code MIT",
   async collect(ctx) {
     const rows = parseCsv(await ctx.text(ctx.raw(this.repo, "main", "data/uk_mobile_library_stops.csv")));
     if (rows.length < 3000 || !("frequency" in rows[0]) || !("geox" in rows[0]) || !("arrival" in rows[0]))

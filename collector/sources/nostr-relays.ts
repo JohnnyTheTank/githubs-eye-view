@@ -10,7 +10,7 @@ export default defineSource({
   description: "Public Nostr relays that answered the latest crawl, grouped by the place their address maps to.",
   unit: "relays",
   color: "#b983ff",
-  license: "MIT",
+  license: "MIT; locations derived from the DB-IP city database (db-ip.com)",
   async collect(ctx) {
     const rows = parseCsv(await ctx.text(ctx.raw(this.repo, "main", "nostr_relays.csv")));
     if (!rows.length || !("Latitude" in rows[0])) throw new Error("unexpected nostr_relays.csv");

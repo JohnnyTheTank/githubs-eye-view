@@ -17,7 +17,8 @@ export default defineSource({
   description: "A zone where drone flights in Bulgaria are banned or restricted, from the civil aviation authority.",
   style: "fill",
   color: "#ff4d6d",
-  license: "GPL-3.0",
+  license:
+    "Public information (attribution required), source: Bulgarian Civil Aviation Administration (ГД ГВА, uas.caa.bg); code GPL-3.0",
   async collect(ctx) {
     const d = await ctx.json(ctx.raw(this.repo, "main", "data/bgr_zones_current.json"));
     if (!Array.isArray(d?.features)) throw new Error("bgr_zones_current.json: no features array");

@@ -11,7 +11,8 @@ export default defineSource({
     "Public defibrillators (AEDs) listed by the Fire Services in a roughly one-kilometre square of Hong Kong.",
   unit: "defibrillators",
   color: "#80ff72",
-  license: "AGPL-3.0",
+  license:
+    "Hong Kong Government open data (attribution required), source: Fire Services Department of the HKSAR via data.gov.hk; code AGPL-3.0",
   async collect(ctx) {
     const fc = await ctx.json(ctx.raw(this.repo, "master", "data/aed.json"));
     if (!Array.isArray(fc?.features) || fc.features.length < 500) throw new Error("aed.json: unexpected shape");

@@ -10,7 +10,8 @@ export default defineSource({
   description: "Taxis waiting for a ride in Singapore in the latest snapshot, counted per cell of about 1 km.",
   unit: "free taxis",
   color: "#ffe14d",
-  license: "MIT",
+  license:
+    "Singapore Open Data Licence v1.0, contains information from Taxi Availability, Land Transport Authority; code MIT",
   async collect(ctx) {
     const { time, state } = await latestState<number>(ctx, this.repo, "taxi");
     return compact(

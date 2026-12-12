@@ -53,7 +53,7 @@ export default defineSource({
   description: "Open positions at trading firms, hedge funds and asset managers in a city, posted in the past 90 days.",
   unit: "openings",
   color: "#b8f25a",
-  license: "MIT",
+  license: "Postings from the firms' public careers pages, provided for research; repository MIT",
   async collect(ctx) {
     const jobs = await ctx.json(ctx.raw(this.repo, "main", "public/data/jobs.json"));
     if (!Array.isArray(jobs) || !jobs.length || !("locations" in jobs[0]))

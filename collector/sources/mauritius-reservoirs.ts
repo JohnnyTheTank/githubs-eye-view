@@ -9,7 +9,7 @@ export default defineSource({
   description: "How full a reservoir in Mauritius is, from the latest Water Resources Commission bulletin.",
   unit: "% full",
   color: "#38bdf8",
-  license: "MIT",
+  license: "Figures belong to the Water Resources Commission of Mauritius; code MIT",
   async collect(ctx) {
     const data = await ctx.json<{ reservoirs: any[] }>(ctx.raw(this.repo, "main", "data/latest.json"));
     if (!Array.isArray(data.reservoirs) || !data.reservoirs.length) throw new Error("latest.json: no reservoirs");

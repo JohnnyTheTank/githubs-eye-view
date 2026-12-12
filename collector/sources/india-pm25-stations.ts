@@ -13,7 +13,7 @@ export default defineSource({
     "An air-quality monitoring station in Delhi, Mumbai or Jaipur with its most recent daily mean PM2.5 concentration.",
   unit: "µg/m³ PM2.5 (daily mean)",
   color: "#c77dff",
-  license: "MIT",
+  license: "Source: CPCB and state pollution control board monitors, via OpenAQ; code MIT",
   async collect(ctx) {
     const out = [];
     for (const city of CITIES) {

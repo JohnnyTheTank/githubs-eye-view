@@ -29,7 +29,7 @@ export default defineSource({
     "Departures in the coming month with seats still free for holders of SNCF's MAX flat-rate pass, counted per departure town.",
   unit: "trains with free seats",
   color: "#b6ff00",
-  license: "AGPL-3.0",
+  license: "Licence Ouverte, source: SNCF Open Data (tgvmax); code AGPL-3.0",
   async collect(ctx) {
     const rows = await ctx.json<any[]>(ctx.raw(this.repo, "main", "public/data/tgvmax.json"));
     if (!Array.isArray(rows)) throw new Error("tgvmax.json: not an array");

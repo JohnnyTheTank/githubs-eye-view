@@ -18,7 +18,7 @@ export default defineSource({
   description: "A US airport that the FAA currently lists with a ground stop, delay programme or closure.",
   unit: "min average delay",
   color: "#ffd23f",
-  license: "AGPL-3.0",
+  license: "US Government work (public domain), source: Federal Aviation Administration (FAA); code AGPL-3.0",
   async collect(ctx) {
     const d = await ctx.json(ctx.raw(this.repo, "main", "data/faa_nas.json"));
     if (!Array.isArray(d.programs)) throw new Error("faa_nas.json: no programs");
