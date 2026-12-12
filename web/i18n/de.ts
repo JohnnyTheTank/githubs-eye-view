@@ -154,36 +154,37 @@ export default {
     "unusual.valueDown": "Werte nur {percent} des Üblichen",
     "unusual.detail": "Heute {today}, üblich {typical}",
     "unusual.show": "{name} auf der Karte zeigen",
-    "tour.label": "Geführte Tour",
-    "tour.title": "Geführte Tour",
-    "tour.end": "Tour beenden",
+    "tour.label": "Kurzer Rundgang",
+    "tour.title": "Kurzer Rundgang",
+    "tour.end": "Rundgang beenden",
     "tour.back": "Zurück",
     "tour.next": "Weiter",
     "tour.done": "Fertig",
-    "tour.1.title": "Die Welt, eingesammelt",
+    "tour.1.title": "Die Welt, täglich gesammelt",
     "tour.1.text":
-      "Alles auf diesem Globus stammt aus öffentlichen GitHub-Repositories, die ihre Daten immer wieder neu einsammeln: Open-Source-Intelligence und jede Menge Kurioses. Neun kurze Stationen.",
+      "Alles auf diesem Globus stammt aus öffentlichen GitHub-Repositories, die laufend frische Daten zusammentragen – von OSINT bis hin zu kuriosen Alltagsdaten. Ein kurzer Überblick in neun Schritten.",
     "tour.2.title": "In der Luft",
     "tour.2.text":
-      "Wo Linienflugzeuge wirklich geflogen sind, GPS-Störungen und gesperrter Luftraum – alles aus jeweils eigenen Repositories.",
+      "Tatsächliche Flugrouten von Linienmaschinen, GPS-Störungen und gesperrte Lufträume – jeder Datensatz aus einem eigenen Repository.",
     "tour.3.title": "Auf See",
-    "tour.3.text": "Schiffspositionen, Warnungen für die Schifffahrt und Fährverbindungen.",
+    "tour.3.text": "Aktuelle Schiffspositionen, nautische Warnungen und Fährverbindungen.",
     "tour.4.title": "Bären in Japan",
     "tour.4.text":
-      "Gemeldete Bärensichtungen. Klick auf einen Punkt: Das Popup zeigt, was es ist, und verlinkt das Repository, aus dem es stammt.",
-    "tour.5.title": "Wo GPS versagt",
-    "tour.5.text":
-      "Gebiete, in denen Flugzeuge unzuverlässige Satellitenpositionen gemeldet haben – von Osteuropa bis an den Golf.",
+      "Gemeldete Bärensichtungen. Mit einem Klick auf einen Punkt siehst du Details und den Link zum jeweiligen Repository.",
+    "tour.5.title": "Wo GPS gestört ist",
+    "tour.5.text": "Regionen, in denen Flugzeuge gestörte GPS-Signale melden – von Osteuropa bis zum Persischen Golf.",
     "tour.6.title": "Kaputte Eismaschinen",
-    "tour.6.text": "Jemand prüft, bei welchen McDonald's es gerade kein Eis gibt. Rot heißt: Maschine kaputt.",
+    "tour.6.text":
+      "Hier wird laufend geprüft, in welchen McDonald’s-Filialen es gerade kein Eis gibt. Rot heißt: Maschine defekt.",
     "tour.7.title": "Preise",
-    "tour.7.text": "Sprit, Strom, Abos und Jobs. Such in der Seitenleiste nach „Preis“, dann findest du noch mehr.",
+    "tour.7.text":
+      "Sprit, Strom, Abos und Stellenangebote. Gib in der Seitenleiste einfach „Preis“ ein, um noch mehr zu entdecken.",
     "tour.8.title": "Open-Source-Intelligence",
     "tour.8.text":
-      "Der Button „OSINT“ holt Ebenen zu Luftraum, Schifffahrt, Konflikten, Sanktionen, Internet und Ausfällen aus allen Themen zusammen.",
+      "Über „OSINT“ bündelst du themenübergreifend alle Ebenen zu Luftraum, Schifffahrt, Konflikten, Sanktionen, Internet und Infrastruktur-Ausfällen.",
     "tour.9.title": "Alles auf einmal",
     "tour.9.text":
-      "Hunderte Ebenen. Stell dir in der Seitenleiste deine eigene Auswahl zusammen: Jede Ebene verlinkt ihr Repository.",
+      "Hunderte Ebenen auf einer Karte. Stell dir in der Seitenleiste deine eigene Ansicht zusammen – zu jeder Ebene ist das jeweilige Repository verlinkt.",
     "embed.open": "GitHub's Eye View ↗",
   },
   themes: {
