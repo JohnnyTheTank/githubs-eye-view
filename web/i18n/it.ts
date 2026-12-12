@@ -315,5 +315,10 @@ export default {
     "water-cuts": ["Interruzioni idriche", "Dove l'acqua del rubinetto è sospesa o lo sarà a breve."],
     "heating-faults": ["Guasti al teleriscaldamento", "Edifici e strade senza riscaldamento o acqua calda."],
     "navigation-warnings": ["Avvisi ai naviganti", "Avvisi in vigore per le navi."],
+    "live-aircraft": ["Aerei in volo", "Aerei rilevati in volo sulla Francia, sul Golfo Persico e sul Medio Oriente."],
+    "police-helicopters": [
+      "Elicotteri della polizia",
+      "Dove volano gli elicotteri della polizia sopra Sacramento e Chicago.",
+    ],
   },
 } satisfies Catalogue;

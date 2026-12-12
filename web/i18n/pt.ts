@@ -311,5 +311,10 @@ export default {
     "water-cuts": ["Falta d'água", "Onde o abastecimento de água está interrompido ou será em breve."],
     "heating-faults": ["Falhas no aquecimento distrital", "Prédios e ruas sem aquecimento ou água quente."],
     "navigation-warnings": ["Avisos aos navegantes", "Avisos em vigor para a navegação."],
+    "live-aircraft": ["Aviões no ar", "Aeronaves captadas em voo sobre a França, o Golfo Pérsico e o Oriente Médio."],
+    "police-helicopters": [
+      "Helicópteros policiais",
+      "Onde voam os helicópteros da polícia sobre Sacramento e Chicago.",
+    ],
   },
 } satisfies Catalogue;

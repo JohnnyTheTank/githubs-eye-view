@@ -92,7 +92,15 @@ export const GROUPS: Group[] = [
     "ships",
     "#4dd8e6",
     "Cargo ships, tankers, ferries and cruise ships where they last reported.",
-    "world-cargo-ships world-passenger-ships taiwan-strait-ships salish-sea-large-ships",
+    "world-cargo-ships world-passenger-ships taiwan-strait-ships salish-sea-large-ships chokepoint-ais-vessels",
+  ),
+  g(
+    "live-aircraft",
+    "Live aircraft snapshots",
+    "flights",
+    "#7fd1ff",
+    "Aircraft heard in flight over France and the Persian Gulf & Middle East.",
+    "france-live-flights gulf-live-flights",
   ),
   // rail, road and city
   g(
@@ -259,7 +267,7 @@ export const GROUPS: Group[] = [
     "environment",
     "#a7f3d0",
     "Pollution measured or modelled at stations and cities.",
-    "china-air-quality california-air-quality india-pm25-stations kashmir-air-quality sarajevo-air-quality egypt-air-quality fremont-air-quality kazakhstan-air-quality malaysia-air-quality taiwan-air-quality thailand-air-quality vietnam-air-quality serbia-air-quality nyc-street-air-quality croatia-air-quality korea-air-quality amazonas-air-sensors",
+    "china-air-quality california-air-quality india-pm25-stations kashmir-air-quality sarajevo-air-quality egypt-air-quality fremont-air-quality kazakhstan-air-quality malaysia-air-quality taiwan-air-quality thailand-air-quality vietnam-air-quality serbia-air-quality nyc-street-air-quality croatia-air-quality korea-air-quality amazonas-air-sensors alberta-air-quality",
   ),
   g("pollen", "Pollen", "environment", "#fde047", "Pollen forecasts.", "france-pollen us-pollen-index"),
   g(
@@ -426,6 +434,14 @@ export const GROUPS: Group[] = [
     "#ff6ec7",
     "Reported protests: world news, Iran, Italy, students and countries with unusual protest reporting.",
     "gdelt-protest-hotspots iran-protests italy-protests student-protests protest-reporting-surges",
+  ),
+  g(
+    "police-helicopters",
+    "Police helicopter activity",
+    "security",
+    "#60a5fa",
+    "Where police helicopters fly over Sacramento and Chicago.",
+    "sacramento-police-helicopter chicago-police-helicopter",
   ),
   // second round
   g(

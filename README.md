@@ -5,9 +5,9 @@ scrape it every day.**
 
 <!-- stats:start -->
 [![Collect and deploy](https://github.com/JohnnyTheTank/githubs-eye-view/actions/workflows/collect.yml/badge.svg)](https://github.com/JohnnyTheTank/githubs-eye-view/actions/workflows/collect.yml)
-![310 layers](https://img.shields.io/badge/layers-310-39d0ff)
-![605 datasets](https://img.shields.io/badge/datasets-605-39d0ff)
-![538 repositories](https://img.shields.io/badge/repositories-538-39d0ff)
+![331 layers](https://img.shields.io/badge/layers-331-39d0ff)
+![630 datasets](https://img.shields.io/badge/datasets-630-39d0ff)
+![563 repositories](https://img.shields.io/badge/repositories-563-39d0ff)
 <!-- stats:end -->
 
 <a href="https://johnnythetank.github.io/githubs-eye-view/">
@@ -72,20 +72,20 @@ marked as untrusted. For now this needs Chrome 149 or later with WebMCP switched
 <!-- themes:start -->
 | Theme | Layers | For example |
 |---|---:|---|
-| ✈️ Flights & airspace | 18 | Paths airliners actually flew, GPS jamming (daily) |
-| 🚢 Ships & seaways | 10 | Ship positions (AIS), Navigation warnings |
-| 🚆 Rail, road & city transit | 31 | Road closures and incidents, Free parking spaces |
+| ✈️ Flights & airspace | 19 | Paths airliners actually flew, GPS jamming (daily) |
+| 🚢 Ships & seaways | 12 | Ship positions (AIS), Navigation warnings |
+| 🚆 Rail, road & city transit | 34 | Road closures and incidents, Free parking spaces |
 | 🛰️ Space & sky | 11 | Satellites overhead now, Aurora right now |
-| 🔥 Quakes, fires & floods | 18 | Lightning strikes, Earthquakes |
-| 🌊 Weather, water & snow | 26 | Antarctic icebergs, River and lake levels |
+| 🔥 Quakes, fires & floods | 21 | Lightning strikes, Earthquakes |
+| 🌊 Weather, water & snow | 27 | Antarctic icebergs, River and lake levels |
 | 🐻 Wildlife | 20 | Bear sightings, Whale sightings |
 | 🌿 Air, land & farming | 29 | Air quality, Land and forest changes seen from space |
-| ⚡ Power & charging | 16 | Power outages, Electric car chargers |
-| 🌐 Internet & tech | 20 | VPN servers, Tor relays |
-| 💶 Prices, money & jobs | 26 | Fuel prices, Job openings |
+| ⚡ Power & charging | 17 | Power outages, Electric car chargers |
+| 🌐 Internet & tech | 23 | VPN servers, Tor relays |
+| 💶 Prices, money & jobs | 27 | Fuel prices, Job openings |
 | 🩺 Health | 29 | Pharmacies on night duty, COVID in wastewater |
 | 🛡️ Conflict & safety | 17 | Ukraine air-raid alerts (7 days), Government travel warnings |
-| 🛸 City life & oddities | 39 | UFO sighting reports, Broken McDonald's ice-cream machines |
+| 🛸 City life & oddities | 45 | UFO sighting reports, Broken McDonald's ice-cream machines |
 <!-- themes:end -->
 
 Every layer with its repository and licence: **[source catalogue](docs/sources.md)**.
