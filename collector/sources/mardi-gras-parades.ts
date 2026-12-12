@@ -11,24 +11,36 @@ export default defineSource({
   color: "#b5179e",
   license: "MIT",
   async collect(ctx) {
-    const d = await ctx.json(ctx.raw(this.repo, "main", "data/parades.json"));
-    if (!Array.isArray(d?.parades) || d.parades.length < 50) throw new Error("parades.json: unexpected shape");
+    // One folder per region; edition.json names them.
+    const { regions } = await ctx.json<{ regions?: string[] }>(ctx.raw(this.repo, "main", "data/edition.json"));
+    if (!regions?.length) throw new Error("edition.json: no regions");
+    const files = await Promise.all(
+      regions.map((r) => ctx.json<{ events?: any[] }>(ctx.raw(this.repo, "main", `data/regions/${r}/events.json`))),
+    );
+    const events = files.flatMap((f) => f.events ?? []);
+    if (events.length < 50) throw new Error("events.json: unexpected shape");
     const today = new Date(Date.now() - 86_400_000).toISOString().slice(0, 10);
     // Several parades share one route, so each route is drawn once and lists its parades.
-    const routes = new Map<string, { date: string; time?: string; status: string; name: string; town: string }[]>();
-    for (const p of d.parades) {
-      const next = Object.values<any>(p.years ?? {})
-        .filter((y) => y.date >= today && y.status !== "cancelled")
-        .sort((a, b) => a.date.localeCompare(b.date))[0];
-      if (!next || !p.route?.group) continue;
+    const routes = new Map<
+      string,
+      { date: string; time: string | null; status: string; name: string; town: string }[]
+    >();
+    for (const p of events) {
+      if (!p.route?.group) continue;
+      // A postponed parade has no date; a cancelled one keeps the day it would have rolled.
+      const next = Object.values<any>(p.seasons ?? {})
+        .flatMap((s) => s.runs ?? [])
+        .filter((r) => r.date >= today && r.state !== "cancelled")
+        .sort((x, y) => x.date.localeCompare(y.date))[0];
+      if (!next) continue;
       const list = routes.get(p.route.group) ?? [];
-      list.push({ date: next.date, time: next.time, status: next.status, name: p.name, town: p.city });
+      list.push({ date: next.date, time: next.time, status: next.evidence, name: p.name, town: p.place });
       routes.set(p.route.group, list);
     }
-    const files = new Set((await ctx.listDir(this.repo, "main", "data/routes")).map((f) => f.name));
+    const traced = new Set((await ctx.listDir(this.repo, "main", "data/routes")).map((f) => f.name));
     const features: GeoFeature[] = [];
     for (const [group, parades] of routes) {
-      if (!files.has(`${group}.geojson`)) continue;
+      if (!traced.has(`${group}.geojson`)) continue;
       const route = await ctx.json(ctx.raw(this.repo, "main", `data/routes/${group}.geojson`));
       const geometry = route.type === "FeatureCollection" ? route.features?.[0]?.geometry : route.geometry;
       if (geometry?.type !== "LineString" && geometry?.type !== "MultiLineString") continue;
