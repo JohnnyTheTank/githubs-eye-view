@@ -17,11 +17,12 @@ export default defineSource({
   category: "infrastructure",
   theme: "internet",
   description:
-    "Mobile base stations the Swiss Federal Office of Communications lists in a block of a few kilometres, re-checked daily.",
+    "Mobile base stations the Federal Office of Communications OFCOM lists in a block of a few kilometres, re-checked daily (OFCOM open government data).",
   style: "heat",
   unit: "antenna sites",
   color: "#c77dff",
-  license: "AGPL-3.0",
+  // The AGPL covers only the repository's scripts; the data is OFCOM's open government data, free to use with attribution.
+  license: "OFCOM open government data (attribution required); scripts AGPL-3.0",
   async collect(ctx) {
     const base = "ofcom/mobile-stations";
     const meta = await ctx.json(ctx.raw(this.repo, "main", `${base}/metadata.json`));

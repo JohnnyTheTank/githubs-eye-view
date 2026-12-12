@@ -27,6 +27,13 @@
   ([ADR 0008](../adr/0008-privacy.md)).
 - **Government travel advice:** the UK warnings are published under the Open Government Licence v3.0, the Canadian advice
   under the Open Government Licence – Canada, the Dutch advice under CC0.
+- **Lyon lifts and escalators:** the layer shows what SYTRAL Mobilités reports as out of service, including equipment
+  closed during line stoppages such as strikes. It contains information from the _Alerte accessibilité du réseau des
+  Transports en Commun Lyonnais_ database (SYTRAL Mobilités, data.grandlyon.com), available under the
+  [Licence Mobilités](https://data.grandlyon.com/portail/fr/assets/licences/Licence_mobilit%C3%A9s_V_02_2021.pdf). Station
+  names come from the repository's own `data/stations.toml`.
+- **Swiss mobile antennas:** the data is open government data of the Federal Office of Communications (OFCOM), free to
+  use with attribution. The AGPL-3.0 of the repository covers only its scripts and workflows.
 - **German bathing waters:** the ratings and samples come from the state authorities. Hamburg and Saxony ask to be named
   as the source (dl-de/by-2-0); each dot links to the authority's page where there is one. Photos and profile texts, which
   Lower Saxony reserves, are not used.

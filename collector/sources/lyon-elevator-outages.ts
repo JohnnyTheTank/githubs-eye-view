@@ -65,16 +65,30 @@ export default defineSource({
   repo: "LeMyst/ascenseurs-lyon",
   category: "transport",
   theme: "transit",
-  description: "A Lyon metro, funicular or tram station with a lift or escalator out of service.",
+  description:
+    "A Lyon metro, funicular or tram station with a lift or escalator the operator reports out of service, including equipment closed during line stoppages such as strikes (SYTRAL Mobilités, data.grandlyon.com, Licence Mobilités).",
   unit: "units out of service",
   color: "#e879f9",
-  license: "Licence Mobilités",
+  license: "Licence Mobilités (SYTRAL Mobilités)",
   async collect(ctx) {
-    // SYTRAL Mobilités, "Alerte accessibilité" from data.grandlyon.com, published under the Licence Mobilités.
+    // Contains information from the "Alerte accessibilité du réseau des Transports en Commun Lyonnais" database
+    // (SYTRAL Mobilités, data.grandlyon.com), available under the Licence Mobilités. dernier_releve.json is the
+    // collector's internal copy of the raw feed (its fields may change; not updated between 0:00 and 8:00 Lyon time).
+    // When a line stops or a station closes, every lift there shows as out of service, so counts jump on strike days.
     const rows = await ctx.json<Outage[]>(ctx.raw(this.repo, "main", "data/dernier_releve.json"));
     if (!Array.isArray(rows) || !rows.length) throw new Error("dernier_releve.json: no outages");
     const updated = Math.max(...rows.map((r) => Date.parse(r.date_maj)));
     if (!(Date.now() - updated < 3 * 86_400_000)) throw new Error("dernier_releve.json is stale");
+    // The project's own station names; the feed also has commercial names such as "Stade de Gerland Le LOU".
+    const names = new Map<number, string>();
+    try {
+      const toml = await ctx.text(ctx.raw(this.repo, "main", "data/stations.toml"));
+      for (const m of toml.matchAll(/^\[stations\.(\d+)\]\s*\n(?:#[^\n]*\n)*nom\s*=\s*"([^"]+)"/gm)) {
+        names.set(Number(m[1]), m[2]);
+      }
+    } catch {
+      // Fall back to the names in the feed.
+    }
     const byStation = new Map<number, Outage[]>();
     for (const r of rows) {
       // Announced works that have not started yet are not outages.
@@ -88,7 +102,7 @@ export default defineSource({
         const lifts = list.filter((r) => r.type_equipement === "ASCENSEUR").length;
         const escalators = list.length - lifts;
         return point(at[0], at[1], {
-          title: list[0].nom_station,
+          title: names.get(code) ?? list[0].nom_station,
           value: list.length,
           label: `${list.length} out of service`,
           time: new Date(updated).toISOString(),
