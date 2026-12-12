@@ -10,13 +10,12 @@
   [Lens](../GLOSSARY.md#lens)) and "Everything". A preset is shown pressed while the map holds exactly its layers,
   unfiltered.
 - **Second row:** "What's new" ([only what is new since yesterday](whats-new.md); rows show how much as "+N"; hidden
-  when nothing is new), "Surprise me" and "Tour".
+  when nothing is new), "Hotspots" and "Surprise me".
 - **Unusual today:** under the chips, the layers that stand out from the past days ([Unusual today](unusual-today.md));
   hidden without them.
 - Sharing, the place search and "Only what's here" are in the [Toolbar](../GLOSSARY.md#toolbar), top right.
 - **Only what's here:** while the [Area filter](../GLOSSARY.md#area-filter) is on, a note says so and offers "Show all"
   ([Only what's here](area-filter.md)).
-- **Tour:** starts the [Guided tour](tour.md).
 - **Surprise me:** switches on a random layer, flies to one of its things and opens the popup. The layer goes again with
   the next surprise, so the visitor's own selection stays as it was.
 - **On the map:** the status line counts layers and things; with anything on, "Clear" at its end takes every layer off.

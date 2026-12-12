@@ -57,3 +57,4 @@ Each ADR records one decision: the context, what we decided and what follows fro
 | [0050](0050-source-health-issue.md)                  | One issue for the sources that need attention            | Accepted |
 | [0051](0051-list-view-and-keyboard-access.md)        | A list of what is in view, and the map for keyboards     | Accepted |
 | [0052](0052-parquet-archive.md)                      | Offer the data archive as Parquet                        | Accepted |
+| [0053](0053-no-tour-button.md)                       | No Tour button in the panel                              | Accepted |

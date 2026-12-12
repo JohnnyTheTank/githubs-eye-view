@@ -43,8 +43,6 @@ export default {
     "panel.everything": "全部",
     "panel.whatsNew": "新内容",
     "panel.surprise": "随便看看",
-    "panel.tour": "导览",
-    "panel.tourTip": "开始导览",
     "panel.themes": "主题",
     "panel.footData": "非商业项目。数据归所链接的各仓库及其上游来源所有。底图 © {openfreemap}、{osm} 贡献者。",
     "panel.footToggle": "关于与法律信息",

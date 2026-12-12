@@ -44,8 +44,6 @@ export default {
     "panel.everything": "Alles",
     "panel.whatsNew": "Neu",
     "panel.surprise": "Überrasch mich",
-    "panel.tour": "Tour",
-    "panel.tourTip": "Geführte Tour starten",
     "panel.themes": "Themen",
     "panel.footData":
       "Ein nichtkommerzielles Projekt. Die Daten gehören den verlinkten Repositories und deren Quellen. Karte © {openfreemap}, {osm}-Mitwirkende.",

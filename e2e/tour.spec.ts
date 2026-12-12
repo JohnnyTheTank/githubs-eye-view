@@ -13,6 +13,7 @@ test.describe("the guided tour", () => {
     await card.getByRole("button", { name: "End the tour" }).click();
     await expect(card).toBeHidden();
     await expect(page.locator("body")).not.toHaveClass(/touring/);
+    await expect(page.locator(".maplibregl-canvas")).toBeFocused();
   });
 
   test("does not start again on the next visit", async ({ page }) => {
@@ -29,11 +30,5 @@ test.describe("the guided tour", () => {
   test("does not start for a link to a view", async ({ page }) => {
     await openSite(page, "/#view=2/20/10&layers=fixture-quakes");
     await expect(page.locator("#tour-card")).toBeHidden();
-  });
-
-  test("the Tour button starts it on demand", async ({ page }) => {
-    await openSite(page, "/#view=2/20/10&layers=none");
-    await page.locator("#tour").click();
-    await expect(page.locator("#tour-card")).toBeVisible();
   });
 });

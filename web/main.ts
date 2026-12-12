@@ -278,7 +278,7 @@ async function boot() {
     if (mobile.matches) list.close();
   });
 
-  const tour = setupTour(document.getElementById("tour") as HTMLButtonElement, {
+  const tour = setupTour({
     map,
     store,
     popups,
