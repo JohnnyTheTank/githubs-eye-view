@@ -286,5 +286,7 @@ export default {
     "water-cuts": ["断水", "断水中、またはまもなく断水する場所。"],
     "heating-faults": ["地域暖房の障害", "暖房や給湯が止まっている建物と通り。"],
     "navigation-warnings": ["航行警報", "発令中の船舶向け警報。"],
+    "live-aircraft": ["飛行中の航空機", "フランスおよびペルシャ湾・中東上空で受信された航空機の位置。"],
+    "police-helicopters": ["警察ヘリコプター", "サクラメントとシカゴ上空での警察ヘリコプターの飛行エリア。"],
   },
 } satisfies Catalogue;

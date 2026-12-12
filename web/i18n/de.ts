@@ -312,5 +312,10 @@ export default {
     "water-cuts": ["Unterbrochene Wasserversorgung", "Wo das Wasser abgestellt ist oder bald abgestellt wird."],
     "heating-faults": ["Fernwärmestörungen", "Gebäude und Straßen ohne Heizung oder Warmwasser."],
     "navigation-warnings": ["Nautische Warnungen", "Aktuelle Warnungen für die Schifffahrt."],
+    "live-aircraft": [
+      "Flugzeuge in der Luft",
+      "Aktuelle Flugzeugpositionen über Frankreich sowie dem Persischen Golf und Nahen Osten.",
+    ],
+    "police-helicopters": ["Polizeihubschrauber", "Wo Polizeihubschrauber über Sacramento und Chicago fliegen."],
   },
 } satisfies Catalogue;

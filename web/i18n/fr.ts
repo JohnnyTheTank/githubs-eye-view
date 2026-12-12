@@ -313,5 +313,13 @@ export default {
     "water-cuts": ["Coupures d’eau", "Où l’eau du robinet est coupée ou va l’être."],
     "heating-faults": ["Pannes du chauffage urbain", "Bâtiments et rues sans chauffage ni eau chaude."],
     "navigation-warnings": ["Avertissements de navigation", "Avertissements aux navigateurs en vigueur."],
+    "live-aircraft": [
+      "Avions en vol",
+      "Avions captés en vol au-dessus de la France, du golfe Persique et du Moyen-Orient.",
+    ],
+    "police-helicopters": [
+      "Hélicoptères de police",
+      "Où volent les hélicoptères de police au-dessus de Sacramento et de Chicago.",
+    ],
   },
 } satisfies Catalogue;
