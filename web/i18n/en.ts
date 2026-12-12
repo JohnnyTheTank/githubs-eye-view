@@ -46,8 +46,6 @@ export const en = {
   "panel.everything": "Everything",
   "panel.whatsNew": "What's new",
   "panel.surprise": "Surprise me",
-  "panel.tour": "Tour",
-  "panel.tourTip": "Take the guided tour",
   "panel.themes": "Themes",
   "panel.footData":
     "A non-commercial project. Data belongs to the linked repositories and their upstream sources. Basemap © {openfreemap}, {osm} contributors.",

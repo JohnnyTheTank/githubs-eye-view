@@ -32,7 +32,7 @@ text so iOS does not zoom.
 
 Every button is a pill with `.btn` plus at most one kind and one size:
 
-- `.btn`: outline, for the panel's main actions (presets, What's new, Surprise me, Tour, "Show").
+- `.btn`: outline, for the panel's main actions (presets, What's new, Surprise me, "Show").
 - `.btn-ghost`: no border, muted until hovered, for secondary actions: toolbar icons, row icons, "Clear", pagers.
 - `.btn-primary`: filled accent, at most one per view (the tour's "Next").
 - `.btn-icon`: square, icon only. Needs `aria-label`, and a tooltip: `data-tip` on the map, `title` in the panel (the

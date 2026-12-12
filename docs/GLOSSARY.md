@@ -255,7 +255,7 @@ Where a well's current level ranks against its own history (0 = lowest ever, 100
 
 ### Guided tour
 
-A fixed series of stops over the [Globe](#globe), started by the "Tour" button and by itself on the first visit.
+A fixed series of stops over the [Globe](#globe), started by itself on the first visit.
 See [Guided tour](features/tour.md).
 
 ### H5N1

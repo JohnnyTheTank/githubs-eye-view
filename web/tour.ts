@@ -1,4 +1,4 @@
-/** A short guided tour over the globe, started by its button and on the first visit (docs/features/tour.md). */
+/** A short guided tour over the globe, started on the first visit or by an agent (docs/features/tour.md). */
 import type { Map as MapLibre } from "maplibre-gl";
 import { FEATURED } from "./config.ts";
 import type { LayerStore } from "./layers.ts";
@@ -9,25 +9,22 @@ import { readSelection } from "./lib/selection.ts";
 import { STEPS } from "./lib/tour-steps.ts";
 import type { Popups } from "./popup.ts";
 
-export function setupTour(
-  button: HTMLButtonElement,
-  {
-    map,
-    store,
-    popups,
-    layers,
-    narrow,
-    onStart,
-  }: {
-    map: MapLibre;
-    store: LayerStore;
-    popups: Popups;
-    layers: LayerEntry[];
-    /** True on a phone: the camera then stays further out. */
-    narrow: () => boolean;
-    onStart: () => void;
-  },
-) {
+export function setupTour({
+  map,
+  store,
+  popups,
+  layers,
+  narrow,
+  onStart,
+}: {
+  map: MapLibre;
+  store: LayerStore;
+  popups: Popups;
+  layers: LayerEntry[];
+  /** True on a phone: the camera then stays further out. */
+  narrow: () => boolean;
+  onStart: () => void;
+}) {
   const card = document.getElementById("tour-card")!;
   const find = <T extends HTMLElement>(selector: string) => card.querySelector<T>(selector)!;
   const back = find<HTMLButtonElement>("[data-tour=back]");
@@ -68,7 +65,7 @@ export function setupTour(
     void store.setDay(own.day);
     store.setOnlyNew(own.onlyNew);
     // The card's buttons are gone: without this, focus would fall back to the start of the page.
-    (focusBefore?.isConnected ? focusBefore : button).focus({ preventScroll: true });
+    (focusBefore?.isConnected ? focusBefore : map.getCanvas()).focus({ preventScroll: true });
     focusBefore = undefined;
   }
 
@@ -91,7 +88,6 @@ export function setupTour(
     }
   }
 
-  button.addEventListener("click", start);
   back.addEventListener("click", () => go(at - 1));
   next.addEventListener("click", () => (at === STEPS.length - 1 ? end() : go(at + 1)));
   find("[data-tour=close]").addEventListener("click", end);

@@ -44,8 +44,6 @@ export default {
     "panel.everything": "すべて",
     "panel.whatsNew": "新着",
     "panel.surprise": "おまかせ",
-    "panel.tour": "ツアー",
-    "panel.tourTip": "ガイドツアーを始める",
     "panel.themes": "テーマ",
     "panel.footData":
       "非営利のプロジェクトです。データの権利はリンク先のリポジトリと、その元データの提供元にあります。背景地図 © {openfreemap}、{osm} の貢献者。",

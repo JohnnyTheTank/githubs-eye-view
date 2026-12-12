@@ -41,8 +41,8 @@ A first visit starts with a short tour.
   [language](docs/features/languages.md) (English, Deutsch, Français, Español, Italiano, Português, 日本語, 中文) and
   the [colour scheme](docs/features/colour-scheme.md) (automatic, light, dark).
 - **Panel, on the left:** "Highlights", "OSINT" and "Everything" pick the layers; "What's new" shows only what
-  appeared since yesterday, "Surprise me" flies to something random and "Tour" starts the tour again. Search finds a
-  layer by name, repository or theme.
+  appeared since yesterday and "Surprise me" flies to something random. Search finds a layer by name, repository or
+  theme.
 - **Bottom:** a slider plays through the last two weeks.
 
 Click a dot to see what it is and which repository it came from. The address bar always holds a link to what you see.
