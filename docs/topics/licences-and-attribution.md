@@ -55,6 +55,8 @@
   - Tor relays: the Tor Project (CC0).
   - Liquor sales in Tamil Nadu: TASMAC, TNGIS and MoSPI as publishers, TASMAC Ledger by Reclaim Chennai for the collection.
   - Electric car chargers in Sicily and Trentino: GSE — Piattaforma Unica Nazionale (PUN).
+  - Film screenings in London: screening data from [Clusterflick](https://clusterflick.com) (CC BY 4.0), counted per venue
+    here. The film metadata from The Movie Database in the same files is not covered by that licence and not used.
   - Christmas markets in Berlin: original data from the Senatsverwaltung für Wirtschaft, Energie und Betriebe (CC BY).
   - Boar and deer sightings in Japan: 秋田県 (Akita), 柏崎市 (Kashiwazaki) and 白石市 (Shiroishi), CC BY, processed by the
     source repository.
