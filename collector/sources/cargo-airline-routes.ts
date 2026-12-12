@@ -38,7 +38,7 @@ export default defineSource({
   unit: "flights per week",
   style: "line",
   color: "#ffb000",
-  license: "MIT",
+  license: "ODbL 1.0, contains information from adsb.lol; code MIT",
   async collect(ctx) {
     const { date, pairs } = await airlinePairs(ctx, CARGO);
     return pairs

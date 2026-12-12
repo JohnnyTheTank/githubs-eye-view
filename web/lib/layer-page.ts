@@ -220,7 +220,8 @@ export function renderLayerPage(layer: LayerEntry, ctx: PageContext): string {
 <ul class="sources">
 ${layer.sources.map((s) => sourceItem(s, ctx.now)).join("\n")}
 </ul>
-<p class="note">Licences are as reported by GitHub for the repository; “unspecified” means it has no licence file. Read
+<p class="note">A licence gives the terms the repository states for its data; where it states none, it is the
+licence of the repository, and “unspecified” means it has no licence file. Read
 <a href="${PROJECT_REPO}/blob/main/docs/topics/licences-and-attribution.md" rel="noopener">licences and attribution</a>
 before reusing the data, and see the <a href="${PROJECT_REPO}/blob/main/docs/sources.md" rel="noopener">source catalogue</a>
 for every layer.</p>${

@@ -9,7 +9,8 @@ export default defineSource({
   description: "Rain measured over the past 24 hours by a station of Nepal's hydrology and meteorology department.",
   unit: "mm in 24 h",
   color: "#8e7dff",
-  license: "MIT",
+  license:
+    "Data belongs to the Department of Hydrology and Meteorology (DHM), Government of Nepal, via the BIPAD portal; code MIT",
   async collect(ctx) {
     const d = await ctx.json(ctx.raw(this.repo, "main", "public/data/latest.json"));
     if (!Array.isArray(d?.rain)) throw new Error("latest.json has no rain array");

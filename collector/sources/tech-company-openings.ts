@@ -36,7 +36,7 @@ export default defineSource({
   description: "Open positions that a set of well-known tech companies list on their own job boards for this city.",
   unit: "open positions",
   color: "#22b8cf",
-  license: "MIT",
+  license: "Job postings belong to the respective employers, republished from their public feeds; code MIT",
   async collect(ctx) {
     const rows = parseCsv(await ctx.text(ctx.raw(this.repo, "main", "data/jobs.csv")), ",");
     if (!rows.length || !("locations" in rows[0]) || !("company" in rows[0]))

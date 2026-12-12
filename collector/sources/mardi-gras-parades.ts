@@ -9,7 +9,7 @@ export default defineSource({
   description: "The route of a coming Mardi Gras parade in Mississippi, Louisiana or Alabama, with its date.",
   style: "line",
   color: "#b5179e",
-  license: "MIT",
+  license: "Routes ODbL, © OpenStreetMap contributors; parade dates from the organisers' and cities' pages; code MIT",
   async collect(ctx) {
     const d = await ctx.json(ctx.raw(this.repo, "main", "data/parades.json"));
     if (!Array.isArray(d?.parades) || d.parades.length < 50) throw new Error("parades.json: unexpected shape");

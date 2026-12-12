@@ -14,7 +14,7 @@ export default defineSource({
   unit: "1 = early, 2 = near/past peak, 3 = peak",
   style: "fill",
   color: "#ff8c1a",
-  license: "MIT",
+  license: "Weather data by Open-Meteo.com (CC BY 4.0), elevation Copernicus DEM; code MIT",
   async collect(ctx) {
     const d = await ctx.json(ctx.raw(this.repo, "main", "public/data/forecast.json"));
     if (!Array.isArray(d?.cells)) throw new Error("forecast.json has no cells");

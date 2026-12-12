@@ -22,7 +22,7 @@ export default defineSource({
   description: "An earthquake in or near Myanmar during the past 30 days, from the Myanmar Earthquake Alert open data.",
   unit: "magnitude",
   color: "#ff6b3d",
-  license: "MIT",
+  license: "Open data, source: USGS/ISC via the Myanmar Earthquake API (mmeq.akze.net); code MIT",
   async collect(ctx) {
     const year = new Date().getUTCFullYear();
     const file = (y: number) => ctx.raw(this.repo, "master", `quake_exports/json/yearly/earthquakes_${y}.json`);

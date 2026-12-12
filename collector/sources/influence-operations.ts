@@ -12,7 +12,8 @@ export default defineSource({
     "A country that publicly reported online influence operations name as a target (reports of the past year, read by machine), at the country's centre.",
   unit: "operations",
   color: "#c084fc",
-  license: "AGPL-3.0",
+  license:
+    "Facts under the terms of the publishers of each report (Google, EEAS, DFRLab: non-commercial use with credit, CheckFirst, Meta and others); code AGPL-3.0",
   async collect(ctx) {
     const state = await ctx.json(ctx.raw(this.repo, "main", "history/state.json"));
     if (!state.open || typeof state.open !== "object") throw new Error("state.json has no open items");

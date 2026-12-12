@@ -10,7 +10,7 @@ export default defineSource({
   description: "Usable water left in a reservoir that feeds Colombia's national power grid.",
   unit: "% of usable volume",
   color: "#00e5c0",
-  license: "MIT",
+  license: "CC BY 4.0, credit: jsroncancio/embalses-sin, original source XM S.A. E.S.P.; code MIT",
   async collect(ctx) {
     const [latestText, metaText] = await Promise.all([
       ctx.text(ctx.raw(this.repo, "main", "data/processed/xm_embalses_ultimo.csv")),

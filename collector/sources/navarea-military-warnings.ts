@@ -32,7 +32,7 @@ export default defineSource({
   theme: "ships",
   description: "A sea area under a current navigational warning for military exercises, launches, mines or piracy.",
   color: "#ff3cac",
-  license: "AGPL-3.0",
+  license: "US public domain, source: National Geospatial-Intelligence Agency (NGA); code AGPL-3.0",
   async collect(ctx) {
     const d = await ctx.json(ctx.raw(this.repo, "main", "data/navarea.json"));
     if (!Array.isArray(d?.warnings)) throw new Error("navarea.json: no warnings array");

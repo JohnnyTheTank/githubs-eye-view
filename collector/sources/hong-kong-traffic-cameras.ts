@@ -8,7 +8,8 @@ export default defineSource({
   theme: "transit",
   description: "A Transport Department roadside camera in Hong Kong; the link opens its latest still image.",
   color: "#c08cff",
-  license: "MIT",
+  license:
+    "Hong Kong Government open data (attribution required), source: Government of the HKSAR via data.gov.hk; code MIT",
   async collect(ctx) {
     const d = await ctx.json(ctx.raw(this.repo, "main", "docs/data/cameras.json"));
     if (!Array.isArray(d.cameras?.en)) throw new Error("cameras.json: no cameras.en");

@@ -13,7 +13,7 @@ export default defineSource({
   unit: "% built",
   color: "#ffb703",
   style: "line",
-  license: "MIT",
+  license: "Routes: CESTRIN and © OpenStreetMap contributors (ODbL); repository MIT",
   async collect(ctx) {
     const [script, live, geo] = await Promise.all([
       ctx.text(ctx.raw(REPO, "main", "src/data.js")),

@@ -11,7 +11,7 @@ export default defineSource({
     "How many interventional clinical trials registered at ClinicalTrials.gov are recruiting with a site in a country.",
   unit: "recruiting trials",
   color: "#4cc9f0",
-  license: "MIT",
+  license: "Data republished from ClinicalTrials.gov (US National Library of Medicine); code MIT",
   async collect(ctx) {
     const rows = parseCsv(await ctx.text(ctx.raw(this.repo, "main", "data/trials.csv")));
     if (rows.length < 5000 || !("locationCountries" in rows[0]) || !("phase" in rows[0]))

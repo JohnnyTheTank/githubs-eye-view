@@ -11,7 +11,7 @@ export default defineSource({
     "Open job postings on company career pages that name a Philippine city (country-wide and remote ones left out).",
   unit: "open postings",
   color: "#4dffa6",
-  license: "MIT",
+  license: "CC0-1.0; job postings remain the companies' property; code MIT",
   async collect(ctx) {
     const d = await ctx.json(ctx.raw(this.repo, "main", "data/listings.json"), { maxBytes: 60_000_000 });
     if (!Array.isArray(d.listings)) throw new Error("listings.json: no listings");

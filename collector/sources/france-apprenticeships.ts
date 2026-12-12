@@ -10,7 +10,7 @@ export default defineSource({
   description: "Open work-study (alternance) positions in software, data, security and networks per French city.",
   unit: "open positions",
   color: "#4dffc3",
-  license: "MIT",
+  license: "Non-profit use only, under the terms of the La bonne alternance API (French government); code MIT",
   async collect(ctx) {
     const d = await ctx.json(ctx.raw(this.repo, "main", "data/listings.json"));
     const all = Object.values<any>(d ?? {});

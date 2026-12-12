@@ -32,7 +32,7 @@ export default defineSource({
     "A major US river gauge, or any NWS gauge that is at action stage or in flood right now, sized by its flood category.",
   unit: "0 = no flooding, 1 = action, 2 = minor, 3 = moderate, 4 = major flood",
   color: "#4895ef",
-  license: "MIT",
+  license: "US public domain, source: NOAA / National Weather Service, National Water Prediction Service; code MIT",
   async collect(ctx) {
     const [latest, flooding] = await Promise.all([
       ctx.json(ctx.raw(this.repo, "main", "data/latest.json")),

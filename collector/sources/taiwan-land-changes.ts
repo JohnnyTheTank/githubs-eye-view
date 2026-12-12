@@ -72,7 +72,7 @@ export default defineSource({
     "A 2 km square in Taiwan where satellite-spotted land changes were found to break land-use rules in recent months.",
   unit: "violations",
   color: "#e07a3f",
-  license: "MIT",
+  license: "CC BY 4.0, source: Taiwan land change detection system (landchg.tcd.gov.tw); code MIT",
   async collect(ctx) {
     // Folders are named after the year of the Taiwanese calendar (2026 = 115).
     const year = new Date().getUTCFullYear() - 1911;

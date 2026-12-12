@@ -12,7 +12,7 @@ export default defineSource({
     "A country over which the FAA forbids, restricts or warns about flights by US operators (bans, notices and advisories).",
   unit: "rules in force",
   color: "#d94dff",
-  license: "AGPL-3.0",
+  license: "US Government work (public domain), source: Federal Aviation Administration (FAA); code AGPL-3.0",
   async collect(ctx) {
     const d = await ctx.json(ctx.raw(this.repo, "main", "data/faa_prn.json"));
     if (!d.sections) throw new Error("faa_prn.json: no sections");

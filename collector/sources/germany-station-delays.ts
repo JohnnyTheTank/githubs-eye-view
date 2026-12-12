@@ -11,7 +11,8 @@ export default defineSource({
   description: `Average arrival delay at each German railway station over the past twelve months (busiest ${LIMIT}).`,
   unit: "minutes late on average",
   color: "#ff2d95",
-  license: "MIT",
+  license:
+    "CC BY 4.0, source: Deutsche Bahn via piebro/deutsche-bahn-data; station coordinates Trainline (ODbL); code MIT",
   async collect(ctx) {
     const d = await ctx.json(ctx.raw(this.repo, "main", "data/stations.json"));
     if (!Array.isArray(d.stations)) throw new Error("stations.json: no stations array");

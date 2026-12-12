@@ -9,7 +9,7 @@ export default defineSource({
   description: "A heat source in Colombia seen by NASA's VIIRS satellite sensor in the past 24 hours.",
   unit: "MW fire radiative power",
   color: "#ff5400",
-  license: "MIT",
+  license: "Data belongs to its publisher, source: NASA FIRMS (check the source's terms); code MIT",
   async collect(ctx) {
     const d = await ctx.json(ctx.raw(this.repo, "main", "data/incendios.json"));
     if (d?.sinDatos || !Array.isArray(d?.focos)) throw new Error("incendios.json has no hotspots");

@@ -2,17 +2,24 @@
 
 - **Code** in this repository: MIT (see `LICENSE`; `NOTICE` says what it does not cover).
 - **Layer data** belongs to the source repositories and their upstream publishers. Each layer links to its repository in
-  the [Layer panel](../features/layer-panel.md) and in popups; the [Source catalogue](../sources.md) lists each repository's
-  licence as reported by GitHub. "unspecified" means the repository has no licence file: we show its data with attribution
-  and remove it on request.
+  the [Layer panel](../features/layer-panel.md) and in popups; the [Source catalogue](../sources.md) names the terms
+  and the credit that each repository states for its data, followed by the licence of the repository itself, which often
+  covers only the code. A bare licence such as "MIT" means the repository states nothing separate about its data.
+  "unspecified" means the repository has no licence file: we show its data with attribution and remove it on request.
 - **Non-commercial data:** the wastewater layers use WastewaterSCAN data, published under CC BY-NC 4.0. Do not use them
   commercially. The "blocked websites" dataset is published under CC BY-NC-SA 4.0 (non-commercial as well). The radar
   detections of ships without AIS come from [Global Fishing Watch](https://globalfishingwatch.org) (non-commercial use,
   attribution), and the sanctions lists behind the sanctioned-tanker positions from
-  [OpenSanctions](https://www.opensanctions.org) (CC BY-NC 4.0).
+  [OpenSanctions](https://www.opensanctions.org) (CC BY-NC 4.0). The travel safety scores (credit: IsItSafeToTravel.org) and
+  the developer conferences are CC BY-NC 4.0; the internet outage signals include data of Cloudflare Radar (CC BY-NC 4.0) and
+  OONI (CC BY-NC-SA 4.0); GTT's open data on skipped stops in Turin is for non-commercial use under GTT's licence; and the
+  French apprenticeships are for non-profit use under the terms of the La bonne alternance API.
 - **Share-alike and copyleft data:** some repositories publish under ODbL, AGPL or GPL (see the
   [Source catalogue](../sources.md)). Flight tracks and the military aircraft snapshot derive from
-  [adsb.lol](https://adsb.lol) data (ODbL).
+  [adsb.lol](https://adsb.lol) data (ODbL), and so do the airline routes (cargo, long-haul, low-cost) and the GPS jamming
+  layer. Also ODbL: litter in Maple Ridge (© OpenLitterMap & Contributors), fire calls in Alagoas (Corpo de Bombeiros
+  Militar de Alagoas, geocoding © OpenStreetMap contributors), Mardi Gras parade routes and Romanian motorway routes
+  (© OpenStreetMap contributors).
 - **Data under its publishers' own terms:** Australian fuel prices come from the state fuel price schemes, whose terms
   govern reuse. The Spanish station readings are from AEMET, which asks to be named as the source; the layer's
   description does so. Volcano positions in the raised-alert layer come from the Smithsonian Global Volcanism Program
@@ -22,6 +29,35 @@
   available under the [Licence Mobilités](https://data.grandlyon.com/portail/fr/assets/licences/Licence_mobilit%C3%A9s_V_02_2021.pdf).
 - **Swiss mobile phone antennas:** open government data of the Federal Office of Communications OFCOM, free to use when
   the source is given. The AGPL-3.0 of the repository covers its scripts, not the data.
+- **Credits that publishers ask for:** the [Source catalogue](../sources.md) and each layer's details carry the credit of
+  every source. These publishers ask for a specific wording or for a citation:
+  - Air quality on New York streets: New York City Department of Health and Mental Hygiene and Queens College. _New York
+    City Community Air Survey. Real-time PM2.5 Monitor Data._
+  - Unusual protest reporting: this product uses data from the GDELT Project, <https://www.gdeltproject.org/>.
+  - Open proxies: this product includes GeoLite Data created by MaxMind, available from <https://www.maxmind.com>
+    (CC BY-SA 4.0).
+  - Car parks and free taxis in Singapore: contains information from _Carpark Availability_ (Housing & Development Board)
+    and _Taxi Availability_ (Land Transport Authority), accessed daily via data.gov.sg and made available under the terms
+    of the [Singapore Open Data Licence version 1.0](https://data.gov.sg/open-data-licence).
+  - Japanese safety alerts: 出典：外務省 海外安全情報オープンデータ (Ministry of Foreign Affairs of Japan), edited by Cordon.
+  - Travel health notices: Source: CDC. The notices are free of charge at
+    [wwwnc.cdc.gov/travel/notices](https://wwwnc.cdc.gov/travel/notices); CDC does not endorse this project.
+  - US power plants being built: Source: U.S. Energy Information Administration, Form EIA-860M.
+  - Changes in protected nature (Spain, France): contains modified Copernicus Sentinel data.
+  - Fires in Myanmar, Spain and France: NASA FIRMS, part of NASA's Earth Science Data and Information System (ESDIS).
+  - Sargassum forecast for Broward: FIU Sargassum Watch, NOAA AOML / USF Optical Oceanography Lab, E.U. Copernicus Marine
+    Service Information, Open-Meteo.com.
+  - Orbital launch sites: Jackson Pope (LEO Launch Cost & Cadence Index) and Jonathan McDowell / General Catalog of
+    Artificial Space Objects (GCAT), CC BY 4.0.
+  - River flows in Piura: Observatorio Río Piura, con datos de SENAMHI y del PECHP (CC BY 4.0).
+  - Dengue in Taiwan: Data source: Taiwan Centers for Disease Control.
+  - Drought relief counties in the US: USDA Farm Service Agency, curated by R. Kyle Bocinsky, Montana Climate Office.
+  - Tor relays: the Tor Project (CC0).
+  - Liquor sales in Tamil Nadu: TASMAC, TNGIS and MoSPI as publishers, TASMAC Ledger by Reclaim Chennai for the collection.
+  - Electric car chargers in Sicily and Trentino: GSE — Piattaforma Unica Nazionale (PUN).
+  - Christmas markets in Berlin: original data from the Senatsverwaltung für Wirtschaft, Energie und Betriebe (CC BY).
+  - Boar and deer sightings in Japan: 秋田県 (Akita), 柏崎市 (Kashiwazaki) and 白石市 (Shiroishi), CC BY, processed by the
+    source repository.
 - **AI-compiled data:** the conflict event layers for the Middle East and Sudan are compiled with AI help from news
   reports. Each event keeps its status label (confirmed, disputed, one side's claim, unverified) and a link to its first
   source; the free-text captions are left out because they can name victims. The layer of floods and droughts in Brazil is compiled the same way: only the kind of

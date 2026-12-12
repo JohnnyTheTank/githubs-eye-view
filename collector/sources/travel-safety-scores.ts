@@ -10,7 +10,7 @@ export default defineSource({
     "A country's travel safety score from 1 (dangerous) to 10 (safe), combining conflict, crime, health, governance and official advisories.",
   unit: "score 1–10 (10 = safest)",
   color: "#00d084",
-  license: "MIT",
+  license: "CC BY-NC 4.0, credit: IsItSafeToTravel.org; code MIT",
   async collect(ctx) {
     const d = await ctx.json(ctx.raw(this.repo, "master", "data/scores/latest.json"));
     if (!Array.isArray(d?.countries)) throw new Error("latest.json: no countries array");

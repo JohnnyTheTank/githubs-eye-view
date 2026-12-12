@@ -10,7 +10,8 @@ export default defineSource({
   description: "Latest official or national average price of a litre of regular petrol in a country, in US dollars.",
   unit: "USD/litre",
   color: "#ffb347",
-  license: "MIT",
+  license:
+    "Prices under their publishers' own terms (OGRA, EIA, DESNZ, European Commission, ANP, CRE, BPC, PPAC and others); Pakistan: ek litre; code MIT",
   async collect(ctx) {
     const text = await ctx.text(ctx.raw(this.repo, "main", "data/csv/local_prices.csv"));
     const rows = parseCsv(tailCsv(text, 2000));

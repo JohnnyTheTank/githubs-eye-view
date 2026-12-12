@@ -9,7 +9,8 @@ export default defineSource({
   description: "A cluster of VIIRS satellite fire detections in Spain or France seen in the past three days.",
   unit: "fire radiative power, MW",
   color: "#ff5722",
-  license: "MIT",
+  license:
+    "NASA FIRMS (LANCE/ESDIS), free use with attribution; burnt areas EFFIS, © European Union; © OpenStreetMap contributors (ODbL); code MIT",
   async collect(ctx) {
     const [es, fr] = await Promise.all(
       ["data/incendios.json", "data/fr/incendios.json"].map((p) => ctx.json(ctx.raw(this.repo, "main", p))),

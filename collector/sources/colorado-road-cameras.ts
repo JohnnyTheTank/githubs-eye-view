@@ -8,7 +8,7 @@ export default defineSource({
   theme: "transit",
   description: "A traffic camera of the Colorado transport department, with a link to the official map.",
   color: "#7dd3fc",
-  license: "MIT",
+  license: "Data under its provider's terms, source: Colorado Department of Transportation (CDOT), COtrip; code MIT",
   async collect(ctx) {
     const fc = await ctx.json(ctx.raw(this.repo, "main", "public/data/cdot-cameras.geojson"));
     if (!Array.isArray(fc.features)) throw new Error("cdot-cameras.geojson: no features");

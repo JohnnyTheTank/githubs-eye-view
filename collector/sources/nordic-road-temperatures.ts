@@ -17,7 +17,8 @@ export default defineSource({
     "Temperature of the road surface right now at a road weather station in Sweden, Norway, Finland or Denmark.",
   unit: "°C road surface",
   color: "#8fd8ff",
-  license: "Apache-2.0",
+  license:
+    "Data under its sources' licences: Trafikverket (CC0), SMHI, Fintraffic (CC BY 4.0), Statens vegvesen (NLOD), © OpenStreetMap contributors (ODbL); credit: Halkvakt / Trafikverkets öppna data; code Apache-2.0",
   async collect(ctx) {
     const files = await Promise.all(
       FILES.map(async ([country, path]) => ({ country, d: await ctx.json(ctx.raw(this.repo, "main", path)) })),

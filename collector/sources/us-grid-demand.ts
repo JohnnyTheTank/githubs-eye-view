@@ -9,7 +9,7 @@ export default defineSource({
   description: "Latest hourly electricity demand of a US balancing authority (grid operator region), from EIA data.",
   unit: "MW",
   color: "#ffea00",
-  license: "MIT",
+  license: "US public domain (credit requested), source: US Energy Information Administration, Form EIA-930; code MIT",
   async collect(ctx) {
     const board = await ctx.json<any[]>(ctx.raw(this.repo, "main", "docs/data/leaderboard.json"));
     if (!Array.isArray(board) || !board.length) throw new Error("leaderboard.json: no regions");

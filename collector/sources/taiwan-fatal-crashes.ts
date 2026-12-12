@@ -13,7 +13,7 @@ export default defineSource({
     "A road crash in which someone died within 24 hours, from the police agency's record of the last 90 published days.",
   unit: "deaths",
   color: "#ff3d6e",
-  license: "MIT",
+  license: "CC BY compatible, source: National Police Agency, Ministry of the Interior, Taiwan; code MIT",
   async collect(ctx) {
     const year = new Date().getUTCFullYear();
     const rows = parseCsv(await ctx.text(ctx.raw(this.repo, "master", `data/${year}/a1.csv`)), ",").filter((r) =>

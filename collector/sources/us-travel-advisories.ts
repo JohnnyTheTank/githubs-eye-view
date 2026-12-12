@@ -9,7 +9,7 @@ export default defineSource({
   description: "The US State Department's travel advice per country, from level 1 (normal) to 4 (do not travel).",
   unit: "advisory level 1–4",
   color: "#ffd23f",
-  license: "AGPL-3.0",
+  license: "US public domain, source: US Department of State; code AGPL-3.0",
   async collect(ctx) {
     const d = await ctx.json(ctx.raw(this.repo, "main", "data/advisories.json"));
     const list = Object.values<any>(d?.advisories ?? {});

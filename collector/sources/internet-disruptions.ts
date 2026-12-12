@@ -19,7 +19,8 @@ export default defineSource({
     "Countries with an open internet outage or censorship signal right now (IODA, Cloudflare Radar, NetBlocks, OONI), one dot per country.",
   unit: "open signals",
   color: "#ff3b3b",
-  license: "AGPL-3.0",
+  license:
+    "Non-commercial: Cloudflare Radar (CC BY-NC 4.0), OONI (CC BY-NC-SA 4.0); IODA, Georgia Tech (no licence stated); NetBlocks (© NetBlocks, only country and date used); code AGPL-3.0",
   async collect(ctx) {
     // history/state.json holds every event that is still open; history/log/… only has the day's changes.
     const state = await ctx.json(ctx.raw(this.repo, "main", "history/state.json"));

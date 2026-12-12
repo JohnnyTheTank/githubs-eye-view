@@ -12,7 +12,7 @@ export default defineSource({
   description: "Cities hosting software developer conferences in the next six months.",
   unit: "conferences (6 months)",
   color: "#00f5d4",
-  license: "MIT",
+  license: "CC BY-NC 4.0, credit: scraly/developers-conferences-agenda; code MIT",
   async collect(ctx) {
     const readme = await ctx.text(ctx.raw(this.repo, "main", "README.md"));
     const today = new Date().toISOString().slice(0, 10);

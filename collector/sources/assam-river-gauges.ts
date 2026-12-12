@@ -24,7 +24,7 @@ export default defineSource({
     "A Central Water Commission gauge in Assam, India, with the water level it last reported and its warning and danger levels.",
   unit: "m",
   color: "#2dd4bf",
-  license: "AGPL-3.0",
+  license: "Data belongs to the Central Water Commission (CWC), India; code AGPL-3.0",
   async collect(ctx) {
     // current.json points at a snapshot file whose name changes on every run.
     const pointer = await ctx.json<{ snapshot_url?: string }>(

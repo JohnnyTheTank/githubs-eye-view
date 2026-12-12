@@ -8,7 +8,7 @@ export default defineSource({
   theme: "weather",
   description: "A severe storm, winter, wind, flood or freeze warning from the US National Weather Service.",
   color: "#ff2e88",
-  license: "AGPL-3.0",
+  license: "US public domain, source: NOAA National Weather Service; code AGPL-3.0",
   async collect(ctx) {
     const d = await ctx.json(ctx.raw(this.repo, "main", "data/nws.json"));
     if (!Array.isArray(d?.records)) throw new Error("nws.json: no records array");

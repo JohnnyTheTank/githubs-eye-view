@@ -16,7 +16,8 @@ export default defineSource({
   description:
     "A Christmas market in or around Berlin that is open now or still to come this season, with its opening hours.",
   color: "#e5383b",
-  license: "MIT",
+  license:
+    "CC BY, original data: Senatsverwaltung für Wirtschaft, Energie und Betriebe, Berlin, processed by Technologiestiftung Berlin; code MIT",
   async collect(ctx) {
     const rows = parseCsv(await ctx.text(ctx.raw(this.repo, "main", "public/markets_2026.csv")), ";");
     if (!rows.length || !("lat" in rows[0]) || !("von" in rows[0]) || !("bis" in rows[0]))

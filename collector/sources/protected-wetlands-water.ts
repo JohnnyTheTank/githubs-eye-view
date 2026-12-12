@@ -26,7 +26,8 @@ export default defineSource({
   description: "Hectares of open water that the latest clear satellite pass saw in a protected wetland.",
   unit: "hectares of water",
   color: "#35e0c8",
-  license: "MIT",
+  license:
+    "Data under its sources' licences: Copernicus Sentinel-2, European Environment Agency (Natura 2000), OpenStreetMap coastline (ODbL), ICTS-Doñana (CC BY 4.0); code MIT",
   async collect(ctx) {
     const out = await Promise.all(
       Object.entries(SITES).map(async ([slug, [name, lon, lat]]) => {

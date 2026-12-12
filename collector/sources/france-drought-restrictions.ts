@@ -19,7 +19,8 @@ export default defineSource({
   description: "A French département where water use is restricted today because of drought, sized by the level.",
   unit: "1 watch, 2 alert, 3 heightened alert, 4 crisis",
   color: "#f4a261",
-  license: "MIT",
+  license:
+    "Licence Ouverte 2.0, source: VigiEau, French Ministry of Ecological Transition; outlines IGN Admin Express; code MIT",
   async collect(ctx) {
     const [csv, geo] = await Promise.all([
       ctx.text(ctx.raw(this.repo, "main", "data/vigieau.csv")),

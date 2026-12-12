@@ -10,7 +10,7 @@ export default defineSource({
   description: "Median diesel price at the French filling stations of an area, from the government's live price feed.",
   unit: "€/litre",
   color: "#ffd23f",
-  license: "MIT",
+  license: "Licence Ouverte 2.0, source: data.gouv.fr / donnees.roulez-eco.fr; code MIT",
   async collect(ctx) {
     const d = await ctx.json(ctx.raw(this.repo, "main", "data/stations.json"));
     if (!Array.isArray(d.stations)) throw new Error("stations.json: no stations");

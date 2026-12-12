@@ -16,7 +16,7 @@ export default defineSource({
   unit: "flights in the week",
   style: "line",
   color: "#00e0c7",
-  license: "MIT",
+  license: "Flight data published by Imam Khomeini Airport City Company (IKAC); code MIT",
   async collect(ctx) {
     const rows = parseCsv(await ctx.text(CSV), ",");
     if (!rows.length || !("airport_en" in rows[0])) throw new Error("unexpected ika-archive CSV");

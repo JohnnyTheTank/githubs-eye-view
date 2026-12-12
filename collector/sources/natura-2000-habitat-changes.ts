@@ -28,7 +28,8 @@ export default defineSource({
     "Ground inside a protected Natura 2000 site in Cantabria or south-west France where satellites saw a change.",
   unit: "hectares",
   color: "#ff7b54",
-  license: "MIT",
+  license:
+    "Contains modified Copernicus Sentinel data; Natura 2000 and CORINE: European Environment Agency; © OpenStreetMap contributors (ODbL); France: Licence Ouverte 2.0; code MIT",
   async collect(ctx) {
     const alerts: Alert[] = [];
     for (const path of ["data/alertas.json", "data/fr/alertas.json"]) {

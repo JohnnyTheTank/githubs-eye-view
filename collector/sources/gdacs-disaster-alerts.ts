@@ -18,7 +18,8 @@ export default defineSource({
   description:
     "A cyclone, flood or drought that the UN and EU disaster alert system GDACS listed in the last two weeks.",
   color: "#ff5d2e",
-  license: "AGPL-3.0",
+  license:
+    "Reuse with attribution, source: GDACS (European Commission Joint Research Centre and UN OCHA); code AGPL-3.0",
   async collect(ctx) {
     const d = await ctx.json(ctx.raw(this.repo, "main", "data/gdacs.json"));
     if (!Array.isArray(d?.records)) throw new Error("gdacs.json: no records array");

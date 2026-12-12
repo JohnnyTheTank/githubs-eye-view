@@ -48,7 +48,7 @@ export default defineSource({
     "Number of official air-raid alerts in a Ukrainian oblast (any level: oblast, raion or hromada) in the past 7 days.",
   unit: "alerts in 7 days",
   color: "#ff3b5c",
-  license: "MIT",
+  license: "MIT; publications are asked to link to the repository",
   async collect(ctx) {
     const text = await ctx.text(ctx.raw(this.repo, "main", "datasets/official_data_en.csv"), {
       maxBytes: 60_000_000,

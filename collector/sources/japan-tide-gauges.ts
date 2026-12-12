@@ -10,7 +10,7 @@ export default defineSource({
   description: "Latest sea level observed at a Japanese tide station, relative to the station's reference height.",
   unit: "cm",
   color: "#2fa8ff",
-  license: "MIT",
+  license: "Source: Japan Meteorological Agency (気象庁); code MIT",
   async collect(ctx) {
     const stations = parseCsv(await ctx.text(ctx.raw(this.repo, "main", "stations.csv")));
     if (!stations.length || !("code" in stations[0])) throw new Error("unexpected CSV header");

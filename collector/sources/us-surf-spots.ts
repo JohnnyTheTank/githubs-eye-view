@@ -9,7 +9,7 @@ export default defineSource({
   description: "Modelled wave height at a well-known US surf break, from the Open-Meteo marine forecast.",
   unit: "ft wave height",
   color: "#00f5d4",
-  license: "MIT",
+  license: "Open-Meteo (free tier for non-commercial use), NOAA; code MIT",
   async collect(ctx) {
     const d = await ctx.json(ctx.raw(this.repo, "main", "data/report.json"));
     const items = d?.sections?.surf?.items;

@@ -24,7 +24,8 @@ export default defineSource({
   description: "A groundwater monitoring well in Germany, sized by how its latest level ranks against its own history.",
   unit: "percentile of past levels (0 = lowest, 100 = highest)",
   color: "#3d7bff",
-  license: "Apache-2.0",
+  license:
+    "Licence per state office, mostly DL-DE BY 2.0: BGR (GRUVO), WSV (PEGELONLINE), LfU Bayern, SenMVKU Berlin, LUBW, LANUK NRW, NLWKN, HLNUG, BUKEA Hamburg; code Apache-2.0",
   async collect(ctx) {
     const d = await ctx.json(ctx.raw(this.repo, "main", "data/latest.json"));
     if (!Array.isArray(d?.stations)) throw new Error("latest.json has no stations array");
