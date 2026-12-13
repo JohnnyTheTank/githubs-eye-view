@@ -34,7 +34,7 @@ error:
 
 ## Consequences
 
-- On a day when the site cannot be reached at 05:00 UTC, the map is not updated until the next run, or until someone
+- On a day when the site cannot be reached at any start time ([ADR 0054](0054-several-start-times.md)), the map is not updated until the next run, or until someone
   runs "Collect and deploy" by hand.
 - A layer that is capped on either of two days shows nothing new for that day.
 - A folder of more than 100,000 files makes its source fail instead of showing old data as current.

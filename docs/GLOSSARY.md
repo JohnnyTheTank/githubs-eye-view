@@ -96,7 +96,8 @@ Conflict Zone Information Bulletin: the European aviation safety agency's warnin
 
 ### Daily workflow
 
-The GitHub Actions workflow `.github/workflows/collect.yml`. It restores the published layers, runs the
+The GitHub Actions workflow `.github/workflows/collect.yml`. It has several start times a day, of which one collects
+([ADR 0054](adr/0054-several-start-times.md)). It restores the published layers, runs the
 [Collector](#collector), commits the [Manifest](#manifest) and deploys the [Globe](#globe) to GitHub Pages. A push is
 published by the [Deploy workflow](#deploy-workflow) instead.
 

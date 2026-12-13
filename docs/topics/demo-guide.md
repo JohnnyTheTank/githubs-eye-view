@@ -30,7 +30,7 @@ steps below are for presenting it yourself.
 
 ## Good to know
 
-- Data is collected every day at 05:00 UTC by the [Daily workflow](../features/daily-workflow.md). GitHub may start
-  scheduled runs late. To refresh by hand: repository → Actions → "Collect and deploy" → "Run workflow".
+- Data is collected every day by the [Daily workflow](../features/daily-workflow.md), from 03:17 UTC on. GitHub may start
+  scheduled runs hours late. To refresh by hand: repository → Actions → "Collect and deploy" → "Run workflow".
 - Some layers are naturally small or quiet (crocodiles, koalas, WHO outbreak news): their upstream repository has little data.
 - The basemap loads from an external service, so the demo needs an internet connection.
