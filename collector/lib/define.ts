@@ -30,6 +30,8 @@ export interface FeatureProps {
   label?: string;
   time?: string;
   url?: string;
+  /** Address (https) of a still image that its operator keeps up to date. The popup loads it on request (ADR 0055). */
+  image?: string;
   extra?: Record<string, string | number | boolean | null>;
   /** What the source knows this feature by, where its title or position can change between runs (ADR 0032). */
   key?: string;
@@ -117,6 +119,11 @@ export function point(lon: unknown, lat: unknown, props: FeatureProps): GeoFeatu
   const c = validLonLat(lon, lat);
   if (!c) return undefined;
   return { type: "Feature", geometry: { type: "Point", coordinates: c }, properties: props };
+}
+
+/** The address when it can be shown as a live image: browsers load no http images reliably into an https page. */
+export function imageUrl(url: unknown): string | undefined {
+  return typeof url === "string" && /^https:\/\/[^\s;]+$/i.test(url) ? url : undefined;
 }
 
 /** Removes undefined entries (from point()) so sources can `.map(...)` and pass the result straight back. */

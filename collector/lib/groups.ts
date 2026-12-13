@@ -474,7 +474,15 @@ export const GROUPS: Group[] = [
     "transit",
     "#7de2d1",
     "Public traffic cameras along roads.",
-    "us-road-cameras hong-kong-traffic-cameras colorado-road-cameras",
+    "us-road-cameras hong-kong-traffic-cameras colorado-road-cameras world-road-cameras",
+  ),
+  g(
+    "volcano-cameras",
+    "Volcano cameras",
+    "hazards",
+    "#ff8a65",
+    "Cameras with which observatories watch volcanoes.",
+    "japan-volcano-cameras world-volcano-cameras",
   ),
   g(
     "speed-cameras",

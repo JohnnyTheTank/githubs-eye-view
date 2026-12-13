@@ -72,7 +72,7 @@ Tools on `ctx` (see `collector/lib/define.ts`):
 | `ctx.listDir(repo, branch, dir)`                   | Lists a folder through the GitHub API, for files whose names contain a date. Folders with 1,000 or more files are listed in full. |
 | `ctx.gaz`                                          | The [Gazetteer](../GLOSSARY.md#gazetteer): countries, US states and counties, airports, cities, free-text places.                 |
 
-Helpers: `point()`, `num()`, `pick()`, `compact()` in `collector/lib/define.ts`; `parseCsv()`, `tailCsv()`, `parseNdjson()` in
+Helpers: `point()`, `num()`, `pick()`, `compact()`, `imageUrl()` in `collector/lib/define.ts`; `parseCsv()`, `tailCsv()`, `parseNdjson()` in
 `collector/lib/csv.ts`; `mercatorToLonLat()`, `decodePolyline()`, `geohashCenter()`, `packedDegMin()`, `ringCentroid()`, `sampleByKey()` in
 `collector/lib/geo.ts`.
 
@@ -90,6 +90,10 @@ and the fake context in `test/fake-context.ts`. Add a test when you add a helper
   new. If you sample, use `sampleByKey` from `collector/lib/geo.ts` so that the choice stays the same from day to day.
 - **Read through `ctx`.** Build addresses with `ctx.raw()` or `ctx.listDir()`: that is how the collector learns the
   [Upstream date](../GLOSSARY.md#upstream-date). A shared download cache must still call `ctx.raw()` in every source.
+- **Cameras.** If the operator replaces a still picture under a fixed https address, set `image: imageUrl(...)`
+  ([Live image](../GLOSSARY.md#live-image)). First check a dozen addresses per provider: they must answer with a picture,
+  and `Last-Modified` should be less than a day old. An upstream list that calls a camera "working" often only checked that
+  something arrives. Leave out providers whose pictures are frozen, cameras that guard something, and bare IP addresses.
 - **OSINT lens.** If the source is about airspace, shipping, conflicts, sanctions, the internet or crises, consider adding
   it (or its merged layer) to the [Lens](../GLOSSARY.md#lens) in `web/lib/lenses.ts`.
 - **No private individuals.** Drop names of people, user handles and exact home addresses. Aggregate when the data is about

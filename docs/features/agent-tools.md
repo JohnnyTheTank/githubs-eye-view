@@ -5,17 +5,17 @@
 ([ADR 0039](../adr/0039-webmcp-agent-tools.md)). Everything an agent does happens on screen, as if the visitor had
 clicked: the panel, the URL and the popups follow.
 
-| Tool            | Does                                                                                          | Reads only |
-| --------------- | --------------------------------------------------------------------------------------------- | ---------- |
-| `list_layers`   | The layers (id, name, theme, short description, count, shown, new), themes and presets        | yes        |
-| `get_view`      | Camera, layers shown with their counts, filters, past days, a [Share link](sharing.md)        | yes        |
-| `show_layers`   | Layer ids, a theme or a preset (`highlights`, `all`, `none`, `osint`); replace, add or remove | no         |
-| `fly_to`        | A place by name (as in [Place search](place-search.md)), coordinates, or framing a layer      | no         |
-| `set_filters`   | [What's new](whats-new.md), [Only what's here](area-filter.md) or a box, a past day           | no         |
-| `find_features` | Features near a point, in view or the largest, with title, value, time, link and source       | yes        |
-| `search_things` | Features of any layer by the words in their title ([Find a thing](feature-search.md))         | yes        |
-| `open_feature`  | Flies to one feature and opens its [Popup](popups.md)                                         | no         |
-| `start_tour`    | Starts the [Guided tour](tour.md)                                                             | no         |
+| Tool            | Does                                                                                                  | Reads only |
+| --------------- | ----------------------------------------------------------------------------------------------------- | ---------- |
+| `list_layers`   | The layers (id, name, theme, short description, count, shown, new), themes and presets                | yes        |
+| `get_view`      | Camera, layers shown with their counts, filters, past days, a [Share link](sharing.md)                | yes        |
+| `show_layers`   | Layer ids, a theme or a preset (`highlights`, `all`, `none`, `osint`); replace, add or remove         | no         |
+| `fly_to`        | A place by name (as in [Place search](place-search.md)), coordinates, or framing a layer              | no         |
+| `set_filters`   | [What's new](whats-new.md), [Only what's here](area-filter.md) or a box, a past day                   | no         |
+| `find_features` | Features near a point, in view or the largest, with title, value, time, link, live picture and source | yes        |
+| `search_things` | Features of any layer by the words in their title ([Find a thing](feature-search.md))                 | yes        |
+| `open_feature`  | Flies to one feature and opens its [Popup](popups.md)                                                 | no         |
+| `start_tour`    | Starts the [Guided tour](tour.md)                                                                     | no         |
 
 - `find_features`, `search_things` and `open_feature` return text from third-party repositories and are marked as untrusted content.
 - At most 50 features per call; lines and areas are measured at their vertex nearest to the point asked about.

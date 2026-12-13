@@ -17,7 +17,7 @@
 - **Share-alike and copyleft data:** some repositories publish under ODbL, AGPL or GPL (see the
   [Source catalogue](../sources.md)). Flight tracks and the military aircraft snapshot derive from
   [adsb.lol](https://adsb.lol) data (ODbL), and so do the airline routes (cargo, long-haul, low-cost) and the GPS jamming
-  layer. Also ODbL: litter in Maple Ridge (© OpenLitterMap & Contributors), fire calls in Alagoas (Corpo de Bombeiros
+  layer. The landscape webcams are places from OpenStreetMap (© OpenStreetMap contributors). Also ODbL: litter in Maple Ridge (© OpenLitterMap & Contributors), fire calls in Alagoas (Corpo de Bombeiros
   Militar de Alagoas, geocoding © OpenStreetMap contributors), Mardi Gras parade routes, Romanian motorway routes and
   totem poles (© OpenStreetMap contributors).
 - **Data under its publishers' own terms:** Australian fuel prices come from the state fuel price schemes, whose terms
@@ -60,6 +60,19 @@
   - Christmas markets in Berlin: original data from the Senatsverwaltung für Wirtschaft, Energie und Betriebe (CC BY).
   - Boar and deer sightings in Japan: 秋田県 (Akita), 柏崎市 (Kashiwazaki) and 白石市 (Shiroishi), CC BY, processed by the
     source repository.
+- **Public cameras:** the lists come from the repositories; each picture stays with its operator, is loaded from there
+  only when a visitor asks for it, and is under that operator's terms
+  ([ADR 0055](../adr/0055-live-images-on-request.md)). Credits:
+  - Roads: DGT (Spain), Fintraffic / [digitraffic.fi](https://www.digitraffic.fi) (CC BY 4.0), powered by TfL Open Data,
+    Traffic Wales, NZ Transport Agency Waka Kotahi, Queensland Department of Transport and Main Roads, 511 Ontario, 511
+    Alberta, SANRAL i-traffic, Autostrade per l'Italia, NEXCO. Places © [GeoNames](https://www.geonames.org/) (CC BY 4.0).
+  - Rivers and dams in Japan: 出典：国土交通省「川の防災情報」 (Ministry of Land, Infrastructure, Transport and Tourism),
+    prefectures and cities.
+  - Volcanoes: U.S. Geological Survey and Alaska Volcano Observatory (public domain), GeoNet, Earth Sciences New Zealand
+    (CC BY 3.0 NZ), 出典：気象庁ホームページ (Japan Meteorological Agency). Alaska's cameras are placed on the volcano they
+    watch, with positions of the Smithsonian Global Volcanism Program.
+  - Not used: [Phaviwylera/godseye](https://github.com/Phaviwylera/godseye), because part of its cameras come from an
+    aggregator that does not say whose they are.
 - **AI-compiled data:** the conflict event layers for the Middle East and Sudan are compiled with AI help from news
   reports. Each event keeps its status label (confirmed, disputed, one side's claim, unverified) and a link to its first
   source; the free-text captions are left out because they can name victims. The layer of floods and droughts in Brazil is compiled the same way: only the kind of
