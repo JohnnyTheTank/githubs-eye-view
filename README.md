@@ -5,9 +5,9 @@ scrape it every day.**
 
 <!-- stats:start -->
 [![Collect and deploy](https://github.com/JohnnyTheTank/githubs-eye-view/actions/workflows/collect.yml/badge.svg)](https://github.com/JohnnyTheTank/githubs-eye-view/actions/workflows/collect.yml)
-![330 layers](https://img.shields.io/badge/layers-330-39d0ff)
-![629 datasets](https://img.shields.io/badge/datasets-629-39d0ff)
-![562 repositories](https://img.shields.io/badge/repositories-562-39d0ff)
+![332 layers](https://img.shields.io/badge/layers-332-39d0ff)
+![633 datasets](https://img.shields.io/badge/datasets-633-39d0ff)
+![566 repositories](https://img.shields.io/badge/repositories-566-39d0ff)
 <!-- stats:end -->
 
 <a href="https://johnnythetank.github.io/githubs-eye-view/">
@@ -74,7 +74,7 @@ marked as untrusted. For now this needs Chrome 149 or later with WebMCP switched
 |---|---:|---|
 | ✈️ Flights & airspace | 19 | Paths airliners actually flew, GPS jamming (daily) |
 | 🚢 Ships & seaways | 12 | Ship positions (AIS), Navigation warnings |
-| 🚆 Rail, road & city transit | 34 | Road closures and incidents, Free parking spaces |
+| 🚆 Rail, road & city transit | 35 | Road closures and incidents, Free parking spaces |
 | 🛰️ Space & sky | 11 | Satellites overhead now, Aurora right now |
 | 🔥 Quakes, fires & floods | 21 | Lightning strikes, Earthquakes |
 | 🌊 Weather, water & snow | 27 | Antarctic icebergs, River and lake levels |
@@ -85,7 +85,7 @@ marked as untrusted. For now this needs Chrome 149 or later with WebMCP switched
 | 💶 Prices, money & jobs | 27 | Fuel prices, Job openings |
 | 🩺 Health | 29 | Pharmacies on night duty, COVID in wastewater |
 | 🛡️ Conflict & safety | 17 | Ukraine air-raid alerts (7 days), Government travel warnings |
-| 🛸 City life & oddities | 44 | UFO sighting reports, Broken McDonald's ice-cream machines |
+| 🛸 City life & oddities | 45 | UFO sighting reports, Broken McDonald's ice-cream machines |
 <!-- themes:end -->
 
 Every layer with its repository and licence: **[source catalogue](docs/sources.md)**.

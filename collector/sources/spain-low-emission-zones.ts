@@ -58,6 +58,7 @@ export default defineSource({
   description: "A Spanish city's low emission zone (ZBE), where cars are let in according to their emissions sticker.",
   color: "#80ed99",
   license: "unspecified",
+  cadence: "yearly",
   async collect(ctx) {
     const files = await ctx.listDir(this.repo, "main", "src/data/zbe");
     const cities = await Promise.all(

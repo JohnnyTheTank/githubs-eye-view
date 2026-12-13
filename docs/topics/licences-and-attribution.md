@@ -18,8 +18,8 @@
   [Source catalogue](../sources.md)). Flight tracks and the military aircraft snapshot derive from
   [adsb.lol](https://adsb.lol) data (ODbL), and so do the airline routes (cargo, long-haul, low-cost) and the GPS jamming
   layer. Also ODbL: litter in Maple Ridge (© OpenLitterMap & Contributors), fire calls in Alagoas (Corpo de Bombeiros
-  Militar de Alagoas, geocoding © OpenStreetMap contributors), Mardi Gras parade routes and Romanian motorway routes
-  (© OpenStreetMap contributors).
+  Militar de Alagoas, geocoding © OpenStreetMap contributors), Mardi Gras parade routes, Romanian motorway routes and
+  totem poles (© OpenStreetMap contributors).
 - **Data under its publishers' own terms:** Australian fuel prices come from the state fuel price schemes, whose terms
   govern reuse. The Spanish station readings are from AEMET, which asks to be named as the source; the layer's
   description does so. Volcano positions in the raised-alert layer come from the Smithsonian Global Volcanism Program
@@ -44,7 +44,7 @@
     [wwwnc.cdc.gov/travel/notices](https://wwwnc.cdc.gov/travel/notices); CDC does not endorse this project.
   - US power plants being built: Source: U.S. Energy Information Administration, Form EIA-860M.
   - Changes in protected nature (Spain, France): contains modified Copernicus Sentinel data.
-  - Fires in Myanmar, Spain and France: NASA FIRMS, part of NASA's Earth Science Data and Information System (ESDIS).
+  - Fires in Myanmar, Spain, France and Australia: NASA FIRMS, part of NASA's Earth Science Data and Information System (ESDIS).
   - Sargassum forecast for Broward: FIU Sargassum Watch, NOAA AOML / USF Optical Oceanography Lab, E.U. Copernicus Marine
     Service Information, Open-Meteo.com.
   - Orbital launch sites: Jackson Pope (LEO Launch Cost & Cadence Index) and Jonathan McDowell / General Catalog of
@@ -121,5 +121,7 @@ the maintainer replaces the affected daily files or deletes them. Also reachable
 | Australian casual jobs (workopia)                                           | Quality: promotional sample of a commercial job board                         |
 | Vessel positions scraped from MarineTraffic (simplylu/shadow-fleet-tracker) | MarineTraffic's terms forbid scraping and passing the data on                 |
 | Maps of where people are stopped or detained                                | Privacy and safety                                                            |
+| Health establishments in Algeria (yasserstudio/geoalgeria)                  | Quality: 136 of 657 have an exact position, most sit on a commune's centre    |
+| Tide and current stations (openwatersio/slackwater-database)                | One file per station (about 8,700), and tidal constants, not readings         |
 
 Repositories without a licence file ("unspecified") have not been checked one by one against their original owners' terms.

@@ -16,10 +16,12 @@ export default defineSource({
   repo: "datascapesg/help-our-hawkers",
   category: "society",
   theme: "culture",
-  description: "A community-listed hawker food stall in Singapore with its opening hours and recommended dishes.",
+  description:
+    "A hawker food stall in Singapore with its opening hours and recommended dishes, as the community listed it in 2021.",
   color: "#fb923c",
   license: "unspecified",
-  cadence: "daily",
+  // The repository commits daily, but the list itself has not changed since August 2021.
+  cadence: "static",
   async collect(ctx) {
     const fc = await ctx.json<{ features?: HawkerFeature[] }>(ctx.raw(this.repo, "main", "stalls.geojson"));
     if (!Array.isArray(fc.features)) throw new Error("Expected features array in stalls.geojson");

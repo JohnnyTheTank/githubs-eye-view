@@ -159,7 +159,7 @@ export const GROUPS: Group[] = [
     "hazards",
     "#ff3b1f",
     "Heat sources seen from space.",
-    "mekong-fire-hotspots colombia-fire-hotspots myanmar-fire-activity riau-fire-hotspots spain-france-satellite-fires global-fire-hotspots brazil-goes-hotspots",
+    "mekong-fire-hotspots colombia-fire-hotspots myanmar-fire-activity riau-fire-hotspots spain-france-satellite-fires global-fire-hotspots brazil-goes-hotspots australia-fire-complexes",
     { km: 3, minutes: 90 },
   ),
   g(
@@ -267,7 +267,7 @@ export const GROUPS: Group[] = [
     "environment",
     "#a7f3d0",
     "Pollution measured or modelled at stations and cities.",
-    "china-air-quality california-air-quality india-pm25-stations kashmir-air-quality sarajevo-air-quality egypt-air-quality fremont-air-quality kazakhstan-air-quality malaysia-air-quality taiwan-air-quality thailand-air-quality vietnam-air-quality serbia-air-quality nyc-street-air-quality croatia-air-quality korea-air-quality amazonas-air-sensors alberta-air-quality",
+    "china-air-quality california-air-quality india-pm25-stations kashmir-air-quality sarajevo-air-quality egypt-air-quality fremont-air-quality kazakhstan-air-quality malaysia-air-quality taiwan-air-quality thailand-air-quality vietnam-air-quality serbia-air-quality nyc-street-air-quality croatia-air-quality korea-air-quality amazonas-air-sensors alberta-air-quality goa-air-quality",
   ),
   g("pollen", "Pollen", "environment", "#fde047", "Pollen forecasts.", "france-pollen us-pollen-index"),
   g(
