@@ -12,6 +12,12 @@ export function safeUrl(u: unknown): string | undefined {
   }
 }
 
+/** The address of a picture to show on the page: https only, browsers block or rewrite plain http pictures there. */
+export function safeImageUrl(u: unknown): string | undefined {
+  const url = safeUrl(u);
+  return url?.startsWith("https:") ? url : undefined;
+}
+
 /** Input types that take no text, so a page-wide shortcut still works while one is focused. */
 const NOT_TEXT = ["button", "checkbox", "color", "file", "radio", "range", "reset", "submit"];
 

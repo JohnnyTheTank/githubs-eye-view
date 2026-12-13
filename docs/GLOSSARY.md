@@ -176,8 +176,8 @@ runs: a station id, a grid cell. Used to tell what is [New](#new-feature) ([ADR 
 ### Feature properties
 
 The unified property set every [Feature](#feature) carries: `title` (popup heading), `value` (number that drives the marker
-size), `label` (short text version of the value), `time` (ISO timestamp of the observation), `url` (link to details) and
-`extra` (a few raw fields shown as a table). Defined in `collector/lib/define.ts`.
+size), `label` (short text version of the value), `time` (ISO timestamp of the observation), `url` (link to details), `image`
+(address of a [Live image](#live-image)) and `extra` (a few raw fields shown as a table). Defined in `collector/lib/define.ts`.
 
 ### Featured layers
 
@@ -312,6 +312,12 @@ The first one is the [OSINT](#osint) lens. Listed in `web/lib/lenses.ts` ([ADR 0
 The list of what is in the visible part of the [Globe](#globe), opened with a button in the [Toolbar](#toolbar): the layers
 that are on, each with its nearest [Features](#feature) and a button to fly there and open the popup. It exists because the
 dots on the canvas cannot be reached by keyboard or screen reader. See [List view](features/list-view.md).
+
+### Live image
+
+The current still picture of a public camera, which its operator keeps replacing under the same address. The popup loads it
+from the operator when the visitor asks for it; nothing is stored here
+([ADR 0055](adr/0055-live-images-on-request.md)).
 
 ### Manifest
 

@@ -5,9 +5,9 @@ scrape it every day.**
 
 <!-- stats:start -->
 [![Collect and deploy](https://github.com/JohnnyTheTank/githubs-eye-view/actions/workflows/collect.yml/badge.svg)](https://github.com/JohnnyTheTank/githubs-eye-view/actions/workflows/collect.yml)
-![332 layers](https://img.shields.io/badge/layers-332-39d0ff)
-![633 datasets](https://img.shields.io/badge/datasets-633-39d0ff)
-![566 repositories](https://img.shields.io/badge/repositories-566-39d0ff)
+![336 layers](https://img.shields.io/badge/layers-336-39d0ff)
+![639 datasets](https://img.shields.io/badge/datasets-639-39d0ff)
+![569 repositories](https://img.shields.io/badge/repositories-569-39d0ff)
 <!-- stats:end -->
 
 <a href="https://johnnythetank.github.io/githubs-eye-view/">
@@ -76,8 +76,8 @@ marked as untrusted. For now this needs Chrome 149 or later with WebMCP switched
 | 🚢 Ships & seaways | 12 | Ship positions (AIS), Navigation warnings |
 | 🚆 Rail, road & city transit | 35 | Road closures and incidents, Free parking spaces |
 | 🛰️ Space & sky | 11 | Satellites overhead now, Aurora right now |
-| 🔥 Quakes, fires & floods | 21 | Lightning strikes, Earthquakes |
-| 🌊 Weather, water & snow | 27 | Antarctic icebergs, River and lake levels |
+| 🔥 Quakes, fires & floods | 22 | Lightning strikes, Earthquakes |
+| 🌊 Weather, water & snow | 29 | Antarctic icebergs, River and lake levels |
 | 🐻 Wildlife | 20 | Bear sightings, Whale sightings |
 | 🌿 Air, land & farming | 29 | Air quality, Land and forest changes seen from space |
 | ⚡ Power & charging | 17 | Power outages, Electric car chargers |
@@ -85,7 +85,7 @@ marked as untrusted. For now this needs Chrome 149 or later with WebMCP switched
 | 💶 Prices, money & jobs | 27 | Fuel prices, Job openings |
 | 🩺 Health | 29 | Pharmacies on night duty, COVID in wastewater |
 | 🛡️ Conflict & safety | 17 | Ukraine air-raid alerts (7 days), Government travel warnings |
-| 🛸 City life & oddities | 45 | UFO sighting reports, Broken McDonald's ice-cream machines |
+| 🛸 City life & oddities | 46 | UFO sighting reports, Broken McDonald's ice-cream machines |
 <!-- themes:end -->
 
 Every layer with its repository and licence: **[source catalogue](docs/sources.md)**.
@@ -168,8 +168,11 @@ More in [Running locally](docs/topics/running-locally.md).
   ([ADR 0018](docs/adr/0018-use-unless-forbidden-in-writing.md)). Many repositories name no licence; those are shown
   with attribution.
 - The place search, and an agent that flies to a place by name, send that name to [Photon](https://photon.komoot.io)
-  (OpenStreetMap data); nothing else leaves the page apart from map tiles
+  (OpenStreetMap data); nothing else leaves the page by itself apart from map tiles
   ([ADR 0034](docs/adr/0034-place-search-through-photon.md)).
+- "Load live picture" in a camera's popup fetches the picture straight from the operator named next to the button, who then
+  sees your IP address. Without that click nothing is sent there
+  ([ADR 0055](docs/adr/0055-live-images-on-request.md)).
 - **Want something gone?** [Open a removal request](https://github.com/JohnnyTheTank/githubs-eye-view/issues/new?template=remove-data.yml)
   (public, so please without personal data).
 

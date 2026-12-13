@@ -178,6 +178,15 @@ describe("describing for an agent", () => {
     expect(d).not.toHaveProperty("url");
   });
 
+  it("gives a camera's live picture for today only, and only over https", () => {
+    const pick = { layer: "merged", index: 0, at: [1, 2] as [number, number], size: 1, isNew: false };
+    const image = "https://example.org/cam.jpg";
+    expect(describeFeature(pick, { title: "Cam", image }, layers[5])).toMatchObject({ live_image: image });
+    expect(describeFeature(pick, { title: "Cam", image }, layers[5], "2026-12-10")).not.toHaveProperty("live_image");
+    const http = { title: "Cam", image: "http://example.org/cam.jpg" };
+    expect(describeFeature(pick, http, layers[5])).not.toHaveProperty("live_image");
+  });
+
   it("shortens long layer descriptions", () => {
     const long = { ...layers[0], description: "x".repeat(400) };
     expect(describeLayer(long, true).description).toHaveLength(158);

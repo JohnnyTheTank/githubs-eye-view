@@ -7,7 +7,7 @@ import { colorOf, type LayerStore } from "./layers.ts";
 import { fmtAgo, fmtDay, fmtNumber, layerText, t } from "./lib/i18n.ts";
 import { DETAIL_CHUNK, dataRoot } from "./lib/mapdata.ts";
 import { type SeriesChunk, type SeriesIndex, sparkline } from "./lib/series.ts";
-import { esc, safeUrl } from "./util.ts";
+import { esc, safeImageUrl, safeUrl } from "./util.ts";
 
 export interface Hit {
   layer: string;
@@ -80,6 +80,33 @@ export function trendHtml(days: string[], values: (number | null)[]): string {
     </svg>
     <figcaption>${esc(caption)}</figcaption>
   </figure>`;
+}
+
+/** The button for a camera's live picture. It names the operator's host: that is who gets the request (ADR 0055). */
+function liveHtml(image: string): string {
+  return `<div class="pop-live"><button type="button" class="btn btn-sm" data-live>${esc(t("popup.live"))}</button>
+    <span>${esc(t("popup.liveFrom", { host: new URL(image).host }))}</span></div>`;
+}
+
+/** Puts the picture in place of its button. Nothing is asked of the operator before this. */
+function loadLive(slot: HTMLElement, image: string, alt: string) {
+  const { host } = new URL(image);
+  const note = document.createElement("p");
+  note.setAttribute("role", "status");
+  const img = document.createElement("img");
+  img.alt = alt;
+  img.referrerPolicy = "no-referrer";
+  img.addEventListener("load", () => {
+    note.textContent = host;
+  });
+  img.addEventListener("error", () => {
+    img.remove();
+    note.textContent = t("popup.liveFailed", { host });
+  });
+  slot.classList.add("is-open");
+  slot.replaceChildren(img, note);
+  note.textContent = t("popup.liveLoading", { host });
+  img.src = image;
 }
 
 function hitsAt(map: MapLibre, store: LayerStore, e: MapMouseEvent, pad: number): Hit[] {
@@ -170,6 +197,8 @@ export function setupPopups(map: MapLibre, store: LayerStore): Popups {
               ? `${esc(p.value)}${from.unit ? ` <small>${esc(from.unit)}</small>` : ""}`
               : "";
         const link = safeUrl(p.url);
+        // A past day has no live picture: what the camera shows now is not what it showed then.
+        const image = hit.day ? undefined : safeImageUrl(p.image);
         node.innerHTML = `${head}
           <h3>${esc(p.title ?? "")}</h3>
           ${value ? `<div class="pop-val">${value}</div>` : ""}
@@ -177,6 +206,7 @@ export function setupPopups(map: MapLibre, store: LayerStore): Popups {
           ${merged ? `<div class="pop-time">${esc(from.name)}</div>` : ""}
           ${p.time ? `<div class="pop-time">${esc(fmtAgo(String(p.time)))}</div>` : ""}
           ${hit.day ? `<div class="pop-time">${esc(t("popup.asOf", { day: fmtDay(hit.day) }))}</div>` : ""}
+          ${image ? liveHtml(image) : ""}
           ${rows ? `<table>${rows}</table>` : ""}
           <div class="pop-links">
             ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">${esc(t("popup.details"))} ↗</a>` : ""}
@@ -186,6 +216,16 @@ export function setupPopups(map: MapLibre, store: LayerStore): Popups {
         if (step && document.activeElement === document.body) {
           node.querySelector<HTMLElement>(`[data-step="${step}"]`)?.focus({ preventScroll: true });
         }
+        node.querySelector("[data-live]")?.addEventListener("click", () => {
+          loadLive(node.querySelector<HTMLElement>(".pop-live")!, image!, String(p.title ?? ""));
+          // The button that had focus is gone, and the popup has grown: keep both on the map and in the popup.
+          node.focus({ preventScroll: true });
+          popup.setLngLat(popup.getLngLat());
+          const below =
+            popup.getElement().getBoundingClientRect().bottom - map.getContainer().getBoundingClientRect().bottom;
+          // 40 px: the attribution line at the bottom edge.
+          if (below > -40) map.panBy([0, below + 40]);
+        });
         // The line follows when it arrives: the popup does not wait for it.
         void seriesOf(hit).then((found) => {
           const slot = node.querySelector(".pop-trend-slot");

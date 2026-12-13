@@ -45,6 +45,7 @@ rounded to 4 decimals. Properties follow [Feature properties](../GLOSSARY.md#fea
 | `label`     | string? | Short display of the value, e.g. `M4.6` or `€0.52/kWh`        |
 | `time`      | string? | ISO 8601 time of the observation                              |
 | `url`       | string? | Link to details                                               |
+| `image`     | string? | https address of a [Live image](../GLOSSARY.md#live-image)    |
 | `extra`     | object? | A few raw fields, shown as a table                            |
 | `key`       | string? | [Feature key](../GLOSSARY.md#feature-key), set by the source  |
 | `firstSeen` | string? | [First seen](../GLOSSARY.md#first-seen), set by the collector |

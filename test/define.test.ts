@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { compact, num, pick, point, validLonLat } from "../collector/lib/define.ts";
+import { compact, imageUrl, num, pick, point, validLonLat } from "../collector/lib/define.ts";
 
 describe("define helpers", () => {
   it("parses numbers with commas and whitespace", () => {
@@ -26,5 +26,15 @@ describe("define helpers", () => {
     expect(out.b).toBeUndefined();
     expect(out.c).toBeUndefined();
     expect(String(out.d)).toHaveLength(198);
+  });
+});
+
+describe("imageUrl", () => {
+  it("takes one https address and nothing else", () => {
+    expect(imageUrl("https://example.org/cam.jpg?x=1")).toBe("https://example.org/cam.jpg?x=1");
+    for (const bad of ["http://example.org/cam.jpg", "https://a.org/1.jpg;https://a.org/2.jpg", "https://a b", ""]) {
+      expect(imageUrl(bad)).toBeUndefined();
+    }
+    expect(imageUrl(undefined)).toBeUndefined();
   });
 });

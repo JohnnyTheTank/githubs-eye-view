@@ -1,0 +1,86 @@
+[
+  {
+    "id": "es-dgt-2",
+    "name": "A-62 km 57.9 (-)",
+    "url": "https://etraffic.dgt.es/camarasEtraffic/2.jpg",
+    "city": "Palencia",
+    "country": "ES",
+    "location": "A-62, Palencia, Spain",
+    "category": "highway",
+    "coordinates": {
+      "lat": 42.0676,
+      "lng": -4.2227
+    },
+    "auth": false
+  },
+  {
+    "auth": false,
+    "category": "highway",
+    "city": "Rolleston",
+    "country": "NZ",
+    "id": "nz-nzta-sh1-rolleston-south-along-main-south-rd-from-hosky",
+    "location": "Rolleston, New Zealand",
+    "name": "SH1 Rolleston - South along Main South Rd from Hoskyns Rd",
+    "url": "https://www.trafficnz.info/camera/thumb/597.jpg",
+    "coordinates": {
+      "lat": -43.587996,
+      "lng": 172.385782
+    }
+  },
+  {
+    "category": "highway",
+    "city": "Singapore",
+    "country": "SG",
+    "id": "sgp-1001",
+    "location": "Singapore LTA Camera 1001",
+    "name": "LTA Traffic Camera 1001",
+    "url": "https://images.data.gov.sg/api/traffic-images/2026/03/510baf78-ef5a-40ce-928f-ec006c9eb90f.jpg",
+    "auth": false,
+    "coordinates": {
+      "lat": 1.29531332,
+      "lng": 103.871146
+    }
+  },
+  {
+    "id": "br-cet-27",
+    "name": "CET Camera 27",
+    "url": "https://cameras.cetsp.com.br/Cams/27/1.jpg",
+    "category": "city",
+    "location": "São Paulo, São Paulo, Brazil",
+    "country": "BR",
+    "city": "São Paulo",
+    "auth": false,
+    "coordinates": {
+      "lat": -23.5505,
+      "lng": -46.6333
+    }
+  },
+  {
+    "id": "us-skyline-st-louis-stadium",
+    "name": "Saint Louis Stadium (Busch Stadium)",
+    "url": "https://cdn.skylinewebcams.com/3925.jpg",
+    "country": "US",
+    "city": "Saint Louis",
+    "category": "stadium",
+    "location": "Busch Stadium, Saint Louis, Missouri, US",
+    "coordinates": {
+      "lat": 38.6226,
+      "lng": -90.1927
+    },
+    "auth": false
+  },
+  {
+    "id": "us-kilauea-kwcam",
+    "name": "Kilauea KWcam - Halemaumau West Rim Panorama",
+    "url": "https://volcanoes.usgs.gov/observatories/hvo/cams/KWcam/images/M.jpg",
+    "country": "US",
+    "city": "Volcano",
+    "category": "volcano",
+    "location": "Kilauea KWcam, Volcano, US",
+    "coordinates": {
+      "lat": 19.4069,
+      "lng": -155.2834
+    },
+    "auth": false
+  }
+]
