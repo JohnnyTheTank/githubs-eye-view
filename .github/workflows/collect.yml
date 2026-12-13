@@ -1,8 +1,10 @@
 name: Collect and deploy
 
 on:
+  # Several start times, because GitHub starts scheduled runs hours late or not at all; off the full hour, when it is
+  # busiest. The first run of the day collects, the job "due" ends the others (ADR 0054).
   schedule:
-    - cron: "0 5 * * *"
+    - cron: "17 3,7,11,15 * * *"
   workflow_dispatch:
 
 # Only what collecting needs: the job that runs 555 parsers on outside data cannot deploy. The deploy job adds its own.
@@ -18,7 +20,33 @@ concurrency:
   queue: max
 
 jobs:
+  # Is today's data already on the site? Never skipped itself, as that would skip every job after it. A run by hand
+  # always collects.
+  due:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      due: ${{ github.event_name != 'schedule' || steps.check.outputs.due == 'true' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref_name }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      # "bash" adds pipefail: a script that crashes fails the job instead of passing for "not due".
+      - id: check
+        shell: bash
+        run: npm run --silent due | tee -a "$GITHUB_OUTPUT"
+
   collect:
+    needs: due
+    if: needs.due.outputs.due == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -64,7 +92,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          day=$(date -u +%F)
+          # The day the collection began, also when it ran past midnight.
+          day=$(jq -r '.generatedAt[:10]' data/manifest.json)
           tag="archive-${day%%-*}"
           tar -czf "$RUNNER_TEMP/data-$day.tar.gz" -C data .
           gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --latest=false \

@@ -7,7 +7,8 @@ import { fmtDay, t } from "./lib/i18n.ts";
 /** How long a day stays on screen while playing, after it has loaded. */
 const STEP_MS = 1200;
 
-export function setupTimeline(el: HTMLElement, store: LayerStore, days: string[]) {
+/** `days` are the past days; `latest` is the day the latest data is from, which is not among them. */
+export function setupTimeline(el: HTMLElement, store: LayerStore, days: string[], latest: string) {
   const play = el.querySelector<HTMLButtonElement>(".timeline-play")!;
   const range = el.querySelector<HTMLInputElement>("input")!;
   const label = el.querySelector<HTMLElement>(".timeline-date")!;
@@ -21,7 +22,10 @@ export function setupTimeline(el: HTMLElement, store: LayerStore, days: string[]
   function show() {
     const at = store.day ? days.indexOf(store.day) : days.length;
     range.value = String(at);
-    label.textContent = store.day ? fmtDay(store.day) : t("time.latest");
+    // The day in an element of its own: on phones the line may break before it, not inside it.
+    const date = document.createElement("span");
+    date.textContent = fmtDay(store.day ?? latest);
+    label.replaceChildren(...(store.day ? [date] : [`${t("time.latest")} · `, date]));
     range.setAttribute("aria-valuetext", label.textContent);
   }
 

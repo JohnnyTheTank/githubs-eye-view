@@ -234,7 +234,7 @@ async function boot() {
   const unusual = setupUnusual(document.getElementById("unusual")!, store, sources, {
     zoomTo: (id) => void zoomTo(id),
   });
-  const timeline = setupTimeline(document.getElementById("timeline")!, store, days);
+  const timeline = setupTimeline(document.getElementById("timeline")!, store, days, catalogue.generatedAt.slice(0, 10));
   setupPlaceSearch(document.getElementById("place-search") as HTMLFormElement, {
     map,
     onFly() {

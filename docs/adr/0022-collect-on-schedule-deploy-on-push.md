@@ -12,7 +12,7 @@ Lint did not run at all, and a failing source was visible only to someone who op
 
 ## Decision
 
-Collection happens daily (or by hand). A push only publishes: checks first, then the published data with the changed
+Collection happens daily (or by hand; the start times are in [ADR 0054](0054-several-start-times.md)). A push only publishes: checks first, then the published data with the changed
 and new sources collected on top, without a commit. Pull requests run the same checks. Both publishing workflows share
 one queued concurrency group. A source that fails for three days gets a GitHub issue.
 
