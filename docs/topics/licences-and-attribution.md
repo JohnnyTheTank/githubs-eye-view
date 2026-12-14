@@ -83,6 +83,8 @@
   ([ADR 0008](../adr/0008-privacy.md)).
 - **Government travel advice:** the UK warnings are published under the Open Government Licence v3.0, the Canadian advice
   under the Open Government Licence – Canada, the Dutch advice under CC0.
+- **Underwater volcanoes:** the database is by Fumihiko Ikegami (Ikegami GeoResearch), published under CC BY 4.0; the
+  layer's description credits the author. Classes and review states can change when detections are re-reviewed.
 - **German bathing waters:** the ratings and samples come from the state authorities. Hamburg and Saxony ask to be named
   as the source (dl-de/by-2-0); each dot links to the authority's page where there is one. Photos and profile texts, which
   Lower Saxony reserves, are not used.
