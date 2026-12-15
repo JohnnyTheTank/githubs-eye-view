@@ -11,6 +11,10 @@
     "Départs d’aéroports (hier)",
     "Nombre de vols commerciaux ayant décollé de chaque aéroport en une journée, captés par des récepteurs ADS-B."
   ],
+  "alaska-land-sales": [
+    "Ventes publiques de terres et ressources (Alaska)",
+    "Un avis de vente de terres ou de ressources naturelles publié par le Department of Natural Resources de l'Alaska."
+  ],
   "alpine-avalanche-danger": [
     "Risque d’avalanche dans les Alpes",
     "Niveau de risque d’avalanche du jour dans une zone d’alerte en Suisse, en Autriche ou dans le nord de l’Italie."
@@ -42,6 +46,10 @@
   "aws-direct-connect": [
     "Sites AWS Direct Connect",
     "Un centre de colocation reliant directement des réseaux privés à AWS."
+  ],
+  "azerbaijan-wildfire-risk": [
+    "Risque d'incendie de forêt en Azerbaïdjan",
+    "L'une des 16 villes d'Azerbaïdjan avec son indice quotidien modélisé de risque d'incendie et la météo du jour."
   ],
   "bangalore-events": [
     "Événements à Bangalore cette semaine",
@@ -227,10 +235,6 @@
   "fema-shelters": [
     "Abris d’urgence ouverts (FEMA)",
     "Abri d’urgence actuellement ouvert aux États-Unis selon le système national de la FEMA ; souvent vide en l’absence de catastrophe en cours."
-  ],
-  "finland-radiation": [
-    "Balises de radioactivité (Finlande)",
-    "Dernier débit de dose de rayonnement extérieur mesuré par une station de l’autorité finlandaise de radioprotection."
   ],
   "flown-flight-tracks": [
     "Trajectoires réelles des avions de ligne",
@@ -802,6 +806,10 @@
   "swiss-shared-rides": [
     "Trajets en vélos et trottinettes partagés (Suisse)",
     "Trajets effectués hier en vélos électriques et trottinettes en libre-service, comptés par commune suisse (uniquement les opérateurs dont les véhicules peuvent être suivis)."
+  ],
+  "taichung-accessible-parking": [
+    "Parkings accessibles (Taichung)",
+    "Un parking public à Taichung (Taïwan) offrant une exonération automatique pour les titulaires de carte mobilité."
   ],
   "tainan-mosquito-eggs": [
     "Œufs de moustiques de la dengue (Tainan)",

@@ -326,5 +326,9 @@ export default {
       "Hélicoptères de police",
       "Où volent les hélicoptères de police au-dessus de Sacramento et de Chicago.",
     ],
+    radiation: [
+      "Stations de mesure de la radioactivité",
+      "Débits de dose gamma mesurés en plein air par les stations de surveillance.",
+    ],
   },
 } satisfies Catalogue;

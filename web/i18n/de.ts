@@ -323,5 +323,6 @@ export default {
       "Aktuelle Flugzeugpositionen über Frankreich sowie dem Persischen Golf und Nahen Osten.",
     ],
     "police-helicopters": ["Polizeihubschrauber", "Wo Polizeihubschrauber über Sacramento und Chicago fliegen."],
+    radiation: ["Strahlungsmessstationen", "Aktuelle Gamma-Ortsdosisleistungen an Messstationen im Freien."],
   },
 } satisfies Catalogue;

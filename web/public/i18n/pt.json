@@ -11,6 +11,10 @@
     "Decolagens por aeroporto (ontem)",
     "Quantos voos comerciais decolaram de cada aeroporto em um dia, captados por receptores ADS-B."
   ],
+  "alaska-land-sales": [
+    "Vendas estaduais de terras e recursos (Alasca)",
+    "Um edital de venda de terras ou recursos naturais publicado pelo Departamento de Recursos Naturais do Alasca."
+  ],
   "alpine-avalanche-danger": [
     "Perigo de avalanche nos Alpes",
     "Nível de perigo de avalanche hoje para uma região de alerta na Suíça, na Áustria ou no norte da Itália."
@@ -42,6 +46,10 @@
   "aws-direct-connect": [
     "Locais do AWS Direct Connect",
     "Um data center de colocation que conecta redes privadas diretamente à AWS."
+  ],
+  "azerbaijan-wildfire-risk": [
+    "Risco de incêndios florestais no Azerbaijão",
+    "Uma das 16 cidades do Azerbaijão com a pontuação diária modelada de risco de incêndio e as condições climáticas."
   ],
   "bangalore-events": [
     "Eventos em Bengaluru nesta semana",
@@ -227,10 +235,6 @@
   "fema-shelters": [
     "Abrigos de emergência abertos (FEMA)",
     "Abrigo de emergência aberto agora nos EUA, segundo o National Shelter System da FEMA; costuma ficar vazio quando não há desastre em curso."
-  ],
-  "finland-radiation": [
-    "Monitores de radiação (Finlândia)",
-    "Última taxa de dose de radiação ambiental medida por uma estação da autoridade de radiação da Finlândia."
   ],
   "flown-flight-tracks": [
     "Rotas que os aviões realmente voaram",
@@ -802,6 +806,10 @@
   "swiss-shared-rides": [
     "Viagens em bicicletas e patinetes compartilhados na Suíça",
     "Viagens em bicicletas elétricas e patinetes compartilhados detectadas ontem, contadas por município suíço (apenas operadoras com veículos rastreáveis)."
+  ],
+  "taichung-accessible-parking": [
+    "Estacionamentos acessíveis (Taichung)",
+    "Um estacionamento público em Taichung (Taiwan) com isenção automática de tarifa para credenciais de acessibilidade."
   ],
   "tainan-mosquito-eggs": [
     "Ovos do mosquito da dengue (Tainan)",

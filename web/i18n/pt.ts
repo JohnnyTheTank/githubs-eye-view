@@ -321,5 +321,9 @@ export default {
       "Helicópteros policiais",
       "Onde voam os helicópteros da polícia sobre Sacramento e Chicago.",
     ],
+    radiation: [
+      "Monitores de radiação",
+      "Taxas de dose de radiação gama ao ar livre medidas em estações de monitoramento.",
+    ],
   },
 } satisfies Catalogue;

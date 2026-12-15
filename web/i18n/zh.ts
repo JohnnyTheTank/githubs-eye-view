@@ -269,5 +269,6 @@ export default {
     "navigation-warnings": ["航行警告", "现行的船舶航行警告。"],
     "live-aircraft": ["实时飞行航空器", "在法国以及波斯湾和中东上空接收到的飞行中航空器位置。"],
     "police-helicopters": ["警用直升机活动", "萨克拉门托和芝加哥上空的警用直升机巡逻区域。"],
+    radiation: ["辐射监测站", "室外监测站测得的最新伽马辐射剂量率。"],
   },
 } satisfies Catalogue;

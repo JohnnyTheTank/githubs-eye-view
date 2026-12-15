@@ -11,6 +11,10 @@
     "Salidas de aeropuertos (ayer)",
     "Cuántos vuelos comerciales despegaron de cada aeropuerto en un día, según receptores ADS-B."
   ],
+  "alaska-land-sales": [
+    "Ventas estatales de tierras y recursos (Alaska)",
+    "Un aviso de venta de tierras o recursos naturales publicado por el Departamento de Recursos Naturales de Alaska."
+  ],
   "alpine-avalanche-danger": [
     "Peligro de aludes en los Alpes",
     "Nivel de peligro de aludes hoy en una región de aviso de Suiza, Austria o el norte de Italia."
@@ -42,6 +46,10 @@
   "aws-direct-connect": [
     "Ubicaciones de AWS Direct Connect",
     "Un centro de coubicación que conecta redes privadas directamente con AWS."
+  ],
+  "azerbaijan-wildfire-risk": [
+    "Riesgo de incendios forestales en Azerbaiyán",
+    "Una de las 16 ciudades de Azerbaiyán con su índice diario modelado de riesgo de incendio y condiciones meteorológicas."
   ],
   "bangalore-events": [
     "Eventos en Bengaluru esta semana",
@@ -227,10 +235,6 @@
   "fema-shelters": [
     "Refugios de emergencia abiertos (FEMA)",
     "Un refugio de emergencia abierto actualmente en EE. UU., del National Shelter System de FEMA; suele estar vacío cuando no hay ningún desastre en curso."
-  ],
-  "finland-radiation": [
-    "Monitores de radiación (Finlandia)",
-    "Última tasa de dosis de radiación exterior medida por una estación de la autoridad finlandesa de seguridad nuclear."
   ],
   "flown-flight-tracks": [
     "Rutas que realmente volaron los aviones",
@@ -802,6 +806,10 @@
   "swiss-shared-rides": [
     "Viajes en bicis y patinetes compartidos en Suiza",
     "Viajes en bicicletas eléctricas y patinetes compartidos detectados ayer, contados por municipio suizo (solo operadores cuyos vehículos pueden rastrearse)."
+  ],
+  "taichung-accessible-parking": [
+    "Aparcamientos accesibles (Taichung)",
+    "Un aparcamiento público en Taichung (Taiwán) con exención automática de tarifa para permisos de movilidad reducida."
   ],
   "tainan-mosquito-eggs": [
     "Huevos de mosquito del dengue (Tainán)",
