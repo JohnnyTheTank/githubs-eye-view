@@ -293,5 +293,6 @@ export default {
     "navigation-warnings": ["航行警報", "発令中の船舶向け警報。"],
     "live-aircraft": ["飛行中の航空機", "フランスおよびペルシャ湾・中東上空で受信された航空機の位置。"],
     "police-helicopters": ["警察ヘリコプター", "サクラメントとシカゴ上空での警察ヘリコプターの飛行エリア。"],
+    radiation: ["放射線モニタリング", "屋外の観測局で測定された最新のガンマ線空間線量率。"],
   },
 } satisfies Catalogue;

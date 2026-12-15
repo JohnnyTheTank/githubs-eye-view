@@ -5,9 +5,9 @@ scrape it every day.**
 
 <!-- stats:start -->
 [![Collect and deploy](https://github.com/JohnnyTheTank/githubs-eye-view/actions/workflows/collect.yml/badge.svg)](https://github.com/JohnnyTheTank/githubs-eye-view/actions/workflows/collect.yml)
-![336 layers](https://img.shields.io/badge/layers-336-39d0ff)
-![639 datasets](https://img.shields.io/badge/datasets-639-39d0ff)
-![569 repositories](https://img.shields.io/badge/repositories-569-39d0ff)
+![339 layers](https://img.shields.io/badge/layers-339-39d0ff)
+![648 datasets](https://img.shields.io/badge/datasets-648-39d0ff)
+![578 repositories](https://img.shields.io/badge/repositories-578-39d0ff)
 <!-- stats:end -->
 
 <a href="https://johnnythetank.github.io/githubs-eye-view/">
@@ -74,15 +74,15 @@ marked as untrusted. For now this needs Chrome 149 or later with WebMCP switched
 |---|---:|---|
 | ✈️ Flights & airspace | 19 | Paths airliners actually flew, GPS jamming (daily) |
 | 🚢 Ships & seaways | 12 | Ship positions (AIS), Navigation warnings |
-| 🚆 Rail, road & city transit | 35 | Road closures and incidents, Free parking spaces |
+| 🚆 Rail, road & city transit | 36 | Road closures and incidents, Free parking spaces |
 | 🛰️ Space & sky | 11 | Satellites overhead now, Aurora right now |
-| 🔥 Quakes, fires & floods | 22 | Lightning strikes, Earthquakes |
+| 🔥 Quakes, fires & floods | 23 | Lightning strikes, Earthquakes |
 | 🌊 Weather, water & snow | 29 | Antarctic icebergs, River and lake levels |
 | 🐻 Wildlife | 20 | Bear sightings, Whale sightings |
 | 🌿 Air, land & farming | 29 | Air quality, Land and forest changes seen from space |
 | ⚡ Power & charging | 17 | Power outages, Electric car chargers |
 | 🌐 Internet & tech | 23 | VPN servers, Tor relays |
-| 💶 Prices, money & jobs | 27 | Fuel prices, Job openings |
+| 💶 Prices, money & jobs | 28 | Fuel prices, Job openings |
 | 🩺 Health | 29 | Pharmacies on night duty, COVID in wastewater |
 | 🛡️ Conflict & safety | 17 | Ukraine air-raid alerts (7 days), Government travel warnings |
 | 🛸 City life & oddities | 46 | UFO sighting reports, Broken McDonald's ice-cream machines |

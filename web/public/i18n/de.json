@@ -11,6 +11,10 @@
     "Abflüge je Flughafen (gestern)",
     "Wie viele Linienflüge gestern an jedem Flughafen gestartet sind, erfasst über ADS-B-Empfänger."
   ],
+  "alaska-land-sales": [
+    "Staatliche Land- und Rohstoffverkäufe (Alaska)",
+    "Eine vom Alaska Department of Natural Resources veröffentlichte Ausschreibung für Land- oder Rohstoffverkäufe."
+  ],
   "alpine-avalanche-danger": [
     "Lawinengefahr in den Alpen",
     "Heutige Lawinengefahrenstufe für eine Warnregion in der Schweiz, in Österreich oder Norditalien."
@@ -42,6 +46,10 @@
   "aws-direct-connect": [
     "AWS-Direct-Connect-Standorte",
     "Ein Rechenzentrum, das private Netze direkt mit AWS verbindet."
+  ],
+  "azerbaijan-wildfire-risk": [
+    "Waldbrandrisiko in Aserbaidschan",
+    "Eine von 16 Städten in Aserbaidschan mit dem heutigen modellierten Waldbrand-Risikowert und den Wetterbedingungen."
   ],
   "bangalore-events": [
     "Veranstaltungen in Bengaluru diese Woche",
@@ -227,10 +235,6 @@
   "fema-shelters": [
     "Geöffnete Notunterkünfte (FEMA)",
     "Aktuell geöffnete Notunterkünfte in den USA aus dem National Shelter System der FEMA; ohne akute Katastrophe oft leer."
-  ],
-  "finland-radiation": [
-    "Strahlenmessnetz (Finnland)",
-    "Zuletzt gemessene Ortsdosisleistung an einer Messstation der finnischen Strahlenschutzbehörde."
   ],
   "flown-flight-tracks": [
     "Tatsächlich geflogene Flugrouten",
@@ -802,6 +806,10 @@
   "swiss-shared-rides": [
     "Leih-E-Bike- und E-Scooter-Fahrten in der Schweiz",
     "Gestern erfasste Fahrten mit Leih-E-Bikes und E-Scootern, gezählt je Schweizer Gemeinde (nur verfolgbare Anbieter)."
+  ],
+  "taichung-accessible-parking": [
+    "Barrierefreie Parkplätze (Taichung)",
+    "Ein öffentlicher Parkplatz in Taichung (Taiwan) mit automatischer Gebührenbefreiung für Behindertenparkausweise."
   ],
   "tainan-mosquito-eggs": [
     "Dengue-Mückeneier (Tainan)",

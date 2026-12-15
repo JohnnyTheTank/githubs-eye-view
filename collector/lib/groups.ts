@@ -66,8 +66,8 @@ export const GROUPS: Group[] = [
     "Airport delays",
     "flights",
     "#ff9d5c",
-    "Delayed or closed airports in the US and India and monthly delay rates in the UK.",
-    "faa-airport-delays uk-airport-delays india-airport-delays",
+    "Delayed or closed airports in the US, India and the Middle East, and monthly delay rates in the UK.",
+    "faa-airport-delays uk-airport-delays india-airport-delays middle-east-airport-delays",
   ),
   g(
     "airspace-notices",
@@ -109,7 +109,7 @@ export const GROUPS: Group[] = [
     "transit",
     "#9be15d",
     "Public bikes available right now.",
-    "bike-share-stations dublin-bike-share luxembourg-bike-share new-taipei-youbike",
+    "bike-share-stations dublin-bike-share luxembourg-bike-share new-taipei-youbike nyc-citibike",
   ),
   g(
     "car-parks",
@@ -150,7 +150,7 @@ export const GROUPS: Group[] = [
     "hazards",
     "#ff6b3d",
     "Recent earthquakes from national and global agencies.",
-    "chile-earthquakes italy-earthquakes peru-earthquakes indonesia-felt-earthquakes phivolcs-earthquakes yellowstone-earthquakes turkiye-earthquakes spain-earthquakes taiwan-earthquakes usgs-earthquakes sismosfera-earthquakes myanmar-earthquakes venezuela-earthquakes japan-earthquakes",
+    "chile-earthquakes italy-earthquakes peru-earthquakes indonesia-felt-earthquakes phivolcs-earthquakes yellowstone-earthquakes turkiye-earthquakes spain-earthquakes taiwan-earthquakes thailand-earthquakes usgs-earthquakes sismosfera-earthquakes myanmar-earthquakes venezuela-earthquakes japan-earthquakes",
     { km: 60, minutes: 3 },
   ),
   g(
@@ -159,7 +159,7 @@ export const GROUPS: Group[] = [
     "hazards",
     "#ff3b1f",
     "Heat sources seen from space.",
-    "mekong-fire-hotspots colombia-fire-hotspots myanmar-fire-activity riau-fire-hotspots spain-france-satellite-fires global-fire-hotspots brazil-goes-hotspots australia-fire-complexes",
+    "mekong-fire-hotspots colombia-fire-hotspots myanmar-fire-activity riau-fire-hotspots spain-france-satellite-fires europe-satellite-fires global-fire-hotspots brazil-goes-hotspots australia-fire-complexes",
     { km: 3, minutes: 90 },
   ),
   g(
@@ -168,7 +168,7 @@ export const GROUPS: Group[] = [
     "hazards",
     "#ff7a00",
     "Reported fires and fire brigade call-outs.",
-    "us-wildfires queensland-bushfires alagoas-fire-calls texas-wildfires",
+    "us-wildfires queensland-bushfires alagoas-fire-calls texas-wildfires europe-effis-wildfires",
   ),
   g(
     "flood-warnings",
@@ -270,6 +270,14 @@ export const GROUPS: Group[] = [
     "china-air-quality california-air-quality india-pm25-stations kashmir-air-quality sarajevo-air-quality egypt-air-quality fremont-air-quality kazakhstan-air-quality malaysia-air-quality taiwan-air-quality thailand-air-quality vietnam-air-quality serbia-air-quality nyc-street-air-quality croatia-air-quality korea-air-quality amazonas-air-sensors alberta-air-quality goa-air-quality",
   ),
   g("pollen", "Pollen", "environment", "#fde047", "Pollen forecasts.", "france-pollen us-pollen-index"),
+  g(
+    "radiation",
+    "Radiation monitors",
+    "environment",
+    "#e879f9",
+    "Outdoor gamma radiation dose rates measured at monitoring stations.",
+    "finland-radiation belarus-npp-radiation",
+  ),
   g(
     "land-changes",
     "Land and forest changes seen from space",

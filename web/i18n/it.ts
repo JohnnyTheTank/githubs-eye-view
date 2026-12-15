@@ -325,5 +325,9 @@ export default {
       "Elicotteri della polizia",
       "Dove volano gli elicotteri della polizia sopra Sacramento e Chicago.",
     ],
+    radiation: [
+      "Centraline di monitoraggio radiazioni",
+      "Tassi di dose di radiazione gamma all’aperto misurati dalle stazioni di controllo.",
+    ],
   },
 } satisfies Catalogue;
