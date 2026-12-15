@@ -69,7 +69,7 @@ ORDER BY value DESC LIMIT 10;
 SELECT day, layer_id, count(*) AS new_features
 FROM read_parquet([
   'https://github.com/JohnnyTheTank/githubs-eye-view/releases/download/archive-2026/data-2026-12-12.parquet',
-  'https://github.com/JohnnyTheTank/githubs-eye-view/releases/download/archive-2026/data-2026-12-13.parquet'])
+  'https://github.com/JohnnyTheTank/githubs-eye-view/releases/download/archive-2026/data-2026-12-14.parquet'])
 WHERE first_seen >= TIMESTAMP '2026-12-12'
 GROUP BY ALL ORDER BY new_features DESC;
 ```
