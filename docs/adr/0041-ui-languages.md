@@ -17,17 +17,20 @@ dataset names and descriptions that change with every round of sources.
   opens the list.
   - The language comes from `?lang=` (for embeds), then the visitor's stored choice (`githubs-eye:lang`), then the
     first browser language we have, else English.
-- **What is translated:** the interface, the tour, popups, dates and numbers (through `Intl`), and the names of themes
-  and merged layers.
-- **What is not translated:** the names and descriptions of single sources, which the collectors write and every round
-  adds to. Nor are the fields in popups, which come from upstream.
+- **What is translated:** the interface, the tour, popups, dates and numbers (through `Intl`), and the names and
+  descriptions of themes, merged layers and single-source layers.
+- **What is not translated:** the fields inside popups, which come from upstream.
 - **No library:** `web/lib/i18n.ts` has `t(key, params)` with `{name}` placeholders and the `Intl` formatters. No text
   needed plural forms, so there are none. Static markup carries `data-i18n`, `data-i18n-attr` and `data-i18n-html`
   (with `data-slot` children for links). A dependency is not needed for this little.
 - **Catalogues:**
-  - One file per language in `web/i18n/`. English (`en.ts`) is the source and defines the keys.
-  - The others implement `Catalogue` and load on demand as separate chunks, so a visitor downloads only their own.
-  - A test checks that every catalogue has every key with the same placeholders, every theme and every merged layer.
+  - One file per language in `web/i18n/` for the UI, themes and merged layers. English (`en.ts`) is the source and defines
+    the keys.
+  - One JSON file per non-English language in `web/public/i18n/<lang>.json` for single-source layer names and
+    descriptions, fetched on demand alongside the JS chunk so visitors download only their language and the JS bundle
+    stays within its size budget.
+  - A test checks that every catalogue has every key with the same placeholders, every theme, every merged layer and
+    every standalone layer.
 - **Switching** redraws the texts in place, without a reload. An open popup closes, because it was written in the
   language before.
 - The [Place search](../GLOSSARY.md#place-search) keeps asking Photon in English ([ADR 0034](0034-place-search-through-photon.md)):

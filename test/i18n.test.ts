@@ -1,7 +1,8 @@
-import { readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
 import { GROUPS } from "../collector/lib/groups.ts";
 import { THEMES } from "../collector/lib/themes.ts";
+import { loadSources } from "../collector/run.ts";
 import { en } from "../web/i18n/en.ts";
 import {
   type Catalogue,
@@ -9,6 +10,7 @@ import {
   fmtAgo,
   fmtDay,
   LANGUAGES,
+  type LayerTranslations,
   layerText,
   pickLang,
   setLang,
@@ -19,6 +21,8 @@ import {
 const placeholders = (text: string) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
 const translated = Object.keys(LANGUAGES).filter((l) => l !== "en");
 const load = async (lang: string) => ((await import(`../web/i18n/${lang}.ts`)) as { default: Catalogue }).default;
+const loadLayerFile = (lang: string): LayerTranslations =>
+  JSON.parse(readFileSync(new URL(`../web/public/i18n/${lang}.json`, import.meta.url), "utf8"));
 
 afterEach(() => setLang("en"));
 
@@ -47,6 +51,17 @@ describe("catalogues", () => {
       expect(description.trim(), id).not.toBe("");
     }
   });
+
+  it.each(translated)("%s translates every standalone layer", async (lang) => {
+    const grouped = new Set(GROUPS.flatMap((g) => g.members));
+    const singles = (await loadSources()).filter((s) => !grouped.has(s.id)).map((s) => s.id);
+    const layers = loadLayerFile(lang);
+    expect(Object.keys(layers).sort()).toEqual(singles.sort());
+    for (const [id, [name, description]] of Object.entries(layers)) {
+      expect(name.trim(), id).not.toBe("");
+      expect(description.trim(), id).not.toBe("");
+    }
+  });
 });
 
 describe("pickLang", () => {
@@ -70,11 +85,14 @@ describe("t", () => {
   });
 
   it("uses the catalogue of the language in force", async () => {
-    setLang("de", await load("de"));
+    setLang("de", await load("de"), loadLayerFile("de"));
     expect(t("panel.found", { count: 3 })).toBe("3 gefunden");
     expect(themeName("wildlife", "Wildlife")).toBe("Tierwelt");
     expect(layerText({ id: "earthquakes", name: "Earthquakes", description: "x" }).name).toBe("Erdbeben");
-    // A single source keeps the collector's words.
+    expect(layerText({ id: "antarctic-icebergs", name: "Antarctic icebergs", description: "x" }).name).not.toBe(
+      "Antarctic icebergs",
+    );
+    // An unknown source falls back to the collector's English words.
     expect(layerText({ id: "some-source", name: "Some source", description: "Its words." })).toEqual({
       name: "Some source",
       description: "Its words.",

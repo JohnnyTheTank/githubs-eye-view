@@ -30,12 +30,14 @@ const LOCALES: Record<Lang, string> = {
 };
 export const LANG_KEY = "githubs-eye:lang";
 
+export type LayerTranslations = Record<string, readonly [name: string, description: string]>;
+
 /** A translation of the English catalogue, plus the theme and group names the collector holds in English. */
 export interface Catalogue {
   messages: Record<MessageKey, string>;
   themes: Record<Theme, string>;
   /** Group id → [name, description] (collector/lib/groups.ts). */
-  groups: Record<string, readonly [name: string, description: string]>;
+  groups: LayerTranslations;
 }
 
 export function isLang(v: unknown): v is Lang {
@@ -58,11 +60,13 @@ export function pickLang(query: string | null, stored: string | null, browser: r
 
 let lang: Lang = "en";
 let catalogue: Catalogue | undefined;
+let layerCatalogue: LayerTranslations | undefined;
 
 /** Switches to `next`; a catalogue is needed for every language but English. */
-export function setLang(next: Lang, translated?: Catalogue) {
+export function setLang(next: Lang, translated?: Catalogue, layers?: LayerTranslations) {
   lang = next;
   catalogue = next === "en" ? undefined : translated;
+  layerCatalogue = next === "en" ? undefined : layers;
 }
 
 export function currentLang(): Lang {
@@ -84,12 +88,12 @@ export function themeName(id: Theme, english: string): string {
   return catalogue?.themes[id] ?? english;
 }
 
-/** A layer's name and description: a merged layer's are translated, a single source's stay as the collector wrote them. */
+/** A layer's name and description in the current language, falling back to the collector's English text. */
 export function layerText(layer: { id: string; name: string; description: string }): {
   name: string;
   description: string;
 } {
-  const own = catalogue?.groups[layer.id];
+  const own = catalogue?.groups[layer.id] ?? layerCatalogue?.[layer.id];
   return own ? { name: own[0], description: own[1] } : { name: layer.name, description: layer.description };
 }
 
