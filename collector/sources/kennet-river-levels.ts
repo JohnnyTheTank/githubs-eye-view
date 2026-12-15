@@ -1,5 +1,8 @@
 import { parseCsv } from "../lib/csv.ts";
-import { compact, defineSource, point } from "../lib/define.ts";
+import { compact, defineSource, num, point } from "../lib/define.ts";
+
+/** A gauge whose last reading is this much older than the newest one has fallen silent and is left out. */
+const SILENT_MS = 2 * 86_400_000;
 
 export default defineSource({
   id: "kennet-river-levels",
@@ -8,53 +11,50 @@ export default defineSource({
   category: "nature",
   theme: "weather",
   description:
-    "A river gauge in the Kennet and Loddon catchments west of Reading with its latest water level and the change over that day.",
+    "A river gauge in the Kennet and Pang catchments west of Reading with its latest water level and the change over that day.",
   unit: "m above stage datum",
   color: "#48cae4",
   license: "unspecified",
   async collect(ctx) {
-    // data/daily/YYYY-MM-DD.csv holds every 15-minute reading of one day.
-    const files = (await ctx.listDir(this.repo, "main", "data/daily")).filter((f) =>
-      /^\d{4}-\d{2}-\d{2}\.csv$/.test(f.name),
-    );
-    const file = files.at(-1);
-    if (!file) throw new Error("no daily reading files");
-    const [rows, stations] = await Promise.all([
-      ctx.text(ctx.raw(this.repo, "main", file.path)).then((t) => parseCsv(t)),
-      ctx.json<any[]>(ctx.raw(this.repo, "main", "data/stations.json")),
+    const [{ stations }, { measures }] = await Promise.all([
+      ctx.json<{ stations: any[] }>(ctx.raw(this.repo, "main", "data/stations.json")),
+      ctx.json<{ measures: Record<string, { last?: string }> }>(ctx.raw(this.repo, "main", "data/manifest.json")),
     ]);
-    const byMeasure = new Map<string, any>();
-    for (const s of stations)
-      for (const m of [...(s.fm_measures ?? []), ...(s.hydro_measures ?? [])]) byMeasure.set(m, s);
-    // First and last reading of the day per river-stage measure.
-    const span = new Map<string, { first: Record<string, string>; last: Record<string, string> }>();
-    for (const r of rows) {
-      if (!/-level-stage-i-15_min-(mASD|m)$/.test(r.measure)) continue;
-      const sp = span.get(r.measure);
-      if (!sp) span.set(r.measure, { first: r, last: r });
-      else {
-        if (r.dateTime < sp.first.dateTime) sp.first = r;
-        if (r.dateTime > sp.last.dateTime) sp.last = r;
-      }
-    }
-    return compact(
-      [...span].map(([measure, { first, last }]) => {
-        const s = byMeasure.get(measure);
-        if (!s) return undefined;
-        const v = Number(last.value);
-        const change = v - Number(first.value);
-        return point(s.lon, s.lat, {
-          title: [s.river, s.label].filter(Boolean).join(" at ") || s.label || s.ref,
-          value: v,
-          label: `${v.toFixed(2)} m`,
-          time: last.dateTime,
-          extra: {
-            change_over_day_m: Number.isFinite(change) ? Math.round(change * 1000) / 1000 : null,
-            catchment: s.catchment || null,
-            station: s.ref,
-          },
-        });
+    // The other kinds are flow, rainfall and groundwater. A measure without `last` has no readings.
+    const gauges = stations.flatMap((s) =>
+      (s.measures as any[]).flatMap((m) => {
+        const last = m.kind === "level" ? measures[m.id]?.last : undefined;
+        return last ? [{ s, id: m.id as string, last }] : [];
       }),
+    );
+    if (gauges.length === 0) throw new Error("no river level measures");
+    const newest = Math.max(...gauges.map((g) => Date.parse(g.last)));
+    const active = gauges.filter((g) => newest - Date.parse(g.last) <= SILENT_MS);
+    return compact(
+      await Promise.all(
+        active.map(async ({ s, id, last }) => {
+          // data/series/<measure>/YYYY-MM.csv holds every 15-minute reading of one month (UTC), oldest first.
+          const path = `data/series/${id}/${last.slice(0, 7)}.csv`;
+          const rows = parseCsv(await ctx.text(ctx.raw(this.repo, "main", path))).filter(
+            (r) => num(r.value) !== undefined,
+          );
+          const latest = rows.at(-1);
+          if (!latest) return undefined;
+          const first = rows.find((r) => r.dateTime.slice(0, 10) === latest.dateTime.slice(0, 10)) ?? latest;
+          const v = Number(latest.value);
+          return point(s.lon, s.lat, {
+            title: [s.river, s.label].filter(Boolean).join(" at ") || s.key,
+            value: v,
+            label: `${v.toFixed(2)} m`,
+            time: latest.dateTime,
+            extra: {
+              change_over_day_m: Math.round((v - Number(first.value)) * 1000) / 1000,
+              catchment: s.sub || null,
+              station: s.fm_ref ?? s.key,
+            },
+          });
+        }),
+      ),
     );
   },
 });
