@@ -17,9 +17,9 @@
 - **Share-alike and copyleft data:** some repositories publish under ODbL, AGPL or GPL (see the
   [Source catalogue](../sources.md)). Flight tracks and the military aircraft snapshot derive from
   [adsb.lol](https://adsb.lol) data (ODbL), and so do the airline routes (cargo, long-haul, low-cost) and the GPS jamming
-  layer. Also ODbL: litter in Maple Ridge (© OpenLitterMap & Contributors), fire calls in Alagoas (Corpo de Bombeiros
-  Militar de Alagoas, geocoding © OpenStreetMap contributors), Mardi Gras parade routes and Romanian motorway routes
-  (© OpenStreetMap contributors).
+  layer. The landscape webcams are places from OpenStreetMap (© OpenStreetMap contributors). Also ODbL: litter in Maple Ridge (© OpenLitterMap & Contributors), fire calls in Alagoas (Corpo de Bombeiros
+  Militar de Alagoas, geocoding © OpenStreetMap contributors), Mardi Gras parade routes, Romanian motorway routes and
+  totem poles (© OpenStreetMap contributors).
 - **Data under its publishers' own terms:** Australian fuel prices come from the state fuel price schemes, whose terms
   govern reuse. The Spanish station readings are from AEMET, which asks to be named as the source; the layer's
   description does so. Volcano positions in the raised-alert layer come from the Smithsonian Global Volcanism Program
@@ -44,7 +44,7 @@
     [wwwnc.cdc.gov/travel/notices](https://wwwnc.cdc.gov/travel/notices); CDC does not endorse this project.
   - US power plants being built: Source: U.S. Energy Information Administration, Form EIA-860M.
   - Changes in protected nature (Spain, France): contains modified Copernicus Sentinel data.
-  - Fires in Myanmar, Spain and France: NASA FIRMS, part of NASA's Earth Science Data and Information System (ESDIS).
+  - Fires in Myanmar, Spain, France and Australia: NASA FIRMS, part of NASA's Earth Science Data and Information System (ESDIS).
   - Sargassum forecast for Broward: FIU Sargassum Watch, NOAA AOML / USF Optical Oceanography Lab, E.U. Copernicus Marine
     Service Information, Open-Meteo.com.
   - Orbital launch sites: Jackson Pope (LEO Launch Cost & Cadence Index) and Jonathan McDowell / General Catalog of
@@ -60,6 +60,19 @@
   - Christmas markets in Berlin: original data from the Senatsverwaltung für Wirtschaft, Energie und Betriebe (CC BY).
   - Boar and deer sightings in Japan: 秋田県 (Akita), 柏崎市 (Kashiwazaki) and 白石市 (Shiroishi), CC BY, processed by the
     source repository.
+- **Public cameras:** the lists come from the repositories; each picture stays with its operator, is loaded from there
+  only when a visitor asks for it, and is under that operator's terms
+  ([ADR 0055](../adr/0055-live-images-on-request.md)). Credits:
+  - Roads: DGT (Spain), Fintraffic / [digitraffic.fi](https://www.digitraffic.fi) (CC BY 4.0), powered by TfL Open Data,
+    Traffic Wales, NZ Transport Agency Waka Kotahi, Queensland Department of Transport and Main Roads, 511 Ontario, 511
+    Alberta, SANRAL i-traffic, Autostrade per l'Italia, NEXCO. Places © [GeoNames](https://www.geonames.org/) (CC BY 4.0).
+  - Rivers and dams in Japan: 出典：国土交通省「川の防災情報」 (Ministry of Land, Infrastructure, Transport and Tourism),
+    prefectures and cities.
+  - Volcanoes: U.S. Geological Survey and Alaska Volcano Observatory (public domain), GeoNet, Earth Sciences New Zealand
+    (CC BY 3.0 NZ), 出典：気象庁ホームページ (Japan Meteorological Agency). Alaska's cameras are placed on the volcano they
+    watch, with positions of the Smithsonian Global Volcanism Program.
+  - Not used: [Phaviwylera/godseye](https://github.com/Phaviwylera/godseye), because part of its cameras come from an
+    aggregator that does not say whose they are.
 - **AI-compiled data:** the conflict event layers for the Middle East and Sudan are compiled with AI help from news
   reports. Each event keeps its status label (confirmed, disputed, one side's claim, unverified) and a link to its first
   source; the free-text captions are left out because they can name victims. The layer of floods and droughts in Brazil is compiled the same way: only the kind of
@@ -70,6 +83,8 @@
   ([ADR 0008](../adr/0008-privacy.md)).
 - **Government travel advice:** the UK warnings are published under the Open Government Licence v3.0, the Canadian advice
   under the Open Government Licence – Canada, the Dutch advice under CC0.
+- **Underwater volcanoes:** the database is by Fumihiko Ikegami (Ikegami GeoResearch), published under CC BY 4.0; the
+  layer's description credits the author. Classes and review states can change when detections are re-reviewed.
 - **German bathing waters:** the ratings and samples come from the state authorities. Hamburg and Saxony ask to be named
   as the source (dl-de/by-2-0); each dot links to the authority's page where there is one. Photos and profile texts, which
   Lower Saxony reserves, are not used.
@@ -121,5 +136,7 @@ the maintainer replaces the affected daily files or deletes them. Also reachable
 | Australian casual jobs (workopia)                                           | Quality: promotional sample of a commercial job board                         |
 | Vessel positions scraped from MarineTraffic (simplylu/shadow-fleet-tracker) | MarineTraffic's terms forbid scraping and passing the data on                 |
 | Maps of where people are stopped or detained                                | Privacy and safety                                                            |
+| Health establishments in Algeria (yasserstudio/geoalgeria)                  | Quality: 136 of 657 have an exact position, most sit on a commune's centre    |
+| Tide and current stations (openwatersio/slackwater-database)                | One file per station (about 8,700), and tidal constants, not readings         |
 
 Repositories without a licence file ("unspecified") have not been checked one by one against their original owners' terms.

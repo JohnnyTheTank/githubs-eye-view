@@ -120,6 +120,10 @@ export default {
     "popup.failed": "No se pudieron cargar los detalles.",
     "popup.asOf": "datos del {day}",
     "popup.details": "Detalles",
+    "popup.live": "Cargar la imagen en directo",
+    "popup.liveFrom": "viene directamente de {host}",
+    "popup.liveLoading": "Cargando la imagen de {host}…",
+    "popup.liveFailed": "No se pudo cargar la imagen de {host}.",
     "list.tip": "Qué hay a la vista",
     "list.title": "A la vista",
     "list.close": "Cerrar la lista",
@@ -294,6 +298,7 @@ export default {
     "job-ads": ["Ofertas de empleo", "Vacantes publicadas en portales de empleo."],
     "road-crashes": ["Accidentes de tráfico graves", "Accidentes con muertos o heridos graves."],
     "road-cameras": ["Cámaras de tráfico", "Cámaras públicas a lo largo de las carreteras."],
+    "volcano-cameras": ["Cámaras de volcanes", "Cámaras con las que los observatorios vigilan los volcanes."],
     "speed-cameras": ["Radares", "Radares fijos de velocidad."],
     "germany-respiratory-cases": [
       "Gripe, RSV y COVID en Alemania",
@@ -317,5 +322,13 @@ export default {
     "water-cuts": ["Cortes de agua", "Dónde no hay agua corriente o se cortará pronto."],
     "heating-faults": ["Averías de la calefacción urbana", "Edificios y calles sin calefacción ni agua caliente."],
     "navigation-warnings": ["Avisos a la navegación", "Avisos vigentes para la navegación marítima."],
+    "live-aircraft": [
+      "Aviones en vuelo",
+      "Aeronaves detectadas en vuelo sobre Francia, el golfo Pérsico y Oriente Medio.",
+    ],
+    "police-helicopters": [
+      "Helicópteros policiales",
+      "Por dónde vuelan los helicópteros de la policía en Sacramento y Chicago.",
+    ],
   },
 } satisfies Catalogue;

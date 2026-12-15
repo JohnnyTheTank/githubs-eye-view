@@ -1,0 +1,103 @@
+{
+  "cameras": [
+    {
+      "id": "curated-catv-cableone-bousai4",
+      "name": "武内町亀の甲（松浦川）（ケーブルワン 防災カメラ）",
+      "lat": 33.21373,
+      "lng": 129.994675,
+      "coord_accuracy": "approx",
+      "category": "river",
+      "country": null,
+      "feed": {
+        "type": "still_image",
+        "url": "https://www.cableone.ne.jp/~bousai4/img/snap.jpg"
+      },
+      "operator": "株式会社ケーブルワン（佐賀県武雄市）",
+      "source": {
+        "page_url": "https://www.cableone.ne.jp/disaster-prevention/"
+      },
+      "review": {
+        "status": "approved"
+      }
+    },
+    {
+      "id": "curated-aikan-hosori-ohashi",
+      "name": "錦川 細利大橋（北河内）",
+      "lat": 34.169106,
+      "lng": 132.095917,
+      "coord_accuracy": "approx",
+      "category": "river",
+      "country": null,
+      "feed": {
+        "type": "youtube_channel",
+        "url": "UCCDCozZz1umL3bOH_WMa-4Q"
+      },
+      "operator": "アイ・キャン",
+      "source": {
+        "page_url": "https://www.youtube.com/channel/UCCDCozZz1umL3bOH_WMa-4Q/live"
+      },
+      "review": {
+        "status": "approved"
+      }
+    },
+    {
+      "id": "mlit-qsr-yt-uc0uwffm6gl2jswluiubxowg",
+      "name": "番匠川",
+      "lat": 32.95595,
+      "lng": 131.8614,
+      "coord_accuracy": "area",
+      "category": "river",
+      "feed": {
+        "type": "youtube_channel",
+        "url": "UC0UWfFM6GL2jSWLuiUBXoWg"
+      },
+      "operator": "国土交通省 九州地方整備局",
+      "source": {
+        "page_url": "http://www.qsr.mlit.go.jp/useful/kasen_youtube.html"
+      },
+      "review": {
+        "status": "approved"
+      }
+    },
+    {
+      "id": "curated-catv-cty-tenpaku-hinaga",
+      "name": "天白川（四日市市日永）（CTY・CNS 情報カメラ）",
+      "lat": 34.94586,
+      "lng": 136.59003,
+      "coord_accuracy": "approx",
+      "category": "river",
+      "country": null,
+      "feed": {
+        "type": "still_image",
+        "url": "https://cty-cns.jp/livecamera/img/cty/41_tenpaku-hinaga/tenpaku-hinaga.jpg"
+      },
+      "operator": "株式会社シー・ティー・ワイ（CTY）／株式会社ケーブルネット鈴鹿（CNS）",
+      "source": {
+        "page_url": "https://community.cty-cns.jp/livecamera/"
+      },
+      "review": {
+        "status": "approved"
+      }
+    },
+    {
+      "id": "jma-volcam-10401",
+      "name": "アトサヌプリ 北東山麓（火山監視カメラ）",
+      "lat": 43.638,
+      "lng": 144.465,
+      "coord_accuracy": "exact",
+      "category": "volcano",
+      "country": null,
+      "feed": {
+        "type": "jma_volcam",
+        "url": "10401"
+      },
+      "operator": "気象庁",
+      "source": {
+        "page_url": "https://www.data.jma.go.jp/vois/data/obs/volcam/volcam.php?VC=10401"
+      },
+      "review": {
+        "status": "approved"
+      }
+    }
+  ]
+}

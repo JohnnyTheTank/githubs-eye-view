@@ -345,6 +345,7 @@ export function describeFeature(pick: Pick, props: Record<string, any>, layer: L
     ...(pick.isNew && { new: true }),
     ...(day && { as_of: day }),
     ...(webUrl(props.url) && { url: webUrl(props.url) }),
+    ...(!day && webUrl(props.image)?.startsWith("https:") && { live_image: webUrl(props.image) }),
     ...(extra.length > 0 && { details: Object.fromEntries(extra) }),
     source: from && { name: from.name, repo: `https://github.com/${from.repo}` },
   };

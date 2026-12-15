@@ -120,6 +120,10 @@ export default {
     "popup.failed": "Die Details ließen sich nicht laden.",
     "popup.asOf": "Stand: {day}",
     "popup.details": "Details",
+    "popup.live": "Livebild laden",
+    "popup.liveFrom": "kommt direkt von {host}",
+    "popup.liveLoading": "Das Bild von {host} wird geladen…",
+    "popup.liveFailed": "Das Bild von {host} ließ sich nicht laden.",
     "list.tip": "Was im Bild ist",
     "list.title": "Im Bild",
     "list.close": "Liste schließen",
@@ -290,6 +294,7 @@ export default {
     "job-ads": ["Stellenangebote", "Offene Stellen aus Jobbörsen."],
     "road-crashes": ["Schwere Verkehrsunfälle", "Unfälle mit Toten oder Schwerverletzten."],
     "road-cameras": ["Verkehrskameras", "Öffentliche Kameras an Straßen."],
+    "volcano-cameras": ["Vulkankameras", "Kameras, mit denen Observatorien Vulkane beobachten."],
     "speed-cameras": ["Blitzer", "Fest installierte Blitzer."],
     "germany-respiratory-cases": [
       "Grippe, RSV und COVID in Deutschland",
@@ -313,5 +318,10 @@ export default {
     "water-cuts": ["Unterbrochene Wasserversorgung", "Wo das Wasser abgestellt ist oder bald abgestellt wird."],
     "heating-faults": ["Fernwärmestörungen", "Gebäude und Straßen ohne Heizung oder Warmwasser."],
     "navigation-warnings": ["Nautische Warnungen", "Aktuelle Warnungen für die Schifffahrt."],
+    "live-aircraft": [
+      "Flugzeuge in der Luft",
+      "Aktuelle Flugzeugpositionen über Frankreich sowie dem Persischen Golf und Nahen Osten.",
+    ],
+    "police-helicopters": ["Polizeihubschrauber", "Wo Polizeihubschrauber über Sacramento und Chicago fliegen."],
   },
 } satisfies Catalogue;

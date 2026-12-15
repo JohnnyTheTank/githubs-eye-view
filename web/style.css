@@ -1050,7 +1050,9 @@ a:hover {
   accent-color: var(--accent);
 }
 .timeline-date {
-  min-width: 4.5em;
+  /* As wide as "Aktuell · 12. Dez." in the monospaced font, so that the slider keeps its width from day to day. */
+  min-width: 18ch;
+  white-space: nowrap;
   font-family: var(--mono);
   font-size: 12px;
   text-align: right;
@@ -1161,6 +1163,33 @@ a:hover {
   margin-top: 2px;
   font-size: 11px;
   color: var(--muted);
+}
+.pop-live {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--muted);
+}
+/* A fixed height, so the popup does not jump when the picture arrives or fails. */
+.pop-live.is-open {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  justify-content: center;
+  height: 200px;
+}
+.pop-live img {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  object-fit: contain;
+}
+.pop-live p {
+  margin: 0;
+  overflow-wrap: anywhere;
 }
 .eye-popup table {
   margin-top: 8px;
@@ -1519,6 +1548,17 @@ a:hover {
     left: 10px;
     right: 56px;
     bottom: calc(var(--map-foot) + 46px + env(safe-area-inset-bottom));
+  }
+  /* In two lines, "Aktuell ·" above "12. Dez.", so that the slider keeps room for two weeks of steps. */
+  .timeline-date {
+    flex: none;
+    width: 11ch;
+    min-width: 0;
+    line-height: 1.25;
+    white-space: normal;
+  }
+  .timeline-date span {
+    white-space: nowrap;
   }
   /* The open panel covers the place of the slider. */
   .panel:not(.hidden) ~ .timeline {

@@ -24,7 +24,7 @@ export default defineSource({
   category: "nature",
   theme: "hazards",
   description:
-    "A shallow submarine volcano where satellites saw discoloured water, pumice or new land in the past three months.",
+    "A shallow submarine volcano where satellites saw discoloured water, pumice or new land in the past three months. Fumihiko Ikegami (Ikegami GeoResearch), CC BY 4.0; classes and review states can change when detections are re-reviewed.",
   unit: "km² of discoloured water",
   color: "#5dffb0",
   license: "CC-BY-4.0",

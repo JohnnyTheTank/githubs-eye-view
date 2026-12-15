@@ -1,0 +1,19 @@
+{
+  "statuses": {
+    "curated-catv-cableone-bousai4": {
+      "state": "ok"
+    },
+    "curated-aikan-hosori-ohashi": {
+      "state": "ok"
+    },
+    "mlit-qsr-yt-uc0uwffm6gl2jswluiubxowg": {
+      "state": "ok"
+    },
+    "curated-catv-cty-tenpaku-hinaga": {
+      "state": "error"
+    },
+    "jma-volcam-10401": {
+      "state": "ok"
+    }
+  }
+}

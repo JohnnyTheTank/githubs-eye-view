@@ -1,4 +1,4 @@
-import { compact, defineSource, point } from "../lib/define.ts";
+import { compact, defineSource, imageUrl, point } from "../lib/define.ts";
 
 export default defineSource({
   id: "hong-kong-traffic-cameras",
@@ -18,6 +18,7 @@ export default defineSource({
         point(c.longitude, c.latitude, {
           title: String(c.description).replace(/\s*\[[^\]]*\]$/, ""),
           url: c.url,
+          image: imageUrl(c.url),
           extra: { district: c.district ?? null, region: c.region ?? null, camera: c.key ?? null },
         }),
       ),

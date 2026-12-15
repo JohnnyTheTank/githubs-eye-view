@@ -6,13 +6,18 @@ How the site is kept up to date. Three GitHub Actions workflows share the work
 
 | Workflow      | Runs                                       | What it does                          |
 | ------------- | ------------------------------------------ | ------------------------------------- |
-| `collect.yml` | daily at 05:00 UTC, or "Run workflow"      | collects everything, commits, deploys |
+| `collect.yml` | daily (UTC, see below), or "Run workflow"  | collects everything, commits, deploys |
 | `deploy.yml`  | on every push to `main`, or "Run workflow" | checks the code and publishes it      |
 | `ci.yml`      | on pull requests, and inside `deploy.yml`  | lint, types, test, e2e, build, size   |
 
 `collect.yml` and `deploy.yml` never run at the same time; a run that has to wait is queued, not dropped.
 
 ## Collect and deploy (`collect.yml`)
+
+The workflow starts at 03:17, 07:17, 11:17 and 15:17 UTC, because GitHub often starts scheduled runs hours late. The job
+`due` (`npm run due`) ends a run when the published data is already from today (UTC), so only one of them collects; after
+a failed run the next one tries again ([ADR 0054](../adr/0054-several-start-times.md)). "Run workflow" always collects.
+Then:
 
 1. `npm run restore -- --manifest`: download the published manifest and layers, so failing sources keep their last good
    data. On schedule with `--strict`: if the published data cannot be downloaded, the day's run stops and the site keeps
@@ -22,7 +27,7 @@ How the site is kept up to date. Three GitHub Actions workflows share the work
    attention ([Source health](../GLOSSARY.md#source-health)) first.
 4. Type-check and test, then commit `data/manifest.json`, `docs/sources.md` and the numbers in `README.md` as
    "data: daily collection" if they changed.
-5. Upload the day's [Data archive](archive.md) to the release of the year (only on `main`; a failure here does not stop
+5. Upload the [Data archive](archive.md) of the day the collection began to the release of the year (only on `main`; a failure here does not stop
    the deploy): the tarball, then the same day as a Parquet file (`npm run parquet`, [ADR 0052](../adr/0052-parquet-archive.md)),
    whose failure or size over 150 MB is only a warning. The size of both goes to the run's summary. Then `npm run history`
    downloads the past days.

@@ -120,6 +120,10 @@ export default {
     "popup.failed": "Impossible de charger les détails.",
     "popup.asOf": "au {day}",
     "popup.details": "Détails",
+    "popup.live": "Charger l’image en direct",
+    "popup.liveFrom": "vient directement de {host}",
+    "popup.liveLoading": "Chargement de l’image de {host}…",
+    "popup.liveFailed": "Impossible de charger l’image de {host}.",
     "list.tip": "Ce qui est visible",
     "list.title": "Dans la vue",
     "list.close": "Fermer la liste",
@@ -293,6 +297,7 @@ export default {
     "job-ads": ["Offres d’emploi", "Postes à pourvoir publiés sur des sites d’emploi."],
     "road-crashes": ["Accidents graves de la route", "Accidents ayant fait des morts ou des blessés graves."],
     "road-cameras": ["Caméras routières", "Caméras de circulation publiques le long des routes."],
+    "volcano-cameras": ["Caméras de volcans", "Caméras avec lesquelles les observatoires surveillent les volcans."],
     "speed-cameras": ["Radars", "Radars fixes."],
     "germany-respiratory-cases": ["Grippe, RSV et COVID en Allemagne", "Cas déclarés et incidence par Land."],
     "duty-pharmacies": ["Pharmacies de garde", "Les pharmacies de garde aujourd’hui."],
@@ -313,5 +318,13 @@ export default {
     "water-cuts": ["Coupures d’eau", "Où l’eau du robinet est coupée ou va l’être."],
     "heating-faults": ["Pannes du chauffage urbain", "Bâtiments et rues sans chauffage ni eau chaude."],
     "navigation-warnings": ["Avertissements de navigation", "Avertissements aux navigateurs en vigueur."],
+    "live-aircraft": [
+      "Avions en vol",
+      "Avions captés en vol au-dessus de la France, du golfe Persique et du Moyen-Orient.",
+    ],
+    "police-helicopters": [
+      "Hélicoptères de police",
+      "Où volent les hélicoptères de police au-dessus de Sacramento et de Chicago.",
+    ],
   },
 } satisfies Catalogue;
