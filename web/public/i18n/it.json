@@ -1,0 +1,1048 @@
+{
+  "abidjan-duty-pharmacies": [
+    "Farmacie di turno ad Abidjan",
+    "Farmacie di turno questa settimana in un comune di Abidjan, in Costa d'Avorio, posizionate al centro del comune."
+  ],
+  "aida-cruise-ships": [
+    "Navi da crociera AIDA",
+    "Ultima posizione segnalata di ogni nave AIDA Cruises, con velocità e meteo a bordo."
+  ],
+  "airport-departures": [
+    "Partenze dagli aeroporti (ieri)",
+    "Numero di voli di linea decollati da ciascun aeroporto in un giorno, rilevati dai ricevitori ADS-B."
+  ],
+  "alpine-avalanche-danger": [
+    "Pericolo valanghe sulle Alpi",
+    "Grado di pericolo valanghe di oggi per una zona di allerta in Svizzera, Austria o Nord Italia."
+  ],
+  "alpine-trail-closures": [
+    "Sentieri e aree outdoor chiusi",
+    "Un sentiero escursionistico, una falesia o un'area protetta attualmente chiusi (Digitize the Planet)."
+  ],
+  "antarctic-icebergs": [
+    "Iceberg antartici",
+    "Ultima posizione nota di un grande iceberg antartico con nome, monitorato dallo U.S. National Ice Center."
+  ],
+  "argo-ocean-floats": [
+    "Boe profilatrici oceaniche Argo",
+    "Una boa autonoma Argo che ha trasmesso un profilo di temperatura e salinità negli ultimi 30 giorni."
+  ],
+  "astronauts-in-space": [
+    "Persone nello spazio, per paese di origine",
+    "Quante persone di ciascun paese si trovano in orbita in questo momento."
+  ],
+  "aurora-forecast": [
+    "Aurora in questo momento",
+    "Probabilità di osservare l'aurora boreale o australe sopra la propria testa, dall'ultima previsione a breve termine OVATION della NOAA."
+  ],
+  "australia-nem-renewables": [
+    "Elettricità rinnovabile in Australia per stato",
+    "Quota di fonti rinnovabili nella produzione elettrica di uno stato nell'ultimo giorno completo (National Electricity Market)."
+  ],
+  "aws-direct-connect": [
+    "Sedi AWS Direct Connect",
+    "Un centro di colocation che collega reti private direttamente ad AWS."
+  ],
+  "bangalore-events": [
+    "Eventi a Bengaluru questa settimana",
+    "Un luogo di Bengaluru e il numero di conferenze, workshop, spettacoli e altri eventi che ospita in sette giorni."
+  ],
+  "beef-cows-drought": [
+    "Bovini da carne in zone di siccità",
+    "Quota della mandria di bovini da carne di ciascuno stato USA situata in aree con siccità moderata (D1) o peggiore nell'ultima settimana del Drought Monitor."
+  ],
+  "bird-migration-radar": [
+    "Migrazione notturna degli uccelli (radar meteo)",
+    "Densità degli uccelli in volo sopra un radar meteorologico europeo durante l'ultima notte elaborata."
+  ],
+  "bjj-tournaments": [
+    "Tornei di jiu-jitsu",
+    "Città che ospitano le prossime gare di Brazilian jiu-jitsu di IBJJF, CBJJ e altre federazioni."
+  ],
+  "blocked-websites": [
+    "Siti web bloccati per paese",
+    "Numero di domini che OONI ha confermato come bloccati in un paese nell'ultimo mese intero (i domini non testati non sono inclusi)."
+  ],
+  "bolivia-schools": [
+    "Scuole e studenti in Bolivia",
+    "Le scuole aperte in un riquadro di circa 20 km in Bolivia e gli alunni iscritti quest'anno."
+  ],
+  "brazil-disaster-reports": [
+    "Alluvioni e siccità nelle notizie (Brasile)",
+    "Un evento di alluvione, siccità, diga o approvvigionamento idrico in un comune brasiliano, raccolto con l'aiuto dell'IA dalle notizie degli ultimi giorni."
+  ],
+  "brazil-gnss-stations": [
+    "Stazioni di riferimento GNSS in Brasile",
+    "Una stazione della rete brasiliana usata dai topografi per correggere il posizionamento satellitare, con i giorni in cui ha trasmesso dati."
+  ],
+  "brazil-toll-road-traffic": [
+    "Traffico sulle autostrade a pedaggio brasiliane",
+    "Un'autostrada brasiliana a pedaggio in concessione privata, con il traffico pagante comunicato dal gestore per l'ultimo mese."
+  ],
+  "britain-carbon-intensity": [
+    "Quanto è verde l'elettricità britannica",
+    "Anidride carbonica per unità di elettricità prevista in una delle 14 regioni di rete della Gran Bretagna nell'ultima mezz'ora registrata."
+  ],
+  "broward-sargassum-forecast": [
+    "Previsione alghe sargassi (Florida)",
+    "Probabilità che domani si accumulino alghe sargassi su una spiaggia della contea di Broward, in Florida."
+  ],
+  "bucharest-meetups": [
+    "Meetup a Bucarest",
+    "Un meetup di comunità o un evento dal vivo a Bucarest in programma nelle prossime due settimane."
+  ],
+  "bulgaria-drone-zones": [
+    "Zone per droni in Bulgaria",
+    "Un'area della Bulgaria in cui il volo di droni è vietato o soggetto a restrizioni, secondo l'autorità dell'aviazione civile."
+  ],
+  "bulgaria-renewables": [
+    "Impianti rinnovabili (Bulgaria)",
+    "Un impianto eolico, solare o altro impianto rinnovabile in Bulgaria con la sua potenza in megawatt."
+  ],
+  "ca-algae-advisories": [
+    "Avvisi per alghe tossiche (California)",
+    "Un lago o un fiume in cui l'ultima segnalazione di fioritura algale nociva degli ultimi 90 giorni indica cautela, avviso o pericolo."
+  ],
+  "california-beach-advisories": [
+    "Avvisi sulla balneazione (California)",
+    "Una spiaggia della California dove le autorità sconsigliano o vietano attualmente il contatto con l'acqua per inquinamento."
+  ],
+  "cdc-travel-health-notices": [
+    "Avvisi sanitari di viaggio del CDC",
+    "Paesi oggetto di un avviso sanitario attivo per i viaggiatori emesso dal CDC statunitense."
+  ],
+  "central-bank-rates": [
+    "Tassi di interesse delle banche centrali",
+    "Il tasso di interesse di riferimento di una grande banca centrale, con la data della prossima decisione."
+  ],
+  "chatgpt-plus-prices": [
+    "Prezzo di ChatGPT Plus per paese",
+    "Prezzo mensile su App Store dell'abbonamento a ChatGPT Plus in ciascun paese, convertito in dollari USA."
+  ],
+  "chicago-neighbourhood-crime": [
+    "Reati denunciati per quartiere a Chicago",
+    "Reati denunciati alla polizia in una delle 77 aree comunitarie di Chicago negli ultimi 12 mesi, ogni 100.000 abitanti."
+  ],
+  "chicago-potholes": [
+    "Segnalazioni di buche stradali (Chicago 311)",
+    "Una buca stradale segnalata al 311 di Chicago negli ultimi 30 giorni (posizione arrotondata a circa 100 m, senza indirizzi)."
+  ],
+  "chile-volcano-vrp": [
+    "Potenza termica dei vulcani cileni (satellite)",
+    "Un vulcano cileno monitorato con l'ultima potenza radiativa misurata da satellite (MODIS/VIIRS, in megawatt)."
+  ],
+  "chile-weather-warnings": [
+    "Allerte meteo (Cile)",
+    "Una zona del Cile interessata da un avviso, un'allerta o un allarme del servizio meteorologico nazionale (DMC)."
+  ],
+  "china-reservoirs": [
+    "Grandi bacini idrici in Cina",
+    "Un grande bacino idrico nel bollettino in tempo reale del Ministero cinese delle Risorse Idriche, con il suo livello."
+  ],
+  "chokepoint-transits": [
+    "Navi attraverso i grandi stretti",
+    "Navi transitate in ciascuno dei principali stretti o canali nell'ultimo giorno disponibile (IMF PortWatch, da dati AIS), con la media settimanale."
+  ],
+  "climbing-boards": [
+    "Pareti da arrampicata a LED",
+    "Una palestra di arrampicata nel mondo dotata di pannello da allenamento a LED (Kilter, Tension, MoonBoard e altri)."
+  ],
+  "clinical-trials-by-country": [
+    "Studi clinici in cerca di partecipanti",
+    "Quanti studi clinici interventistici registrati su ClinicalTrials.gov stanno reclutando con almeno una sede in un paese."
+  ],
+  "cloud-regions": [
+    "Regioni cloud pubbliche",
+    "Una regione di data center di AWS, Azure, Google Cloud o Oracle Cloud; i punti più grandi annunciano più blocchi di indirizzi IPv4 pubblici."
+  ],
+  "cloudflare-pops": [
+    "Stato dei data center Cloudflare",
+    "Stato di ogni punto di presenza Cloudflare; i punti più grandi indicano manutenzione o un disservizio."
+  ],
+  "coderdojos": [
+    "Club di programmazione CoderDojo",
+    "Un club CoderDojo gratuito e gestito da volontari per giovani programmatori."
+  ],
+  "copernicus-emergency-mapping": [
+    "Disastri mappati dallo spazio",
+    "Un disastro per il quale è stato richiesto al servizio europeo Copernicus di mappare i danni via satellite."
+  ],
+  "croatia-train-stations": [
+    "Treni croati per stazione oggi",
+    "Treni passeggeri previsti oggi in fermata in ogni stazione ferroviaria croata (orario HŽ)."
+  ],
+  "currency-moves": [
+    "Andamento delle valute rispetto al dollaro",
+    "Quanto una valuta si è apprezzata o svalutata rispetto al dollaro USA negli ultimi 30 giorni (tassi di riferimento della Federal Reserve)."
+  ],
+  "developer-conferences": [
+    "Prossime conferenze per sviluppatori",
+    "Città che ospiteranno conferenze per sviluppatori software nei prossimi sei mesi."
+  ],
+  "drenthe-emergency-mesh": [
+    "Rete radio d'emergenza Mesh (Drenthe)",
+    "Un nodo radio d'emergenza MeshCore off-grid nei Paesi Bassi settentrionali (posizione arrotondata a circa 1 km)."
+  ],
+  "dresden-assemblies": [
+    "Manifestazioni e presidi a Dresda",
+    "Una piazza o una strada di Dresda con raduni pubblici registrati presso il comune, dagli ultimi 30 giorni in poi."
+  ],
+  "dresden-fireworks": [
+    "Fuochi d'artificio annunciati a Dresda",
+    "Uno spettacolo pirotecnico registrato presso il comune di Dresda, in programma o esploso nelle ultime due settimane."
+  ],
+  "drone-incidents": [
+    "Incidenti con droni",
+    "Luoghi con avvistamenti, interferenze o attacchi di droni segnalati negli ultimi 90 giorni, da un dataset aperto basato su fonti."
+  ],
+  "dubai-home-prices": [
+    "Prezzi delle case nei quartieri di Dubai",
+    "Prezzo mediano al piede quadrato delle abitazioni vendute quest'anno in un quartiere di Dubai, dai registri del Land Department."
+  ],
+  "ebola-drc-cases": [
+    "Casi confermati di Ebola 2026",
+    "Casi confermati del focolaio di Ebola Bundibugyo del 2026, contati per provincia (o per paese fuori dalla RD del Congo)."
+  ],
+  "ecuador-rain-emergencies": [
+    "Emergenze pioggia (Ecuador)",
+    "Alluvioni, frane e altre emergenze legate alle piogge registrate dal segretariato per la gestione dei rischi dell'Ecuador nelle ultime due settimane."
+  ],
+  "europe-fall-foliage": [
+    "Previsione foliage autunnale (Europa)",
+    "Una cella di griglia da mezzo grado in cui oggi le foglie dovrebbero iniziare a colorarsi, essere al picco o appena dopo il picco."
+  ],
+  "europe-respiratory-illness": [
+    "Infezioni respiratorie in Europa",
+    "Visite settimanali di medicina di base per malattie respiratorie o sindromi simil-influenzali in ciascun paese europeo (ECDC)."
+  ],
+  "europe-sea-temperature": [
+    "Temperatura del mare sulle spiagge europee",
+    "Temperatura superficiale del mare di ieri al largo di una spiaggia o località balneare europea, dai dati satellitari NOAA Coral Reef Watch."
+  ],
+  "europe-wind-solar-share": [
+    "Quota di eolico e solare in Europa",
+    "Quota della domanda elettrica di una rete europea coperta da eolico e solare nelle ultime 24 ore di dati."
+  ],
+  "f1-race-calendar": ["Calendario di Formula 1", "Il circuito di ogni prossimo Gran Premio di Formula 1."],
+  "fema-shelters": [
+    "Rifugi di emergenza aperti (FEMA)",
+    "Un rifugio di emergenza attualmente aperto negli Stati Uniti, dal National Shelter System della FEMA; spesso vuoto quando non c'è un disastro in corso."
+  ],
+  "finland-radiation": [
+    "Monitoraggio delle radiazioni (Finlandia)",
+    "L'ultimo tasso di dose di radiazioni all'aperto misurato da una stazione dell'autorità finlandese per la sicurezza nucleare."
+  ],
+  "flown-flight-tracks": [
+    "Rotte realmente percorse dagli aerei",
+    "La traiettoria tipica al suolo percorsa in un giorno tra coppie di aeroporti trafficati, che mostra aerovie e deviazioni attorno agli spazi aerei chiusi."
+  ],
+  "flowtrail-paddling": [
+    "Fiumi navigabili in canoa nella Germania occidentale",
+    "Indica se un tratto di fiume per pagaia in acque mosse ha livello troppo basso, navigabile, alto o pericoloso, in base al suo idrometro."
+  ],
+  "food-recalls": [
+    "Richiami e allerte alimentari",
+    "Richiami alimentari e allerte sanitarie (UE RASFF, Francia, FDA statunitense, Canada, Regno Unito, Irlanda) notificati da un paese negli ultimi 30 giorni."
+  ],
+  "france-burnt-areas": [
+    "Aree percorse dal fuoco viste da satellite (Francia)",
+    "Un incendio degli ultimi 90 giorni in Francia e la superficie bruciata, stimata da immagini satellitari."
+  ],
+  "france-drought-restrictions": [
+    "Restrizioni idriche per siccità (Francia)",
+    "Un dipartimento francese in cui oggi l'uso dell'acqua è limitato a causa della siccità, dimensionato in base al livello di allerta."
+  ],
+  "france-inspection-prices": [
+    "Prezzi della revisione auto in Francia",
+    "Prezzo mediano della revisione tecnica obbligatoria per un'auto a benzina nei centri di controllo attorno a un punto in Francia."
+  ],
+  "france-youth-pass-seats": [
+    "Treni francesi con posti gratis per abbonati",
+    "Partenze del mese prossimo con posti ancora liberi per i titolari dell'abbonamento flat MAX di SNCF, contate per città di partenza."
+  ],
+  "fukui-visitor-survey": [
+    "Sondaggio visitatori a Fukui (Giappone)",
+    "Risposte al sondaggio turistico raccolte negli ultimi 30 giorni su una zona turistica della prefettura di Fukui, con la soddisfazione media."
+  ],
+  "gaza-west-bank-casualties": [
+    "Bilancio delle vittime a Gaza e in Cisgiordania",
+    "Numero segnalato di palestinesi uccisi dal 7 ottobre 2023 nella Striscia di Gaza e in Cisgiordania."
+  ],
+  "gdacs-disaster-alerts": [
+    "Allerte disastri GDACS",
+    "Un ciclone, un'alluvione o una siccità segnalati nelle ultime due settimane dal sistema di allerta disastri ONU-UE GDACS."
+  ],
+  "german-bathing-waters": [
+    "Acque di balneazione in Germania",
+    "Un punto ufficiale di balneazione in Germania con la valutazione della qualità dell'acqua e la data dell'ultimo campionamento, dalle autorità sanitarie dei Land."
+  ],
+  "germany-data-centres": [
+    "Nuovi data center in Germania",
+    "Un data center in progetto, in costruzione o aperto di recente in Germania, con la potenza elettrica quando nota."
+  ],
+  "germany-electricity-flows": [
+    "Importazioni ed esportazioni di elettricità della Germania",
+    "Elettricità scambiata tra la Germania e una zona di mercato confinante nell'ultimo giorno completo (flussi programmati)."
+  ],
+  "germany-hospital-bed-occupancy": [
+    "Occupazione dei letti ospedalieri in Germania",
+    "Quota di posti letto di degenza ordinaria occupati in un Land tedesco nell'ultimo giorno disponibile."
+  ],
+  "germany-icu-occupancy": [
+    "Terapie intensive in Germania",
+    "Quota di posti letto in terapia intensiva occupati oggi in un Land tedesco, dal registro DIVI."
+  ],
+  "germany-respiratory-consultations": [
+    "Visite mediche per raffreddore e influenza in Germania",
+    "Visite mediche settimanali per infezioni respiratorie acute in ciascun Land tedesco."
+  ],
+  "gogoro-swap-stations": [
+    "Stazioni di scambio batterie per scooter (Gogoro, Taiwan)",
+    "Una stazione a Taiwan dove i conducenti di scooter elettrici Gogoro sostituiscono le batterie scariche con altre cariche."
+  ],
+  "gps-jamming": [
+    "Disturbo del GPS (giornaliero)",
+    "Un riquadro di 0,5° in cui ieri molti aerei hanno segnalato una precisione GPS degradata (metodo gpsjam.org su dati adsb.lol), tipico segnale di jamming o spoofing."
+  ],
+  "greece-blue-flag-beaches": [
+    "Spiagge Bandiera Blu in Grecia",
+    "Una spiaggia greca certificata Bandiera Blu con l'ultima temperatura del mare, altezza delle onde e temperatura dell'aria."
+  ],
+  "gujarat-blood-stock": [
+    "Scorte di sangue in Gujarat",
+    "Unità di sangue e globuli rossi disponibili nelle banche del sangue di un distretto del Gujarat, in India (eRaktKosh)."
+  ],
+  "halifax-bike-counters": [
+    "Contabici a Halifax",
+    "Un contatore a Halifax, in Canada, con il numero di biciclette transitate nell'ultimo giorno rilevato."
+  ],
+  "heavy-rain-forecast": [
+    "Previsione di forti piogge (prossime 24 ore)",
+    "Un'area di due gradi in cui il modello meteo GFS prevede almeno 10 mm di pioggia in cinque ore nel corso della prossima giornata."
+  ],
+  "helsinki-city-plans": [
+    "Decisioni urbanistiche (Helsinki)",
+    "Una recente decisione di zonizzazione, viabilità o consultazione pubblica a Helsinki da hel.fi."
+  ],
+  "highway-truck-counts": [
+    "Camion sulle telecamere autostradali USA",
+    "Camion contati tramite riconoscimento di oggetti nell'ultimo fotogramma diurno di ogni telecamera autostradale dei DOT statali USA."
+  ],
+  "ho-chi-minh-traffic": [
+    "Velocità del traffico a Ho Chi Minh City",
+    "Velocità di marcia attuale su un tratto rappresentativo di ciascuna delle arterie principali di Ho Chi Minh City."
+  ],
+  "hong-kong-motorcycle-parking": [
+    "Parcheggi per moto (Hong Kong)",
+    "Uno stallo su strada per motocicli a Hong Kong dal feed HKeMobility del Dipartimento dei Trasporti."
+  ],
+  "hong-kong-sports-courses": [
+    "Corsi sportivi con posti liberi a Hong Kong",
+    "Un impianto ricreativo di Hong Kong con corsi sportivi pubblici che hanno ancora posti prenotabili."
+  ],
+  "hungary-bottle-return-machines": [
+    "Macchine per il vuoto a rendere in Ungheria",
+    "Una macchina dove in Ungheria si restituiscono bottiglie e lattine di bevande per recuperare la cauzione."
+  ],
+  "india-egg-prices": [
+    "Prezzi delle uova in India",
+    "Prezzo medio di un uovo questo mese in un mercato monitorato dal comitato indiano per le uova (NECC)."
+  ],
+  "india-fuel-stations": [
+    "Distributori di carburante in India",
+    "Numero di stazioni di servizio elencate dalle compagnie petrolifere indiane all'interno di una cella di griglia larga circa 150 km."
+  ],
+  "india-onion-prices": [
+    "Prezzi delle cipolle in India",
+    "Prezzo mediano all'ingrosso di un chilo di cipolle nei mercati agricoli di uno stato indiano (Agmarknet)."
+  ],
+  "indonesia-rice-prices": [
+    "Prezzi del riso in Indonesia",
+    "Ultimo prezzo di un chilo di riso di qualità media nei mercati tradizionali di una provincia indonesiana."
+  ],
+  "indonesia-weather-nowcasts": [
+    "Avvisi meteo a breve termine (Indonesia, BMKG)",
+    "Un'area ufficiale di allerta BMKG per maltempo severo nelle prossime 0-6 ore in Indonesia."
+  ],
+  "inflation-by-country": [
+    "Inflazione per paese",
+    "Inflazione annua dei prezzi al consumo in un paese, dall'ultimo dato mensile pubblicato."
+  ],
+  "influence-operations": [
+    "Operazioni di influenza rese pubbliche, per bersaglio",
+    "Un paese indicato come bersaglio in operazioni di influenza online rese pubbliche (rapporti dell'ultimo anno analizzati automaticamente), posizionato al centro del paese."
+  ],
+  "internet-disruptions": [
+    "Interruzioni e censura di internet",
+    "Paesi con un segnale attivo di blackout o censura di internet in questo momento (IODA, Cloudflare Radar, NetBlocks, OONI), un punto per paese."
+  ],
+  "iptv-channels": [
+    "Canali TV per paese",
+    "Numero di canali televisivi trasmessi in un paese, dal database collaborativo iptv-org."
+  ],
+  "ipv4-addresses-by-country": [
+    "Indirizzi IPv4 per paese",
+    "Indirizzi IPv4 assegnati a un paese dai registri internet regionali."
+  ],
+  "italy-strong-motion-stations": [
+    "Stazioni accelerometriche (Italia)",
+    "Un accelerometro attivo della rete nazionale italiana che registra lo scuotimento forte durante i terremoti."
+  ],
+  "italy-weather-vigilance": [
+    "Fenomeni meteo significativi attesi (Italia)",
+    "Dove la Protezione Civile italiana prevede oggi fenomeni meteo rilevanti: vento, mare agitato, neve, nebbia, gelo o temporali."
+  ],
+  "japan-blood-appeals": [
+    "Appelli per la donazione di sangue in Giappone",
+    "Una regione della Croce Rossa giapponese e quante delle sue 12 categorie tra gruppi sanguigni e tipi di donazione richiedono donatori oggi."
+  ],
+  "japan-boar-deer-sightings": [
+    "Avvistamenti di cinghiali e cervi (Giappone)",
+    "Un cinghiale, un cervo o una scimmia segnalati a una prefettura giapponese negli ultimi due mesi di dati."
+  ],
+  "japan-coast-cameras": [
+    "Webcam costiere e portuali in Giappone",
+    "Una telecamera pubblica su una spiaggia, costa o porto in Giappone risultata attiva all'ultimo controllo."
+  ],
+  "japan-manhole-cards": [
+    "Dove ritirare le carte dei tombini in Giappone",
+    "Un luogo in Giappone che distribuisce gratuitamente carte da collezione raffiguranti il disegno di un tombino locale."
+  ],
+  "japan-new-companies": [
+    "Nuove società registrate in Giappone",
+    "Numeri societari appena assegnati ad aziende e altri enti in una prefettura giapponese nelle ultime due settimane."
+  ],
+  "japan-pokemon-manholes": [
+    "Tombini Pokémon in Giappone",
+    "Un Pokéfuta, uno dei tombini decorati con Pokémon incastonati nei marciapiedi di tutto il Giappone."
+  ],
+  "japan-river-cameras": [
+    "Webcam di fiumi e dighe in Giappone",
+    "Una telecamera pubblica che monitora il livello di un fiume o di una diga in Giappone, attiva all'ultimo controllo (campione di 8.000 su circa 12.000)."
+  ],
+  "japan-road-traffic": [
+    "Conteggi del traffico stradale in Giappone",
+    "Veicoli contati in un giorno da un rilevatore permanente di traffico su una strada giapponese (JARTIC)."
+  ],
+  "jersey-public-toilets": ["Bagni pubblici a Jersey", "Un bagno pubblico sull'isola di Jersey."],
+  "jersey-recycling-points": [
+    "Punti di raccolta differenziata a Jersey",
+    "Un punto pubblico di riciclo sull'isola di Jersey e i materiali che accetta."
+  ],
+  "kinshasa-traffic": [
+    "Traffico stradale in tempo reale a Kinshasa",
+    "Una grande arteria stradale di Kinshasa (RD del Congo) con l'ultimo tempo di percorrenza e livello di congestione."
+  ],
+  "korea-endangered-species": [
+    "Avvistamenti di specie a rischio (Corea del Sud)",
+    "Osservazioni di specie a rischio protette dalla legge in un distretto sudcoreano negli ultimi due mesi (solo a livello di distretto)."
+  ],
+  "korea-exhibitions": [
+    "Mostre in Corea del Sud",
+    "Un museo, una galleria o uno spazio espositivo sudcoreano e quante mostre propone oggi."
+  ],
+  "korea-festivals": [
+    "Festival in Corea del Sud",
+    "Un festival in Corea del Sud attualmente in corso o in partenza entro tre settimane, dai portali turistici e culturali."
+  ],
+  "korea-running-races": [
+    "Gare di corsa in Corea del Sud",
+    "Una gara podistica su strada o trail annunciata per una data prossima in Corea del Sud."
+  ],
+  "latvia-road-traffic": [
+    "Traffico sulle strade statali della Lettonia",
+    "Un contatore su una strada statale lettone con i veicoli transitati al minuto e la loro velocità media negli ultimi cinque minuti."
+  ],
+  "light-up-brisbane": [
+    "Illuminazioni di Brisbane",
+    "Un monumento di Brisbane e i colori in cui viene illuminato stasera (o al prossimo evento), con la causa sostenuta."
+  ],
+  "lightning-strikes": ["Fulmini", "I fulmini più recenti rilevati in tutto il mondo, aggiornati ogni pochi minuti."],
+  "london-bird-hotspots": [
+    "Luoghi per il birdwatching (Londra Ovest)",
+    "Un punto pubblico di osservazione degli uccelli a Hammersmith & Fulham con le specie registrate negli ultimi 30 giorni."
+  ],
+  "major-airports": [
+    "Grandi aeroporti e loro pista più lunga",
+    "Un grande aeroporto con voli passeggeri di linea; la dimensione indica la lunghezza della pista aperta più lunga."
+  ],
+  "major-mines": [
+    "Miniere dei grandi gruppi minerari",
+    "Una miniera o un distretto minerario di cui una delle maggiori compagnie minerarie mondiali pubblica la produzione."
+  ],
+  "major-train-stations": [
+    "Grandi stazioni ferroviarie",
+    "Una grande stazione passeggeri da una selezione curata che copre 57 paesi."
+  ],
+  "malaysia-grocery-basket": [
+    "Costo del carrello della spesa in Malesia",
+    "Costo dello stesso paniere settimanale familiare in uno stato della Malesia, dai dati governativi PriceCatcher."
+  ],
+  "maple-ridge-litter": [
+    "Rifiuti raccolti (Maple Ridge)",
+    "Un punto in cui dei cittadini volontari hanno fotografato rifiuti a Maple Ridge, in Canada, questo mese o il mese scorso."
+  ],
+  "mardi-gras-parades": [
+    "Percorsi delle sfilate di Mardi Gras, Costa del Golfo",
+    "Il percorso di una prossima sfilata di Mardi Gras in Mississippi, Louisiana o Alabama, con la relativa data."
+  ],
+  "mcbroken": [
+    "Macchine del gelato McDonald's guaste",
+    "Ristoranti McDonald's la cui macchina del gelato risulta attualmente guasta su mcbroken.com."
+  ],
+  "merchant-ship-attacks": [
+    "Attacchi con droni e missili a navi mercantili",
+    "Un attacco documentato con droni, missili o droni navali contro una nave mercantile dal 2023 (Mar Nero, Mar Rosso, Golfo e oltre), nella sua posizione approssimativa."
+  ],
+  "metro-stations-world": [
+    "Stazioni della metropolitana nel mondo",
+    "Tutte le stazioni di 11 reti metropolitane e tramviarie leggere, da un catalogo aggiornato ogni notte."
+  ],
+  "moma-artist-nationalities": [
+    "Da dove vengono gli artisti del MoMA",
+    "Artisti presenti nella collezione del Museum of Modern Art di New York, contati per nazionalità."
+  ],
+  "montevideo-overdue-bins": [
+    "Cassonetti di Montevideo in attesa di svuotamento",
+    "Un contenitore stradale dei rifiuti a Montevideo che non viene svuotato da quattro o più giorni."
+  ],
+  "nature-peak-season": [
+    "La natura al suo apice (iNaturalist)",
+    "Un luogo in cui le foto recenti su iNaturalist mostrano aceri autunnali o ciliegi in fiore in trasformazione o al pieno splendore."
+  ],
+  "navarea-military-warnings": [
+    "Avvisi navali: esercitazioni, lanci, mine",
+    "Un'area di mare soggetta a un avviso alla navigazione in vigore per esercitazioni militari, lanci, mine o pirateria."
+  ],
+  "nepal-hydropower": [
+    "Impianti idroelettrici in Nepal",
+    "Una centrale idroelettrica in Nepal già in produzione o titolare di una licenza di costruzione."
+  ],
+  "netflix-prices": [
+    "Prezzo di Netflix per paese",
+    "Prezzo mensile del piano Netflix Standard in un paese, convertito in dollari USA."
+  ],
+  "netflix-top-show": [
+    "Netflix n. 1 per paese",
+    "La serie TV (e il film) più visti su Netflix in un paese nell'ultima top 10 settimanale."
+  ],
+  "netherlands-animal-sightings": [
+    "Avvistamenti di fauna degni di nota nei Paesi Bassi",
+    "Un avvistamento di un animale selvatico degno di nota nei Paesi Bassi negli ultimi 30 giorni, dai dati GBIF e iNaturalist."
+  ],
+  "netherlands-inaccessible-bus-stops": [
+    "Fermate bus olandesi non accessibili in carrozzina",
+    "Quota di fermate dell'autobus di un comune olandese non utilizzabili da chi si muove in carrozzina, posizionata tra quelle fermate."
+  ],
+  "networks-by-country": [
+    "Reti internet per paese",
+    "Numero di sistemi autonomi (reti gestite in modo indipendente) registrati in un paese."
+  ],
+  "new-orleans-311": [
+    "Segnalazioni 311 a New Orleans",
+    "Una richiesta recente al servizio 311 di New Orleans: raccolta rifiuti, lampioni, buche, auto abbandonate."
+  ],
+  "news-mood": [
+    "Tono delle notizie per paese",
+    "Il tono medio delle notizie online di un paese nell'ultimo giorno (GDELT); i punti più grandi sono meno negativi, quelli più piccoli più cupi."
+  ],
+  "nfl-upcoming-games": [
+    "Prossime partite NFL",
+    "Stadi che ospiteranno una partita NFL nelle prossime cinque settimane, con l'indicazione del prossimo incontro."
+  ],
+  "nigeria-oil-spills": [
+    "Sversamenti di petrolio in Nigeria",
+    "Uno sversamento di petrolio registrato negli ultimi cinque mesi dall'agenzia nigeriana di intervento sugli sversamenti."
+  ],
+  "nigeria-power-bands": [
+    "Linee elettriche meglio alimentate della Nigeria",
+    "Quota delle linee elettriche censite di uno stato nigeriano in Band A, che garantisce almeno 20 ore di corrente al giorno."
+  ],
+  "nordic-road-temperatures": [
+    "Temperatura dell'asfalto nei paesi nordici",
+    "Temperatura attuale del manto stradale rilevata da una stazione meteo stradale in Svezia, Norvegia, Finlandia o Danimarca."
+  ],
+  "nostr-relays": [
+    "Relay Nostr",
+    "Relay Nostr pubblici che hanno risposto all'ultima scansione, raggruppati per la località a cui corrisponde il loro indirizzo."
+  ],
+  "nuclear-power-plants": [
+    "Centrali nucleari",
+    "Una centrale nucleare commerciale: attiva, in costruzione, in progetto o dismessa."
+  ],
+  "nyc-311-by-zip": [
+    "Segnalazioni 311 a New York per CAP",
+    "Numero di richieste al servizio 311 presentate in un codice ZIP di New York City negli ultimi 7 giorni."
+  ],
+  "nyc-cannabis-shops": [
+    "Negozi legali di cannabis (New York City)",
+    "Un dispensario di cannabis per uso ricreativo autorizzato e aperto a New York City."
+  ],
+  "nyc-precinct-felonies": [
+    "Reati gravi per distretto di polizia a New York",
+    "Sette reati gravi (dall'omicidio al furto d'auto) conteggiati in un distretto di polizia di New York in 28 giorni (CompStat)."
+  ],
+  "nyc-rat-sightings": [
+    "Avvistamenti di ratti a New York",
+    "Un avvistamento di ratti segnalato al 311 di New York City nei mesi più recenti."
+  ],
+  "nyc-respiratory-visits": [
+    "Malattie respiratorie nei pronto soccorso di New York",
+    "Quota di accessi al pronto soccorso da un quartiere di New York dovuti a malattie respiratorie nell'ultima settimana (Dipartimento della Salute di NYC)."
+  ],
+  "nyc-sidewalk-sheds": [
+    "Ponteggi coperti sui marciapiedi di New York",
+    "Una copertura di ponteggio sul marciapiede presente a New York City, dimensionata in base a quanto tempo è in piedi; le 3.000 più vecchie."
+  ],
+  "nyc-wildlife-sightings": [
+    "Animali selvatici visti a New York",
+    "Un uccello, mammifero, rettile o anfibio selvatico segnalato a New York City negli ultimi 30 giorni (iNaturalist)."
+  ],
+  "ocean-buoys": [
+    "Boe oceaniche e stazioni marine",
+    "Una boa o stazione meteo costiera che sta attualmente trasmettendo dati allo U.S. National Data Buoy Center."
+  ],
+  "ofac-sanctions-programs": [
+    "Sanzioni USA per paese bersaglio",
+    "Numero di voci nella lista delle sanzioni del Tesoro USA (SDN) nell'ambito di programmi rivolti a ciascun paese; sono esclusi i programmi su terrorismo e narcotraffico."
+  ],
+  "open-proxies": [
+    "Server proxy aperti",
+    "Proxy HTTP e SOCKS raggiungibili pubblicamente che hanno superato l'ultimo controllo, contati per città del loro indirizzo di uscita."
+  ],
+  "orbital-launch-sites": [
+    "Lanci orbitali per sito di lancio",
+    "Quanti razzi hanno tentato di raggiungere l'orbita da un sito di lancio da gennaio 2025."
+  ],
+  "osm-webcams": [
+    "Webcam panoramiche",
+    "Una webcam presente su OpenStreetMap con link all'immagine o alla pagina: montagne, spiagge, fiumi, città (posizionata con circa 1 km di precisione; alcuni link possono essere scaduti)."
+  ],
+  "ottawa-drop-in": [
+    "Sport e nuoto ad accesso libero a Ottawa",
+    "Un centro ricreativo, piscina o pista di pattinaggio comunale a Ottawa e quante sessioni ad accesso libero offre in una settimana."
+  ],
+  "paris-car-parks": [
+    "Parcheggi di Parigi e relative tariffe",
+    "Un parcheggio pubblico a Parigi con il numero di posti auto e il costo di un'ora di sosta."
+  ],
+  "peru-river-flows": [
+    "Portate dei fiumi nel Perù settentrionale",
+    "Ultima portata agli idrometri dei bacini di Piura, Chira e Tumbes, con il livello di allerta del servizio meteorologico."
+  ],
+  "philippines-volcano-alerts": [
+    "Livelli di allerta vulcanica (Filippine)",
+    "Un vulcano filippino monitorato con il suo livello di allerta PHIVOLCS attuale (0 = normale … 5 = eruzione pericolosa)."
+  ],
+  "phnom-penh-flood-risk": [
+    "Rischio alluvioni a Phnom Penh",
+    "Uno dei 14 distretti di Phnom Penh con il suo ultimo indice giornaliero di rischio alluvionale."
+  ],
+  "pizza-express": ["Ristoranti PizzaExpress", "Un ristorante PizzaExpress aperto nel Regno Unito."],
+  "poland-rcb-alerts": [
+    "Allerte di sicurezza governative in Polonia (30 giorni)",
+    "Un voivodato polacco interessato dagli SMS di allerta RCB del Centro governativo per la sicurezza negli ultimi 30 giorni (esercitazioni escluse), posizionato al centro del voivodato."
+  ],
+  "police-camera-registries": [
+    "Programmi di condivisione telecamere con la polizia",
+    "Località USA in cui la polizia invita cittadini e attività commerciali a registrare o condividere le proprie telecamere (Axon Community Connect)."
+  ],
+  "port-calls": [
+    "Scali giornalieri nei grandi porti",
+    "Navi cargo e petroliere che fanno scalo nei principali porti container nell'ultimo giorno disponibile (IMF PortWatch)."
+  ],
+  "protected-wetlands-water": [
+    "Acqua nelle zone umide protette (Spagna, Francia)",
+    "Ettari di acqua libera osservati nell'ultimo passaggio satellitare senza nubi in una zona umida protetta."
+  ],
+  "public-sdr-receivers": [
+    "Ricevitori radio pubblici (SDR)",
+    "Un ricevitore pubblico Software Defined Radio (KiwiSDR, OpenWebRX o WebSDR) accessibile online."
+  ],
+  "qld-croc-sightings": [
+    "Avvistamenti di coccodrilli nel Queensland",
+    "Un avvistamento di coccodrillo segnalato al governo del Queensland e attualmente gestito dagli operatori faunistici."
+  ],
+  "qld-events": [
+    "Eventi turistici nel Queensland",
+    "Un evento pubblico segnalato da Tourism & Events Queensland per i prossimi giorni."
+  ],
+  "qld-koala-sightings": [
+    "Avvistamenti di koala nel Queensland",
+    "Gli ultimi avvistamenti di koala segnalati al governo del Queensland, con le condizioni dell'animale."
+  ],
+  "qld-marine-strandings": [
+    "Spiaggiamenti di fauna marina nel Queensland",
+    "Una tartaruga marina, un dugongo, un delfino o una balena spiaggiati segnalati sulla costa del Queensland negli ultimi mesi."
+  ],
+  "queenstown-native-planting": [
+    "Piantumazioni autoctone (Queenstown, Nuova Zelanda)",
+    "Piante autoctone messe a dimora dai volontari in un sito di ripristino ambientale attorno al lago Wakatipu."
+  ],
+  "radar-interference": [
+    "Interferenze radio viste dai satelliti radar",
+    "Un riquadro di 1° in cui almeno il 5% dei controlli di ascolto dei satelliti radar Sentinel-1 dal novembre 2021 ha rilevato interferenze radio, per lo più indice di potenti radar a terra."
+  ],
+  "rocket-debris-zones": [
+    "Zone di pericolo per detriti di razzi",
+    "Un'area chiusa o segnalata dagli avvisi aeronautici per il possibile rientro di stadi di razzi, in questo mese e in quello scorso."
+  ],
+  "rocket-launches": [
+    "Prossimi lanci spaziali",
+    "Rampe con un lancio di razzo programmato nelle prossime settimane e il prossimo veicolo in partenza."
+  ],
+  "romania-bear-interventions": [
+    "Interventi per orsi (Romania)",
+    "Un intervento di emergenza per la presenza di un orso bruno dentro o vicino a una città o un villaggio rumeno negli ultimi 60 giorni (posizione arrotondata a circa 1 km)."
+  ],
+  "romania-motorway-works": [
+    "Autostrade in costruzione in Romania",
+    "Un tratto di autostrada o superstrada in Romania in costruzione o in gara d'appalto, con lo stato di avanzamento dei lavori."
+  ],
+  "russia-airport-closures": [
+    "Quanto spesso chiudono gli aeroporti russi",
+    "Un aeroporto russo e la quota degli ultimi 90 giorni in cui è rimasto chiuso o soggetto a restrizioni per sicurezza, dagli avvisi dell'ente per il trasporto aereo."
+  ],
+  "russia-fuel-availability": [
+    "Disponibilità di benzina nei distributori russi",
+    "Un riquadro di un grado in Russia: la quota di stazioni di servizio in cui la mappa di Alfa-Bank segnala benzina AI-92 o AI-95 disponibile."
+  ],
+  "russian-equipment-losses": [
+    "Perdite di mezzi militari russi (WarSpotting)",
+    "Dove è stato geolocalizzato un mezzo militare russo documentato come perso negli ultimi 60 giorni."
+  ],
+  "salish-sea-ferry-routes": [
+    "Rotte dei traghetti nel Mare di Salish",
+    "Tutte le traversate in traghetto tra Seattle, l'isola di Vancouver e Vancouver, tracciate su OpenStreetMap."
+  ],
+  "satellite-internet-prefixes": [
+    "Blocchi IP di internet satellitare",
+    "Numero di blocchi di indirizzi IP degli operatori internet satellitari (Starlink, Viasat, HughesNet …) geolocalizzati in ciascuna città."
+  ],
+  "satellites": [
+    "Satelliti sopra la Terra adesso",
+    "Dove si trova in questo momento un satellite attivo (il punto sulla Terra esattamente sotto di esso), calcolato dagli ultimi elementi orbitali CelesTrak; le mega-costellazioni sono campionate."
+  ],
+  "seaplane-bases": ["Idroscali", "Uno specchio d'acqua dove gli idrovolanti decollano e ammarano."],
+  "seattle-bus-stop-changes": [
+    "Fermate bus chiuse o spostate (area di Seattle)",
+    "Una fermata di King County Metro chiusa, spostata o su un percorso deviato, adesso o a breve."
+  ],
+  "sf-muni-bunching": [
+    "Accodamenti e vuoti dei bus a San Francisco",
+    "Una fermata in cui i mezzi Muni di una stessa linea sono previsti in arrivo accodati o dopo una lunga attesa."
+  ],
+  "sf-new-street-trees": [
+    "Nuovi alberi stradali piantati (San Francisco)",
+    "Un albero stradale piantato a San Francisco negli ultimi sei mesi."
+  ],
+  "singapore-free-taxis": [
+    "Taxi liberi a Singapore",
+    "Taxi in attesa di corsa a Singapore nell'ultima rilevazione, contati per cella di circa 1 km."
+  ],
+  "singapore-hawkers": [
+    "Chioschi hawker a Singapore",
+    "Una bancarella di street food hawker a Singapore con orari e piatti consigliati, secondo l'elenco comunitario del 2021."
+  ],
+  "slovenia-doctors-accepting": [
+    "Medici che accettano nuovi pazienti (Slovenia)",
+    "Una sede in cui esercitano medici o dentisti del servizio sanitario pubblico sloveno; la dimensione indica quanti accettano nuovi pazienti."
+  ],
+  "southeast-asia-border-crossings": [
+    "Valichi di frontiera nel Sud-est asiatico continentale",
+    "Un valico di frontiera terrestre di Laos, Vietnam o Cambogia aperto ai viaggiatori."
+  ],
+  "southeast-asia-ferry-links": [
+    "Collegamenti in traghetto tra le isole di Filippine e Indonesia",
+    "Un collegamento passeggeri in traghetto tra due porti o isole (tracciato in linea retta, non lungo la rotta marittima)."
+  ],
+  "space-debris": [
+    "Nubi di detriti spaziali",
+    "Dove si trova adesso un frammento tracciato proveniente da una di quattro grandi frammentazioni orbitali (il punto sulla Terra esattamente sotto di esso)."
+  ],
+  "spain-bird-areas-projects": [
+    "Progetti presentati in zone di protezione avifauna (Spagna)",
+    "Un'area protetta per gli uccelli in Spagna toccata da progetti energetici o edilizi pubblicati nei recenti bollettini ufficiali."
+  ],
+  "spain-ecological-flows": [
+    "Fiumi spagnoli rispetto al deflusso minimo vitale",
+    "Ultima portata giornaliera a un idrometro spagnolo in percentuale del deflusso minimo ecologico previsto per il mese."
+  ],
+  "spain-low-emission-zones": [
+    "Zone a basse emissioni in Spagna",
+    "La zona a basse emissioni (ZBE) di una città spagnola, in cui le auto accedono in base al bollino ambientale."
+  ],
+  "speedtest-servers": [
+    "Server Speedtest",
+    "Un server Ookla Speedtest proposto nelle liste di test dei provider internet nelle ultime due settimane."
+  ],
+  "sri-lanka-landslide-warnings": [
+    "Allerte frane in Sri Lanka",
+    "Un'area di segretariato divisionale dello Sri Lanka oggi in allerta frane (1 attenzione, 2 allerta, 3 evacuazione)."
+  ],
+  "stuttgart-gelbe-karten": [
+    "Segnalazioni dei cittadini a Stoccarda",
+    "Un problema segnalato al servizio «Gelbe Karte» della città di Stoccarda nell'ultima settimana (rifiuti, pericoli, illuminazione)."
+  ],
+  "submarine-cable-faults": [
+    "Guasti ai cavi sottomarini nelle notizie (180 giorni)",
+    "Un paese indicato nelle notizie degli ultimi 180 giorni come interessato da un guasto o una riparazione di cavi sottomarini, posizionato al centro del paese; abbinamento automatico."
+  ],
+  "submarine-volcano-discolouration": [
+    "Vulcani sottomarini in attività",
+    "Un vulcano sottomarino poco profondo dove i satelliti hanno rilevato acqua scolorita, pomice o nuove terre emerse negli ultimi tre mesi."
+  ],
+  "swiss-mobile-antennas": [
+    "Antenne di telefonia mobile in Svizzera",
+    "Stazioni radio base elencate dall'Ufficio federale svizzero delle comunicazioni in un riquadro di pochi chilometri, ricontrollate ogni giorno."
+  ],
+  "swiss-shared-rides": [
+    "Corse in e-bike e monopattini in sharing in Svizzera",
+    "Corse su e-bike e monopattini in condivisione rilevate ieri, contate per comune svizzero (solo gli operatori i cui mezzi sono tracciabili)."
+  ],
+  "tainan-mosquito-eggs": [
+    "Uova di zanzara della dengue (Tainan)",
+    "Uova di zanzare Aedes contate questa settimana nelle ovitrappole di un villaggio di Tainan, a Taiwan."
+  ],
+  "taiwan-childcare-centres": [
+    "Asili nido a Taiwan",
+    "Un asilo nido autorizzato per neonati e bimbi piccoli a Taiwan e il numero massimo di bambini che può accogliere."
+  ],
+  "taiwan-illegal-dumping-sites": [
+    "Discariche abusive a Taiwan",
+    "Un sito con rifiuti industriali scaricati illegalmente che il Ministero dell'Ambiente di Taiwan continua a ispezionare."
+  ],
+  "taiwan-ocean-currents": [
+    "Correnti marine attorno a Taiwan",
+    "Velocità e direzione previste della corrente superficiale in un punto dei mari attorno a Taiwan."
+  ],
+  "taiwan-temples": [
+    "Templi di Taiwan",
+    "Templi registrati in un comune di Taiwan, conteggiati dal registro del Ministero dell'Interno."
+  ],
+  "tamil-nadu-liquor-sales": [
+    "Vendite statali di alcolici nel Tamil Nadu",
+    "Vendite dei negozi statali di alcolici di un distretto del Tamil Nadu nell'ultimo giorno pubblicato, stimate dalle giacenze a scaffale."
+  ],
+  "tokyo-blood-donation-buses": [
+    "Autoemoteche a Tokyo",
+    "Dove sosta oggi o nella prossima settimana un autobus per la donazione di sangue della Croce Rossa giapponese a Tokyo (posizionato vicino al municipio di quartiere o città)."
+  ],
+  "top-github-users-by-country": [
+    "Principali sviluppatori GitHub per paese",
+    "Totale dei contributi pubblici degli utenti GitHub più attivi elencati per un paese (dati aggregati; nessun singolo utente mostrato)."
+  ],
+  "totem-poles": ["Pali totem", "Un palo totem o palo scolpito simile mappato su OpenStreetMap."],
+  "travel-safety-scores": [
+    "Indice di sicurezza dei viaggi",
+    "Punteggio di sicurezza di viaggio di un paese da 1 (pericoloso) a 10 (sicuro), che combina conflitti, criminalità, salute, governance e avvisi ufficiali."
+  ],
+  "trentino-webcam-traffic": [
+    "Veicoli sulle webcam stradali del Trentino",
+    "Una webcam stradale in Trentino con il numero di veicoli contati nell'ultimo fotogramma (aggiornata ogni cinque minuti)."
+  ],
+  "tsa-wait-times": [
+    "Tempi di attesa ai controlli aeroportuali USA",
+    "Attesa attuale ai controlli di sicurezza TSA di un grande aeroporto statunitense; i punti più grandi indicano code più lunghe."
+  ],
+  "turin-skipped-stops": [
+    "Fermate bus e tram soppresse (Torino)",
+    "Una fermata di autobus o tram nell'area di Torino attualmente sospesa o saltata per una deviazione."
+  ],
+  "ufo-sightings": [
+    "Segnalazioni di avvistamenti UFO",
+    "Un avvistamento UFO/UAP riportato dalle notizie negli ultimi 30 giorni, posizionato nella località citata; i punti più grandi hanno riscontri più solidi."
+  ],
+  "uk-food-banks": [
+    "Banchi alimentari nel Regno Unito e loro necessità",
+    "Un banco alimentare nel Regno Unito; i punti più grandi hanno richiesto più articoli nell'ultima lista della spesa su Give Food."
+  ],
+  "uk-meteors": [
+    "Meteore viste sopra il Regno Unito",
+    "Una stella cadente ripresa da più telecamere per meteore nelle ultime notti, posizionata sotto il punto medio della sua scia nel cielo."
+  ],
+  "uk-mobile-library-stops": [
+    "Tappe delle biblioteche mobili questa settimana, Regno Unito",
+    "Una fermata pubblica in cui un furgone di biblioteca mobile britannica passerà nei prossimi sette giorni, e quando."
+  ],
+  "uk-visa-sponsor-jobs": [
+    "Offerte di lavoro nel Regno Unito con sponsor per visto",
+    "Posizioni aperte nel Regno Unito presso datori di lavoro autorizzati a sponsorizzare visti lavorativi, contate per città di registrazione dell'azienda."
+  ],
+  "ukraine-air-raid-alerts": [
+    "Allarmi aerei in Ucraina (7 giorni)",
+    "Numero di allarmi aerei ufficiali in un'oblast ucraina (qualsiasi livello: oblast, raion o hromada) negli ultimi 7 giorni."
+  ],
+  "us-air-quality-areas": [
+    "Aree con aria non buona (AirNow)",
+    "Una zona del Nord America in cui l'indice di qualità dell'aria AirNow di oggi è moderato o peggiore."
+  ],
+  "us-beef-imports": [
+    "Da dove arrivano le importazioni USA di carne bovina",
+    "Carne bovina spedita da un paese agli Stati Uniti negli ultimi dodici mesi di dati commerciali."
+  ],
+  "us-congress-delegations": [
+    "Ripartizione dei partiti al Congresso USA per stato",
+    "Come sono suddivisi tra i partiti i seggi di ciascuno stato al Senato e alla Camera statunitensi in carica."
+  ],
+  "us-data-center-moratoria": [
+    "Moratorie sui data center negli USA",
+    "Una contea statunitense in cui i campus di data center in progetto rientrano in una moratoria edilizia locale (un punto per contea)."
+  ],
+  "us-data-center-pipeline": [
+    "Data center in progetto negli USA",
+    "Campus di data center annunciati o in costruzione in uno stato USA (un punto per stato)."
+  ],
+  "us-disaster-declarations": [
+    "Dichiarazioni federali di disastro negli USA",
+    "Uno stato o territorio USA e quante dichiarazioni di disastro FEMA ha ricevuto negli ultimi 365 giorni."
+  ],
+  "us-disease-above-usual": [
+    "Malattie oltre il livello abituale (USA)",
+    "Quante malattie infettive soggette a notifica superano nettamente il livello stagionale abituale in uno stato USA."
+  ],
+  "us-drought-counties": [
+    "US Drought Monitor per contea",
+    "Ogni contea USA attualmente insolitamente arida o in siccità (D0–D4) nell'ultima mappa settimanale dello US Drought Monitor."
+  ],
+  "us-fishing-licence-prices": [
+    "Prezzi della licenza di pesca (USA)",
+    "Quanto paga un residente adulto per una licenza annuale di pesca in acqua dolce in uno stato USA."
+  ],
+  "us-forage-drought-counties": [
+    "Aiuti per siccità ai pascoli (contee USA)",
+    "Una contea USA in cui la siccità ha reso gli allevatori idonei ai contributi federali per il foraggio in quest'anno di programma."
+  ],
+  "us-forecast-accuracy": [
+    "Precisione delle previsioni di aria e pollini (USA)",
+    "Una città USA (indicata dal codice aeroportuale) con la quota di previsioni su qualità dell'aria e pollini risultate corrette negli ultimi 30 giorni."
+  ],
+  "us-grid-demand": [
+    "Domanda elettrica USA per regione di rete",
+    "Ultima domanda elettrica oraria di un'autorità di bilanciamento USA (regione di rete), da dati EIA."
+  ],
+  "us-lake-water-temperature": [
+    "Temperatura dell'acqua e ghiaccio nei laghi USA",
+    "Ultima stima satellitare della temperatura superficiale dell'acqua di un noto lago USA, con lo stato di ghiaccio e alghe."
+  ],
+  "us-metro-rents": [
+    "Affitti nelle aree metropolitane USA",
+    "Affitto mensile tipico e valore delle case in una delle 100 maggiori aree metropolitane USA (indici Zillow)."
+  ],
+  "us-minimum-wage": [
+    "Salario minimo USA per stato",
+    "Salario minimo orario attuale in uno stato USA o a Washington D.C. e gli aumenti previsti nel 2027."
+  ],
+  "us-nuclear-reactor-output": [
+    "Reattori nucleari USA oggi",
+    "Una centrale nucleare statunitense e la percentuale di piena potenza dichiarata questa mattina dai suoi reattori all'autorità di controllo."
+  ],
+  "us-parachute-areas": [
+    "Zone di lancio paracadutisti negli USA",
+    "Una zona di lancio paracadutisti pubblicata negli Stati Uniti a cui i piloti sono invitati a prestare attenzione."
+  ],
+  "us-power-plants-under-construction": [
+    "Centrali elettriche in costruzione negli USA",
+    "Una centrale elettrica o un impianto di accumulo a batterie negli Stati Uniti con almeno un'unità in costruzione o in collaudo."
+  ],
+  "us-respiratory-growth": [
+    "Influenza, COVID e RSV sono in crescita? (USA)",
+    "L'indice di riproduzione (Rt) del CDC per il virus a crescita più rapida tra COVID-19, influenza e RSV in uno stato USA; sopra 1 indica crescita."
+  ],
+  "us-rtk-gps-reliability": [
+    "Affidabilità del GPS di precisione negli USA",
+    "Quanto spesso il GPS con precisione centimetrica (RTK) ha mantenuto il segnale fisso nell'ultimo giorno tra due stazioni NOAA."
+  ],
+  "us-self-driving-crashes": [
+    "Incidenti con guida autonoma e assistita (USA)",
+    "Incidenti segnalati dalle case automobilistiche all'autorità USA NHTSA per sistemi automatizzati o di assistenza alla guida in uno stato negli ultimi 12 mesi di dati."
+  ],
+  "us-sigmets": [
+    "Meteo pericoloso per il volo (USA)",
+    "Un'area in cui un avviso SIGMET o AIRMET avverte attualmente i piloti di temporali, ghiaccio, turbolenza o scarsa visibilità."
+  ],
+  "us-startup-raises": [
+    "Raccolte fondi di startup negli USA",
+    "Capitali che le startup operative di una città USA hanno dichiarato di aver raccolto nei moduli SEC Form D degli ultimi giorni di deposito."
+  ],
+  "us-surf-spots": [
+    "Onde negli spot da surf USA",
+    "Altezza d'onda stimata dal modello in un noto spot da surf statunitense, dalle previsioni marine Open-Meteo."
+  ],
+  "us-swimming-beaches": [
+    "Condizioni di balneazione sulle spiagge USA",
+    "Una nota spiaggia balneabile statunitense con la temperatura dell'acqua, l'altezza delle onde e il rischio di correnti di risacca oggi."
+  ],
+  "us-unemployment-by-state": [
+    "Disoccupazione USA per stato",
+    "Ultimo tasso mensile di disoccupazione destagionalizzato di uno stato USA, dai dati FRED."
+  ],
+  "us-weather-warnings": [
+    "Allerte meteo gravi negli USA",
+    "Un'allerta per temporale intenso, maltempo invernale, vento, alluvione o gelo del National Weather Service statunitense."
+  ],
+  "usvi-beach-water": [
+    "Qualità dell'acqua nelle spiagge delle Isole Vergini USA",
+    "Ultimo conteggio di enterococchi in ogni spiaggia monitorata delle Isole Vergini USA, con il livello di alghe sargassi nei dintorni."
+  ],
+  "usvi-ocean-conditions": [
+    "Stress termico dei coralli e maree nelle Isole Vergini USA",
+    "Stress termico da sbiancamento dei coralli (degree heating weeks) attorno alle Isole Vergini USA, più l'ultimo livello dell'acqua di ogni mareografo NOAA."
+  ],
+  "via-rail-trains": [
+    "Treni VIA Rail",
+    "Posizione di ogni treno VIA Rail Canada in movimento nell'ultima rilevazione, dimensionato in base al ritardo attuale."
+  ],
+  "vienna-flight-deals": [
+    "Prezzi dei voli A/R da Vienna",
+    "Un aeroporto di destinazione con la tariffa di andata e ritorno più bassa di oggi da Vienna o Bratislava (in euro)."
+  ],
+  "volcano-alert-levels": [
+    "Livelli di allerta vulcanica elevati",
+    "Un vulcano che il suo osservatorio (JMA, GeoNet o USGS) tiene attualmente sopra il livello minimo di allerta. Posizioni dei vulcani dal Smithsonian Global Volcanism Program."
+  ],
+  "vor-beacons": [
+    "Radiofari VOR per aeromobili",
+    "Un radiofaro VHF (VOR, VOR-DME o VORTAC) usato dagli aerei per orientarsi in volo."
+  ],
+  "vpn-speeds": [
+    "Velocità di download delle VPN",
+    "Velocità mediana di download misurata tramite server VPN commerciali in una città negli ultimi 30 giorni (solo posizioni fisiche)."
+  ],
+  "warn-layoffs": [
+    "Avvisi di licenziamento collettivo USA (WARN)",
+    "Una notifica ai sensi del WARN Act per licenziamento collettivo o chiusura depositata in uno stato USA negli ultimi 30 giorni."
+  ],
+  "wastewater-flu-a": [
+    "Influenza A nelle acque reflue USA",
+    "Ultimo livello di influenza A rilevato nelle acque reflue di un impianto di depurazione statunitense (WastewaterSCAN)."
+  ],
+  "whale-sightings": [
+    "Avvistamenti di balene",
+    "Un avvistamento di balena, orca o squalo segnalato da operatori di whale-watching o su iNaturalist nelle ultime due settimane."
+  ],
+  "who-dengue-cases": [
+    "Casi di dengue per paese (OMS)",
+    "Casi di dengue notificati da un paese all'OMS per l'ultimo dei mesi recenti comunicati."
+  ],
+  "who-outbreak-news": [
+    "Bollettini epidemiologici OMS",
+    "Un recente bollettino Disease Outbreak News dell'OMS, posizionato nel paese interessato."
+  ],
+  "wildlife-live-cams": [
+    "Webcam live sulla fauna selvatica",
+    "Una telecamera pubblica in diretta che osserva animali selvatici o in santuari ed era attiva all'ultimo controllo."
+  ],
+  "wildlife-trade-cases": [
+    "Operazioni contro il traffico di fauna selvatica",
+    "Un sequestro, un arresto o un procedimento giudiziario sul commercio illegale di fauna selvatica riportato dalle notizie negli ultimi 45 giorni."
+  ],
+  "world-lighthouses": [
+    "Fari e segnalamenti marittimi",
+    "Un faro o un importante fanale marittimo mappato in OpenStreetMap, con portata luminosa e caratteristica."
+  ],
+  "zurich-pool-guests": [
+    "Piscine pubbliche di Zurigo",
+    "Un impianto balneare pubblico di Zurigo e il picco massimo di bagnanti presenti contemporaneamente nelle ultime 24 ore."
+  ]
+}

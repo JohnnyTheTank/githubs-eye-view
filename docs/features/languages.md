@@ -13,10 +13,9 @@
   - buttons, labels and tooltips
   - the [Layer panel](layer-panel.md) and popups
   - the [Guided tour](tour.md)
-  - the names of themes and of [Merged layers](../GLOSSARY.md#merged-layer), with their descriptions
+  - the names of themes, [Merged layers](../GLOSSARY.md#merged-layer) and single-source layers, with their descriptions
   - relative times ("vor 3 Tagen"), dates and numbers, through `Intl`. English uses British formats ("3 Dec").
 - **Not translated:**
-  - the names and descriptions of single sources, which their collectors write in English
   - the fields inside popups, which come from upstream
   - the place search, which asks Photon in English ([ADR 0034](../adr/0034-place-search-through-photon.md))
   - the page title and social previews
@@ -47,4 +46,5 @@
 
 - `web/lib/i18n.ts`: `t()`, the language choice and the formats.
 - `web/language.ts`: loading, the static markup, the button.
-- `web/i18n/*.ts`: catalogues.
+- `web/i18n/*.ts`: UI, theme and merged-layer catalogues.
+- `web/public/i18n/*.json`: standalone layer translations, fetched on demand when a non-English language is active.

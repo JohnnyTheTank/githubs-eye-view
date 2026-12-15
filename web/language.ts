@@ -3,7 +3,17 @@
  * ADR 0041). English ships with the page; every other catalogue is a chunk of its own, loaded when it is needed.
  */
 import type { MessageKey } from "./i18n/en.ts";
-import { type Catalogue, currentLang, LANG_KEY, LANGUAGES, type Lang, pickLang, setLang, t } from "./lib/i18n.ts";
+import {
+  type Catalogue,
+  currentLang,
+  LANG_KEY,
+  LANGUAGES,
+  type Lang,
+  type LayerTranslations,
+  pickLang,
+  setLang,
+  t,
+} from "./lib/i18n.ts";
 
 const LOADERS: Record<Exclude<Lang, "en">, () => Promise<{ default: Catalogue }>> = {
   de: () => import("./i18n/de.ts"),
@@ -65,9 +75,29 @@ export function translate(root: ParentNode = document) {
   }
 }
 
+const layerCache = new Map<Exclude<Lang, "en">, LayerTranslations>();
+
+async function loadLayers(lang: Exclude<Lang, "en">): Promise<LayerTranslations | undefined> {
+  const cached = layerCache.get(lang);
+  if (cached) return cached;
+  try {
+    const res = await fetch(`./i18n/${lang}.json`);
+    if (!res.ok) return undefined;
+    const data = (await res.json()) as LayerTranslations;
+    layerCache.set(lang, data);
+    return data;
+  } catch {
+    return undefined;
+  }
+}
+
 async function load(lang: Lang) {
-  const catalogue = lang === "en" ? undefined : (await LOADERS[lang]()).default;
-  setLang(lang, catalogue);
+  if (lang === "en") {
+    setLang("en");
+  } else {
+    const [mod, layers] = await Promise.all([LOADERS[lang](), loadLayers(lang)]);
+    setLang(lang, mod.default, layers);
+  }
   document.documentElement.lang = lang;
   translate();
 }
