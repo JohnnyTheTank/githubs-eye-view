@@ -32,6 +32,8 @@ export default defineSource({
     const today = new Date(Date.now() + 8 * 3_600_000).toISOString().slice(0, 10);
     const open = new Map<string, any[]>();
     for (const c of courses) {
+      // A course can come without a venue; it cannot be placed.
+      if (!c.venue_en) continue;
       if (!(c.left > 0) || String(c.end) < today) continue;
       const list = open.get(c.venue_en) ?? [];
       list.push(c);
