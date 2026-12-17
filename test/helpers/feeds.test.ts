@@ -14,6 +14,7 @@ import { punSites } from "../../collector/sources/_pun-chargers.ts";
 import { weeklyStateCases } from "../../collector/sources/_rki-cases.ts";
 import { venueWeek } from "../../collector/sources/_venue-shows.ts";
 import { WASTEWATER_REPO, wastewaterLevels } from "../../collector/sources/_wastewaterscan.ts";
+import hongKongCourses from "../../collector/sources/hong-kong-sports-courses.ts";
 import lyonElevators from "../../collector/sources/lyon-elevator-outages.ts";
 import { fakeContext, fixture } from "../fake-context.ts";
 
@@ -250,5 +251,24 @@ describe("lyon-elevator-outages", () => {
     const { code_station: _, ...renamed } = row(17, "Cusset");
     await expect(lyonElevators.collect(ctx([renamed]))).rejects.toThrow(/unexpected fields/);
     await expect(lyonElevators.collect(ctx([row(17, "Cusset", "LIFT")]))).rejects.toThrow(/unexpected fields/);
+  });
+});
+
+describe("hong-kong-sports-courses", () => {
+  it("leaves out a course without a venue instead of failing", async () => {
+    const course = { type_en: "Tai Chi", district_en: "Yuen Long", end: "2027-02-20" };
+    const ctx = fakeContext({
+      [`${hongKongCourses.repo}/data/smartplay_activities.json`]: JSON.stringify([
+        { ...course, venue_en: "Blake Garden (Soccer Pitch)", left: 5 },
+        { ...course, venue_en: null, left: 19 },
+      ]),
+      [`${hongKongCourses.repo}/data/lcsd_facilities.geojson`]: JSON.stringify({
+        features: [
+          { properties: { Name_en: "Blake Garden" }, geometry: { type: "Point", coordinates: [114.148, 22.284] } },
+        ],
+      }),
+    });
+    const out = await hongKongCourses.collect(ctx);
+    expect(out.map((f) => [f.properties.title, f.properties.value])).toEqual([["Blake Garden (Soccer Pitch)", 5]]);
   });
 });
