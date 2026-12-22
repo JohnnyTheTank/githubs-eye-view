@@ -325,5 +325,13 @@ export default {
       "Monitores de radiação",
       "Taxas de dose de radiação gama ao ar livre medidas em estações de monitoramento.",
     ],
+    "wildfire-risk": [
+      "Risco de incêndio florestal",
+      "Com que facilidade um incêndio florestal poderia começar e se espalhar, segundo modelos para locais na Grécia e no Azerbaijão.",
+    ],
+    "landslide-risk": [
+      "Alertas e risco de deslizamento",
+      "Alertas oficiais de deslizamento no Sri Lanka e risco modelado na zona de Gamo, na Etiópia.",
+    ],
   },
 } satisfies Catalogue;

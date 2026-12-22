@@ -324,5 +324,13 @@ export default {
     ],
     "police-helicopters": ["Polizeihubschrauber", "Wo Polizeihubschrauber über Sacramento und Chicago fliegen."],
     radiation: ["Strahlungsmessstationen", "Aktuelle Gamma-Ortsdosisleistungen an Messstationen im Freien."],
+    "wildfire-risk": [
+      "Waldbrandrisiko",
+      "Wie leicht ein Waldbrand entstehen und sich ausbreiten könnte, berechnet für Orte in Griechenland und Aserbaidschan.",
+    ],
+    "landslide-risk": [
+      "Erdrutschwarnungen und -risiko",
+      "Amtliche Erdrutschwarnungen in Sri Lanka und das berechnete Erdrutschrisiko in der Zone Gamo in Äthiopien.",
+    ],
   },
 } satisfies Catalogue;

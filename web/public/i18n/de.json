@@ -7,6 +7,10 @@
     "AIDA-Kreuzfahrtschiffe",
     "Zuletzt gemeldete Position aller Schiffe von AIDA Cruises – mit Geschwindigkeit und Wetter an Bord."
   ],
+  "aircraft-on-display": [
+    "Ausgestellte alte Flugzeuge",
+    "Ein ausgemustertes Flugzeug auf einem Sockel, in einem Park oder an einem Museum, wie in OpenStreetMap eingetragen."
+  ],
   "airport-departures": [
     "Abflüge je Flughafen (gestern)",
     "Wie viele Linienflüge gestern an jedem Flughafen gestartet sind, erfasst über ADS-B-Empfänger."
@@ -46,10 +50,6 @@
   "aws-direct-connect": [
     "AWS-Direct-Connect-Standorte",
     "Ein Rechenzentrum, das private Netze direkt mit AWS verbindet."
-  ],
-  "azerbaijan-wildfire-risk": [
-    "Waldbrandrisiko in Aserbaidschan",
-    "Eine von 16 Städten in Aserbaidschan mit dem heutigen modellierten Waldbrand-Risikowert und den Wetterbedingungen."
   ],
   "bangalore-events": [
     "Veranstaltungen in Bengaluru diese Woche",
@@ -114,6 +114,10 @@
   "california-beach-advisories": [
     "Badewarnungen an Stränden (Kalifornien)",
     "Kalifornische Strände, an denen Behörden wegen Wasserverschmutzung aktuell vor dem Baden warnen oder es verbieten."
+  ],
+  "canada-air-quality-health": [
+    "Luftqualitäts-Gesundheitsindex in Kanada",
+    "Ein Ort in Kanada mit seinem neuesten stündlichen Air Quality Health Index, von 1 (geringes Gesundheitsrisiko) bis über 10 (sehr hohes)."
   ],
   "cdc-travel-health-notices": [
     "Reisemedizinische Hinweise der CDC",
@@ -215,6 +219,10 @@
     "Unwetter-Notfälle (Ecuador)",
     "Überschwemmungen, Erdrutsche und andere Starkregen-Notfälle, die Ecuadors Katastrophenschutz in den letzten zwei Wochen erfasst hat."
   ],
+  "eruption-cloud-heights": [
+    "Höhe von Eruptionswolken",
+    "Ein Vulkanausbruch seit 2018, dessen Wolkenhöhe aus den Bildern zweier Wettersatelliten bestimmt wurde. Fumihiko Ikegami, VolcanicPlume4D, CC BY 4.0; Forschungsdaten, nicht für Luftfahrt oder Gefahrenabwehr."
+  ],
   "europe-fall-foliage": [
     "Herbstlaub-Vorhersage (Europa)",
     "Rasterfelder (0,5°), in denen sich das Laub heute laut Prognose verfärbt, seinen Höhepunkt erreicht oder ihn gerade überschritten hat."
@@ -312,6 +320,10 @@
     "Strände mit Blauer Flagge in Griechenland",
     "Ein mit der Blauen Flagge ausgezeichneter Strand in Griechenland mit aktueller Wassertemperatur, Wellenhöhe und Lufttemperatur."
   ],
+  "greece-drinking-water": [
+    "Brunnen, Wasserhähne und Quellen in Griechenland",
+    "Ein Trinkbrunnen, Wasserhahn oder eine Quelle in Griechenland, wie in OpenStreetMap eingetragen. Ob man das Wasser trinken kann, ist meist nicht angegeben."
+  ],
   "gujarat-blood-stock": [
     "Blutkonserven in Gujarat",
     "Vorrätige Blut- und Erythrozytenkonserven in den Blutbanken eines Distrikts in Gujarat, Indien (eRaktKosh)."
@@ -348,9 +360,17 @@
     "Pfandautomaten in Ungarn",
     "Automaten in Ungarn, an denen Getränkeflaschen und Dosen gegen Pfand zurückgegeben werden können."
   ],
+  "iceland-road-conditions": [
+    "Straßenzustand in Island",
+    "Ein Straßenabschnitt in Island mit gemeldetem Zustand: frei, vereist, verschneit, glatt oder unpassierbar."
+  ],
   "india-egg-prices": [
     "Eierpreise in Indien",
     "Durchschnittspreis eines Eis in diesem Monat an einem Markt des indischen Eierverbands (NECC)."
+  ],
+  "india-fishing-zones": [
+    "Voraussichtliche Fischgründe vor Indien",
+    "Eine Linie im Meer vor Indien, an der das Meeresinstitut INCOIS heute Fischschwärme erwartet, abgeleitet aus Farbe und Temperatur des Wassers."
   ],
   "india-fuel-stations": [
     "Tankstellen in Indien",
@@ -557,6 +577,10 @@
     "Anstehende NFL-Spiele",
     "Stadien mit einem NFL-Spiel in den nächsten fünf Wochen, beschriftet mit der nächsten Partie."
   ],
+  "nigeria-gas-flares": [
+    "Brennende Gasfackeln in Nigeria",
+    "Eine Öl- oder Gasanlage in Nigeria, an der Satelliten in den letzten 30 Nächten eine brennende Fackel gesehen haben."
+  ],
   "nigeria-oil-spills": [
     "Öllecks in Nigeria",
     "Ölverschmutzungen, die Nigerias Umweltbehörde in den letzten fünf Monaten registriert hat."
@@ -706,6 +730,10 @@
     "Autobahn-Baustellen in Rumänien",
     "Abschnitte von Autobahnen oder Schnellstraßen in Rumänien im Bau oder in der Ausschreibung samt Baufortschritt."
   ],
+  "route-66-neon-signs": [
+    "Neonschilder an der Route 66",
+    "Ein Neonschild an der historischen Route 66 zwischen Chicago und Santa Monica, wie in OpenStreetMap eingetragen."
+  ],
   "russia-airport-closures": [
     "Wie oft russische Flughäfen schließen",
     "Russische Flughäfen und der Anteil der letzten 90 Tage, an denen sie aus Sicherheitsgründen gesperrt oder eingeschränkt waren, laut Luftfahrtbehörde."
@@ -783,10 +811,6 @@
     "Speedtest-Server",
     "Ookla-Speedtest-Server, die in den Testlisten von Internetanbietern in den letzten zwei Wochen angeboten wurden."
   ],
-  "sri-lanka-landslide-warnings": [
-    "Erdrutschwarnungen in Sri Lanka",
-    "Verwaltungsbezirke in Sri Lanka mit aktueller Erdrutschwarnung (1 Beobachten, 2 Warnung, 3 Evakuierung)."
-  ],
   "stuttgart-gelbe-karten": [
     "Stuttgarter Bürgermeldungen (Gelbe Karte)",
     "Mängel, die in der letzten Woche über die „Gelbe Karte“ der Stadt Stuttgart gemeldet wurden (Müll, Gefahrenstellen, Beleuchtung)."
@@ -818,6 +842,10 @@
   "taiwan-childcare-centres": [
     "Kinderkrippen in Taiwan",
     "Staatlich zugelassene Tagesstätten für Babys und Kleinkinder in Taiwan samt maximaler Platzzahl."
+  ],
+  "taiwan-flood-sensors": [
+    "Hochwassersensoren an Straßen in Taiwan",
+    "Ein Sensor am Straßenrand in Taiwan, der misst, wie hoch das Wasser auf der Straße steht."
   ],
   "taiwan-illegal-dumping-sites": [
     "Illegale Müllkippen in Taiwan",
@@ -852,9 +880,17 @@
     "Fahrzeuge auf Straßen-Webcams im Trentino",
     "Eine Straßen-Webcam im Trentino (Italien) mit der Anzahl der im letzten Bild gezählten Fahrzeuge (alle fünf Minuten aktualisiert)."
   ],
+  "tropical-cyclones": [
+    "Zugbahnen jüngster Wirbelstürme",
+    "Der Weg eines jüngsten Hurrikans, Taifuns oder Zyklons bis zur letzten veröffentlichten Position, die mehr als eine Woche alt sein kann. Kein Warndienst."
+  ],
   "tsa-wait-times": [
     "Wartezeiten an US-Flughafenkontrollen",
     "Aktuelle Wartezeit an den TSA-Sicherheitskontrollen großer US-Flughäfen; größere Punkte bedeuten längere Schlangen."
+  ],
+  "tsunamis": [
+    "Tsunamis seit 1900 und aktuelle Meldungen",
+    "Wo seit 1900 ein Tsunami entstanden ist, Größe nach der höchsten Welle, oder das Erdbeben hinter einer aktuellen Tsunami-Meldung. Kein Warndienst: maßgeblich sind die amtlichen Zentren."
   ],
   "turin-skipped-stops": [
     "Ausfallende Bus- und Tramhaltestellen (Turin)",
@@ -883,6 +919,10 @@
   "ukraine-air-raid-alerts": [
     "Luftalarme in der Ukraine (7 Tage)",
     "Zahl der offiziellen Luftalarme in einer ukrainischen Oblast (alle Ebenen: Oblast, Rajon oder Hromada) in den letzten 7 Tagen."
+  ],
+  "ukraine-refugees-europe": [
+    "Ukrainische Geflüchtete in Europa",
+    "Wie viele Menschen aus der Ukraine in einem europäischen Land vorübergehenden Schutz haben, am Ende des letzten gemeldeten Monats."
   ],
   "us-air-quality-areas": [
     "Gebiete mit belasteter Luft (AirNow)",
@@ -935,6 +975,10 @@
   "us-lake-water-temperature": [
     "Wassertemperatur und Eis auf US-Seen",
     "Aktuelle Satellitenschätzung der Oberflächentemperatur beliebter US-Seen samt Eis- und Algenstatus."
+  ],
+  "us-methane-plumes": [
+    "Methanwolken über US-Öl- und Gasfeldern",
+    "Eine Methanwolke über einem Öl- und Gasfeld im Süden der USA, die der Satellit Tanager-1 im vergangenen Jahr gesehen hat. Der Betreiber ist nur der wahrscheinlichste in der Nähe."
   ],
   "us-metro-rents": [
     "Mieten in US-Metropolregionen",
@@ -1012,6 +1056,10 @@
     "Erhöhte Vulkan-Warnstufen",
     "Vulkane, die ihr Observatorium (JMA, GeoNet oder USGS) aktuell über der niedrigsten Warnstufe führt; Vulkanpositionen vom Smithsonian Global Volcanism Program."
   ],
+  "volcano-lightning": [
+    "Blitze nahe Vulkanen",
+    "Ein Vulkan in Nord-, Mittel- oder Südamerika mit den Blitzen, die der Satellit GOES-19 in den letzten 24 Stunden in seiner Nähe gesehen hat. Die meisten stammen von gewöhnlichen Gewittern, nicht von Ausbrüchen."
+  ],
   "vor-beacons": [
     "VOR-Drehfunkfeuer für die Luftfahrt",
     "UKW-Funkfeuer (VOR, VOR-DME oder VORTAC), an denen sich Flugzeuge zur Navigation orientieren."
@@ -1048,10 +1096,15 @@
     "Fälle von illegalem Wildtierhandel",
     "Beschlagnahmungen, Festnahmen oder Gerichtsverfahren wegen illegalen Wildtierhandels aus Nachrichten der letzten 45 Tage."
   ],
+  "world-fireballs": [
+    "Feuerkugeln seit 1988",
+    "Ein sehr heller Meteor oder kleiner Asteroid, der in der Atmosphäre explodiert ist, seit 1988 von Sensoren der US-Regierung erfasst. Größe nach Explosionsenergie."
+  ],
   "world-lighthouses": [
     "Leuchttürme und Seezeichen",
     "Ein in OpenStreetMap erfasster Leuchtturm oder größeres Leuchtfeuer mit Tragweite und Kennung."
   ],
+  "world-zoos": ["Zoos und Tierparks", "Ein Zoo, Aquarium, Wildpark oder Streichelzoo, der für Besucher geöffnet ist."],
   "zurich-pool-guests": [
     "Zürcher Freibäder und Hallenbäder",
     "Öffentliche Bäder in Zürich und die höchste gleichzeitige Besucherzahl in den letzten 24 Stunden."

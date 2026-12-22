@@ -13,13 +13,15 @@
   [OpenSanctions](https://www.opensanctions.org) (CC BY-NC 4.0). The travel safety scores (credit: IsItSafeToTravel.org) and
   the developer conferences are CC BY-NC 4.0; the internet outage signals include data of Cloudflare Radar (CC BY-NC 4.0) and
   OONI (CC BY-NC-SA 4.0); GTT's open data on skipped stops in Turin is for non-commercial use under GTT's licence; and the
-  French apprenticeships are for non-profit use under the terms of the La bonne alternance API.
+  French apprenticeships are for non-profit use under the terms of the La bonne alternance API. The methane plumes over US oil and
+  gas fields come from Carbon Mapper (non-commercial use, attribution, share-alike).
 - **Share-alike and copyleft data:** some repositories publish under ODbL, AGPL or GPL (see the
   [Source catalogue](../sources.md)). Flight tracks and the military aircraft snapshot derive from
   [adsb.lol](https://adsb.lol) data (ODbL), and so do the airline routes (cargo, long-haul, low-cost) and the GPS jamming
   layer. The landscape webcams are places from OpenStreetMap (© OpenStreetMap contributors). Also ODbL: litter in Maple Ridge (© OpenLitterMap & Contributors), fire calls in Alagoas (Corpo de Bombeiros
   Militar de Alagoas, geocoding © OpenStreetMap contributors), Mardi Gras parade routes, Romanian motorway routes and
-  totem poles (© OpenStreetMap contributors).
+  totem poles, old aircraft on display, neon signs along Route 66 and the fountains, taps and springs in Greece
+  (© OpenStreetMap contributors).
 - **Data under its publishers' own terms:** Australian fuel prices come from the state fuel price schemes, whose terms
   govern reuse. The Spanish station readings are from AEMET, which asks to be named as the source; the layer's
   description does so. Volcano positions in the raised-alert layer come from the Smithsonian Global Volcanism Program
@@ -60,6 +62,19 @@
   - Christmas markets in Berlin: original data from the Senatsverwaltung für Wirtschaft, Energie und Betriebe (CC BY).
   - Boar and deer sightings in Japan: 秋田県 (Akita), 柏崎市 (Kashiwazaki) and 白石市 (Shiroishi), CC BY, processed by the
     source repository.
+  - Fireballs: NASA/JPL Center for Near Earth Object Studies (CNEOS).
+  - Heights of eruption clouds: Ikegami, F. (2026), _VolcanicPlume4D_ (CC BY 4.0), derived from data of JMA, NOAA, KMA and
+    EUMETSAT. Eruption dates: Global Volcanism Program, Smithsonian Institution.
+  - Road conditions in Iceland: based on information provided by the Icelandic Road and Coastal Administration (IRCA).
+  - Gas flares in Nigeria: NASA FIRMS and the World Bank's Global Flaring and Methane Reduction Partnership.
+  - Where fish are expected off India: INCOIS, Ministry of Earth Sciences, Government of India.
+  - Ukrainian refugees in Europe: Eurostat (CC BY 4.0).
+  - Air Quality Health Index in Canada: Data source: Environment and Climate Change Canada.
+- **Lightning near volcanoes:** the repository says "Sin licencia formal aún. Uso interno SERNAGEOMIN." (no formal licence
+  yet, internal use). That does not forbid reuse ([ADR 0018](../adr/0018-use-unless-forbidden-in-writing.md)), so the layer
+  is shown and goes if its author objects.
+- **Zoos and animal parks:** only names and places from Zootierliste, whose terms do not address reuse; its lists of
+  animals are not used.
 - **Public cameras:** the lists come from the repositories; each picture stays with its operator, is loaded from there
   only when a visitor asks for it, and is under that operator's terms
   ([ADR 0055](../adr/0055-live-images-on-request.md)). Credits:
@@ -138,5 +153,7 @@ the maintainer replaces the affected daily files or deletes them. Also reachable
 | Maps of where people are stopped or detained                                | Privacy and safety                                                            |
 | Health establishments in Algeria (yasserstudio/geoalgeria)                  | Quality: 136 of 657 have an exact position, most sit on a commune's centre    |
 | Tide and current stations (openwatersio/slackwater-database)                | One file per station (about 8,700), and tidal constants, not readings         |
+| Shark tracks from OCEARCH (VedIyer/Shark-Tracker)                           | OCEARCH prohibits any use without its explicit permission                     |
+| Piracy incidents (TridentIntelFree/maritime-tracker)                        | Quality: the incidents are made up by a random number generator               |
 
 Repositories without a licence file ("unspecified") have not been checked one by one against their original owners' terms.

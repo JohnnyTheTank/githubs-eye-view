@@ -330,5 +330,13 @@ export default {
       "Stations de mesure de la radioactivité",
       "Débits de dose gamma mesurés en plein air par les stations de surveillance.",
     ],
+    "wildfire-risk": [
+      "Risque d’incendie de forêt",
+      "La facilité avec laquelle un feu de forêt pourrait se déclarer et se propager, modélisée pour des lieux de Grèce et d’Azerbaïdjan.",
+    ],
+    "landslide-risk": [
+      "Alertes et risque de glissement de terrain",
+      "Alertes officielles aux glissements de terrain au Sri Lanka et risque modélisé dans la zone de Gamo, en Éthiopie.",
+    ],
   },
 } satisfies Catalogue;

@@ -159,7 +159,7 @@ export const GROUPS: Group[] = [
     "hazards",
     "#ff3b1f",
     "Heat sources seen from space.",
-    "mekong-fire-hotspots colombia-fire-hotspots myanmar-fire-activity riau-fire-hotspots spain-france-satellite-fires europe-satellite-fires global-fire-hotspots brazil-goes-hotspots australia-fire-complexes",
+    "mekong-fire-hotspots colombia-fire-hotspots myanmar-fire-activity riau-fire-hotspots indonesia-fire-hotspots spain-france-satellite-fires europe-satellite-fires global-fire-hotspots brazil-goes-hotspots australia-fire-complexes",
     { km: 3, minutes: 90 },
   ),
   g(
@@ -169,6 +169,22 @@ export const GROUPS: Group[] = [
     "#ff7a00",
     "Reported fires and fire brigade call-outs.",
     "us-wildfires queensland-bushfires alagoas-fire-calls texas-wildfires europe-effis-wildfires",
+  ),
+  g(
+    "wildfire-risk",
+    "Wildfire risk",
+    "hazards",
+    "#ff8a3d",
+    "How easily a wildfire could start and spread, as modelled for places in Greece and Azerbaijan.",
+    "azerbaijan-wildfire-risk greece-fire-risk",
+  ),
+  g(
+    "landslide-risk",
+    "Landslide warnings and risk",
+    "hazards",
+    "#c98a4b",
+    "Official landslide warnings in Sri Lanka and the modelled landslide risk in the Gamo zone of Ethiopia.",
+    "sri-lanka-landslide-warnings ethiopia-landslide-risk",
   ),
   g(
     "flood-warnings",
@@ -201,7 +217,7 @@ export const GROUPS: Group[] = [
     "weather",
     "#818cf8",
     "Measured rain and temperature.",
-    "colombia-rain-stations nepal-rain-gauges sri-lanka-rain-gauges sri-lanka-weather taiwan-rain-gauges taiwan-weather-stations singapore-air-temperature nbri-rain-gauges chile-weather-stations thailand-weather-stations japan-temperatures croatia-weather-stations metar-weather-stations utah-road-weather spain-weather-stations thailand-rainfall",
+    "colombia-rain-stations nepal-rain-gauges sri-lanka-rain-gauges sri-lanka-weather taiwan-rain-gauges taiwan-weather-stations singapore-air-temperature singapore-rain-gauges nbri-rain-gauges chile-weather-stations thailand-weather-stations japan-temperatures croatia-weather-stations metar-weather-stations utah-road-weather spain-weather-stations thailand-rainfall greenland-glacier-weather",
   ),
   g(
     "tide-gauges",
