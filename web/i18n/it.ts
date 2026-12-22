@@ -329,5 +329,13 @@ export default {
       "Centraline di monitoraggio radiazioni",
       "Tassi di dose di radiazione gamma all’aperto misurati dalle stazioni di controllo.",
     ],
+    "wildfire-risk": [
+      "Rischio di incendi boschivi",
+      "Con quale facilità potrebbe nascere e propagarsi un incendio boschivo, secondo modelli per località in Grecia e Azerbaigian.",
+    ],
+    "landslide-risk": [
+      "Allerte e rischio frane",
+      "Allerte ufficiali per frane in Sri Lanka e rischio stimato da un modello nella zona di Gamo, in Etiopia.",
+    ],
   },
 } satisfies Catalogue;
