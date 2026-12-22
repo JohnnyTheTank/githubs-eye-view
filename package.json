@@ -1,6 +1,6 @@
 {
   "name": "githubs-eye-view",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "GitHub's Eye View: an open-source intelligence (OSINT) globe of hundreds of daily-updated open-data repositories on GitHub. Not affiliated with GitHub.",
   "keywords": [
