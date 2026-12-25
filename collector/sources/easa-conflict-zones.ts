@@ -11,6 +11,8 @@ export default defineSource({
   unit: "active bulletins",
   color: "#ff3b6b",
   license: "Reuse with acknowledgement, source: European Union Aviation Safety Agency (EASA); code AGPL-3.0",
+  // The upstream checks every half hour and commits only when a bulletin changes.
+  cadence: "monthly",
   async collect(ctx) {
     const d = await ctx.json(ctx.raw(this.repo, "main", "data/czibs.json"));
     if (!Array.isArray(d.bulletins)) throw new Error("czibs.json: no bulletins");

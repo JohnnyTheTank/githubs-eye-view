@@ -48,6 +48,7 @@ export default defineSource({
   color: "#e0a3ff",
   license:
     "Public government data, credit: TASMAC, TNGIS and MoSPI (publishers) and TASMAC Ledger by Reclaim Chennai (collection); code MIT",
+  cadence: "monthly",
   async collect(ctx) {
     const text = await ctx.text(ctx.raw(this.repo, "main", "opendata/sales/daily_district.csv"));
     const rows = parseCsv(tailCsv(text, 600));
@@ -57,7 +58,8 @@ export default defineSource({
         .map((r) => r.day)
         .sort()
         .at(-1) ?? "";
-    if (!(Date.now() - Date.parse(day) < 14 * 86_400_000)) throw new Error(`stale: latest day ${day}`);
+    // The open data is exported by hand, about once a month.
+    if (!(Date.now() - Date.parse(day) < 45 * 86_400_000)) throw new Error(`stale: latest day ${day}`);
     const districts = new Map<string, { rupees: number; bottles: number; by: Record<string, number> }>();
     for (const r of rows) {
       if (r.day !== day) continue;

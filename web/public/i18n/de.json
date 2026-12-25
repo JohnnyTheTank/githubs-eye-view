@@ -207,10 +207,6 @@
     "Drohnenvorfälle",
     "Orte mit gemeldeten Drohnensichtungen, Störungen oder Angriffen in den letzten 90 Tagen aus einem quellenbelegten offenen Datensatz."
   ],
-  "dubai-home-prices": [
-    "Immobilienpreise in Dubai nach Bezirk",
-    "Medianpreis pro Quadratfuß für in diesem Jahr verkaufte Wohnungen und Häuser in einem Bezirk Dubais laut Grundbuchamt."
-  ],
   "ebola-drc-cases": [
     "Bestätigte Ebola-Fälle 2026",
     "Bestätigte Fälle des Bundibugyo-Ebola-Ausbruchs 2026, gezählt je Provinz (oder Land außerhalb der DR Kongo)."
@@ -875,10 +871,6 @@
   "travel-safety-scores": [
     "Reisesicherheits-Bewertung",
     "Sicherheitswert eines Landes von 1 (gefährlich) bis 10 (sicher), zusammengesetzt aus Konflikten, Kriminalität, Gesundheit, Regierungsführung und amtlichen Reisehinweisen."
-  ],
-  "trentino-webcam-traffic": [
-    "Fahrzeuge auf Straßen-Webcams im Trentino",
-    "Eine Straßen-Webcam im Trentino (Italien) mit der Anzahl der im letzten Bild gezählten Fahrzeuge (alle fünf Minuten aktualisiert)."
   ],
   "tropical-cyclones": [
     "Zugbahnen jüngster Wirbelstürme",

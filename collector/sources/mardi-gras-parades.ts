@@ -11,9 +11,12 @@ export default defineSource({
   color: "#b5179e",
   license: "Routes ODbL, © OpenStreetMap contributors; parade dates from the organisers' and cities' pages; code MIT",
   async collect(ctx) {
-    // One folder per region; edition.json names them.
-    const { regions } = await ctx.json<{ regions?: string[] }>(ctx.raw(this.repo, "main", "data/edition.json"));
-    if (!regions?.length) throw new Error("edition.json: no regions");
+    // One folder per region; edition.json names them, state by state.
+    const { states } = await ctx.json<{ states?: { regions?: string[] }[] }>(
+      ctx.raw(this.repo, "main", "data/edition.json"),
+    );
+    const regions = (states ?? []).flatMap((s) => s.regions ?? []);
+    if (!regions.length) throw new Error("edition.json: no regions");
     const files = await Promise.all(
       regions.map((r) => ctx.json<{ events?: any[] }>(ctx.raw(this.repo, "main", `data/regions/${r}/events.json`))),
     );

@@ -29,6 +29,8 @@ export default defineSource({
   unit: "plants",
   color: "#6fe06a",
   license: "unspecified",
+  // Planting records are added after a season, not month by month.
+  cadence: "yearly",
   async collect(ctx) {
     const areas = await ctx.json<Area[]>(ctx.raw(this.repo, "main", "data/site_areas.json"));
     const plantings = await ctx.json<Planting[]>(ctx.raw(this.repo, "main", "data/plantings.json"));

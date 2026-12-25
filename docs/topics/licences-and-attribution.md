@@ -127,7 +127,9 @@ this map or its data commercially has to clear the rights themselves.
 Publishers and people concerned can ask for data to be removed with a
 [removal request](https://github.com/JohnnyTheTank/githubs-eye-view/issues/new?template=remove-data.yml). Issues are
 public, so the request should not contain personal data. A removal also covers the [Data archive](../features/archive.md):
-the maintainer replaces the affected daily files or deletes them. Also reachable through the "Report or remove data" link in the
+the maintainer replaces the affected daily files or deletes them. `scripts/scrub-land-sales.ts` is an example: it takes
+the customers' names out of one source in a tarball or Parquet file and leaves the rest as it was. Replace the archives
+before the next deploy, which builds the past days on the site from them. Also reachable through the "Report or remove data" link in the
 [Layer panel](../features/layer-panel.md).
 
 ## Sources we do not use

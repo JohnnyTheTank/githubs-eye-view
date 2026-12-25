@@ -1,29 +1,12 @@
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
 import { compact, defineSource, point } from "../lib/define.ts";
+import { querySqlite } from "../lib/sqlite.ts";
 
 const DAY = 86_400_000;
 
-/** Every row of the events table is one schema.org Event as JSON; node:sqlite needs a file to open. */
+/** Every row of the events table is one schema.org Event as JSON. */
 async function readEvents(bytes: Uint8Array): Promise<any[]> {
-  const { DatabaseSync } = await import("node:sqlite");
-  const dir = await mkdtemp(join(tmpdir(), "blr-"));
-  try {
-    const file = join(dir, "events.db");
-    await writeFile(file, bytes);
-    const db = new DatabaseSync(file, { readOnly: true });
-    try {
-      return db
-        .prepare("SELECT event_json FROM events")
-        .all()
-        .map((r: any) => JSON.parse(r.event_json));
-    } finally {
-      db.close();
-    }
-  } finally {
-    await rm(dir, { recursive: true, force: true });
-  }
+  const rows = await querySqlite<{ event_json: string }>(bytes, "SELECT event_json FROM events");
+  return rows.map((r) => JSON.parse(r.event_json));
 }
 
 export default defineSource({
