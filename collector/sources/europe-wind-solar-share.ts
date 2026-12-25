@@ -1,14 +1,17 @@
 import { parseCsv, tailCsv } from "../lib/csv.ts";
 import { compact, defineSource, num, point } from "../lib/define.ts";
 
-/** Column prefix → country; the Italian columns are the northern bidding zone only. */
+/**
+ * Column prefix → country; the Italian columns are the northern bidding zone only.
+ * The Netherlands is left out: ENTSO-E reports only ~0.5 TWh of Dutch solar for 2024,
+ * against ~22 TWh from the national statistics office (CBS), so the share would be wrong.
+ */
 const ZONES: Record<string, { cc: string; name?: string; at?: [number, number] }> = {
   PT: { cc: "PT" },
   ES: { cc: "ES" },
   FR: { cc: "FR" },
   DE_LU: { cc: "DE", name: "Germany and Luxembourg" },
   IT_NORD: { cc: "IT", name: "Northern Italy", at: [9.9, 45.5] },
-  NL: { cc: "NL" },
   BE: { cc: "BE" },
   PL: { cc: "PL" },
   AT: { cc: "AT" },
