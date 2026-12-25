@@ -9,6 +9,7 @@
 3. Typical causes:
    - **HTTP 404:** the upstream file was renamed or moved. Check the repository tree:
      `gh api repos/OWNER/REPO/git/trees/HEAD?recursive=1 --jq '.tree[].path'`.
+     If the data is now in a SQLite database, read it with `querySqlite()` (`collector/lib/sqlite.ts`).
    - **Timeout or size limit:** the file grew. Raise `maxBytes`, or read only the tail (`tailCsv`).
    - **0 features:** the format changed, or the upstream has nothing today (for example no open shelters). An empty result
      is `status: "empty"`, not an error.
@@ -18,6 +19,13 @@
      (use `mercatorToLonLat`).
    - **Stale, but the data is right:** a reference list (beacons, ferry routes) does not change. Set `cadence: "static"`
      (or `yearly`) in its `defineSource()`; it stays out of the issue until it fails or goes empty.
+   - **Stale, but the repository gets commits every day:** the source may read an abandoned branch. Compare the default
+     branch (`gh api repos/OWNER/REPO --jq .default_branch`) with the one in `ctx.raw()`.
+   - **Stale, and the repository commits only changes:** if its own log or health file says that it still checks, the data
+     is right. Set the `cadence` to how often the publisher changes it.
+   - **The repository works, its publisher does not:** the workflow runs (`gh run list -R OWNER/REPO`), but its log shows
+     timeouts, refused logins or the same data for days. Leave the source; it recovers with the publisher.
    - **Empty, and that is right:** nothing to show at the moment (no sightings). Leave it; the issue names it, you decide.
-4. If the upstream repository is dead (no push for weeks), delete the source file, regenerate the catalogue and note it
-   in the commit message. The issue ticks the source off by itself once it is gone.
+4. If the upstream repository is dead (no push for weeks, deleted, or its owner switched the schedule off), delete the
+   source file, its id in `collector/lib/groups.ts` or its texts in `web/public/i18n/*.json`, regenerate the catalogue
+   and note it in the commit message. The issue ticks the source off by itself once it is gone.

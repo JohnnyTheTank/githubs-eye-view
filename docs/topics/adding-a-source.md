@@ -74,7 +74,7 @@ Tools on `ctx` (see `collector/lib/define.ts`):
 
 Helpers: `point()`, `num()`, `pick()`, `compact()`, `imageUrl()` in `collector/lib/define.ts`; `parseCsv()`, `tailCsv()`, `parseNdjson()` in
 `collector/lib/csv.ts`; `mercatorToLonLat()`, `decodePolyline()`, `geohashCenter()`, `packedDegMin()`, `ringCentroid()`, `sampleByKey()` in
-`collector/lib/geo.ts`.
+`collector/lib/geo.ts`; `querySqlite()` in `collector/lib/sqlite.ts`.
 
 Shared readers (`collector/sources/_*.ts`) are tested in `test/helpers/` with shortened real files in `test/fixtures/`
 and the fake context in `test/fake-context.ts`. Add a test when you add a helper.

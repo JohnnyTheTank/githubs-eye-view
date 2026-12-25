@@ -109,7 +109,7 @@ export const GROUPS: Group[] = [
     "transit",
     "#9be15d",
     "Public bikes available right now.",
-    "bike-share-stations dublin-bike-share luxembourg-bike-share new-taipei-youbike nyc-citibike",
+    "bike-share-stations dublin-bike-share luxembourg-bike-share nyc-citibike",
   ),
   g(
     "car-parks",

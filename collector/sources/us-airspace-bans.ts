@@ -13,6 +13,8 @@ export default defineSource({
   unit: "rules in force",
   color: "#d94dff",
   license: "US Government work (public domain), source: Federal Aviation Administration (FAA); code AGPL-3.0",
+  // The upstream checks every half hour and commits only when a rule changes.
+  cadence: "monthly",
   async collect(ctx) {
     const d = await ctx.json(ctx.raw(this.repo, "main", "data/faa_prn.json"));
     if (!d.sections) throw new Error("faa_prn.json: no sections");

@@ -207,10 +207,6 @@
     "Incidentes com drones",
     "Locais com relatos de avistamentos, perturbações ou ataques de drones nos últimos 90 dias, de uma base aberta com fontes."
   ],
-  "dubai-home-prices": [
-    "Preços de imóveis por distrito em Dubai",
-    "Preço mediano por pé quadrado dos imóveis vendidos em um distrito de Dubai neste ano, segundo registros do Land Department."
-  ],
   "ebola-drc-cases": [
     "Casos confirmados de ebola 2026",
     "Casos confirmados do surto de ebola Bundibugyo de 2026, contados por província (ou por país fora da RD Congo)."
@@ -875,10 +871,6 @@
   "travel-safety-scores": [
     "Índice de segurança para viagens",
     "Nota de segurança para viagens de cada país, de 1 (perigoso) a 10 (seguro), combinando conflitos, criminalidade, saúde, governança e alertas oficiais."
-  ],
-  "trentino-webcam-traffic": [
-    "Veículos nas webcams rodoviárias do Trentino",
-    "Uma webcam rodoviária no Trentino (Itália) com o número de veículos contados no último quadro (atualizada a cada cinco minutos)."
   ],
   "tropical-cyclones": [
     "Trajetórias de ciclones tropicais recentes",

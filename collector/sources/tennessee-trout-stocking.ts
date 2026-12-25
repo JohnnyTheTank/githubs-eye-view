@@ -22,6 +22,8 @@ export default defineSource({
   unit: "stockings",
   color: "#3fd8ff",
   license: "unspecified",
+  // One schedule per season, with the dates up to the end of 2027.
+  cadence: "yearly",
   async collect(ctx) {
     const d = await ctx.json<{ waters?: Water[]; source?: string; season?: string }>(
       ctx.raw(this.repo, "main", "data/stocking-tn.json"),
