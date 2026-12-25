@@ -584,9 +584,10 @@ _message catalogue_ in `web/i18n/`. See [Languages](features/languages.md).
 
 ### Unusual today
 
-The section of the [Layer panel](#layer-panel) that lists the [Layers](#layer) whose feature count, or mean `value`, is a
+The row of the [Layer panel](#layer-panel) that gathers the [Layers](#layer) whose feature count, or mean `value`, is a
 clear outlier against the median of the past days of the [Data archive](#data-archive). Found at build time into
-`data/unusual.json`. See [Unusual today](features/unusual-today.md) and [ADR 0044](adr/0044-unusual-today.md).
+`data/unusual.json`. See [Unusual today](features/unusual-today.md), [ADR 0044](adr/0044-unusual-today.md) and
+[ADR 0056](adr/0056-unusual-today-as-a-row.md).
 
 ### Upstream date
 

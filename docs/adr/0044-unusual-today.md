@@ -1,6 +1,6 @@
 # 0044: Unusual today, found at build time with the median
 
-- Status: Accepted
+- Status: Accepted; where it stands changed by [0056](0056-unusual-today-as-a-row.md)
 - Date: 2026-12-11
 
 ## Context

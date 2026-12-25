@@ -19,13 +19,13 @@ port 4179 (`E2E_PORT` to change it). Nothing needs `npm run collect` or a networ
 
 ## What is where
 
-| File                   | What                                                                                            |
-| ---------------------- | ----------------------------------------------------------------------------------------------- |
-| `playwright.config.ts` | Browser flags (WebGL on SwiftShader), English locale, traces and screenshots on failure         |
-| `e2e/serve.ts`         | Builds the site with the fixture and starts `vite preview`                                      |
-| `e2e/fixture/data/`    | The [Manifest](../GLOSSARY.md#manifest) and three layers of made-up points                      |
-| `e2e/fixtures.ts`      | Every test's page: outside requests stubbed, errors collected; helpers that read the map        |
-| `e2e/*.spec.ts`        | The tests: `globe`, `tour`, `share`, `toolbar` (language, colour scheme, place search), `phone` |
+| File                   | What                                                                                                       |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `playwright.config.ts` | Browser flags (WebGL on SwiftShader), English locale, traces and screenshots on failure                    |
+| `e2e/serve.ts`         | Builds the site with the fixture and starts `vite preview`                                                 |
+| `e2e/fixture/data/`    | The [Manifest](../GLOSSARY.md#manifest) and three layers of made-up points                                 |
+| `e2e/fixtures.ts`      | Every test's page: outside requests stubbed, errors collected; helpers that read the map                   |
+| `e2e/*.spec.ts`        | The tests: `globe`, `tour`, `share`, `toolbar` (language, colour scheme, place search), `unusual`, `phone` |
 
 ## Writing a test
 

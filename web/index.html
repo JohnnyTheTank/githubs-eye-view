@@ -230,15 +230,23 @@
           <ol class="hotspot-list" data-hotspot-list></ol>
         </section>
         <div id="active" class="active"></div>
-        <section id="unusual" class="unusual" aria-labelledby="unusual-title" hidden>
-          <h2 id="unusual-title" data-i18n="unusual.title">Unusual today</h2>
-          <ul></ul>
-        </section>
         <div id="results" hidden></div>
         <div id="find" class="find">
           <p id="find-status" class="find-status" role="status" aria-live="polite"></p>
           <div id="find-list" role="listbox" aria-label="Things found" data-i18n-attr="aria-label=find.list"></div>
         </div>
+        <!-- A row like a theme's, closed at the start; web/unusual.ts fills it. -->
+        <section id="unusual" class="theme unusual" aria-labelledby="unusual-title" hidden>
+          <div class="theme-head">
+            <button type="button" class="theme-open" data-unusual-open aria-expanded="false" aria-controls="unusual-list">
+              <span class="theme-icon" aria-hidden="true">📈</span>
+              <span id="unusual-title" class="theme-name" data-i18n="unusual.title">Unusual today</span>
+              <span class="theme-count"></span>
+            </button>
+            <button type="button" class="btn btn-sm theme-show" data-unusual-show>Show</button>
+          </div>
+          <ul id="unusual-list" hidden></ul>
+        </section>
         <nav id="browse" aria-label="Themes" data-i18n-attr="aria-label=panel.themes"></nav>
       </div>
 
