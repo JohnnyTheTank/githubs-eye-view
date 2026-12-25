@@ -60,3 +60,4 @@ Each ADR records one decision: the context, what we decided and what follows fro
 | [0053](0053-no-tour-button.md)                       | No Tour button in the panel                              | Accepted |
 | [0054](0054-several-start-times.md)                  | Several start times a day, one collection                | Accepted |
 | [0055](0055-live-images-on-request.md)               | Live images from camera operators, loaded on request     | Accepted |
+| [0056](0056-unusual-today-as-a-row.md)               | "Unusual today" is a row like a theme                    | Accepted |

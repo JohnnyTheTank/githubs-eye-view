@@ -14,7 +14,7 @@ Dachau, press the button, and every layer with something around Dachau is on, cu
   place search keeps its room: the crosshair turns into a refresh arrow on a tint, and the words are its name.
 - The button again, unmoved, or "Show all" in the panel brings back the layers that were on before the first press.
 - Switching single layers on keeps the filter: they show only what is in the area, if anything.
-- "Highlights", "Everything", "Clear", a [Lens](../GLOSSARY.md#lens), a theme's "Show", [What's new](whats-new.md), "Surprise me" and the
+- "Highlights", "Everything", "Clear", a [Lens](../GLOSSARY.md#lens), a theme's "Show", "Show" of [Unusual today](unusual-today.md), [What's new](whats-new.md), "Surprise me" and the
   [Guided tour](tour.md) end the filter. The [Time slider](time-slider.md) keeps it.
 - Counts in the panel are those of the area.
 - The link says `area=west,south,east,north` ([Share links](sharing.md)); `#area=…` alone opens everything in that
