@@ -39,7 +39,7 @@
     "parquet": "tsx collector/parquet.ts"
   },
   "dependencies": {
-    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^6.0.0",
     "@fontsource/space-grotesk": "^5.3.1",
     "maplibre-gl": "^6.23.0"
   },
